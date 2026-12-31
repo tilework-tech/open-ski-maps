@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257373072","name":"Little Spirit Lift","archetype":"triple","seats":3,"path":[[-507,-539],[-484,-509],[-439,-448],[-387,-378],[-334,-307],[-289,-247]],"rise_m":51,"minutes":2.7,"estimated":true},
+{"id":"257373073","name":"Great Spirit Lift","archetype":"triple","seats":3,"path":[[-513,-534],[-491,-505],[-445,-442],[-394,-372],[-342,-302],[-253,-182],[-193,-101],[-140,-28],[-79,55],[-21,132],[39,214],[100,297],[165,384],[230,472],[265,520]],"rise_m":274,"minutes":9.7,"estimated":true}
+]
+}

@@ -1,0 +1,234 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hogadon-basin-wyoming",
+  "slug": "hogadon-basin",
+  "name": "Hogadon Basin",
+  "region": "Laramie Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://www.casperwy.gov/explore/hogadon_basin_ski_area/index.php",
+  "center": [
+    42.7469,
+    -106.341
+  ],
+  "bounds": [
+    -106.37764,
+    42.71989,
+    -106.30436,
+    42.77391
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      42.7469,
+      -106.341
+    ],
+    "metersPerDegree": [
+      111089,
+      81874.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2413,
+    "base_m": 2234
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 22,
+    "vertical_m": 179,
+    "trailLength_km": 7.5,
+    "easy": 3,
+    "intermediate": 5,
+    "advanced": 12,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1044
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Hogadon Basin Lodge",
+      "point": [
+        179,
+        219
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hogadon Basin",
+      "icon": "peak",
+      "target": [
+        -43,
+        -67
+      ],
+      "elevation_m": 2345,
+      "eye": [
+        -1047,
+        465,
+        -1075
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Hogadon Basin Lodge",
+      "icon": "camera",
+      "target": [
+        305,
+        348
+      ],
+      "eye": [
+        -802,
+        520,
+        -824
+      ],
+      "labels": [
+        "1596843579",
+        "1225515492"
+      ],
+      "readout": [
+        179,
+        219
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        -400
+      ],
+      "eye": [
+        947,
+        900,
+        -1163
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        -3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        42.74527,
+        -106.33841
+      ],
+      "elevation_m": 2413
+    },
+    "base": {
+      "coordinates": [
+        42.74954,
+        -106.34374
+      ],
+      "elevation_m": 2234
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/187,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCPR/observations?limit=240",
+      "label": "NWS RIW and Casper, Natrona County International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS RIW and Casper, Natrona County International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:57:00.685Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:47:32Z",
+    "elevation": [
+      "WY_Southeast_D24 52%",
+      "WY_SouthCentral_2020_D20 48%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sleeping-giant-wyoming",
+  "slug": "sleeping-giant",
+  "name": "Sleeping Giant",
+  "region": "Absaroka Range",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://skisg.com/",
+  "center": [
+    44.4903,
+    -109.9439
+  ],
+  "bounds": [
+    -109.98162,
+    44.4633,
+    -109.90618,
+    44.5173
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      44.4903,
+      -109.9439
+    ],
+    "metersPerDegree": [
+      111123,
+      79542.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2263,
+    "base_m": 2017
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 20,
+    "vertical_m": 246,
+    "trailLength_km": 6.3,
+    "easy": 5,
+    "intermediate": 9,
+    "advanced": 4,
+    "expert": 1,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 646
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "The Lodge",
+      "point": [
+        223,
+        -240
+      ]
+    },
+    {
+      "name": "Sheepeater",
+      "point": [
+        -451,
+        217
+      ]
+    },
+    {
+      "name": "Bighorn",
+      "point": [
+        89,
+        284
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sleeping Giant",
+      "icon": "peak",
+      "target": [
+        61,
+        35
+      ],
+      "elevation_m": 2170,
+      "eye": [
+        853,
+        465,
+        -1234
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "The Lodge",
+      "icon": "camera",
+      "target": [
+        121,
+        -92
+      ],
+      "eye": [
+        654,
+        520,
+        -946
+      ],
+      "labels": [
+        "332096171",
+        "257372849",
+        "257372850",
+        "257372851"
+      ],
+      "readout": [
+        223,
+        -240
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        400
+      ],
+      "eye": [
+        1086,
+        900,
+        -1034
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -4
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        44.48835,
+        -109.94957
+      ],
+      "elevation_m": 2263
+    },
+    "base": {
+      "coordinates": [
+        44.49089,
+        -109.9394
+      ],
+      "elevation_m": 2017
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/74,182/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCOD/observations?limit=240",
+      "label": "NWS RIW and Cody"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS RIW and Cody",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:03:15.748Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:46:22Z",
+    "elevation": [
+      "WY_North_Converse_2020_D20 98%",
+      "WY_YellowstoneNP_2020_D20 2%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 793 m and 222 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

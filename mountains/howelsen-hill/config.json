@@ -1,0 +1,22 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Howelsen Hill",
+  "slug": "howelsen-hill",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [40.483, -106.8384],
+  "website": "https://www.steamboatsprings.net/131/Howelsen-Hill-Ski-Area",
+  "lifts": {
+    "258666413": {
+      "surface": "platter"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/161,160/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSBS/observations?limit=240",
+      "label": "NWS GJT and Steamboat Springs"
+    }
+  }
+}

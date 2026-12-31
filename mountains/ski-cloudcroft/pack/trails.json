@@ -1,0 +1,33 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1213510155","name":"Beginner Area","difficulty":"easy","path":[[194,-273],[237,-325]],"grooming":"unknown","length_m":68,"drop_m":7,"maxSlope_deg":8},
+{"id":"1213510157","name":"Road Runner","difficulty":"easy","path":[[-38,315],[-23,322],[9,337],[57,347],[115,344],[140,322],[164,278],[157,233],[129,198],[121,189],[124,181],[127,175],[144,128],[168,86],[198,54],[221,27],[237,13],[244,13],[255,14],[282,34],[312,62],[335,83],[365,112],[400,108],[425,100],[455,86],[475,72],[468,41],[465,9],[427,-21],[412,-31],[385,-50],[367,-96],[342,-133],[320,-182],[261,-204],[241,-208],[182,-218],[112,-237],[94,-242],[48,-278],[43,-282],[15,-341]],"grooming":"unknown","length_m":1551,"drop_m":177,"maxSlope_deg":33},
+{"id":"1213510158","name":"Wipeout","difficulty":"easy","path":[[121,189],[150,176],[173,161],[213,119],[240,94],[312,62]],"grooming":"unknown","length_m":246,"drop_m":78,"maxSlope_deg":30},
+{"id":"1213510159","name":"Sewell's Slew","difficulty":"easy","path":[[-36,290],[-39,273],[-62,245],[-73,224],[-81,194],[-81,176],[-89,132],[-91,94],[-84,74],[-81,48]],"grooming":"unknown","length_m":259,"drop_m":36,"maxSlope_deg":16},
+{"id":"1213510160","name":"The Trestle","difficulty":"easy","path":[[-44,15],[-49,-2],[-66,-14],[-83,-14],[-114,-6],[-128,4],[-155,26],[-202,55],[-219,97],[-222,121],[-233,150],[-236,155],[-243,166],[-264,168],[-271,169],[-303,161],[-328,150],[-357,149],[-381,157],[-393,172],[-415,183],[-443,184],[-460,179],[-474,160]],"grooming":"unknown","length_m":574,"drop_m":39,"maxSlope_deg":23},
+{"id":"1213510161","name":"The Rockslide","difficulty":"easy","path":[[-81,48],[-97,44],[-133,46],[-161,51],[-202,55]],"grooming":"unknown","length_m":124,"drop_m":25,"maxSlope_deg":23},
+{"id":"1213510162","name":"Happy Valley","difficulty":"easy","path":[[-474,160],[-472,139],[-455,95],[-418,49],[-376,6],[-371,0],[-335,-34],[-255,-147],[-224,-189],[-182,-247],[-135,-293],[-90,-324],[-80,-330],[-42,-358]],"grooming":"unknown","length_m":692,"drop_m":86,"maxSlope_deg":21},
+{"id":"1213510163","name":"Narrow Gauge","difficulty":"easy","path":[[66,-11],[66,-37],[71,-63],[64,-84],[49,-96],[34,-105],[27,-108],[16,-115],[-4,-119],[-35,-118],[-66,-115],[-76,-115],[-122,-114],[-151,-107],[-188,-94],[-196,-90],[-234,-74],[-261,-42],[-276,-11],[-303,0],[-333,1],[-371,0]],"grooming":"unknown","length_m":567,"drop_m":29,"maxSlope_deg":29},
+{"id":"1213510164","name":"Wipeout","difficulty":"intermediate","path":[[-23,281],[-7,257],[17,246],[49,232],[72,225],[95,217],[121,189]],"grooming":"unknown","length_m":184,"drop_m":48,"maxSlope_deg":21},
+{"id":"1213510165","name":"Coyote","difficulty":"intermediate","path":[[-26,306],[1,306],[25,291],[59,276],[63,273],[78,262],[98,250],[109,229],[129,198]],"grooming":"unknown","length_m":208,"drop_m":50,"maxSlope_deg":23},
+{"id":"1213510166","name":"The Bowl","difficulty":"intermediate","path":[[66,-11],[89,-21],[109,-34],[116,-44],[120,-49],[124,-65],[108,-90],[89,-100],[60,-109],[27,-108]],"grooming":"unknown","length_m":202,"drop_m":24,"maxSlope_deg":25},
+{"id":"1213510167","name":"Cross Tie","difficulty":"intermediate","path":[[-81,48],[-70,35],[-53,23],[-44,15],[-21,8],[-9,0],[18,-6],[47,-8],[66,-11]],"grooming":"unknown","length_m":174,"drop_m":56,"maxSlope_deg":23},
+{"id":"1213510168","name":"Plunge","difficulty":"intermediate","path":[[-7,257],[-8,240],[-2,212],[14,167],[32,118],[37,80],[57,38],[66,-11]],"grooming":"unknown","length_m":294,"drop_m":88,"maxSlope_deg":27},
+{"id":"1213510169","name":"High Altitude","difficulty":"intermediate","path":[[-57,287],[-82,279],[-114,272],[-138,269],[-162,266],[-171,264],[-188,261],[-211,253],[-229,228],[-243,199],[-264,168]],"grooming":"unknown","length_m":267,"drop_m":64,"maxSlope_deg":23},
+{"id":"1213510170","name":"The Chute","difficulty":"intermediate","path":[[-48,312],[-50,333],[-55,346],[-67,357],[-85,358],[-115,347],[-136,330],[-146,316],[-163,294],[-171,264]],"grooming":"unknown","length_m":209,"drop_m":36,"maxSlope_deg":24},
+{"id":"1213510171","name":"Blowout","difficulty":"intermediate","path":[[-76,-115],[-82,-135],[-83,-173],[-89,-211],[-87,-245],[-86,-275],[-80,-330]],"grooming":"unknown","length_m":227,"drop_m":66,"maxSlope_deg":23},
+{"id":"1213510172","name":"Hans","difficulty":"expert","path":[[-66,-14],[-73,-35],[-74,-75],[-76,-115]],"grooming":"unknown","length_m":117,"drop_m":55,"maxSlope_deg":52},
+{"id":"1213510173","name":"Little Willy","difficulty":"expert","path":[[-114,-6],[-130,-10],[-153,-19],[-168,-39],[-183,-65],[-196,-90],[-207,-112],[-221,-133],[-255,-147]],"grooming":"unknown","length_m":231,"drop_m":88,"maxSlope_deg":35},
+{"id":"1213510174","name":"Liftline","difficulty":"advanced","path":[[-43,294],[-23,-136],[-14,-193],[-11,-238],[-5,-280],[-5,-336]],"grooming":"unknown","length_m":657,"drop_m":176,"maxSlope_deg":44},
+{"id":"1213510175","name":"Rupp's Rump","difficulty":"intermediate","path":[[-81,176],[-112,180],[-142,172],[-178,164],[-236,155]],"grooming":"unknown","length_m":165,"drop_m":47,"maxSlope_deg":25},
+{"id":"1213510176","name":"Quicksilver","difficulty":"advanced","path":[[16,-115],[27,-140],[31,-169],[35,-209],[38,-233],[48,-278]],"grooming":"unknown","length_m":181,"drop_m":66,"maxSlope_deg":32},
+{"id":"1213510177","name":"Squirt","difficulty":"advanced","path":[[89,-100],[97,-132],[98,-172],[108,-198],[112,-237]],"grooming":"unknown","length_m":151,"drop_m":54,"maxSlope_deg":30},
+{"id":"1213510178","name":"Silver Spoon","difficulty":"advanced","path":[[124,-65],[139,-84],[154,-104],[164,-125],[168,-147],[173,-167],[182,-218]],"grooming":"unknown","length_m":179,"drop_m":60,"maxSlope_deg":30},
+{"id":"1213510179","name":"Silver Spoon","difficulty":"advanced","path":[[127,175],[125,156],[123,125],[125,88],[126,47],[126,5],[116,-44]],"grooming":"unknown","length_m":230,"drop_m":58,"maxSlope_deg":29},
+{"id":"1213510180","name":"Wipeout","difficulty":"advanced","path":[[312,62],[341,46],[362,28],[384,12],[412,-31]],"grooming":"unknown","length_m":144,"drop_m":32,"maxSlope_deg":30},
+{"id":"1213510181","name":"Parachute","difficulty":"advanced","path":[[244,13],[260,-13],[291,-51],[312,-82],[342,-133]],"grooming":"unknown","length_m":184,"drop_m":50,"maxSlope_deg":27},
+{"id":"1213510182","name":"Cloud Nine","difficulty":"advanced","path":[[168,86],[168,72],[172,42],[182,14],[188,-11],[207,-41],[222,-75],[229,-103],[238,-136],[241,-208]],"grooming":"unknown","length_m":327,"drop_m":104,"maxSlope_deg":32}
+]
+}

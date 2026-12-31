@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"38407450","name":"Clarence Chairlift","archetype":"double","seats":2,"path":[[188,-308],[187,-288],[188,-240],[189,-162],[191,-48],[193,21],[194,71],[196,160],[197,250],[198,304],[198,320]],"rise_m":216,"minutes":4.8,"estimated":true},
+{"id":"236854563","name":"Curtis Chairlift","archetype":"double","seats":2,"path":[[388,-283],[369,-272],[352,-263],[328,-250],[291,-227],[231,-194],[211,-182],[199,-176]],"rise_m":59,"minutes":1.6,"estimated":true},
+{"id":"1213922263","name":"Harry Surface Tow","archetype":"surface","seats":1,"path":[[271,-327],[203,-321]],"surface":"rope","rise_m":8,"minutes":0.5,"estimated":true}
+]
+}

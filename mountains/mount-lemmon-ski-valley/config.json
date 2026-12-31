@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Lemmon Ski Valley",
+  "slug": "mount-lemmon-ski-valley",
+  "region": "Santa Catalina Mountains",
+  "state": "Arizona",
+  "country": "US",
+  "center": [32.4448, -110.7799],
+  "website": "https://www.skithelemmon.com/",
+  "liftAccessOnly": true,
+  "lifts": {
+    "38407450": {
+      "archetype": "double",
+      "seats": 2
+    },
+    "236854563": {
+      "archetype": "double",
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "361211229": {
+      "name": "Iron Door Restaurant"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TWC/99,58/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTUS/observations?limit=240",
+      "label": "NWS TWC and Tucson International Airport"
+    }
+  }
+}

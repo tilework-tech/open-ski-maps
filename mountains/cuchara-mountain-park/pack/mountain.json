@@ -1,0 +1,249 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "cuchara-mountain-park-colorado",
+  "slug": "cuchara-mountain-park",
+  "name": "Cuchara Mountain Park",
+  "region": "Sangre de Cristo Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://cucharamountainpark.org/",
+  "center": [
+    37.3417,
+    -105.1316
+  ],
+  "bounds": [
+    -105.16546,
+    37.31467,
+    -105.09774,
+    37.36873
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      37.3417,
+      -105.1316
+    ],
+    "metersPerDegree": [
+      110985.1,
+      88611.9
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2920,
+    "base_m": 2821
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 9,
+    "vertical_m": 99,
+    "trailLength_km": 2.7,
+    "easy": 4,
+    "intermediate": 5,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 599
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Day Lodge",
+      "point": [
+        697,
+        -896
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        427,
+        -454
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Cuchara Mountain Park",
+      "icon": "peak",
+      "target": [
+        517,
+        -589
+      ],
+      "elevation_m": 2882,
+      "eye": [
+        766,
+        465,
+        -1290
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Day Lodge",
+      "icon": "camera",
+      "target": [
+        605,
+        -741
+      ],
+      "eye": [
+        587,
+        520,
+        -989
+      ],
+      "labels": [
+        "1418714553",
+        "1137129465"
+      ],
+      "readout": [
+        697,
+        -896
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        -600
+      ],
+      "eye": [
+        957,
+        900,
+        -1155
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        528,
+        -541
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        37.34573,
+        -105.12773
+      ],
+      "elevation_m": 2920
+    },
+    "base": {
+      "coordinates": [
+        37.34912,
+        -105.12431
+      ],
+      "elevation_m": 2821
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PUB/74,25/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KVTP/observations?limit=240",
+      "label": "NWS PUB and La Veta Mountain, La Veta Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PUB and La Veta Mountain, La Veta Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:32:11.839Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:43:20Z",
+    "elevation": [
+      "CO_EasternColorado_2018_A18 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "6 mapped ski routes, up to 449 m of descent"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

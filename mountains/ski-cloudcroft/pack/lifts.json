@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"229026950","name":"Chairlift","archetype":"double","seats":2,"path":[[-15,-355],[-16,-347],[-17,-315],[-20,-258],[-24,-186],[-27,-127],[-31,-51],[-33,-18],[-39,98],[-43,177],[-46,252],[-49,300]],"rise_m":178,"minutes":5,"estimated":true}
+]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "White Pine",
+  "slug": "white-pine",
+  "region": "Wind River Range",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [42.9733, -109.7519],
+  "website": "https://www.whitepineresort.com/",
+  "lifts": {
+    "257373072": {
+      "archetype": "triple",
+      "seats": 3
+    },
+    "257373073": {
+      "archetype": "triple",
+      "seats": 3
+    },
+    "257373074": null
+  },
+  "trails": {
+    "1018875096": {
+      "name": "Quail"
+    }
+  },
+  "lodges": {
+    "654073585": {
+      "name": "Base Lodge",
+      "url": "https://www.whitepineresort.com/explore"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"353282107","name":"The Maze","difficulty":"easy","path":[[13,372],[65,310],[107,258],[126,224],[152,171],[184,126],[212,63],[227,13],[231,-3],[235,-55],[230,-95],[228,-127],[248,-178],[252,-209],[253,-220],[240,-264]],"grooming":"classic","length_m":725,"drop_m":164,"maxSlope_deg":18},
+{"id":"353282108","name":"Hole in the Wall","difficulty":"advanced","path":[[-432,58],[-407,-53],[-376,-120],[-338,-158],[-300,-183],[-298,-219],[-277,-252],[-234,-284],[-198,-299],[-170,-309],[-105,-310],[-72,-308],[-32,-305],[68,-378]],"grooming":"backcountry","length_m":765,"drop_m":149,"maxSlope_deg":27},
+{"id":"353282110","name":"Dutch","difficulty":"intermediate","path":[[94,-114],[105,-186],[116,-234],[139,-281]],"grooming":"classic","length_m":178,"drop_m":36,"maxSlope_deg":18},
+{"id":"353282111","name":"Daisy Duke","difficulty":"easy","path":[[52,-114],[44,-123],[58,-164],[59,-203],[64,-242],[121,-330]],"grooming":"classic","length_m":243,"drop_m":43,"maxSlope_deg":16},
+{"id":"353282112","name":"Wildcat","difficulty":"easy","path":[[272,324],[296,231],[320,155],[344,107]],"grooming":"classic","length_m":235,"drop_m":50,"maxSlope_deg":17},
+{"id":"353282113","name":"Bobcat","difficulty":"easy","path":[[114,361],[157,288],[188,244],[238,208],[266,177],[290,144],[344,107],[404,45],[430,-21]],"grooming":"classic","length_m":514,"drop_m":86,"maxSlope_deg":17},
+{"id":"353282114","name":"Hustler","difficulty":"advanced","path":[[-234,171],[-215,148],[-187,94],[-171,30],[-165,-28],[-158,-55],[-154,-72]],"grooming":"backcountry","length_m":273,"drop_m":81,"maxSlope_deg":28},
+{"id":"353282115","name":"Sundance","difficulty":"easy","path":[[52,-114],[94,-114],[119,-121],[140,-138],[155,-175],[154,-221],[139,-281],[121,-330]],"grooming":"classic","length_m":298,"drop_m":42,"maxSlope_deg":17},
+{"id":"353282116","name":"Cliff Hanger","difficulty":"advanced","path":[[-343,102],[-313,74],[-286,43],[-206,-54],[-191,-69],[-151,-109],[-90,-182],[-54,-229],[-17,-278],[17,-322],[34,-340],[68,-378]],"grooming":"backcountry","length_m":653,"drop_m":156,"maxSlope_deg":29},
+{"id":"353282117","name":"Crazy Horse","difficulty":"intermediate","path":[[-127,345],[-104,280],[-78,222],[-32,106],[-15,51],[-13,0],[-21,-50],[-19,-71],[-7,-106],[6,-178],[21,-229],[32,-256],[46,-286],[56,-309],[74,-338],[89,-361]],"grooming":"classic","length_m":775,"drop_m":189,"maxSlope_deg":25},
+{"id":"353282118","name":"Bull Run","difficulty":"intermediate","path":[[-156,340],[-141,288],[-134,264],[-117,204],[-112,160],[-105,126],[-86,95],[-80,56],[-92,15],[-98,-18],[-104,-46],[-115,-98],[-104,-119],[-96,-130],[-86,-146],[-81,-151],[-63,-171],[-42,-197],[-26,-216],[3,-249],[56,-309]],"grooming":"classic","length_m":752,"drop_m":189,"maxSlope_deg":23},
+{"id":"353282119","name":"Red Cloud","difficulty":"advanced","path":[[-383,85],[-359,20],[-312,-40],[-266,-76],[-235,-120],[-194,-153],[-185,-211],[-163,-248],[-146,-271],[-114,-290],[-79,-299],[-32,-305]],"grooming":"backcountry","length_m":581,"drop_m":143,"maxSlope_deg":27},
+{"id":"353282120","name":"Powder River","difficulty":"easy","path":[[-397,239],[-408,238],[-408,243],[-403,247],[-391,242],[-378,236],[-367,244],[-352,258],[-317,273],[-216,318],[-156,340],[-127,345],[-76,350],[13,372],[114,361],[208,354],[272,324],[388,239],[449,183],[479,124],[467,72],[445,16],[430,-21],[425,-54],[353,-164],[316,-204],[279,-237],[240,-264],[127,-336],[89,-361],[74,-371]],"grooming":"classic","length_m":1717,"drop_m":243,"maxSlope_deg":25},
+{"id":"1467669151","name":"Natural Half Pipe","difficulty":"intermediate","path":[[227,13],[252,-7],[268,-17],[290,-24],[314,-33],[322,-65],[317,-103],[293,-164],[272,-213],[260,-240],[240,-264]],"park":true,"halfpipe":true,"grooming":"backcountry","length_m":357,"drop_m":63,"maxSlope_deg":21},
+{"id":"1467669152","name":"Bull Run","difficulty":"intermediate","path":[[-92,15],[-87,-66],[-84,-120],[-81,-151]],"grooming":"classic","length_m":173,"drop_m":46,"maxSlope_deg":23},
+{"id":"1467669153","name":"Napoleon","difficulty":"intermediate","path":[[-80,56],[-65,15],[-61,-25],[-51,-84],[-47,-146],[-42,-197]],"grooming":"backcountry","length_m":267,"drop_m":71,"maxSlope_deg":26},
+{"id":"1467669154","name":"Show Off","difficulty":"advanced","path":[[-306,118],[-175,-53],[-154,-72],[-137,-93],[-112,-125],[-96,-130]],"grooming":"backcountry","length_m":343,"drop_m":98,"maxSlope_deg":26},
+{"id":"1467669155","name":"Cut Across Trail","difficulty":"advanced","path":[[-141,288],[-168,238],[-206,196],[-234,171],[-276,139],[-306,118],[-343,102],[-383,85],[-415,66],[-432,58]],"grooming":"classic","length_m":382,"drop_m":35,"maxSlope_deg":29},
+{"id":"1467918594","name":"Hustler","difficulty":"expert","path":[[-317,273],[-272,217],[-234,171]],"grooming":"backcountry","length_m":144,"drop_m":58,"maxSlope_deg":41},
+{"id":"1467918595","name":"Show Off","difficulty":"expert","path":[[-414,177],[-367,173],[-306,118]],"grooming":"backcountry","length_m":141,"drop_m":55,"maxSlope_deg":35},
+{"id":"1467918596","name":"Cliff Hanger","difficulty":"expert","path":[[-441,252],[-452,234],[-451,218],[-431,196],[-414,177],[-398,159],[-368,130],[-343,102]],"grooming":"backcountry","length_m":217,"drop_m":84,"maxSlope_deg":39},
+{"id":"1467918597","name":"Red Cloud","difficulty":"expert","path":[[-398,159],[-384,88],[-383,85]],"grooming":"backcountry","length_m":89,"drop_m":46,"maxSlope_deg":40},
+{"id":"1467918598","name":"Hole in the Wall","difficulty":"expert","path":[[-408,238],[-411,242],[-415,247],[-421,251],[-441,252],[-449,252],[-471,245],[-485,226],[-484,204],[-473,199],[-442,155],[-440,131],[-432,58]],"grooming":"backcountry","length_m":302,"drop_m":96,"maxSlope_deg":37}
+]
+}

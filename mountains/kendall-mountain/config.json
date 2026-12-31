@@ -1,0 +1,17 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Kendall Mountain",
+  "slug": "kendall-mountain",
+  "region": "San Juan Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [37.8116, -107.6555],
+  "website": "https://www.skikendall.com/",
+  "lodges": {
+    "lodge-ornl-8510429": {
+      "name": "Kendall Mountain Community Center",
+      "description": "Base lodge with rentals and concessions.",
+      "url": "https://www.skikendall.com/about"
+    }
+  }
+}

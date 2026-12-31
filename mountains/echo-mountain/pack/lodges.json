@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"669584488","name":"Base lodge","point":[158,127],"amenities":["restaurant"]},
+{"id":"669584489","name":"The Cafe","point":[164,107],"url":"https://echomtn.com/food-drink","amenities":["restaurant"]}
+],
+"places": [
+{"id":"358918315","name":"Papoose Mountain","kind":"peak","point":[699,603]}
+],
+"buildings": [
+{"height_m":22,"path":[[142,118],[141,133],[173,136],[174,121],[142,118]]},
+{"name":"Brother's Grille","height_m":22,"path":[[153,99],[177,105],[174,115],[151,109],[153,99]]}
+]
+}

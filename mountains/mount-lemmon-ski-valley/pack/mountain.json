@@ -1,0 +1,260 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-lemmon-ski-valley-arizona",
+  "slug": "mount-lemmon-ski-valley",
+  "name": "Mount Lemmon Ski Valley",
+  "region": "Santa Catalina Mountains",
+  "state": "Arizona",
+  "country": "US",
+  "website": "https://www.skithelemmon.com/",
+  "center": [
+    32.4449,
+    -110.783
+  ],
+  "bounds": [
+    -110.8149,
+    32.41785,
+    -110.7511,
+    32.47195
+  ],
+  "timezone": "America/Phoenix",
+  "projection": {
+    "origin": [
+      32.4449,
+      -110.783
+    ],
+    "metersPerDegree": [
+      110895.4,
+      94034.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2756,
+    "base_m": 2518
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 21,
+    "vertical_m": 238,
+    "trailLength_km": 6.9,
+    "easy": 5,
+    "intermediate": 9,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1089
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Mount Lemmon",
+      "point": [
+        -567,
+        273
+      ]
+    },
+    {
+      "name": "Iron Door Restaurant",
+      "point": [
+        255,
+        -414
+      ]
+    },
+    {
+      "name": "Clarence Chairlift",
+      "point": [
+        198,
+        320
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Lemmon Ski Valley",
+      "icon": "peak",
+      "target": [
+        43,
+        -30
+      ],
+      "elevation_m": 2666,
+      "eye": [
+        345,
+        488,
+        -1537
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Iron Door Restaurant",
+      "icon": "camera",
+      "target": [
+        216,
+        -238
+      ],
+      "eye": [
+        252,
+        520,
+        -1122
+      ],
+      "labels": [
+        "361211229",
+        "38407450",
+        "236854563",
+        "1213922263"
+      ],
+      "readout": [
+        255,
+        -414
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        -200
+      ],
+      "eye": [
+        -1145,
+        900,
+        -969
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        -3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        32.44201,
+        -110.78089
+      ],
+      "elevation_m": 2756
+    },
+    "base": {
+      "coordinates": [
+        32.44751,
+        -110.77875
+      ],
+      "elevation_m": 2518
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TWC/99,58/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTUS/observations?limit=240",
+      "label": "NWS TWC and Tucson International Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS TWC and Tucson International Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:32:22.471Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:48:29Z",
+    "elevation": [
+      "AZ_PimaCounty_2021_B21 100%"
+    ],
+    "warnings": [
+      "4 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 604 m and 347 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
