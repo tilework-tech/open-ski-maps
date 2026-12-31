@@ -1,5 +1,8 @@
+import { woods } from "./woods.js";
+
 // Ground cover drawn from the pack layers. Red holds forest density, green the
 // glow of lit roads and blue the water. Editing a layer changes the forest.
+// Shades of open, gladed and dense woods.
 const DENSITY = [0, 172, 255];
 
 function pen(ctx, radius) {
@@ -28,8 +31,9 @@ export function paintCover(pack, canvas) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const image = ctx.createImageData(n, n),
     pixels = new Uint32Array(image.data.buffer),
-    shades = DENSITY.map((v) => (0xff000000 | v) >>> 0);
-  for (let i = 0; i < pixels.length; i++) pixels[i] = shades[pack.canopy[i]];
+    shades = DENSITY.map((v) => (0xff000000 | v) >>> 0),
+    trees = woods(pack);
+  for (let i = 0; i < pixels.length; i++) pixels[i] = shades[trees[i]];
   ctx.putImageData(image, 0, 0);
   const draw = pen(ctx, pack.radius);
   // Glades thin the forest that is there. They never add trees.
@@ -46,8 +50,10 @@ export function paintCover(pack, canvas) {
       ctx.fill();
     }
   }
+  // An area is the outline of a bowl or a basin, not cleared ground.
+  // Its trees stay as they were measured.
   for (const { path, glade, area } of pack.trails)
-    if (!glade) draw(path, "#000", area ? 1 : 16, area);
+    if (!glade && !area) draw(path, "#000", 16);
   for (const { path } of pack.buildings) draw(path, "#000", 10, true);
   ctx.globalCompositeOperation = "lighter";
   for (const { path, lake } of pack.water) draw(path, "#00f", 10, lake);

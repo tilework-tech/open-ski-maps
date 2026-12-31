@@ -1,6 +1,6 @@
 // The words and colors for computed backcountry navigation. The shader in
 // terrain.js mixes the same colors into the ground and the trees.
-import { TREES, ZONES } from "./pack.js";
+import { ZONES } from "./pack.js";
 import { routeStyles } from "./routes.js";
 
 /** Layer, name in the Layers panel, and name in the bar. */
@@ -42,7 +42,7 @@ export const zoneTints = {
 };
 export const treeTints = {
   gladed: [0.62, 0.84, 0.54, 0.6],
-  dense: [0.07, 0.27, 0.26, 0.5],
+  dense: [0.07, 0.27, 0.26, 0.7],
 };
 const css = ([r, g, b]) =>
   `rgb(${[r, g, b].map((v) => Math.round(v * 255)).join()})`;
@@ -76,31 +76,41 @@ export const navigationBar = `
   <small>Estimated from terrain. Not patrolled, checked or marked. <i class="rated">These layers leave out avalanche danger.</i><i class="unrated">No avalanche forecast shown.</i></small>
   </div>`;
 
-/** The tints of one cell, for the 2D relief: [r, g, b, strength]. */
-export const tintsAt = ({ zones, trees }, k, state) => ({
-  wood: state.shows("density") && treeTints[TREES[trees[k]]],
+/** Share of forest in the ground mask from which a place counts as each class. */
+const from = { gladed: 0.15, dense: 0.81 };
+/**
+ * The tints of one cell for the 2D relief: [r, g, b, strength]. `wood` is its
+ * share of forest in the ground mask, from 0 to 1.
+ */
+export const tintsAt = ({ zones }, k, wood, state) => ({
+  trees:
+    state.shows("density") &&
+    (wood > from.dense
+      ? treeTints.dense
+      : wood > from.gladed && treeTints.gladed),
   zone: state.shows("zones") && zoneTints[ZONES[zones[k]] ?? "no-way-out"],
 });
-/** Zones and trees as 5-bit colors: hike in, hike out, tree class. */
-export function navigationPixels({ zones, trees }) {
+/** Zones as 5-bit colors: hike in and hike out. */
+export function navigationPixels({ zones }) {
   const out = new Uint16Array(zones.length);
   for (let k = 0; k < out.length; k++)
     out[k] =
       ((zones[k] === 1 ? 31 : 0) << 11) |
       ((zones[k] === 2 ? 31 : zones[k] > 2 ? 15 : 0) << 6) |
-      ((trees[k] * 15) << 1) |
       1;
   return out;
 }
 const vec = ([r, g, b]) => `vec3(${[r, g, b].map((v) => v.toFixed(2))})`,
   share = ([, , , a]) => a.toFixed(2);
-/** Tree density, as part of the ground. Haze and fog come over it. */
+/**
+ * Tree density, as part of the ground and the trees. Haze and fog come over it.
+ * `wood` is the share of forest in the ground mask, which the trees grow from.
+ */
 export const densityGLSL = `
  if(densityOn>0.){
-  vec3 way=texture2D(wayMap,uv0).rgb;
   float light=mix(.4,1.,sun)*(night?.42:1.);
-  // Halfway between open and dense is gladed.
-  float wood=way.b*31./30.,gladed=smoothstep(.2,.45,wood)*(1.-smoothstep(.6,.85,wood)),dense=smoothstep(.6,.85,wood);
+  // Averages over a run and the woods beside it lie in between.
+  float dense=smoothstep(${from.dense - 0.09},${from.dense + 0.09},wood),gladed=smoothstep(${from.gladed - 0.07},${from.gladed + 0.07},wood)*(1.-dense);
   tone=mix(tone,${vec(treeTints.gladed)}*light,gladed*${share(treeTints.gladed)}*densityOn);
   tone=mix(tone,${vec(treeTints.dense)}*light,dense*${share(treeTints.dense)}*densityOn);
  }
