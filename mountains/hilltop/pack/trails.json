@@ -1,0 +1,20 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"938218279","name":"Bald Eagle","difficulty":"advanced","path":[[-147,-62],[-163,-59],[-183,-57],[-210,-57],[-241,-58],[-256,-62]],"grooming":"unknown","length_m":114,"drop_m":28,"maxSlope_deg":24},
+{"id":"938218280","name":"King Salmon","difficulty":"easy","path":[[-90,92],[-91,73],[-92,58],[-92,32],[-95,23],[-120,-10],[-132,-32],[-143,-54],[-147,-62],[-155,-80],[-161,-96],[-171,-118]],"grooming":"unknown","length_m":232,"drop_m":22,"maxSlope_deg":12},
+{"id":"938218281","name":"Lynx","difficulty":"easy","path":[[14,34],[0,14],[-9,-4],[-19,-20],[-26,-44],[-29,-57],[-31,-75]],"grooming":"unknown","length_m":120,"drop_m":9,"maxSlope_deg":11},
+{"id":"938218282","name":"Turkey Trench","difficulty":"easy","path":[[-153,-123],[-171,-118],[-186,-115],[-196,-110],[-208,-102],[-226,-87],[-243,-72],[-256,-62],[-263,-56],[-282,-49],[-302,-43],[-313,-35],[-316,-28]],"grooming":"unknown","length_m":196,"drop_m":24,"maxSlope_deg":21},
+{"id":"938218283","name":"","difficulty":"easy","path":[[-153,-123],[-171,-133],[-194,-141],[-212,-145],[-226,-149],[-246,-151],[-261,-147],[-267,-143],[-270,-137]],"grooming":"unknown","length_m":130,"drop_m":25,"maxSlope_deg":19},
+{"id":"938218284","name":"Brown Bear","difficulty":"easy","path":[[315,26],[293,24],[265,20],[246,14],[222,4],[197,-9],[171,-22],[147,-26],[124,-27],[95,-28],[64,-37],[25,-51],[-21,-68],[-31,-75],[-38,-79],[-52,-86],[-68,-90],[-91,-91],[-109,-90],[-128,-99],[-138,-107],[-153,-123]],"grooming":"unknown","length_m":506,"drop_m":64,"maxSlope_deg":13},
+{"id":"938218285","name":"Ptarmigan","difficulty":"easy","path":[[320,35],[315,26],[305,8],[297,-9],[284,-31],[273,-42],[252,-55],[219,-71],[173,-85],[133,-98],[84,-119],[47,-129],[2,-134],[-24,-137],[-59,-140],[-93,-135],[-133,-127],[-153,-123]],"grooming":"unknown","park":true,"length_m":540,"drop_m":65,"maxSlope_deg":17},
+{"id":"938218286","name":"Goat Trail","difficulty":"advanced","path":[[194,121],[179,110],[169,104],[143,94],[124,93],[105,92],[83,85],[64,78],[50,74],[39,75],[19,81]],"grooming":"unknown","length_m":188,"drop_m":24,"maxSlope_deg":12},
+{"id":"938218287","name":"Moose","difficulty":"advanced","path":[[-28,30],[-39,28],[-60,25],[-95,23],[-140,16],[-181,10],[-211,8],[-239,9],[-268,10]],"grooming":"unknown","length_m":246,"drop_m":38,"maxSlope_deg":28},
+{"id":"938218288","name":"Hilltop Terrain Park","difficulty":"intermediate","path":[[308,61],[14,34],[-28,30]],"park":true,"grooming":"unknown","length_m":341,"drop_m":46,"maxSlope_deg":13},
+{"id":"938218289","name":"Porcupine","difficulty":"easy","path":[[65,149],[43,117],[36,107],[29,95],[19,81],[8,74],[-4,69],[-10,66],[-22,49],[-26,35],[-28,30]],"grooming":"unknown","park":true,"length_m":157,"drop_m":16,"maxSlope_deg":9},
+{"id":"938218290","name":"Wolverine","difficulty":"intermediate","path":[[-22,142],[-61,151],[-107,158],[-132,156],[-147,149],[-161,134],[-180,99],[-208,66],[-226,52],[-233,48]],"grooming":"unknown","length_m":266,"drop_m":33,"maxSlope_deg":18},
+{"id":"938218291","name":"Caribou","difficulty":"advanced","path":[[-90,92],[-104,81],[-132,65],[-149,58],[-168,55],[-200,51],[-226,45]],"grooming":"unknown","length_m":150,"drop_m":27,"maxSlope_deg":18},
+{"id":"938218292","name":"Caribou","difficulty":"intermediate","path":[[312,70],[283,78],[249,93],[226,106],[194,121],[157,133],[119,145],[87,149],[65,149],[57,149],[16,148],[-8,147],[-22,142],[-33,137],[-53,123],[-70,110],[-81,102],[-90,92]],"grooming":"unknown","length_m":438,"drop_m":46,"maxSlope_deg":14}
+]
+}

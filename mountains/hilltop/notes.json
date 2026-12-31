@@ -1,0 +1,12 @@
+[
+  {
+    "id": "hilltop-uphill",
+    "targetType": "lift",
+    "targetId": "64625741",
+    "title": "No uphill travel",
+    "body": "Hilltop does not allow uphill traffic on its runs. It asks people to use the trails around the ski area instead.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T08:30:00Z"
+  }
+]

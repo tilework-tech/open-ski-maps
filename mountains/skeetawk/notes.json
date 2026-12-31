@@ -1,0 +1,12 @@
+[
+  {
+    "id": "skeetawk-uphill",
+    "targetType": "lift",
+    "targetId": "881053565",
+    "title": "Uphill travel",
+    "body": "Uphill travel is not allowed inside the operating boundary. Skeetawk marks a separate uphill route for backcountry users. The ground beyond the lift is not patrolled.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T08:30:00Z"
+  }
+]

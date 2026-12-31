@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "hillberg-alaska",
+  "slug": "hillberg",
+  "name": "Hillberg Ski Area",
+  "region": "Joint Base Elmendorf-Richardson",
+  "state": "Alaska",
+  "country": "US",
+  "website": "https://www.jberlife.com/hillberg/",
+  "center": [
+    61.2737,
+    -149.817
+  ],
+  "bounds": [
+    -149.87293,
+    61.24678,
+    -149.76107,
+    61.30062
+  ],
+  "timezone": "America/Anchorage",
+  "projection": {
+    "origin": [
+      61.2737,
+      -149.817
+    ],
+    "metersPerDegree": [
+      111434.1,
+      53641.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 114,
+    "base_m": 42
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 18,
+    "vertical_m": 72,
+    "trailLength_km": 4.9,
+    "easy": 6,
+    "intermediate": 4,
+    "advanced": 8,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 497
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.jberlife.com/hillberg/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.8115
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -197,
+        -170
+      ]
+    },
+    {
+      "name": "Hillberg Chairlift",
+      "point": [
+        74,
+        150
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Hillberg Ski Area",
+      "icon": "peak",
+      "target": [
+        -63,
+        17
+      ],
+      "elevation_m": 87,
+      "eye": [
+        -1282,
+        465,
+        -779
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        -43,
+        -77
+      ],
+      "eye": [
+        -983,
+        520,
+        -597
+      ],
+      "labels": [
+        "lodge-ornl-9241121",
+        "993089082",
+        "993089083"
+      ],
+      "readout": [
+        -197,
+        -170
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        -1155,
+        900,
+        -958
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        0
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        61.27205,
+        -149.81558
+      ],
+      "elevation_m": 114
+    },
+    "base": {
+      "coordinates": [
+        61.27642,
+        -149.81879
+      ],
+      "elevation_m": 42
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/144,238/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAED/observations?limit=240",
+      "label": "NWS AER and Elmendorf airfield"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lodge outline from USA Structures, Oak Ridge National Laboratory and FEMA",
+      "url": "https://www.arcgis.com/home/item.html?id=0ec8512ad21e4bb987d7e848d14e7e24",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS AER and Elmendorf airfield",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:52:07.886Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:04:36Z",
+    "elevation": [
+      "AK_Anchorage_2015 81%",
+      "USGS 1/3 arc-second 18%",
+      "Terrain Tiles 1%"
+    ],
+    "warnings": [
+      "The weather service did not answer: Cannot read properties of undefined (reading 'id')",
+      "1 m lidar covers 81% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

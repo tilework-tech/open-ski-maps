@@ -1,0 +1,2378 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1084155988",
+    "license": "ODbL-1.0",
+    "landuse": "cliff",
+    "coordinates": [[50.326507, -115.842822], [50.326506, -115.842825], [50.326366, -115.843259], [50.326362, -115.843276], [50.326276, -115.84393], [50.326277, -115.843963], [50.326351, -115.844392], [50.326365, -115.844428], [50.326557, -115.844683], [50.326694, -115.845176], [50.326805, -115.845953], [50.326779, -115.84655], [50.326668, -115.847055], [50.326666, -115.847065], [50.326577, -115.847784], [50.326576, -115.847798], [50.326582, -115.848307], [50.326596, -115.848357], [50.326628, -115.848376], [50.326659, -115.848355], [50.326672, -115.848305], [50.326666, -115.847803], [50.326754, -115.847096], [50.326866, -115.846587], [50.326869, -115.846569], [50.326895, -115.845953], [50.326894, -115.845933], [50.326781, -115.845139], [50.326779, -115.845126], [50.326635, -115.844612], [50.326623, -115.844587], [50.326434, -115.844335], [50.326366, -115.843942], [50.326449, -115.843314], [50.326586, -115.842889], [50.326649, -115.842714], [50.326653, -115.842661], [50.326632, -115.842619], [50.326598, -115.842612], [50.326571, -115.842646], [50.326507, -115.842822]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1084155989",
+    "license": "ODbL-1.0",
+    "landuse": "cliff",
+    "coordinates": [[50.326946, -115.848961], [50.327026, -115.848225], [50.327109, -115.847568], [50.327165, -115.847125], [50.327307, -115.846514], [50.32731, -115.846492], [50.327322, -115.845842], [50.327321, -115.845823], [50.327189, -115.845011], [50.327188, -115.845003], [50.327075, -115.844527], [50.32706, -115.844496], [50.32689, -115.84429], [50.326889, -115.844289], [50.326773, -115.844161], [50.326713, -115.844019], [50.326696, -115.843856], [50.326705, -115.843522], [50.326736, -115.843172], [50.326806, -115.842783], [50.326897, -115.84238], [50.327011, -115.842006], [50.327262, -115.841667], [50.327277, -115.841619], [50.327266, -115.841568], [50.327235, -115.841544], [50.327203, -115.841561], [50.326945, -115.841909], [50.326934, -115.841932], [50.326815, -115.842323], [50.326813, -115.84233], [50.32672, -115.842738], [50.326719, -115.842743], [50.326649, -115.843139], [50.326648, -115.843148], [50.326616, -115.843506], [50.326615, -115.843512], [50.326605, -115.843857], [50.326606, -115.843872], [50.326626, -115.844057], [50.326633, -115.844084], [50.326703, -115.844249], [50.326714, -115.844268], [50.326836, -115.844402], [50.326995, -115.844595], [50.327103, -115.845049], [50.327232, -115.845848], [50.32722, -115.846476], [50.32708, -115.847082], [50.327078, -115.847092], [50.327021, -115.847541], [50.326938, -115.848199], [50.326937, -115.848201], [50.326857, -115.848944], [50.326856, -115.848955], [50.326856, -115.849791], [50.32687, -115.849841], [50.326901, -115.849862], [50.326933, -115.849841], [50.326946, -115.849791], [50.326946, -115.848961]]
+  },
+  {
+    "source": "© OpenStreetMap contributors · https://www.openstreetmap.org/way/1084155995",
+    "license": "ODbL-1.0",
+    "landuse": "cliff",
+    "coordinates": [[50.326926, -115.84149], [50.326921, -115.841498], [50.326686, -115.842012], [50.326683, -115.84202], [50.326486, -115.842601], [50.326483, -115.842654], [50.326505, -115.842696], [50.326539, -115.842701], [50.326566, -115.842666], [50.326761, -115.84209], [50.326993, -115.841585], [50.327148, -115.841336], [50.327161, -115.841286], [50.327147, -115.841237], [50.327116, -115.841217], [50.327084, -115.841238], [50.326926, -115.84149]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.30903, -115.869238], [50.30903, -115.856597], [50.30921, -115.856597], [50.30921, -115.869238], [50.30903, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.30903, -115.855473], [50.30903, -115.847888], [50.30957, -115.847888], [50.30957, -115.855473], [50.30903, -115.855473]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.30921, -115.869238], [50.30921, -115.856877], [50.30939, -115.856877], [50.30939, -115.869238], [50.30921, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.30939, -115.869238], [50.30939, -115.857158], [50.315863, -115.857158], [50.315863, -115.869238], [50.30939, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.30957, -115.857158], [50.30957, -115.856877], [50.333663, -115.856877], [50.333663, -115.857158], [50.30957, -115.857158]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.30957, -115.855192], [50.30957, -115.847888], [50.310109, -115.847888], [50.310109, -115.855192], [50.30957, -115.855192]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.310109, -115.856877], [50.310109, -115.856597], [50.334921, -115.856597], [50.334921, -115.856877], [50.310109, -115.856877]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.310109, -115.854911], [50.310109, -115.847888], [50.310649, -115.847888], [50.310649, -115.854911], [50.310109, -115.854911]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.310649, -115.85463], [50.310649, -115.847888], [50.311368, -115.847888], [50.311368, -115.85463], [50.310649, -115.85463]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.310828, -115.856597], [50.310828, -115.856316], [50.348586, -115.856316], [50.348586, -115.856597], [50.310828, -115.856597]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.311368, -115.854349], [50.311368, -115.847888], [50.344091, -115.847888], [50.344091, -115.854349], [50.311368, -115.854349]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.311727, -115.85463], [50.311727, -115.854349], [50.348586, -115.854349], [50.348586, -115.85463], [50.311727, -115.85463]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.312087, -115.854911], [50.312087, -115.85463], [50.348586, -115.85463], [50.348586, -115.854911], [50.312087, -115.854911]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.312447, -115.855473], [50.312447, -115.854911], [50.348586, -115.854911], [50.348586, -115.855473], [50.312447, -115.855473]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.312626, -115.856316], [50.312626, -115.855754], [50.348586, -115.855754], [50.348586, -115.856316], [50.312626, -115.856316]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.313705, -115.855754], [50.313705, -115.855473], [50.348586, -115.855473], [50.348586, -115.855754], [50.313705, -115.855754]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.315863, -115.869238], [50.315863, -115.860529], [50.31838, -115.860529], [50.31838, -115.869238], [50.315863, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.315863, -115.859968], [50.315863, -115.857158], [50.316222, -115.857158], [50.316222, -115.859968], [50.315863, -115.859968]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.316222, -115.859687], [50.316222, -115.857158], [50.317661, -115.857158], [50.317661, -115.859687], [50.316222, -115.859687]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.316402, -115.860529], [50.316402, -115.859687], [50.31802, -115.859687], [50.31802, -115.860529], [50.316402, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.317661, -115.859406], [50.317661, -115.859125], [50.328808, -115.859125], [50.328808, -115.859406], [50.317661, -115.859406]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.317661, -115.858001], [50.317661, -115.857158], [50.331325, -115.857158], [50.331325, -115.858001], [50.317661, -115.858001]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.317841, -115.859125], [50.317841, -115.858001], [50.329168, -115.858001], [50.329168, -115.859125], [50.317841, -115.859125]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.31802, -115.860529], [50.31802, -115.859968], [50.3182, -115.859968], [50.3182, -115.860529], [50.31802, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.31802, -115.859687], [50.31802, -115.859406], [50.349305, -115.859406], [50.349305, -115.859687], [50.31802, -115.859687]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.3182, -115.860529], [50.3182, -115.860248], [50.31838, -115.860248], [50.31838, -115.860529], [50.3182, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.31838, -115.869238], [50.31838, -115.861091], [50.319279, -115.861091], [50.319279, -115.869238], [50.31838, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.31856, -115.861091], [50.31856, -115.86081], [50.326471, -115.86081], [50.326471, -115.861091], [50.31856, -115.861091]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.318739, -115.860529], [50.318739, -115.859687], [50.319998, -115.859687], [50.319998, -115.860529], [50.318739, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.318919, -115.86081], [50.318919, -115.860529], [50.320717, -115.860529], [50.320717, -115.86081], [50.318919, -115.86081]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.319279, -115.868957], [50.319279, -115.861091], [50.319998, -115.861091], [50.319998, -115.868957], [50.319279, -115.868957]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.319638, -115.869238], [50.319638, -115.868957], [50.348766, -115.868957], [50.348766, -115.869238], [50.319638, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.319998, -115.868957], [50.319998, -115.868676], [50.348766, -115.868676], [50.348766, -115.868957], [50.319998, -115.868957]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.319998, -115.868395], [50.319998, -115.861091], [50.320178, -115.861091], [50.320178, -115.868395], [50.319998, -115.868395]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.319998, -115.860529], [50.319998, -115.860248], [50.320178, -115.860248], [50.320178, -115.860529], [50.319998, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.319998, -115.859968], [50.319998, -115.859687], [50.32755, -115.859687], [50.32755, -115.859968], [50.319998, -115.859968]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320178, -115.868676], [50.320178, -115.868395], [50.323954, -115.868395], [50.323954, -115.868676], [50.320178, -115.868676]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320178, -115.868114], [50.320178, -115.861091], [50.320717, -115.861091], [50.320717, -115.868114], [50.320178, -115.868114]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320358, -115.868395], [50.320358, -115.868114], [50.323594, -115.868114], [50.323594, -115.868395], [50.320358, -115.868395]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320717, -115.868114], [50.320717, -115.867833], [50.323594, -115.867833], [50.323594, -115.868114], [50.320717, -115.868114]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320717, -115.867552], [50.320717, -115.861091], [50.320897, -115.861091], [50.320897, -115.867552], [50.320717, -115.867552]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320897, -115.867833], [50.320897, -115.867552], [50.323594, -115.867552], [50.323594, -115.867833], [50.320897, -115.867833]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320897, -115.867271], [50.320897, -115.861091], [50.321077, -115.861091], [50.321077, -115.867271], [50.320897, -115.867271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.320897, -115.860529], [50.320897, -115.859968], [50.32683, -115.859968], [50.32683, -115.860529], [50.320897, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321077, -115.867552], [50.321077, -115.867271], [50.323414, -115.867271], [50.323414, -115.867552], [50.321077, -115.867552]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321077, -115.866991], [50.321077, -115.861091], [50.321436, -115.861091], [50.321436, -115.866991], [50.321077, -115.866991]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321077, -115.86081], [50.321077, -115.860529], [50.326651, -115.860529], [50.326651, -115.86081], [50.321077, -115.86081]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321257, -115.83946], [50.321257, -115.836932], [50.330426, -115.836932], [50.330426, -115.83946], [50.321257, -115.83946]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321436, -115.867271], [50.321436, -115.866991], [50.323414, -115.866991], [50.323414, -115.867271], [50.321436, -115.867271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321436, -115.86671], [50.321436, -115.861091], [50.321616, -115.861091], [50.321616, -115.86671], [50.321436, -115.86671]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321436, -115.847888], [50.321436, -115.83946], [50.331325, -115.83946], [50.331325, -115.847888], [50.321436, -115.847888]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321436, -115.836932], [50.321436, -115.83328], [50.330246, -115.83328], [50.330246, -115.836932], [50.321436, -115.836932]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321616, -115.866429], [50.321616, -115.861091], [50.321796, -115.861091], [50.321796, -115.866429], [50.321616, -115.866429]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321796, -115.866148], [50.321796, -115.861091], [50.323594, -115.861091], [50.323594, -115.866148], [50.321796, -115.866148]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.321976, -115.866991], [50.321976, -115.866148], [50.323594, -115.866148], [50.323594, -115.866991], [50.321976, -115.866991]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323594, -115.86671], [50.323594, -115.864181], [50.334202, -115.864181], [50.334202, -115.86671], [50.323594, -115.86671]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323594, -115.8639], [50.323594, -115.861091], [50.323774, -115.861091], [50.323774, -115.8639], [50.323594, -115.8639]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323774, -115.868114], [50.323774, -115.866991], [50.327729, -115.866991], [50.327729, -115.868114], [50.323774, -115.868114]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323774, -115.864181], [50.323774, -115.8639], [50.36297, -115.8639], [50.36297, -115.864181], [50.323774, -115.864181]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323774, -115.86362], [50.323774, -115.861091], [50.323954, -115.861091], [50.323954, -115.86362], [50.323774, -115.86362]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323954, -115.868395], [50.323954, -115.868114], [50.334562, -115.868114], [50.334562, -115.868395], [50.323954, -115.868395]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323954, -115.866991], [50.323954, -115.86671], [50.334202, -115.86671], [50.334202, -115.866991], [50.323954, -115.866991]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323954, -115.8639], [50.323954, -115.86362], [50.36297, -115.86362], [50.36297, -115.8639], [50.323954, -115.8639]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.323954, -115.863339], [50.323954, -115.861091], [50.324313, -115.861091], [50.324313, -115.863339], [50.323954, -115.863339]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324133, -115.868676], [50.324133, -115.868395], [50.334382, -115.868395], [50.334382, -115.868676], [50.324133, -115.868676]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324313, -115.86362], [50.324313, -115.863339], [50.36297, -115.863339], [50.36297, -115.86362], [50.324313, -115.86362]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324313, -115.863058], [50.324313, -115.861091], [50.324493, -115.861091], [50.324493, -115.863058], [50.324313, -115.863058]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324493, -115.863339], [50.324493, -115.863058], [50.36297, -115.863058], [50.36297, -115.863339], [50.324493, -115.863339]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324493, -115.862777], [50.324493, -115.861091], [50.324673, -115.861091], [50.324673, -115.862777], [50.324493, -115.862777]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324673, -115.861934], [50.324673, -115.861091], [50.325931, -115.861091], [50.325931, -115.861934], [50.324673, -115.861934]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324853, -115.863058], [50.324853, -115.862777], [50.358654, -115.862777], [50.358654, -115.863058], [50.324853, -115.863058]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.324853, -115.862215], [50.324853, -115.861934], [50.325392, -115.861934], [50.325392, -115.862215], [50.324853, -115.862215]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.325032, -115.862777], [50.325032, -115.862215], [50.358475, -115.862215], [50.358475, -115.862777], [50.325032, -115.862777]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.325572, -115.862215], [50.325572, -115.861934], [50.357755, -115.861934], [50.357755, -115.862215], [50.325572, -115.862215]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.325931, -115.861934], [50.325931, -115.861653], [50.357216, -115.861653], [50.357216, -115.861934], [50.325931, -115.861934]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.325931, -115.861372], [50.325931, -115.861091], [50.326111, -115.861091], [50.326111, -115.861372], [50.325931, -115.861372]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.326111, -115.861653], [50.326111, -115.861372], [50.355957, -115.861372], [50.355957, -115.861653], [50.326111, -115.861653]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.326291, -115.861372], [50.326291, -115.861091], [50.355778, -115.861091], [50.355778, -115.861372], [50.326291, -115.861372]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.326651, -115.861091], [50.326651, -115.86081], [50.354879, -115.86081], [50.354879, -115.861091], [50.326651, -115.861091]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.32683, -115.860248], [50.32683, -115.859968], [50.32719, -115.859968], [50.32719, -115.860248], [50.32683, -115.860248]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.32701, -115.86081], [50.32701, -115.860529], [50.3538, -115.860529], [50.3538, -115.86081], [50.32701, -115.86081]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.32737, -115.860529], [50.32737, -115.860248], [50.352721, -115.860248], [50.352721, -115.860529], [50.32737, -115.860529]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.327729, -115.868114], [50.327729, -115.867552], [50.328089, -115.867552], [50.328089, -115.868114], [50.327729, -115.868114]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.327729, -115.867271], [50.327729, -115.866991], [50.334202, -115.866991], [50.334202, -115.867271], [50.327729, -115.867271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.327729, -115.860248], [50.327729, -115.859968], [50.351463, -115.859968], [50.351463, -115.860248], [50.327729, -115.860248]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.328089, -115.868114], [50.328089, -115.867833], [50.341394, -115.867833], [50.341394, -115.868114], [50.328089, -115.868114]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.328089, -115.867552], [50.328089, -115.867271], [50.334202, -115.867271], [50.334202, -115.867552], [50.328089, -115.867552]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.328089, -115.859968], [50.328089, -115.859687], [50.350384, -115.859687], [50.350384, -115.859968], [50.328089, -115.859968]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.328269, -115.867833], [50.328269, -115.867552], [50.33564, -115.867552], [50.33564, -115.867833], [50.328269, -115.867833]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.328628, -115.83328], [50.328628, -115.827662], [50.329887, -115.827662], [50.329887, -115.83328], [50.328628, -115.83328]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.328988, -115.859406], [50.328988, -115.859125], [50.348046, -115.859125], [50.348046, -115.859406], [50.328988, -115.859406]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.329168, -115.858844], [50.329168, -115.858001], [50.329707, -115.858001], [50.329707, -115.858844], [50.329168, -115.858844]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.329348, -115.859125], [50.329348, -115.858844], [50.346968, -115.858844], [50.346968, -115.859125], [50.329348, -115.859125]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.329707, -115.858563], [50.329707, -115.858001], [50.330246, -115.858001], [50.330246, -115.858563], [50.329707, -115.858563]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.329887, -115.858844], [50.329887, -115.858563], [50.346069, -115.858563], [50.346069, -115.858844], [50.329887, -115.858844]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.329887, -115.83328], [50.329887, -115.827943], [50.330067, -115.827943], [50.330067, -115.83328], [50.329887, -115.83328]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330067, -115.83328], [50.330067, -115.830752], [50.330246, -115.830752], [50.330246, -115.83328], [50.330067, -115.83328]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330246, -115.858282], [50.330246, -115.858001], [50.330786, -115.858001], [50.330786, -115.858282], [50.330246, -115.858282]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330246, -115.836932], [50.330246, -115.83637], [50.330426, -115.83637], [50.330426, -115.836932], [50.330246, -115.836932]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330246, -115.835247], [50.330246, -115.834966], [50.330426, -115.834966], [50.330426, -115.835247], [50.330246, -115.835247]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330426, -115.858563], [50.330426, -115.858282], [50.345529, -115.858282], [50.345529, -115.858563], [50.330426, -115.858563]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330426, -115.83946], [50.330426, -115.837494], [50.330606, -115.837494], [50.330606, -115.83946], [50.330426, -115.83946]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330606, -115.83946], [50.330606, -115.838056], [50.330786, -115.838056], [50.330786, -115.83946], [50.330606, -115.83946]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330786, -115.83946], [50.330786, -115.838899], [50.330966, -115.838899], [50.330966, -115.83946], [50.330786, -115.83946]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330966, -115.858282], [50.330966, -115.858001], [50.343551, -115.858001], [50.343551, -115.858282], [50.330966, -115.858282]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.330966, -115.83946], [50.330966, -115.83918], [50.331145, -115.83918], [50.331145, -115.83946], [50.330966, -115.83946]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.331325, -115.85772], [50.331325, -115.857158], [50.331865, -115.857158], [50.331865, -115.85772], [50.331325, -115.85772]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.331325, -115.847888], [50.331325, -115.839741], [50.331505, -115.839741], [50.331505, -115.847888], [50.331325, -115.847888]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.331505, -115.847888], [50.331505, -115.840022], [50.331685, -115.840022], [50.331685, -115.847888], [50.331505, -115.847888]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.331685, -115.858001], [50.331685, -115.85772], [50.342113, -115.85772], [50.342113, -115.858001], [50.331685, -115.858001]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.331685, -115.847888], [50.331685, -115.840303], [50.341574, -115.840303], [50.341574, -115.847888], [50.331685, -115.847888]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.331865, -115.857439], [50.331865, -115.857158], [50.332764, -115.857158], [50.332764, -115.857439], [50.331865, -115.857439]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.332044, -115.85772], [50.332044, -115.857439], [50.341574, -115.857439], [50.341574, -115.85772], [50.332044, -115.85772]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.332404, -115.840303], [50.332404, -115.838899], [50.334202, -115.838899], [50.334202, -115.840303], [50.332404, -115.840303]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.332943, -115.857439], [50.332943, -115.857158], [50.340495, -115.857158], [50.340495, -115.857439], [50.332943, -115.857439]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.333842, -115.857158], [50.333842, -115.856877], [50.339236, -115.856877], [50.339236, -115.857158], [50.333842, -115.857158]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.334202, -115.866429], [50.334202, -115.864181], [50.36297, -115.864181], [50.36297, -115.866429], [50.334202, -115.866429]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.334202, -115.840303], [50.334202, -115.83918], [50.341574, -115.83918], [50.341574, -115.840303], [50.334202, -115.840303]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.334741, -115.86671], [50.334741, -115.866429], [50.341394, -115.866429], [50.341394, -115.86671], [50.334741, -115.86671]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.335281, -115.868395], [50.335281, -115.868114], [50.348766, -115.868114], [50.348766, -115.868395], [50.335281, -115.868395]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.335461, -115.868676], [50.335461, -115.868395], [50.348766, -115.868395], [50.348766, -115.868676], [50.335461, -115.868676]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.33564, -115.856877], [50.33564, -115.856597], [50.338517, -115.856597], [50.338517, -115.856877], [50.33564, -115.856877]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.33582, -115.867833], [50.33582, -115.86671], [50.341394, -115.86671], [50.341394, -115.867833], [50.33582, -115.867833]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.339057, -115.856877], [50.339057, -115.856597], [50.348766, -115.856597], [50.348766, -115.856877], [50.339057, -115.856877]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.339776, -115.857158], [50.339776, -115.856877], [50.348766, -115.856877], [50.348766, -115.857158], [50.339776, -115.857158]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.340855, -115.857439], [50.340855, -115.857158], [50.341574, -115.857158], [50.341574, -115.857439], [50.340855, -115.857439]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.341574, -115.868114], [50.341574, -115.866429], [50.36297, -115.866429], [50.36297, -115.868114], [50.341574, -115.868114]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.341574, -115.847888], [50.341574, -115.846483], [50.344091, -115.846483], [50.344091, -115.847888], [50.341574, -115.847888]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.341754, -115.857439], [50.341754, -115.857158], [50.348766, -115.857158], [50.348766, -115.857439], [50.341754, -115.857439]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.342652, -115.85772], [50.342652, -115.857439], [50.348766, -115.857439], [50.348766, -115.85772], [50.342652, -115.85772]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.343731, -115.858001], [50.343731, -115.85772], [50.348766, -115.85772], [50.348766, -115.858001], [50.343731, -115.858001]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.344091, -115.854349], [50.344091, -115.850416], [50.348586, -115.850416], [50.348586, -115.854349], [50.344091, -115.854349]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.34481, -115.858282], [50.34481, -115.858001], [50.36297, -115.858001], [50.36297, -115.858282], [50.34481, -115.858282]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.345889, -115.858563], [50.345889, -115.858282], [50.36297, -115.858282], [50.36297, -115.858563], [50.345889, -115.858563]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.346968, -115.858844], [50.346968, -115.858563], [50.36297, -115.858563], [50.36297, -115.858844], [50.346968, -115.858844]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.348226, -115.859125], [50.348226, -115.858844], [50.36297, -115.858844], [50.36297, -115.859125], [50.348226, -115.859125]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.349485, -115.859406], [50.349485, -115.859125], [50.36297, -115.859125], [50.36297, -115.859406], [50.349485, -115.859406]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.349844, -115.869238], [50.349844, -115.868114], [50.351463, -115.868114], [50.351463, -115.869238], [50.349844, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.351103, -115.859687], [50.351103, -115.859406], [50.36297, -115.859406], [50.36297, -115.859687], [50.351103, -115.859687]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.351463, -115.869238], [50.351463, -115.868957], [50.353261, -115.868957], [50.353261, -115.869238], [50.351463, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.351463, -115.868395], [50.351463, -115.868114], [50.36297, -115.868114], [50.36297, -115.868395], [50.351463, -115.868395]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.351642, -115.868957], [50.351642, -115.868395], [50.36297, -115.868395], [50.36297, -115.868957], [50.351642, -115.868957]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.352541, -115.859968], [50.352541, -115.859687], [50.355058, -115.859687], [50.355058, -115.859968], [50.352541, -115.859968]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.35398, -115.869238], [50.35398, -115.868957], [50.36297, -115.868957], [50.36297, -115.869238], [50.35398, -115.869238]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.354159, -115.860248], [50.354159, -115.859968], [50.354699, -115.859968], [50.354699, -115.860248], [50.354159, -115.860248]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.356317, -115.861653], [50.356317, -115.859687], [50.356677, -115.859687], [50.356677, -115.861653], [50.356317, -115.861653]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.356677, -115.861372], [50.356677, -115.859687], [50.36297, -115.859687], [50.36297, -115.861372], [50.356677, -115.861372]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.356856, -115.861653], [50.356856, -115.861372], [50.36297, -115.861372], [50.36297, -115.861653], [50.356856, -115.861653]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.357396, -115.861934], [50.357396, -115.861653], [50.36297, -115.861653], [50.36297, -115.861934], [50.357396, -115.861934]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.357935, -115.862215], [50.357935, -115.861934], [50.36297, -115.861934], [50.36297, -115.862215], [50.357935, -115.862215]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.358475, -115.862496], [50.358475, -115.862215], [50.36297, -115.862215], [50.36297, -115.862496], [50.358475, -115.862496]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.358654, -115.862777], [50.358654, -115.862496], [50.36297, -115.862496], [50.36297, -115.862777], [50.358654, -115.862777]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · ParcelMap BC Parcel Fabric · https://catalogue.data.gov.bc.ca/dataset/parcelmap-bc-parcel-fabric",
+    "license": "OGL-BC-2.0",
+    "landuse": "private or unverified",
+    "coordinates": [[50.359014, -115.863058], [50.359014, -115.862777], [50.36297, -115.862777], [50.36297, -115.863058], [50.359014, -115.863058]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358475, -115.818953], [50.358475, -115.815863], [50.36297, -115.815863], [50.36297, -115.818953], [50.358475, -115.818953]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358654, -115.819515], [50.358654, -115.818953], [50.36297, -115.818953], [50.36297, -115.819515], [50.358654, -115.819515]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358654, -115.815863], [50.358654, -115.81502], [50.36297, -115.81502], [50.36297, -115.815863], [50.358654, -115.815863]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358654, -115.812773], [50.358654, -115.809402], [50.361711, -115.809402], [50.361711, -115.812773], [50.358654, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358654, -115.808559], [50.358654, -115.807155], [50.361172, -115.807155], [50.361172, -115.808559], [50.358654, -115.808559]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358654, -115.806593], [50.358654, -115.80575], [50.360992, -115.80575], [50.360992, -115.806593], [50.358654, -115.806593]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358834, -115.820077], [50.358834, -115.819515], [50.36297, -115.819515], [50.36297, -115.820077], [50.358834, -115.820077]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358834, -115.81502], [50.358834, -115.812773], [50.36297, -115.812773], [50.36297, -115.81502], [50.358834, -115.81502]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358834, -115.809402], [50.358834, -115.808559], [50.361531, -115.808559], [50.361531, -115.809402], [50.358834, -115.809402]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358834, -115.807155], [50.358834, -115.806593], [50.360992, -115.806593], [50.360992, -115.807155], [50.358834, -115.807155]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.358834, -115.80575], [50.358834, -115.804626], [50.360632, -115.804626], [50.360632, -115.80575], [50.358834, -115.80575]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359014, -115.820639], [50.359014, -115.820077], [50.36297, -115.820077], [50.36297, -115.820639], [50.359014, -115.820639]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359014, -115.804626], [50.359014, -115.80266], [50.359374, -115.80266], [50.359374, -115.804626], [50.359014, -115.804626]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359194, -115.821482], [50.359194, -115.820639], [50.36297, -115.820639], [50.36297, -115.821482], [50.359194, -115.821482]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359194, -115.80266], [50.359194, -115.802379], [50.359374, -115.802379], [50.359374, -115.80266], [50.359194, -115.80266]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359374, -115.822043], [50.359374, -115.821482], [50.36297, -115.821482], [50.36297, -115.822043], [50.359374, -115.822043]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359374, -115.804626], [50.359374, -115.803222], [50.359553, -115.803222], [50.359553, -115.804626], [50.359374, -115.804626]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359553, -115.822886], [50.359553, -115.822043], [50.36297, -115.822043], [50.36297, -115.822886], [50.359553, -115.822886]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359553, -115.804626], [50.359553, -115.803784], [50.359733, -115.803784], [50.359733, -115.804626], [50.359553, -115.804626]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359733, -115.823448], [50.359733, -115.822886], [50.36297, -115.822886], [50.36297, -115.823448], [50.359733, -115.823448]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359733, -115.804626], [50.359733, -115.804065], [50.359913, -115.804065], [50.359913, -115.804626], [50.359733, -115.804626]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359913, -115.823729], [50.359913, -115.823448], [50.36297, -115.823448], [50.36297, -115.823729], [50.359913, -115.823729]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.359913, -115.804626], [50.359913, -115.804346], [50.360273, -115.804346], [50.360273, -115.804626], [50.359913, -115.804626]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360093, -115.82401], [50.360093, -115.823729], [50.36297, -115.823729], [50.36297, -115.82401], [50.360093, -115.82401]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360273, -115.824853], [50.360273, -115.82401], [50.36297, -115.82401], [50.36297, -115.824853], [50.360273, -115.824853]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360452, -115.8271], [50.360452, -115.824853], [50.36297, -115.824853], [50.36297, -115.8271], [50.360452, -115.8271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360632, -115.827662], [50.360632, -115.8271], [50.36297, -115.8271], [50.36297, -115.827662], [50.360632, -115.827662]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360632, -115.80575], [50.360632, -115.804907], [50.360992, -115.804907], [50.360992, -115.80575], [50.360632, -115.80575]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360812, -115.827943], [50.360812, -115.827662], [50.36297, -115.827662], [50.36297, -115.827943], [50.360812, -115.827943]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360992, -115.828224], [50.360992, -115.827943], [50.36297, -115.827943], [50.36297, -115.828224], [50.360992, -115.828224]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.360992, -115.807155], [50.360992, -115.806874], [50.361172, -115.806874], [50.361172, -115.807155], [50.360992, -115.807155]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361172, -115.828505], [50.361172, -115.828224], [50.36297, -115.828224], [50.36297, -115.828505], [50.361172, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361172, -115.808559], [50.361172, -115.807717], [50.361351, -115.807717], [50.361351, -115.808559], [50.361172, -115.808559]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361351, -115.828786], [50.361351, -115.828505], [50.36297, -115.828505], [50.36297, -115.828786], [50.361351, -115.828786]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361531, -115.829066], [50.361531, -115.828786], [50.36297, -115.828786], [50.36297, -115.829066], [50.361531, -115.829066]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361711, -115.829347], [50.361711, -115.829066], [50.36297, -115.829066], [50.36297, -115.829347], [50.361711, -115.829347]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361711, -115.812773], [50.361711, -115.809964], [50.361891, -115.809964], [50.361891, -115.812773], [50.361711, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361891, -115.829628], [50.361891, -115.829347], [50.36297, -115.829347], [50.36297, -115.829628], [50.361891, -115.829628]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.361891, -115.812773], [50.361891, -115.810245], [50.362071, -115.810245], [50.362071, -115.812773], [50.361891, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.362071, -115.83019], [50.362071, -115.829628], [50.36297, -115.829628], [50.36297, -115.83019], [50.362071, -115.83019]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.362071, -115.812773], [50.362071, -115.810526], [50.36225, -115.810526], [50.36225, -115.812773], [50.362071, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36225, -115.830471], [50.36225, -115.83019], [50.36297, -115.83019], [50.36297, -115.830471], [50.36225, -115.830471]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36225, -115.812773], [50.36225, -115.810807], [50.36243, -115.810807], [50.36243, -115.812773], [50.36225, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36243, -115.830752], [50.36243, -115.830471], [50.36297, -115.830471], [50.36297, -115.830752], [50.36243, -115.830752]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36243, -115.812773], [50.36243, -115.811088], [50.36261, -115.811088], [50.36261, -115.812773], [50.36243, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36261, -115.831033], [50.36261, -115.830752], [50.36297, -115.830752], [50.36297, -115.831033], [50.36261, -115.831033]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36261, -115.812773], [50.36261, -115.811369], [50.36279, -115.811369], [50.36279, -115.812773], [50.36261, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36279, -115.831314], [50.36279, -115.831033], [50.36297, -115.831033], [50.36297, -115.831314], [50.36279, -115.831314]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "proposed treaty land",
+    "coordinates": [[50.36279, -115.812773], [50.36279, -115.811649], [50.36297, -115.811649], [50.36297, -115.812773], [50.36279, -115.812773]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "leased Crown land",
+    "coordinates": [[50.351463, -115.861372], [50.351463, -115.860248], [50.352182, -115.860248], [50.352182, -115.861372], [50.351463, -115.861372]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "leased Crown land",
+    "coordinates": [[50.351642, -115.865867], [50.351642, -115.861372], [50.353261, -115.861372], [50.353261, -115.865867], [50.351642, -115.865867]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "leased Crown land",
+    "coordinates": [[50.352182, -115.861372], [50.352182, -115.860529], [50.353081, -115.860529], [50.353081, -115.861372], [50.352182, -115.861372]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "leased Crown land",
+    "coordinates": [[50.353081, -115.861372], [50.353081, -115.86081], [50.353261, -115.86081], [50.353261, -115.861372], [50.353081, -115.861372]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · TANTALIS Crown Tenures · https://catalogue.data.gov.bc.ca/dataset/tantalis-crown-tenures",
+    "license": "OGL-BC-2.0",
+    "landuse": "leased Crown land",
+    "coordinates": [[50.353261, -115.865867], [50.353261, -115.864743], [50.35344, -115.864743], [50.35344, -115.865867], [50.353261, -115.865867]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.332584, -115.83328], [50.332584, -115.832437], [50.355238, -115.832437], [50.355238, -115.83328], [50.332584, -115.83328]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.332764, -115.834404], [50.332764, -115.83328], [50.354879, -115.83328], [50.354879, -115.834404], [50.332764, -115.834404]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.332764, -115.832437], [50.332764, -115.831595], [50.355598, -115.831595], [50.355598, -115.832437], [50.332764, -115.832437]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.332943, -115.834685], [50.332943, -115.834404], [50.354699, -115.834404], [50.354699, -115.834685], [50.332943, -115.834685]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333123, -115.834966], [50.333123, -115.834685], [50.354699, -115.834685], [50.354699, -115.834966], [50.333123, -115.834966]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333303, -115.835528], [50.333303, -115.834966], [50.354519, -115.834966], [50.354519, -115.835528], [50.333303, -115.835528]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333483, -115.835809], [50.333483, -115.835528], [50.354339, -115.835528], [50.354339, -115.835809], [50.333483, -115.835809]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333483, -115.829347], [50.333483, -115.829066], [50.356677, -115.829066], [50.356677, -115.829347], [50.333483, -115.829347]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333663, -115.83637], [50.333663, -115.835809], [50.354339, -115.835809], [50.354339, -115.83637], [50.333663, -115.83637]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333663, -115.829909], [50.333663, -115.829347], [50.356497, -115.829347], [50.356497, -115.829909], [50.333663, -115.829909]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333663, -115.829066], [50.333663, -115.828786], [50.356856, -115.828786], [50.356856, -115.829066], [50.333663, -115.829066]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333663, -115.826538], [50.333663, -115.825134], [50.335101, -115.825134], [50.335101, -115.826538], [50.333663, -115.826538]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333842, -115.836651], [50.333842, -115.83637], [50.354159, -115.83637], [50.354159, -115.836651], [50.333842, -115.836651]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333842, -115.831595], [50.333842, -115.829909], [50.355778, -115.829909], [50.355778, -115.831595], [50.333842, -115.831595]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333842, -115.828786], [50.333842, -115.828505], [50.356856, -115.828505], [50.356856, -115.828786], [50.333842, -115.828786]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333842, -115.8271], [50.333842, -115.826538], [50.335281, -115.826538], [50.335281, -115.8271], [50.333842, -115.8271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.333842, -115.825134], [50.333842, -115.824572], [50.334921, -115.824572], [50.334921, -115.825134], [50.333842, -115.825134]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334022, -115.836932], [50.334022, -115.836651], [50.354159, -115.836651], [50.354159, -115.836932], [50.334022, -115.836932]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334022, -115.828505], [50.334022, -115.8271], [50.33564, -115.8271], [50.33564, -115.828505], [50.334022, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334022, -115.824572], [50.334022, -115.824291], [50.334921, -115.824291], [50.334921, -115.824572], [50.334022, -115.824572]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334202, -115.837213], [50.334202, -115.836932], [50.35398, -115.836932], [50.35398, -115.837213], [50.334202, -115.837213]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334202, -115.824291], [50.334202, -115.82401], [50.334562, -115.82401], [50.334562, -115.824291], [50.334202, -115.824291]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334382, -115.837494], [50.334382, -115.837213], [50.3538, -115.837213], [50.3538, -115.837494], [50.334382, -115.837494]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334562, -115.837775], [50.334562, -115.837494], [50.353261, -115.837494], [50.353261, -115.837775], [50.334562, -115.837775]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334741, -115.838337], [50.334741, -115.837775], [50.352182, -115.837775], [50.352182, -115.838337], [50.334741, -115.838337]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334921, -115.838899], [50.334921, -115.838337], [50.351283, -115.838337], [50.351283, -115.838899], [50.334921, -115.838899]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334921, -115.825134], [50.334921, -115.824853], [50.335101, -115.824853], [50.335101, -115.825134], [50.334921, -115.825134]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.334921, -115.813616], [50.334921, -115.812773], [50.335101, -115.812773], [50.335101, -115.813616], [50.334921, -115.813616]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335101, -115.839741], [50.335101, -115.838899], [50.350204, -115.838899], [50.350204, -115.839741], [50.335101, -115.839741]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335101, -115.826538], [50.335101, -115.825976], [50.335281, -115.825976], [50.335281, -115.826538], [50.335101, -115.826538]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335101, -115.813335], [50.335101, -115.81193], [50.36297, -115.81193], [50.36297, -115.813335], [50.335101, -115.813335]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335281, -115.842551], [50.335281, -115.839741], [50.345349, -115.839741], [50.345349, -115.842551], [50.335281, -115.842551]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335281, -115.8271], [50.335281, -115.826819], [50.335461, -115.826819], [50.335461, -115.8271], [50.335281, -115.8271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335281, -115.81193], [50.335281, -115.811369], [50.36297, -115.811369], [50.36297, -115.81193], [50.335281, -115.81193]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335461, -115.843393], [50.335461, -115.842551], [50.343731, -115.842551], [50.343731, -115.843393], [50.335461, -115.843393]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.335461, -115.811369], [50.335461, -115.810807], [50.36297, -115.810807], [50.36297, -115.811369], [50.335461, -115.811369]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33564, -115.843674], [50.33564, -115.843393], [50.343372, -115.843393], [50.343372, -115.843674], [50.33564, -115.843674]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33564, -115.828505], [50.33564, -115.827381], [50.33582, -115.827381], [50.33582, -115.828505], [50.33564, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33564, -115.810807], [50.33564, -115.810526], [50.36297, -115.810526], [50.36297, -115.810807], [50.33564, -115.810807]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33582, -115.844236], [50.33582, -115.843674], [50.342652, -115.843674], [50.342652, -115.844236], [50.33582, -115.844236]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33582, -115.828505], [50.33582, -115.827662], [50.337079, -115.827662], [50.337079, -115.828505], [50.33582, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33582, -115.813897], [50.33582, -115.813335], [50.36297, -115.813335], [50.36297, -115.813897], [50.33582, -115.813897]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33582, -115.810526], [50.33582, -115.810245], [50.36297, -115.810245], [50.36297, -115.810526], [50.33582, -115.810526]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336, -115.844798], [50.336, -115.844236], [50.342113, -115.844236], [50.342113, -115.844798], [50.336, -115.844798]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336, -115.810245], [50.336, -115.809964], [50.36297, -115.809964], [50.36297, -115.810245], [50.336, -115.810245]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33618, -115.845079], [50.33618, -115.844798], [50.341754, -115.844798], [50.341754, -115.845079], [50.33618, -115.845079]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33618, -115.809964], [50.33618, -115.809683], [50.36297, -115.809683], [50.36297, -115.809964], [50.33618, -115.809964]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33636, -115.845641], [50.33636, -115.845079], [50.341214, -115.845079], [50.341214, -115.845641], [50.33636, -115.845641]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33636, -115.814178], [50.33636, -115.813897], [50.36297, -115.813897], [50.36297, -115.814178], [50.33636, -115.814178]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.33636, -115.809683], [50.33636, -115.809402], [50.36297, -115.809402], [50.36297, -115.809683], [50.33636, -115.809683]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336539, -115.846203], [50.336539, -115.845641], [50.340675, -115.845641], [50.340675, -115.846203], [50.336539, -115.846203]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336539, -115.809402], [50.336539, -115.809121], [50.36297, -115.809121], [50.36297, -115.809402], [50.336539, -115.809402]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336719, -115.809121], [50.336719, -115.80884], [50.36297, -115.80884], [50.36297, -115.809121], [50.336719, -115.809121]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336899, -115.814459], [50.336899, -115.814178], [50.36297, -115.814178], [50.36297, -115.814459], [50.336899, -115.814459]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.336899, -115.80884], [50.336899, -115.808559], [50.36297, -115.808559], [50.36297, -115.80884], [50.336899, -115.80884]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337079, -115.828505], [50.337079, -115.827943], [50.337798, -115.827943], [50.337798, -115.828505], [50.337079, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337079, -115.808559], [50.337079, -115.808278], [50.36297, -115.808278], [50.36297, -115.808559], [50.337079, -115.808559]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337259, -115.808278], [50.337259, -115.807997], [50.36297, -115.807997], [50.36297, -115.808278], [50.337259, -115.808278]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337438, -115.81474], [50.337438, -115.814459], [50.36297, -115.814459], [50.36297, -115.81474], [50.337438, -115.81474]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337438, -115.807997], [50.337438, -115.807717], [50.36297, -115.807717], [50.36297, -115.807997], [50.337438, -115.807997]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337798, -115.828505], [50.337798, -115.828224], [50.357036, -115.828224], [50.357036, -115.828505], [50.337798, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337798, -115.81502], [50.337798, -115.81474], [50.36297, -115.81474], [50.36297, -115.81502], [50.337798, -115.81502]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.337798, -115.807717], [50.337798, -115.807436], [50.36297, -115.807436], [50.36297, -115.807717], [50.337798, -115.807717]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338158, -115.828224], [50.338158, -115.827943], [50.357216, -115.827943], [50.357216, -115.828224], [50.338158, -115.828224]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338158, -115.815301], [50.338158, -115.81502], [50.36297, -115.81502], [50.36297, -115.815301], [50.338158, -115.815301]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338337, -115.846483], [50.338337, -115.846203], [50.338697, -115.846203], [50.338697, -115.846483], [50.338337, -115.846483]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338337, -115.807436], [50.338337, -115.807155], [50.339057, -115.807155], [50.339057, -115.807436], [50.338337, -115.807436]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338517, -115.827943], [50.338517, -115.827662], [50.357216, -115.827662], [50.357216, -115.827943], [50.338517, -115.827943]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338517, -115.815582], [50.338517, -115.815301], [50.36297, -115.815301], [50.36297, -115.815582], [50.338517, -115.815582]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338697, -115.827662], [50.338697, -115.827381], [50.357396, -115.827381], [50.357396, -115.827662], [50.338697, -115.827662]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338697, -115.815863], [50.338697, -115.815582], [50.36297, -115.815582], [50.36297, -115.815863], [50.338697, -115.815863]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338877, -115.827381], [50.338877, -115.8271], [50.357576, -115.8271], [50.357576, -115.827381], [50.338877, -115.827381]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.338877, -115.816144], [50.338877, -115.815863], [50.36297, -115.815863], [50.36297, -115.816144], [50.338877, -115.816144]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339057, -115.816425], [50.339057, -115.816144], [50.36297, -115.816144], [50.36297, -115.816425], [50.339057, -115.816425]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339236, -115.8271], [50.339236, -115.826819], [50.357576, -115.826819], [50.357576, -115.8271], [50.339236, -115.8271]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339236, -115.805188], [50.339236, -115.803784], [50.36297, -115.803784], [50.36297, -115.805188], [50.339236, -115.805188]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339416, -115.826819], [50.339416, -115.826538], [50.357576, -115.826538], [50.357576, -115.826819], [50.339416, -115.826819]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339416, -115.816706], [50.339416, -115.816425], [50.36297, -115.816425], [50.36297, -115.816706], [50.339416, -115.816706]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339416, -115.80575], [50.339416, -115.805188], [50.36297, -115.805188], [50.36297, -115.80575], [50.339416, -115.80575]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339416, -115.803784], [50.339416, -115.803222], [50.36297, -115.803222], [50.36297, -115.803784], [50.339416, -115.803784]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339596, -115.807436], [50.339596, -115.80575], [50.36297, -115.80575], [50.36297, -115.807436], [50.339596, -115.807436]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339596, -115.803222], [50.339596, -115.80266], [50.36297, -115.80266], [50.36297, -115.803222], [50.339596, -115.803222]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339776, -115.816987], [50.339776, -115.816706], [50.36297, -115.816706], [50.36297, -115.816987], [50.339776, -115.816987]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339776, -115.80266], [50.339776, -115.802098], [50.36297, -115.802098], [50.36297, -115.80266], [50.339776, -115.80266]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339956, -115.817268], [50.339956, -115.816987], [50.36297, -115.816987], [50.36297, -115.817268], [50.339956, -115.817268]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.339956, -115.802098], [50.339956, -115.801817], [50.36297, -115.801817], [50.36297, -115.802098], [50.339956, -115.802098]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340315, -115.801817], [50.340315, -115.801536], [50.36297, -115.801536], [50.36297, -115.801817], [50.340315, -115.801817]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340495, -115.801536], [50.340495, -115.801255], [50.36297, -115.801255], [50.36297, -115.801536], [50.340495, -115.801536]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340675, -115.845922], [50.340675, -115.845641], [50.341034, -115.845641], [50.341034, -115.845922], [50.340675, -115.845922]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340675, -115.817549], [50.340675, -115.817268], [50.36297, -115.817268], [50.36297, -115.817549], [50.340675, -115.817549]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340855, -115.826538], [50.340855, -115.826257], [50.357576, -115.826257], [50.357576, -115.826538], [50.340855, -115.826538]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340855, -115.825134], [50.340855, -115.824291], [50.357576, -115.824291], [50.357576, -115.825134], [50.340855, -115.825134]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340855, -115.801255], [50.340855, -115.800974], [50.36297, -115.800974], [50.36297, -115.801255], [50.340855, -115.801255]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.340855, -115.789457], [50.340855, -115.788614], [50.36297, -115.788614], [50.36297, -115.789457], [50.340855, -115.789457]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341034, -115.826257], [50.341034, -115.825134], [50.357576, -115.825134], [50.357576, -115.826257], [50.341034, -115.826257]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341034, -115.824291], [50.341034, -115.82401], [50.357576, -115.82401], [50.357576, -115.824291], [50.341034, -115.824291]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341034, -115.800974], [50.341034, -115.800694], [50.36297, -115.800694], [50.36297, -115.800974], [50.341034, -115.800974]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341034, -115.792547], [50.341034, -115.789457], [50.36297, -115.789457], [50.36297, -115.792547], [50.341034, -115.792547]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341034, -115.788614], [50.341034, -115.788333], [50.36297, -115.788333], [50.36297, -115.788614], [50.341034, -115.788614]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341214, -115.84536], [50.341214, -115.845079], [50.341574, -115.845079], [50.341574, -115.84536], [50.341214, -115.84536]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341214, -115.82401], [50.341214, -115.823729], [50.357576, -115.823729], [50.357576, -115.82401], [50.341214, -115.82401]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341214, -115.81783], [50.341214, -115.817549], [50.36297, -115.817549], [50.36297, -115.81783], [50.341214, -115.81783]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341214, -115.793109], [50.341214, -115.792547], [50.36297, -115.792547], [50.36297, -115.793109], [50.341214, -115.793109]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341214, -115.788333], [50.341214, -115.788052], [50.36297, -115.788052], [50.36297, -115.788333], [50.341214, -115.788333]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341394, -115.823729], [50.341394, -115.823448], [50.357576, -115.823448], [50.357576, -115.823729], [50.341394, -115.823729]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341394, -115.818111], [50.341394, -115.81783], [50.36297, -115.81783], [50.36297, -115.818111], [50.341394, -115.818111]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341394, -115.800694], [50.341394, -115.800413], [50.36297, -115.800413], [50.36297, -115.800694], [50.341394, -115.800694]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341394, -115.793671], [50.341394, -115.793109], [50.36297, -115.793109], [50.36297, -115.793671], [50.341394, -115.793671]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341394, -115.788052], [50.341394, -115.787771], [50.36297, -115.787771], [50.36297, -115.788052], [50.341394, -115.788052]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341574, -115.823448], [50.341574, -115.823167], [50.357576, -115.823167], [50.357576, -115.823448], [50.341574, -115.823448]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341574, -115.818672], [50.341574, -115.818111], [50.36297, -115.818111], [50.36297, -115.818672], [50.341574, -115.818672]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341574, -115.800413], [50.341574, -115.800132], [50.36297, -115.800132], [50.36297, -115.800413], [50.341574, -115.800413]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341574, -115.793952], [50.341574, -115.793671], [50.36297, -115.793671], [50.36297, -115.793952], [50.341574, -115.793952]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341574, -115.787771], [50.341574, -115.787209], [50.36297, -115.787209], [50.36297, -115.787771], [50.341574, -115.787771]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341754, -115.823167], [50.341754, -115.822605], [50.357576, -115.822605], [50.357576, -115.823167], [50.341754, -115.823167]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341754, -115.819515], [50.341754, -115.818672], [50.357935, -115.818672], [50.357935, -115.819515], [50.341754, -115.819515]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341754, -115.800132], [50.341754, -115.799851], [50.36297, -115.799851], [50.36297, -115.800132], [50.341754, -115.800132]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341754, -115.794232], [50.341754, -115.793952], [50.36297, -115.793952], [50.36297, -115.794232], [50.341754, -115.794232]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341754, -115.787209], [50.341754, -115.786929], [50.36297, -115.786929], [50.36297, -115.787209], [50.341754, -115.787209]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341933, -115.822605], [50.341933, -115.822324], [50.357576, -115.822324], [50.357576, -115.822605], [50.341933, -115.822605]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341933, -115.820639], [50.341933, -115.819515], [50.357755, -115.819515], [50.357755, -115.820639], [50.341933, -115.820639]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341933, -115.799851], [50.341933, -115.79957], [50.36297, -115.79957], [50.36297, -115.799851], [50.341933, -115.799851]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341933, -115.795637], [50.341933, -115.794232], [50.36297, -115.794232], [50.36297, -115.795637], [50.341933, -115.795637]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.341933, -115.786929], [50.341933, -115.786648], [50.36297, -115.786648], [50.36297, -115.786929], [50.341933, -115.786929]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342113, -115.844517], [50.342113, -115.844236], [50.342473, -115.844236], [50.342473, -115.844517], [50.342113, -115.844517]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342113, -115.822324], [50.342113, -115.820639], [50.357576, -115.820639], [50.357576, -115.822324], [50.342113, -115.822324]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342113, -115.79957], [50.342113, -115.799289], [50.36297, -115.799289], [50.36297, -115.79957], [50.342113, -115.79957]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342113, -115.795918], [50.342113, -115.795637], [50.36297, -115.795637], [50.36297, -115.795918], [50.342113, -115.795918]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342113, -115.786648], [50.342113, -115.786086], [50.36297, -115.786086], [50.36297, -115.786648], [50.342113, -115.786648]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342293, -115.799289], [50.342293, -115.798727], [50.36297, -115.798727], [50.36297, -115.799289], [50.342293, -115.799289]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342293, -115.796199], [50.342293, -115.795918], [50.36297, -115.795918], [50.36297, -115.796199], [50.342293, -115.796199]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342293, -115.786086], [50.342293, -115.784962], [50.36297, -115.784962], [50.36297, -115.786086], [50.342293, -115.786086]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342473, -115.798727], [50.342473, -115.797323], [50.36297, -115.797323], [50.36297, -115.798727], [50.342473, -115.798727]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342473, -115.797042], [50.342473, -115.796199], [50.36297, -115.796199], [50.36297, -115.797042], [50.342473, -115.797042]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342652, -115.843955], [50.342652, -115.843674], [50.343012, -115.843674], [50.343012, -115.843955], [50.342652, -115.843955]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.342652, -115.797323], [50.342652, -115.797042], [50.36297, -115.797042], [50.36297, -115.797323], [50.342652, -115.797323]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.343731, -115.843112], [50.343731, -115.842551], [50.344091, -115.842551], [50.344091, -115.843112], [50.343731, -115.843112]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.344091, -115.842831], [50.344091, -115.842551], [50.34463, -115.842551], [50.34463, -115.842831], [50.344091, -115.842831]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.345349, -115.84227], [50.345349, -115.839741], [50.345889, -115.839741], [50.345889, -115.84227], [50.345349, -115.84227]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.345889, -115.841989], [50.345889, -115.839741], [50.346248, -115.839741], [50.346248, -115.841989], [50.345889, -115.841989]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.346248, -115.841708], [50.346248, -115.839741], [50.346428, -115.839741], [50.346428, -115.841708], [50.346248, -115.841708]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.346428, -115.841427], [50.346428, -115.839741], [50.346788, -115.839741], [50.346788, -115.841427], [50.346428, -115.841427]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.346788, -115.841146], [50.346788, -115.839741], [50.347147, -115.839741], [50.347147, -115.841146], [50.346788, -115.841146]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.347147, -115.840865], [50.347147, -115.839741], [50.347507, -115.839741], [50.347507, -115.840865], [50.347147, -115.840865]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.347507, -115.840584], [50.347507, -115.839741], [50.348586, -115.839741], [50.348586, -115.840584], [50.347507, -115.840584]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.348586, -115.840303], [50.348586, -115.839741], [50.349125, -115.839741], [50.349125, -115.840303], [50.348586, -115.840303]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.349125, -115.840022], [50.349125, -115.839741], [50.349665, -115.839741], [50.349665, -115.840022], [50.349125, -115.840022]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.350204, -115.83946], [50.350204, -115.838899], [50.350564, -115.838899], [50.350564, -115.83946], [50.350204, -115.83946]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.350564, -115.83918], [50.350564, -115.838899], [50.350923, -115.838899], [50.350923, -115.83918], [50.350564, -115.83918]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.351283, -115.838618], [50.351283, -115.838337], [50.351822, -115.838337], [50.351822, -115.838618], [50.351283, -115.838618]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.352182, -115.838056], [50.352182, -115.837775], [50.352721, -115.837775], [50.352721, -115.838056], [50.352182, -115.838056]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.354879, -115.833842], [50.354879, -115.83328], [50.355058, -115.83328], [50.355058, -115.833842], [50.354879, -115.833842]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.355058, -115.833561], [50.355058, -115.83328], [50.355238, -115.83328], [50.355238, -115.833561], [50.355058, -115.833561]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.355238, -115.832999], [50.355238, -115.832437], [50.355418, -115.832437], [50.355418, -115.832999], [50.355238, -115.832999]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.355778, -115.831314], [50.355778, -115.829909], [50.355957, -115.829909], [50.355957, -115.831314], [50.355778, -115.831314]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.355957, -115.830752], [50.355957, -115.829909], [50.356137, -115.829909], [50.356137, -115.830752], [50.355957, -115.830752]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.356137, -115.83019], [50.356137, -115.829909], [50.356317, -115.829909], [50.356317, -115.83019], [50.356137, -115.83019]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.357576, -115.821482], [50.357576, -115.820639], [50.357755, -115.820639], [50.357755, -115.821482], [50.357576, -115.821482]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.357755, -115.820077], [50.357755, -115.819515], [50.357935, -115.819515], [50.357935, -115.820077], [50.357755, -115.820077]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.357935, -115.819234], [50.357935, -115.818672], [50.36297, -115.818672], [50.36297, -115.819234], [50.357935, -115.819234]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.358115, -115.819796], [50.358115, -115.819234], [50.36297, -115.819234], [50.36297, -115.819796], [50.358115, -115.819796]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.358295, -115.820358], [50.358295, -115.819796], [50.36297, -115.819796], [50.36297, -115.820358], [50.358295, -115.820358]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.358475, -115.82092], [50.358475, -115.820358], [50.36297, -115.820358], [50.36297, -115.82092], [50.358475, -115.82092]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.358654, -115.821201], [50.358654, -115.82092], [50.36297, -115.82092], [50.36297, -115.821201], [50.358654, -115.821201]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.358834, -115.821482], [50.358834, -115.821201], [50.36297, -115.821201], [50.36297, -115.821482], [50.358834, -115.821482]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.359014, -115.822043], [50.359014, -115.821482], [50.36297, -115.821482], [50.36297, -115.822043], [50.359014, -115.822043]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.359194, -115.822324], [50.359194, -115.822043], [50.36297, -115.822043], [50.36297, -115.822324], [50.359194, -115.822324]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.359374, -115.822886], [50.359374, -115.822324], [50.36297, -115.822324], [50.36297, -115.822886], [50.359374, -115.822886]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.359553, -115.823167], [50.359553, -115.822886], [50.36297, -115.822886], [50.36297, -115.823167], [50.359553, -115.823167]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.359733, -115.823729], [50.359733, -115.823167], [50.36297, -115.823167], [50.36297, -115.823729], [50.359733, -115.823729]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.359913, -115.824572], [50.359913, -115.823729], [50.36297, -115.823729], [50.36297, -115.824572], [50.359913, -115.824572]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.360093, -115.825414], [50.360093, -115.824572], [50.36297, -115.824572], [50.36297, -115.825414], [50.360093, -115.825414]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.360273, -115.826257], [50.360273, -115.825414], [50.36297, -115.825414], [50.36297, -115.826257], [50.360273, -115.826257]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.360452, -115.827381], [50.360452, -115.826257], [50.36297, -115.826257], [50.36297, -115.827381], [50.360452, -115.827381]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.360632, -115.827662], [50.360632, -115.827381], [50.36297, -115.827381], [50.36297, -115.827662], [50.360632, -115.827662]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.360812, -115.827943], [50.360812, -115.827662], [50.36297, -115.827662], [50.36297, -115.827943], [50.360812, -115.827943]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.360992, -115.828224], [50.360992, -115.827943], [50.36297, -115.827943], [50.36297, -115.828224], [50.360992, -115.828224]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.361172, -115.828505], [50.361172, -115.828224], [50.36297, -115.828224], [50.36297, -115.828505], [50.361172, -115.828505]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.361351, -115.828786], [50.361351, -115.828505], [50.36297, -115.828505], [50.36297, -115.828786], [50.361351, -115.828786]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.361531, -115.829066], [50.361531, -115.828786], [50.36297, -115.828786], [50.36297, -115.829066], [50.361531, -115.829066]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.361711, -115.829347], [50.361711, -115.829066], [50.36297, -115.829066], [50.36297, -115.829347], [50.361711, -115.829347]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.361891, -115.829628], [50.361891, -115.829347], [50.36297, -115.829347], [50.36297, -115.829628], [50.361891, -115.829628]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.362071, -115.829909], [50.362071, -115.829628], [50.36297, -115.829628], [50.36297, -115.829909], [50.362071, -115.829909]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.36243, -115.83019], [50.36243, -115.829909], [50.36297, -115.829909], [50.36297, -115.83019], [50.36243, -115.83019]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.36261, -115.830471], [50.36261, -115.83019], [50.36297, -115.83019], [50.36297, -115.830471], [50.36261, -115.830471]]
+  },
+  {
+    "source": "Contains information licensed under the Open Government Licence – British Columbia · Community Watersheds · https://catalogue.data.gov.bc.ca/dataset/community-watersheds-current",
+    "license": "OGL-BC-2.0",
+    "landuse": "community watershed",
+    "coordinates": [[50.36279, -115.830752], [50.36279, -115.830471], [50.36297, -115.830471], [50.36297, -115.830752], [50.36279, -115.830752]]
+  }
+]

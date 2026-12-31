@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"922721931","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[360,290],[351,140]],"rise_m":17,"minutes":3.6,"estimated":true},
+{"id":"922721935","name":"Chairlift","archetype":"double","seats":2,"path":[[307,286],[273,262],[211,218],[161,181],[96,136],[24,84],[-51,30],[-135,-30],[-213,-85],[-260,-118],[-331,-169],[-364,-193],[-384,-208]],"rise_m":165,"minutes":6.3,"estimated":true}
+]
+}

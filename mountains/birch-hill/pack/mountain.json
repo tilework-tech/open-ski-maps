@@ -1,0 +1,250 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "birch-hill-alaska",
+  "slug": "birch-hill",
+  "name": "Birch Hill Ski and Snowboard Area",
+  "region": "Fort Wainwright",
+  "state": "Alaska",
+  "country": "US",
+  "website": "https://wainwright.armymwr.com/programs/birch-hill-ski-snowboard-area",
+  "center": [
+    64.8616,
+    -147.6267
+  ],
+  "bounds": [
+    -147.68997,
+    64.83469,
+    -147.56343,
+    64.88851
+  ],
+  "timezone": "America/Anchorage",
+  "projection": {
+    "origin": [
+      64.8616,
+      -147.6267
+    ],
+    "metersPerDegree": [
+      111490.7,
+      47419.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 307,
+    "base_m": 142
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 15,
+    "vertical_m": 165,
+    "trailLength_km": 5.8,
+    "easy": 2,
+    "intermediate": 6,
+    "advanced": 6,
+    "expert": 0,
+    "glades": 0,
+    "lit": 3,
+    "longestRun_m": 887
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9979
+    }
+  },
+  "areas": [
+    {
+      "name": "Birch Hill",
+      "point": [
+        -728,
+        -227
+      ]
+    },
+    {
+      "name": "Birch Hill Lodge",
+      "point": [
+        357,
+        392
+      ]
+    },
+    {
+      "name": "Chairlift",
+      "point": [
+        -384,
+        -208
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Birch Hill Ski and Snowboard Area",
+      "icon": "peak",
+      "target": [
+        -78,
+        -64
+      ],
+      "elevation_m": 244,
+      "eye": [
+        1152,
+        465,
+        960
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Birch Hill Lodge",
+      "icon": "camera",
+      "target": [
+        219,
+        277
+      ],
+      "eye": [
+        883,
+        520,
+        736
+      ],
+      "labels": [
+        "922721944",
+        "922721931",
+        "922721935"
+      ],
+      "readout": [
+        357,
+        392
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        0,
+        200
+      ],
+      "eye": [
+        559,
+        900,
+        1392
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -31,
+        2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        64.86347,
+        -147.6348
+      ],
+      "elevation_m": 307
+    },
+    "base": {
+      "coordinates": [
+        64.85892,
+        -147.61976
+      ],
+      "elevation_m": 142
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AFG/494,120/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAFB/observations?limit=240",
+      "label": "NWS AFG and Fort Wainwright AAF"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS AFG and Fort Wainwright AAF",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:51:58.425Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:01:36Z",
+    "elevation": [
+      "AK_FairbanksNSB_QL1_2017 100%",
+      "USGS 1/3 arc-second 0%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,3 @@
+[
+{"id":"mount-eyak-terrain","targetType":"lift","targetId":"257385202","title":"Ground from a 10 m model","body":"No 1 m lidar covers this map, so it cannot mark cliffs, and the real ground is steeper in places than it looks here. The computed ski lines leave the patrolled runs. Nobody has checked them. Ask the ski patrol and check the avalanche risk before you go.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-31T08:30:00Z"}
+]

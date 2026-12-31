@@ -3,7 +3,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { load, slugs } from "./packs.mjs";
+import { folder, load, slugs } from "./packs.mjs";
 
 const catalog = JSON.parse(
   readFileSync(new URL("../mountains/index.json", import.meta.url), "utf8"),
@@ -71,6 +71,14 @@ const counts = [
   ["pocono-ranch-lands", 4, 1, 0, 0, 2],
   ["sapphire-valley", 2, 2, 0, 0, 0],
   ["mount-itasca", 2, 2, 0, 58, 0],
+  ["mount-eyak", 15, 2, 0, 14, 1],
+  ["birch-hill", 15, 2, 3, 0, 1],
+  ["hilltop", 14, 2, 0, 9, 1],
+  ["skeetawk", 12, 1, 0, 0, 1],
+  ["hillberg", 18, 2, 0, 0, 2],
+  ["harper-mountain", 21, 3, 6, 10, 2],
+  ["fairmont-hot-springs", 25, 3, 0, 17, 2],
+  ["mount-sima", 18, 3, 0, 7, 2],
   ["sunburst", 11, 8, 0, 9, 0],
   ["grand-geneva", 19, 6, 0, 6, 0],
   ["christmas-mountain", 13, 2, 5, 0, 0],
@@ -646,6 +654,25 @@ const lifts = {
   "utah-olympic-park": [
     ["Game Changer", { archetype: "quad", detachable: true }],
   ],
+  "mount-eyak": [["Single Chair", { archetype: "single", seats: 1 }]],
+  "birch-hill": [
+    ["Chairlift", { archetype: "double", seats: 2 }],
+    ["Magic Carpet", { archetype: "carpet" }],
+  ],
+  hilltop: [
+    ["The Triple", { archetype: "triple", seats: 3 }],
+    ["The Platter", { surface: "platter", archetype: "surface" }],
+  ],
+  skeetawk: [["Lift 1", { archetype: "triple", seats: 3 }]],
+  hillberg: [
+    ["Hillberg Chairlift", { archetype: "double", seats: 2 }],
+    ["T-Bar", { surface: "t-bar", archetype: "surface" }],
+  ],
+  "harper-mountain": [["Huser", { archetype: "triple", seats: 3 }]],
+  "fairmont-hot-springs": [
+    ["Sundance Triple Chair", { archetype: "triple", seats: 3 }],
+  ],
+  "mount-sima": [["Quad Chair", { archetype: "quad", seats: 4 }]],
   "grand-geneva": [
     ["Grand Notch", { archetype: "double", seats: 2 }],
     ["Grand Valley", { archetype: "double", seats: 2 }],
@@ -1041,6 +1068,7 @@ const outlines = {
   "wild-mountain": 1,
   "andes-tower-hills": 1,
   "buena-vista": 2,
+  "mount-sima": 1,
   "echo-mountain": 2,
   "hogadon-basin": 1,
   "lee-canyon": 1,
@@ -1617,8 +1645,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("582 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 582);
+test("590 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 590);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1836,6 +1864,8 @@ test("private clubs say who may visit", () => {
     ["wasatch-peaks-ranch", /members and their invited guests/],
     ["sky-tavern", /for members and their registered visitors/],
     ["victor-constant", /authorized sponsor/],
+    ["birch-hill", /active Army post.*background check/],
+    ["hillberg", /active military base.*no way in for the general public/],
   ])
     assert.ok(
       load(slug).notes.some((n) => visitors.test(n.body)),
@@ -1862,14 +1892,26 @@ test("a map with coarse ground says where its cliffs are unknown", () => {
   );
   assert.ok(churchill.notes.some((n) => /30 m/.test(n.body)));
 
-  for (const slug of ["grouse-mountain", "manning-park", "mt-seymour"]) {
+  for (const slug of [
+    "grouse-mountain",
+    "harper-mountain",
+    "manning-park",
+    "mount-eyak",
+    "mt-seymour",
+  ]) {
     const { hazards } = load(slug).mountain.terrain;
     assert.ok(hazards.lidarShare < 0.5, slug);
     assert.equal(hazards.cliffs, false, slug);
   }
 });
-test("Hoodoo and Eaglecrest keep their lidar, which the 1 m catalog lacks", () => {
-  for (const slug of ["hoodoo", "eaglecrest"]) {
+test("Hoodoo and four Alaska hills keep their lidar, which the 1 m catalog lacks", () => {
+  for (const slug of [
+    "hoodoo",
+    "eaglecrest",
+    "birch-hill",
+    "hilltop",
+    "skeetawk",
+  ]) {
     const { hazards } = load(slug).mountain.terrain;
     assert.ok(hazards.lidarShare > 0.9, slug);
     assert.equal(hazards.cliffs, true, slug);
@@ -1884,6 +1926,7 @@ test("lifts and runs that people found out of service stay closed", () => {
     bromont: ["Sarnia (fermé)", "Gilroy (fermé)", "Monterey (fermé)"],
     "hidden-valley-highlands": ["Pucker Up", "Chalet Chute"],
     "poley-mountain": ["East platter · Unconfirmed"],
+    "fairmont-hot-springs": ["Terrain Park", "Hang'em High Terrain Park"],
   })) {
     const { lifts, trails, ops } = load(slug);
     for (const name of names) {
@@ -1964,6 +2007,8 @@ test("a tow for snow tubing is not a ski lift", () => {
     ["bruce-mound", ["1360484139"]],
     ["mont-du-lac", ["1364134675"]],
     ["crystal-ridge", ["733681543"]],
+    ["birch-hill", ["933399436"]],
+    ["harper-mountain", ["1100753271"]],
   ])
     assert.ok(!load(slug).lifts.some((l) => carpets.includes(l.id)), slug);
 });
@@ -2302,4 +2347,39 @@ test("Minnesota maps point to the ski lodge, not to a hotel or a closed chalet",
       names,
       slug,
     );
+});
+test("no route or ski line crosses the bases around Birch Hill and Hillberg", () => {
+  for (const slug of ["birch-hill", "hillberg"]) {
+    const { offmap, navigation } = load(slug);
+    assert.deepEqual(offmap, [], slug);
+    assert.equal(navigation, null, slug);
+  }
+});
+test("survey heights in feet reach the Alaska maps as meters", () => {
+  // The highest ground of each ski area, from the USGS 10 m model.
+  for (const [slug, summit] of [
+    ["birch-hill", 307],
+    ["skeetawk", 530],
+  ]) {
+    const { summit_m } = load(slug).mountain.elevation;
+    assert.ok(Math.abs(summit_m - summit) < 10, `${slug} ${summit_m}`);
+  }
+});
+test("Yukon keeps its own clock", () => {
+  assert.equal(load("mount-sima").mountain.timezone, "America/Whitehorse");
+});
+test("the catalog's vertical drop is the one that the map measures", () => {
+  // These three keep a figure that the map does not measure.
+  const listed = ["silver-mountain", "stowe", "whiteface"];
+  for (const { slug, vertical } of live) {
+    if (listed.includes(slug)) continue;
+    const { summit_m, base_m } = JSON.parse(
+        readFileSync(folder(slug) + "/mountain.json", "utf8"),
+      ).elevation,
+      feet = (summit_m - base_m) / 0.3048;
+    assert.ok(
+      Math.abs(vertical - feet) <= 100,
+      `${slug} ${vertical} ${Math.round(feet)}`,
+    );
+  }
 });

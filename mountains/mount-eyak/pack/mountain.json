@@ -1,0 +1,253 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-eyak-alaska",
+  "slug": "mount-eyak",
+  "name": "Mount Eyak Ski Area",
+  "region": "Prince William Sound",
+  "state": "Alaska",
+  "country": "US",
+  "website": "https://www.mteyak.org/",
+  "center": [
+    60.5521,
+    -145.7406
+  ],
+  "bounds": [
+    -145.79528,
+    60.52518,
+    -145.68592,
+    60.57902
+  ],
+  "timezone": "America/Anchorage",
+  "projection": {
+    "origin": [
+      60.5521,
+      -145.7406
+    ],
+    "metersPerDegree": [
+      111422.2,
+      54867.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 381,
+    "base_m": 124
+  },
+  "stats": {
+    "lifts": 2,
+    "trails": 15,
+    "vertical_m": 257,
+    "trailLength_km": 5.9,
+    "easy": 3,
+    "intermediate": 8,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 991
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 10,
+      "cliffs": false,
+      "lidarShare": 0
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Tripod Hill",
+      "point": [
+        394,
+        -112
+      ]
+    },
+    {
+      "name": "Snack Shack",
+      "point": [
+        -554,
+        336
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Eyak Ski Area",
+      "icon": "peak",
+      "target": [
+        13,
+        13
+      ],
+      "elevation_m": 283,
+      "eye": [
+        -1385,
+        465,
+        577
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Snack Shack",
+      "icon": "camera",
+      "target": [
+        -388,
+        267
+      ],
+      "eye": [
+        -1062,
+        520,
+        442
+      ],
+      "labels": [
+        "408097851",
+        "257385202",
+        "408097848"
+      ],
+      "readout": [
+        -554,
+        336
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        -200
+      ],
+      "eye": [
+        -954,
+        900,
+        -1158
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        3
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        60.55331,
+        -145.73315
+      ],
+      "elevation_m": 381
+    },
+    "base": {
+      "coordinates": [
+        60.54958,
+        -145.74942
+      ],
+      "elevation_m": 124
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/219,214/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PACV/observations?limit=240",
+      "label": "NWS AER and Cordova airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP and 3DHP",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS AER and Cordova airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:51:56.171Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:00:35Z",
+    "elevation": [
+      "USGS 1/3 arc-second 100%"
+    ],
+    "warnings": [
+      "The weather service did not answer: Cannot read properties of undefined (reading 'id')",
+      "1 m lidar covers 0% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 555 m and 234 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

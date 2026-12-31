@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"881053565","name":"Lift 1","archetype":"triple","seats":3,"path":[[184,50],[165,53],[129,60],[24,79],[-81,99],[-139,109],[-185,118]],"rise_m":87,"minutes":2.8,"estimated":true}
+]
+}

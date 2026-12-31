@@ -101,7 +101,7 @@ const byRegion = {
     'alta-sierra badger-pass bear-mountain bear-valley boreal china-peak dodge-ridge donner-ski-ranch granlibakken heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort soda-springs sugar-bowl tahoe-donner',
   Washington: '49-degrees-north alpental bluewood crystal-mountain loup-loup mission-ridge mt-baker mt-spokane sitzmark stevens-pass summit-at-snoqualmie white-pass',
   Oregon: 'anthony-lakes cooper-spur hoodoo mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge warner-canyon willamette-pass',
-  Alaska: 'alyeska arctic-valley eaglecrest ski-land',
+  Alaska: 'alyeska arctic-valley birch-hill eaglecrest hillberg hilltop mount-eyak skeetawk ski-land',
   Québec:
     'belle-neige bromont camp-fortune centre-de-plein-air-de-la-haute-gaspesie centre-de-plein-air-de-levis centre-de-ski-le-relais centre-de-ski-mont-bechervaise centre-de-ski-mont-belu centre-de-ski-saint-georges centre-vorlage club-ski-beauce do-mi-ski gallix le-massif le-valinouet mont-adstock mont-apic mont-biencourt mont-blanc mont-cascades-ski mont-castor mont-chalco mont-chilly mont-fortin mont-grand-fonds mont-habitant mont-kanasuta mont-lac-vert mont-orford mont-orignal mont-rigaud mont-sainte-anne mont-sauvage mont-ste-marie mont-sutton mont-ti-basse mont-tremblant mont-video mont-villa-saguenay owls-head parc-du-mont-comi parc-du-mont-saint-mathieu petit-chamonix pin-rouge ski-chantecler ski-garceau ski-la-reserve ski-la-tuque ski-mont-avalanche ski-mont-gabriel ski-montcalm ski-morin-heights ski-saint-bruno sommet-edelweiss sommet-olympia sommet-saint-sauveur station-de-ski-du-mont-bellevue station-de-ski-mont-edouard station-de-ski-mont-miller station-du-mont-gleason station-petit-chic-chocs station-touristique-baie-des-sables station-touristique-du-massif-du-sud station-touristique-stoneham station-touristique-val-saint-come tobo-ski val-direne val-neigette vallee-bleue vallee-du-parc',
   Ontario:
@@ -113,7 +113,8 @@ const byRegion = {
   Manitoba: 'asessippi holiday-mountain-mb minnedosa-ski-valley springhill-winter-park',
   Saskatchewan: 'mission-ridge-sk table-mountain wapiti-valley',
   Alberta: 'banff-sunshine canyon-ski-resort castle-mountain hidden-valley-ab kinosoo-ridge lake-louise marmot-basin misery-mountain mt-norquay nakiska rabbit-hill snow-valley-ab sunridge vista-ridge whispering-pines winsport',
-  'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fernie grouse-mountain hudson-bay-mountain kicking-horse kimberley manning-park mount-timothy mount-washington-bc mt-seymour murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
+  'British Columbia': 'apex-mountain baldy-mountain-bc big-white cypress-mountain fairmont-hot-springs fernie grouse-mountain harper-mountain hudson-bay-mountain kicking-horse kimberley manning-park mount-timothy mount-washington-bc mt-seymour murray-ridge panorama powder-king purden-ski-village red-mountain revelstoke sasquatch shames-mountain silver-star sun-peaks troll-resort whistler-blackcomb whitewater',
+  Yukon: 'mount-sima',
 }
 test('regions hold all live maps between them', () => {
   expect(Object.values(regions)).toEqual(Object.keys(byRegion))
@@ -122,8 +123,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(582)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(582)
+  expect(listed).toHaveLength(590)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(590)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -135,6 +136,7 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('quebec')).toHaveLength(70)
   expect(found('Ontario')).toHaveLength(39)
   expect(found('newfoundland').sort()).toEqual(['marble-mountain', 'northern-lights-ski-club', 'smokey-mountain-ski-club', 'white-hills'])
+  expect(found('yukon')).toEqual(['mount-sima'])
   expect(found('ohio').sort()).toEqual(byRegion.Ohio.split(' '))
   expect(found('rhode island')).toEqual(['yawgoo-valley'])
   expect(found('Prince Edward')).toEqual(['mark-arendz-provincial-ski-park-at-brookvale'])

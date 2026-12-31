@@ -1,0 +1,21 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"933399348","name":"Showboat","difficulty":"intermediate","path":[[156,-291],[181,-269],[207,-216],[228,-174],[262,-68],[276,-19],[286,74],[287,130],[290,198]],"grooming":"unknown","length_m":530,"drop_m":106,"maxSlope_deg":17},
+{"id":"933399349","name":"Snake","difficulty":"advanced","path":[[-78,-147],[-57,-138],[-38,-123],[-27,-109],[-24,-93],[-7,-84],[13,-71],[23,-52],[27,-18],[29,2]],"grooming":"unknown","length_m":203,"drop_m":36,"maxSlope_deg":13},
+{"id":"933399350","name":"Suicide","difficulty":"easy","path":[[-374,-218],[-323,-211],[-290,-202],[-264,-184],[-185,-124],[-92,-61],[29,2],[66,22],[132,61],[234,147],[243,155],[276,182],[290,198],[298,208],[319,248],[330,265]],"grooming":"unknown","lit":true,"length_m":887,"drop_m":163,"maxSlope_deg":16},
+{"id":"933399352","name":"Hot Box","difficulty":"advanced","path":[[-264,-184],[-289,-106],[-292,-93],[-302,-64],[-304,-53]],"grooming":"unknown","length_m":139,"drop_m":22,"maxSlope_deg":14},
+{"id":"933399357","name":"Surprise","difficulty":"intermediate","path":[[287,-290],[307,-267],[315,-147],[339,9],[335,64],[325,94],[287,130]],"grooming":"unknown","length_m":454,"drop_m":70,"maxSlope_deg":17},
+{"id":"933399359","name":"Bunny Hill","difficulty":"novice","path":[[342,123],[330,265],[329,299]],"grooming":"unknown","lit":true,"length_m":178,"drop_m":22,"maxSlope_deg":10},
+{"id":"933399455","name":"","difficulty":null,"path":[[-123,39],[-115,72],[-98,101],[-87,121]],"grooming":"unknown","length_m":92,"drop_m":18,"maxSlope_deg":15},
+{"id":"933399456","name":"Lower Hot Box","difficulty":"advanced","path":[[-185,-124],[-190,-40],[-189,-5],[-186,21],[-189,45],[-192,61]],"grooming":"unknown","length_m":189,"drop_m":34,"maxSlope_deg":14},
+{"id":"933399457","name":"","difficulty":"advanced","path":[[-340,-127],[-336,-116],[-331,-101],[-323,-82],[-316,-72],[-308,-66],[-302,-64],[-293,-62],[-274,-64],[-259,-67]],"grooming":"unknown","length_m":123,"drop_m":20,"maxSlope_deg":15},
+{"id":"933399458","name":"","difficulty":"advanced","path":[[-408,-194],[-394,-175],[-374,-151],[-340,-127],[-320,-115],[-292,-93],[-259,-67],[-221,-37],[-189,-5],[-183,1],[-123,39],[-118,43],[-43,108],[-12,133]],"grooming":"unknown","length_m":526,"drop_m":100,"maxSlope_deg":16},
+{"id":"933399459","name":"Old Lift Line","difficulty":"intermediate","path":[[-112,-241],[-105,-232],[-95,-227],[-70,-207],[-45,-190],[-14,-146],[104,10],[132,61]],"grooming":"unknown","length_m":400,"drop_m":77,"maxSlope_deg":15},
+{"id":"933399460","name":"Blue Line","difficulty":"intermediate","path":[[-70,-207],[-75,-167],[-78,-147],[-92,-61]],"grooming":"unknown","length_m":149,"drop_m":22,"maxSlope_deg":15},
+{"id":"933399461","name":"Terrain Park","difficulty":"intermediate","path":[[-36,-255],[21,-213],[78,-173],[137,-120],[202,-64],[237,-22],[268,30],[286,74]],"park":true,"grooming":"unknown","length_m":478,"drop_m":96,"maxSlope_deg":16},
+{"id":"933399466","name":"The Meadows","difficulty":"intermediate","path":[[-374,-218],[-331,-222],[-297,-227],[-249,-229],[-187,-234],[-138,-238],[-112,-241],[-96,-244],[-36,-255],[49,-275],[99,-284],[134,-289],[156,-291],[230,-295],[287,-290]],"grooming":"unknown","lit":true,"length_m":672,"drop_m":67,"maxSlope_deg":20},
+{"id":"933399468","name":"Expresso","difficulty":"advanced","path":[[-420,-184],[-422,-169],[-421,-152],[-416,-140],[-402,-119],[-380,-94],[-359,-79],[-328,-65],[-304,-53],[-298,-50],[-274,-31],[-247,-4],[-217,34],[-192,61],[-166,88],[-149,102],[-121,113],[-87,121],[-41,131],[-12,133],[19,138],[45,143],[67,146],[99,147],[121,149],[234,147]],"grooming":"unknown","length_m":811,"drop_m":133,"maxSlope_deg":25}
+]
+}

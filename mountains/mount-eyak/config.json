@@ -1,0 +1,36 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Eyak Ski Area",
+  "slug": "mount-eyak",
+  "region": "Prince William Sound",
+  "state": "Alaska",
+  "country": "US",
+  "center": [
+    60.552,
+    -145.741
+  ],
+  "website": "https://www.mteyak.org/",
+  "timezone": "America/Anchorage",
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/219,214/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PACV/observations?limit=240",
+      "label": "NWS AER and Cordova airport"
+    }
+  },
+  "lifts": {
+    "257385202": {
+      "name": "Single Chair",
+      "archetype": "single",
+      "seats": 1
+    },
+    "408097848": {
+      "name": "Handle Tow"
+    }
+  },
+  "lodges": {
+    "408097851": {
+      "name": "Snack Shack"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257991366","name":"Quad Chair","archetype":"quad","seats":4,"path":[[555,-421],[531,-397],[498,-365],[469,-337],[424,-294],[377,-249],[326,-200],[276,-152],[223,-101],[172,-51],[133,-14],[75,42],[-43,156],[-155,263],[-232,338],[-268,373],[-302,405]],"rise_m":315,"minutes":12},
+{"id":"257991367","name":"T-Bar","archetype":"surface","seats":2,"path":[[278,-365],[-134,83]],"surface":"t-bar","rise_m":168,"minutes":4.6,"estimated":true},
+{"id":"1161247933","name":"Handle Tow","archetype":"surface","seats":1,"path":[[599,-452],[397,-442]],"rise_m":24,"minutes":1.5,"estimated":true}
+]
+}

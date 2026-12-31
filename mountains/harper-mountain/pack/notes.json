@@ -1,0 +1,4 @@
+[
+{"id":"harper-mountain-uphill","targetType":"lift","targetId":"101303253","title":"Uphill travel","body":"The safety page says that uphill skiing is not permitted. The touring page sells a ticket for one marked route, Powder Hwy. Ask before you climb, and stay on that route.","category":"access","author":"Open Ski Maps","createdAt":"2026-12-31T08:30:00Z"},
+{"id":"harper-mountain-terrain","targetType":"lift","targetId":"101303254","title":"Ground from a 30 m model","body":"No 1 m lidar covers the ski area, so the map cannot mark cliffs, and slopes look smoother than they are.","category":"hazard","author":"Open Ski Maps","createdAt":"2026-12-31T08:30:00Z"}
+]

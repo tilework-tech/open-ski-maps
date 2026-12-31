@@ -1,0 +1,48 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Hillberg Ski Area",
+  "slug": "hillberg",
+  "region": "Joint Base Elmendorf-Richardson",
+  "state": "Alaska",
+  "country": "US",
+  "center": [
+    61.2738,
+    -149.8172
+  ],
+  "website": "https://www.jberlife.com/hillberg/",
+  "timezone": "America/Anchorage",
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "usgsSurveys": [
+    "Anchorage_Lidar/AK_Anchorage_2015"
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/144,238/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAED/observations?limit=240",
+      "label": "NWS AER and Elmendorf airfield"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.jberlife.com/hillberg/"
+  },
+  "lifts": {
+    "993089082": {
+      "name": "Hillberg Chairlift",
+      "archetype": "double",
+      "seats": 2
+    },
+    "993089083": {
+      "name": "T-Bar",
+      "archetype": "surface",
+      "surface": "t-bar",
+      "seats": 2
+    }
+  },
+  "lodges": {
+    "lodge-ornl-9241121": {
+      "name": "Lodge"
+    }
+  }
+}

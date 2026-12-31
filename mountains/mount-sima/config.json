@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Mount Sima",
+  "slug": "mount-sima",
+  "region": "Whitehorse",
+  "state": "Yukon",
+  "country": "CA",
+  "center": [
+    60.609,
+    -135.0565
+  ],
+  "website": "https://mountsima.com/",
+  "timezone": "America/Whitehorse",
+  "lifts": {
+    "257991366": {
+      "name": "Quad Chair"
+    },
+    "257991367": {
+      "name": "T-Bar"
+    }
+  },
+  "trails": {
+    "296518137": {
+      "name": "Dan's Descent"
+    }
+  },
+  "lodges": {
+    "1211078369": {
+      "name": "Chalet"
+    },
+    "325821077": {
+      "name": "Warming Hut"
+    }
+  }
+}

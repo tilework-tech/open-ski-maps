@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"258194983","name":"Sundance Triple Chair","archetype":"triple","seats":3,"path":[[-9,-197],[35,-186],[151,-155],[258,-127],[317,-112],[392,-92],[521,-59],[594,-39],[694,-13],[779,9],[864,31],[885,37],[896,40]],"rise_m":261,"minutes":6.7},
+{"id":"258194984","name":"Pony Express Magic Carpet","archetype":"carpet","seats":1,"path":[[155,-284],[230,-240]],"detachable":true,"rise_m":15,"minutes":2.3},
+{"id":"258194985","name":"Happy Trails Platter","archetype":"surface","seats":1,"path":[[146,-356],[554,-581]],"rise_m":87,"minutes":3.7}
+]
+}

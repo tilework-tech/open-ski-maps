@@ -1,0 +1,50 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Skeetawk",
+  "slug": "skeetawk",
+  "region": "Hatcher Pass",
+  "state": "Alaska",
+  "country": "US",
+  "center": [
+    61.7434,
+    -149.2378
+  ],
+  "website": "https://skeetawk.com/",
+  "timezone": "America/Anchorage",
+  "liftAccessOnly": true,
+  "usgsSurveys": [
+    {
+      "survey": "AK_MatSuBorough_2019_B19/AK_MatSuBorough_B2_2019",
+      "heights": "feet"
+    }
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/AER/154,256/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/PAAQ/observations?limit=240",
+      "label": "NWS AER and Palmer airport"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://skeetawk.com/hours-events"
+  },
+  "lifts": {
+    "881053565": {
+      "name": "Lift 1"
+    }
+  },
+  "trails": {
+    "881053571": {
+      "name": "Lower Stuart's Drop"
+    },
+    "881053572": {
+      "name": "Upper Stuart's Drop"
+    }
+  },
+  "lodges": {
+    "1023086865": {
+      "name": "Yurt"
+    }
+  }
+}

@@ -185,8 +185,12 @@ test.each([
   const [width, height] = sizes.desktop
   const x = ((lon + 180) / 360) * WORLD,
     y = ((1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2) * WORLD
+  let last = ''
   for (let i = 0; i < 300; i++) {
     const { x: cx, y: cy } = map.ground({ x: width / 2, y: height / 2 })
+    // The edge of the map can stop it short of the place.
+    if (last === `${cx} ${cy}`) break
+    last = `${cx} ${cy}`
     const step = 80 / Number(map.root.querySelector('#land g')!.getAttribute('transform')!.match(/scale\((.+)\)/)![1])
     if (Math.abs(x - cx) <= step && Math.abs(y - cy) <= step) break
     if (Math.abs(x - cx) > step) map.key(x > cx ? 'ArrowRight' : 'ArrowLeft')

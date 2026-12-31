@@ -1,0 +1,18 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"881053566","name":"Glacier Bear","difficulty":"intermediate","path":[[-177,121],[-140,125],[-85,129],[-48,127],[-10,121],[31,113],[70,104],[102,90],[128,74],[143,65],[147,63],[165,53],[173,49],[180,46]],"grooming":"unknown","length_m":386,"drop_m":87,"maxSlope_deg":26},
+{"id":"881053567","name":"Happy Trail","difficulty":"advanced","path":[[-179,131],[-165,150],[-134,169],[-109,174],[-100,176],[-56,184],[-17,192],[13,188],[36,186],[75,179],[120,166],[141,147],[149,134],[153,114],[151,92],[143,65]],"grooming":"unknown","length_m":446,"drop_m":87,"maxSlope_deg":24},
+{"id":"881053568","name":"Upper To the MAX","difficulty":"advanced","path":[[-176,110],[-168,102],[-155,101],[-128,100],[-108,96],[-84,91],[-59,88],[-42,87],[9,77],[32,72]],"grooming":"unknown","length_m":220,"drop_m":45,"maxSlope_deg":28},
+{"id":"881053569","name":"Altitude","difficulty":"easy","path":[[-182,106],[-157,81],[-142,64],[-135,56],[-122,39],[-92,23],[-75,9],[-57,-5],[-29,-29],[-15,-46],[-8,-61],[-7,-82],[-12,-104],[-11,-125],[-4,-144],[8,-163],[25,-182],[47,-198],[66,-204],[91,-197],[125,-181],[148,-167],[155,-149],[154,-123],[151,-84],[151,-55],[151,-49],[159,-6],[165,11],[173,33],[176,40]],"grooming":"unknown","length_m":733,"drop_m":86,"maxSlope_deg":30},
+{"id":"881053570","name":"Tower 2 Traverse","difficulty":"novice","path":[[-8,-61],[1,-50],[2,-37],[-5,-23],[-8,-12],[-8,-7],[-7,6],[-1,23],[13,48],[20,57],[30,69],[32,72]],"grooming":"unknown","length_m":150,"drop_m":12,"maxSlope_deg":21},
+{"id":"881053571","name":"Lower Stuart's Drop","difficulty":"intermediate","path":[[13,48],[34,44],[57,35],[89,32],[129,33],[173,33]],"grooming":"unknown","length_m":169,"drop_m":43,"maxSlope_deg":25},
+{"id":"881053572","name":"Upper Stuart's Drop","difficulty":"advanced","path":[[-142,64],[-125,62],[-91,55],[-60,50],[-30,51],[13,48]],"grooming":"unknown","length_m":161,"drop_m":34,"maxSlope_deg":24},
+{"id":"881053573","name":"Upper Skid & Steer","difficulty":"intermediate","path":[[-75,9],[-61,9],[-40,5],[-25,-3],[-8,-7]],"grooming":"unknown","length_m":72,"drop_m":16,"maxSlope_deg":20},
+{"id":"881053574","name":"Lower Skid & Steer","difficulty":"intermediate","path":[[-8,-7],[23,-17],[49,-21],[70,-20],[89,-13],[112,-14],[135,-6],[165,11]],"grooming":"unknown","length_m":189,"drop_m":48,"maxSlope_deg":32},
+{"id":"881053575","name":"Donlin Gold Rush","difficulty":"easy","path":[[-12,-104],[3,-97],[20,-84],[42,-72],[60,-68],[82,-77],[101,-82],[117,-72],[151,-55]],"grooming":"unknown","length_m":188,"drop_m":43,"maxSlope_deg":23},
+{"id":"881053576","name":"Branchflower","difficulty":"intermediate","path":[[-12,-104],[9,-123],[37,-140],[64,-147],[94,-141],[121,-117],[151,-84]],"grooming":"unknown","length_m":206,"drop_m":43,"maxSlope_deg":27},
+{"id":"1023086867","name":"Lower To the MAX","difficulty":"advanced","path":[[32,72],[56,68],[114,59],[173,49]],"grooming":"unknown","length_m":149,"drop_m":40,"maxSlope_deg":21}
+]
+}

@@ -1,0 +1,252 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "mount-sima-yukon",
+  "slug": "mount-sima",
+  "name": "Mount Sima",
+  "region": "Whitehorse",
+  "state": "Yukon",
+  "country": "CA",
+  "website": "https://mountsima.com/",
+  "center": [
+    60.6081,
+    -135.0567
+  ],
+  "bounds": [
+    -135.11147,
+    60.58118,
+    -135.00193,
+    60.63502
+  ],
+  "timezone": "America/Whitehorse",
+  "projection": {
+    "origin": [
+      60.6081,
+      -135.0567
+    ],
+    "metersPerDegree": [
+      111423.1,
+      54772.7
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1186,
+    "base_m": 870
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 18,
+    "vertical_m": 316,
+    "trailLength_km": 10.4,
+    "easy": 4,
+    "intermediate": 7,
+    "advanced": 4,
+    "expert": 0,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 1917
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 0.9477
+    }
+  },
+  "areas": [
+    {
+      "name": "Warming Hut",
+      "point": [
+        -343,
+        399
+      ]
+    },
+    {
+      "name": "Chalet",
+      "point": [
+        615,
+        -423
+      ]
+    },
+    {
+      "name": "T-Bar",
+      "point": [
+        -134,
+        83
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Mount Sima",
+      "icon": "peak",
+      "target": [
+        -94,
+        -84
+      ],
+      "elevation_m": 1066,
+      "eye": [
+        1091,
+        465,
+        -1029
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Chalet",
+      "icon": "camera",
+      "target": [
+        484,
+        -299
+      ],
+      "eye": [
+        837,
+        520,
+        -789
+      ],
+      "labels": [
+        "1211078369",
+        "257991366",
+        "257991367",
+        "1161247933"
+      ],
+      "readout": [
+        615,
+        -423
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        200,
+        200
+      ],
+      "eye": [
+        1066,
+        900,
+        -1056
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        1,
+        0
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        60.60447,
+        -135.06221
+      ],
+      "elevation_m": 1186
+    },
+    "base": {
+      "coordinates": [
+        60.61216,
+        -135.04576
+      ],
+      "elevation_m": 870
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Lidar from NRCan HRDEM. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/dataset/957782bf-847c-4644-a757-e383c0057995",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Ground from NRCan MRDEM-30. Contains information licensed under the Open Government Licence – Canada",
+      "url": "https://open.canada.ca/data/en/dataset/18752265-bda3-498c-a4ba-9dfe68cb98da",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · Canadian terrain contains information licensed under the Open Government Licence – Canada",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "OGL-Canada-2.0"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimates. Data Source: Environment and Climate Change Canada and NAV CANADA",
+      "url": "https://eccc-msc.github.io/open-data/en/licence/",
+      "license": "ECCC Data Services End-use Licence"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:52:15.429Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:01:36Z",
+    "elevation": [
+      "YT-Whitehorse_2019-1m 95%",
+      "NRCan MRDEM 30 m 5%"
+    ],
+    "warnings": [
+      "1 m lidar covers 95% of the map, so some cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

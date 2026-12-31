@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"101303253","name":"Huser","archetype":"triple","seats":3,"path":[[-408,-638],[-387,-605],[-345,-538],[-300,-466],[-199,-303],[-154,-230],[-86,-121],[-5,9],[43,87],[129,224],[230,387],[274,458]],"rise_m":400,"minutes":10},
+{"id":"101303254","name":"Big T-Bar Lift","archetype":"surface","seats":2,"path":[[-456,-95],[-13,552]],"surface":"t-bar","rise_m":206,"minutes":4.6},
+{"id":"101303265","name":"Handle Tow","archetype":"surface","seats":1,"path":[[-423,-99],[-282,29]],"surface":"rope","rise_m":38,"minutes":2}
+]
+}
