@@ -224,6 +224,7 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
   const status = new Map(),
     parkCounts = new Map(),
     waits = new Map(),
+    closes = new Map(),
     groomed = new Set(),
     conflicts = new Set();
   for (const [id, rows] of claims) {
@@ -257,15 +258,20 @@ export function matchFeatures(rows, { lifts, trails }, aliases = {}) {
       }
     }
     if (found.some((row) => row.groomed)) groomed.add(id);
-    // Rows that give different waits say nothing for sure.
-    const minutes = new Set(found.map((row) => row.wait));
-    if (minutes.size === 1 && found[0].wait !== undefined)
-      waits.set(id, found[0].wait);
+    // Rows that give different waits or closing times say nothing for sure.
+    for (const [key, values] of [
+      ["wait", waits],
+      ["closes", closes],
+    ]) {
+      const [value, ...others] = new Set(found.map((row) => row[key]));
+      if (!others.length && value !== undefined) values.set(id, value);
+    }
   }
   return {
     status,
     parkCounts,
     waits,
+    closes,
     groomed,
     matched: claims.size,
     unmatched,

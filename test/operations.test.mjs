@@ -150,6 +150,40 @@ test("only a wait that could be real is shown", () => {
   for (const bad of [1e9, -5, "12", { a: 1 }, null])
     assert.equal(wait(bad), null);
 });
+test("a closing time belongs to an open lift, and must be a time", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const closes = (lifts) => {
+    use(live({ today: { ...live().today, lifts } }));
+    return ops.closes(find("cabin"), false);
+  };
+  for (const time of ["16:00", "08:30", "00:00", "23:59"])
+    assert.equal(closes({ cabin: { open: true, closes: time } }), time);
+  for (const bad of ["24:00", "4:00 PM", "16:60", "4:00", "<b>", 16, {}, null])
+    assert.equal(closes({ cabin: { open: true, closes: bad } }), null);
+  // Reports that were saved before this field existed have none.
+  assert.equal(closes({ cabin: { open: true } }), null);
+  assert.equal(closes({ cabin: { open: false, closes: "16:00" } }), null);
+  assert.equal(closes({ tram: { open: true, closes: "16:00" } }), null);
+  // Nobody reported about the day before.
+  assert.equal(ops.closes(find("tram"), false), "16:00");
+  assert.equal(ops.closes(find("tram"), true), null);
+});
+test("a closing time of yesterday comes from yesterday's report", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const [morning] = snapshots;
+  use(
+    live({
+      previousDay: {
+        date: "2026-12-26",
+        snapshots: [
+          { ...morning, lifts: { cabin: { open: true, closes: "15:30" } } },
+        ],
+      },
+    }),
+  );
+  assert.equal(ops.closes(find("cabin"), true), "15:30");
+  assert.equal(ops.closes(find("cabin"), false), null);
+});
 test("a report from days ago is not today's, however lately it was read", () => {
   const { use } = open({ operations: undefined });
   assert.equal(use(live({ reportedOn: "2026-12-27" })), true);
@@ -345,8 +379,15 @@ test("a retired lift stays closed under live status", () => {
   const raw = resort();
   raw.lifts.features.find((l) => l.id === "cabin").retired = true;
   const pack = createPack(raw);
-  pack.ops.use(live(), now);
+  const lifts = { cabin: { open: true, closes: "16:00" } };
+  pack.ops.use(
+    live({ today: { ...live().today, lifts } }),
+    now,
+    conditions(pack.mountain).day,
+  );
+  assert.equal(pack.ops.reported(pack.find("cabin"), false), true);
   assert.equal(pack.ops.closed(pack.find("cabin"), false), true);
+  assert.equal(pack.ops.closes(pack.find("cabin"), false), null);
 });
 test("a run that people found out of service is closed until a report opens it", () => {
   const raw = resort({ operations: undefined });

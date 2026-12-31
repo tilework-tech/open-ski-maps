@@ -1333,11 +1333,14 @@ test("cards tell an area, a warned route and a retired lift apart from the rest"
   const old = await card("tram");
   assert.match(old.text, /Retired/);
   assert.doesNotMatch(old.text, /\bOpen\b|wait/i);
-  assert.match((await card("bar")).text, /J-bar · 1 rider/);
-  assert.match((await card("cabin")).text, /Open-air gondola/);
+  const bar = (await card("bar")).text;
+  assert.match(bar, /J-bar/);
+  assert.doesNotMatch(bar, /rider|person/);
+  assert.match((await card("cabin")).text, /8-person open-air gondola/);
   const closed = (await card("cabin2")).text;
   assert.match(closed, /Gondola/);
-  assert.doesNotMatch(closed, /Open-air/);
+  // Nobody recorded how many people its cabins hold.
+  assert.doesNotMatch(closed, /open-air|person/i);
 
   // People still use a lift's former name.
   await ui.page.getByRole("button", { name: "Find", exact: true }).click();
@@ -2260,6 +2263,68 @@ test("the outline of the terrain is smooth against the sky", async (t) => {
   assert.ok(between > edges * 0.3, `${between} of ${edges} edges are soft`);
   assert.deepEqual(ui.errors, []);
 });
+
+for (const size of ["desktop", "phone"])
+  test(
+    "a lift card on a " + size + " says when an open lift closes",
+    async (t) => {
+      const ui = await openPage(t, sizes[size]),
+        card = ui.$("#feature"),
+        select = async (id) => {
+          await ui.page.evaluate((id) => map.select(id), id);
+          return (await card.innerText()).replace(/\s+/g, " ");
+        };
+      await ui.page.evaluate(async () => {
+        window.map = mountSkiMap(
+          document.querySelector("#host"),
+          resort({ operations: undefined }),
+        );
+        await map.ready;
+        map.operations({
+          fetchedAt: new Date().toISOString(),
+          source: "Testberg",
+          today: {
+            lifts: {
+              bubble: { open: true, wait_min: 6, closes: "16:00" },
+              cabin: { open: true, closes: "21:30" },
+              bar: { open: true },
+              tram: { open: false, closes: "16:00" },
+              cabin2: { open: true, closes: "<b>late</b>" },
+            },
+            closedTrails: [],
+            unreportedTrails: [],
+          },
+        });
+      });
+      assert.match(
+        await select("bubble"),
+        /6-person bubble chair.*Open · 6 min wait · Closes 4:00 PM/,
+      );
+      // The card stays inside the screen, and its status on one line.
+      const { width } = ui.page.viewportSize(),
+        box = await card.boundingBox(),
+        line = await card.locator("em.open").boundingBox();
+      assert.ok(box.x >= 0 && box.x + box.width <= width, JSON.stringify(box));
+      assert.ok(line.height < 24, JSON.stringify(line));
+      if (proof)
+        await ui.page.screenshot({ path: `${proof}/closing-time-${size}.png` });
+      assert.match(await select("cabin"), /Open · Closes 9:30 PM/);
+      for (const id of ["bar", "cabin2"]) {
+        const text = await select(id);
+        assert.match(text, /Open/);
+        assert.doesNotMatch(text, /closes|late/i, id);
+      }
+      const tram = await select("tram");
+      assert.match(tram, /60-person aerial tram.*Closed/);
+      assert.doesNotMatch(tram, /closes|4:00/i);
+      // Nobody reported on this one.
+      assert.doesNotMatch(await select("old"), /closes/i);
+      // Nor on the day before.
+      await ui.page.evaluate(() => map.set({ previous: true }));
+      assert.doesNotMatch(await select("bubble"), /closes|wait/i);
+      assert.deepEqual(ui.errors, []);
+    },
+  );
 
 test("the panel starts with what is open, and never names the light", async (t) => {
   const ui = await openPage(t, sizes.desktop),

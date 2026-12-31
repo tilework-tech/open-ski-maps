@@ -818,7 +818,7 @@ test("Jackson Hole's file gives status and grooming, and snow only where it is m
   assert.equal(readSnow(file({}), jackson), null);
 });
 
-test("Sunshine Village's rows give status and grooming without their hours and grades", () => {
+test("Sunshine Village's rows give status, grooming and hours, with no hours or grades in names", () => {
   const row = (type, title, marks) =>
     `<div class="node node--type-${type}"><div class="h4 title">${title}</div>${marks}</div>`;
   const icon = (kind, word) =>
@@ -843,7 +843,12 @@ test("Sunshine Village's rows give status and grooming without their hours and g
     row("trail", "Echo Terrain Park", icon("status", "Open")),
   ].join("");
   assert.deepEqual(readAs("banff-sunshine", page), [
-    { kind: "lift", name: "Alpha Express Quad", open: true },
+    {
+      kind: "lift",
+      name: "Alpha Express Quad",
+      open: true,
+      hours: "9:30am-4:30pm",
+    },
     // Standby is not a status.
     { kind: "lift", name: "Bravo", open: null },
     { kind: "trail", name: "Charlie", open: true, groomed: true },
@@ -868,9 +873,10 @@ test("Sunshine Village's rows give status and grooming without their hours and g
 });
 
 test("a groomed tick at Sun Peaks is an open run", () => {
+  const hours = "9:30am to 4:00pm";
   const row = (type, name, icon) =>
     `<article class="node node-type-${type}"><div class="row-cell name">
-      <span class="field--name-title">${name}</span><span class="notes">9:30am to 4:00pm</span></div>
+      <span class="field--name-title">${name}</span><span class="notes">${hours}</span></div>
       <div class="row-cell status"><span class="${icon}"></span></div></article>`;
   const page =
     `<ul class="trails-key"><li>Open <span class="icon-open"></span></li></ul>` +
@@ -881,8 +887,8 @@ test("a groomed tick at Sun Peaks is an open run", () => {
     row("trail", "Echo", "icon-close") +
     row("trail", "Foxtrot", "");
   assert.deepEqual(readAs("sun-peaks", page), [
-    { kind: "lift", name: "Alpha Chairlift", open: true },
-    { kind: "lift", name: "Bravo Platter", open: false },
+    { kind: "lift", name: "Alpha Chairlift", open: true, hours },
+    { kind: "lift", name: "Bravo Platter", open: false, hours },
     { kind: "trail", name: "Charlie", open: true, groomed: true },
     { kind: "trail", name: "Delta", open: true, groomed: false },
     { kind: "trail", name: "Echo", open: false, groomed: false },

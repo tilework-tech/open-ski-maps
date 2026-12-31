@@ -1,6 +1,7 @@
 import { icon } from "./icons.js";
 import { lodgePanel } from "./lodge.js";
 import { contains, feet } from "./geometry.js";
+import { liftType, running } from "./lift-card.js";
 import { mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
 import { ago } from "./people.js";
@@ -14,23 +15,6 @@ import {
 import { remoteness, ribbons } from "./ribbons.js";
 import { whereabouts } from "./whereabouts.js";
 
-const surfaces = {
-  platter: "Platter",
-  "t-bar": "T-bar",
-  "j-bar": "J-bar",
-  rope: "Rope tow",
-};
-const liftType = ({ archetype, surface, openAir }) =>
-  archetype === "surface"
-    ? surfaces[surface ?? "platter"]
-    : archetype.startsWith("bubble")
-      ? "Bubble chair"
-      : ({
-          tram: "Aerial tram",
-          gondola: openAir ? "Open-air gondola" : "Gondola",
-          chondola: "Chondola",
-          carpet: "Carpet",
-        }[archetype] ?? "Chairlift");
 const placeType = {
   peak: "Peak",
   food: "Food & drink",
@@ -626,10 +610,7 @@ export function inspection({
       );
       row("h3", title(f));
       if (f.type === "lift") {
-        row(
-          "strong",
-          liftType(f) + " · " + f.seats + " rider" + (f.seats === 1 ? "" : "s"),
-        );
+        row("strong", liftType(f));
         if (f.minutes)
           row(
             "p",
@@ -639,8 +620,6 @@ export function inspection({
               f.minutes +
               " min ride",
           );
-        const minutes = ops.wait(f, state.previous);
-        if (minutes != null) row("p", "Wait · " + minutes + " min");
       } else {
         const grade = gradeOf(f);
         const badge = node("strong", grade.symbol + " " + grade.label);
@@ -711,7 +690,10 @@ export function inspection({
         : told
           ? shut
             ? "Closed"
-            : "Open"
+            : running({
+                wait: ops.wait(f, state.previous),
+                closes: ops.closes(f, state.previous),
+              })
           : f.outOfService
             ? "Closed · " + f.outOfService
             : // Where nobody reports, a card has nothing to say about it.

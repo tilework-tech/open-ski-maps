@@ -14,6 +14,8 @@ const CM = 1 / 2.54;
 const OLDEST_REPORT = 2;
 /** Nobody waits longer than this, in minutes. */
 const LONGEST_WAIT = 240;
+/** A time of day such as 16:00. */
+const CLOCK = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const DAY = 24 * HOUR;
 /** The deepest snow anybody measured was about 465 inches. */
 const DEEPEST = 500;
@@ -324,6 +326,16 @@ export function operations(packed) {
         minutes <= LONGEST_WAIT
         ? minutes
         : null;
+    },
+    /**
+     * When the resort closes a lift that it reports open, as 16:00 in the time of
+     * the resort, or null. It is a plan of the resort, never an estimate.
+     */
+    closes(f, previous) {
+      if (f.type !== "lift" || !reported(f, previous) || closed(f, previous))
+        return null;
+      const time = day(previous).lifts[f.id].closes;
+      return typeof time === "string" && CLOCK.test(time) ? time : null;
     },
     visible: (f, previous, all) => all || !closed(f, previous),
   };

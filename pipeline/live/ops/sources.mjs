@@ -4,7 +4,8 @@
 // - `selectReport`: extract one resort from a shared feed before checking its date.
 // - `groups`: the rows of the page. See readStatus in read.mjs.
 // - `read`: for pages that rows cannot describe. Returns { kind, name, open }. A
-//   lift may also have a `wait` in minutes, only if the resort reports one.
+//   lift may also have a `wait` in minutes and `hours` as text, only if the resort
+//   reports them.
 // - `updated`: finds the date of the report in the text of the page. A function also
 //   gets the other pages. A report that is a few days old is not used.
 //   `oldest` sets another limit in days. With `undated`, the date belongs to
@@ -15,12 +16,15 @@
 //   something that the map does not show. Never guess one.
 // - `also`: more pages, such as one for the snow, by name. They may fail.
 // - `groomed`: in a group, the mark or the words of a groomed run.
+// - `hours`: in a group, the elements with the hours of the lift itself, never those
+//   of the resort. See hours.mjs for what counts as a closing time.
 // - `snow`: the labels of the depth and the snowfall. See readSnow in read.mjs.
 // - `acres`: the label of the open acres, or a function. See readAcres in read.mjs.
 // - `notes`: the elements that hold the resort's own words about the day.
 // - `invited`: the resort's page offers this address to programs.
 import { community } from "./community.mjs";
 import { localDate, reportDate } from "./dates.mjs";
+import { between } from "./hours.mjs";
 import { rockies } from "./rockies.mjs";
 import {
   boyne,
@@ -449,6 +453,19 @@ const spellings = {
   },
 };
 
+/** The hours of each weekday, and those of the night when a lift has any. */
+function powderHours({ Hours, NightHours }) {
+  // Two dashes stand for no hours.
+  const night = /[\p{L}\d]/u.test(NightHours || "") ? NightHours : null;
+  const days = Object.entries(Hours ?? {}).flatMap(([day, hours]) => {
+    if (/^closed$/i.test(hours?.Close)) return `${day} closed`;
+    if (!hours?.Open || !hours.Close) return [];
+    const daytime = `${day} ${hours.Open} - ${hours.Close}`;
+    return night ? [daytime, `${day} ${night}`] : daytime;
+  });
+  return days.length ? { hours: days.join(", ") } : undefined;
+}
+
 // Public Mountain Powder feeds distinguish an open section from an open run.
 const mountainPowder = {
   read: (text) =>
@@ -457,6 +474,7 @@ const mountainPowder = {
         kind: "lift",
         name: lift.Name,
         open: word(lift.StatusEnglish),
+        ...powderHours(lift),
       })),
       ...area.Trails.map((trail) => ({
         kind: "trail",
@@ -565,6 +583,25 @@ const isSameDay = (...pages) => {
 
 const whitePassDate = (text) =>
   text.split('id="snow-report"')[1]?.match(/Updated ([^<]*)/)?.[1];
+/**
+ * White Pass names the chairs that close earlier than the rest. It does not say which
+ * chairs are "base area lifts", so the others have no hours.
+ */
+const whitePassHours = (html, name) =>
+  onPage(html, (page) => {
+    for (const line of texts(page, "p")) {
+      const [, names, time] =
+        tidy(line).match(/^(.+): Close promptly at (\d+:\d\d [ap]m) daily$/i) ??
+        [];
+      if (
+        names
+          ?.split(/,(?:\s*and\s)?|\sand\s/)
+          .map(tidy)
+          .includes(name)
+      )
+        return between(null, time);
+    }
+  });
 /** The notes of White Pass, whose heading has a date of its own. */
 const whitePassNotes = (text, selector) =>
   onPage(text, (page) => {
@@ -583,7 +620,7 @@ const whitePassNotes = (text, selector) =>
 const mountainReport = (lifts, trails) => ({
   updated: /Last Updated:\s*(\w+ \d{1,2})/i,
   groups: [
-    table(lifts, "lift", 1, 3),
+    table(lifts, "lift", 1, 3, { hours: cell(4) }),
     table(trails, "trail", 1, 2, { groomed: ".mc__icon-groomed" }),
   ],
 });
@@ -598,6 +635,7 @@ const sunshine = ["lift", "trail"].map((kind) => ({
     /^(?:easiest|more difficult|most difficult|experts only) | \d+:\d\d ?[ap]m.*$/gi,
   status: ".icon-status",
   groomed: kind === "trail" ? ".icon-condition" : undefined,
+  hours: kind === "lift" ? ".hours" : undefined,
 }));
 
 function silverStarAlpine(text) {
@@ -614,6 +652,13 @@ function silverStarAlpine(text) {
 
 const bigWhiteDate = (text) =>
   text.match(/Last Updated:\s*<strong>(\w+ \d+\w*, 20\d\d)/i)?.[1];
+
+/** The hours that follow their label in a card of Hudson Bay Mountain. */
+const regularHours = (card) => {
+  const parts = texts(card, "p").map(tidy),
+    hours = parts[parts.indexOf("Regular Open/Close:") + 1];
+  return hours !== parts[0] && hours ? { hours } : undefined;
+};
 
 // Each lift, lodge and trail has its own timestamp. Only use ski reports
 // from the latest reported day, even when the cards appear out of order.
@@ -639,6 +684,7 @@ function hudsonBay(text) {
                 name,
                 open: wording(status),
                 park,
+                ...(lift && regularHours(card)),
               },
               ...(lift ? texts(card, "li") : []).map((run) => ({
                 kind: "trail",
@@ -666,6 +712,7 @@ const mountainCapitalGroups = [
     name: "h3",
     open: ".m-status-open",
     closed: ".m-status-closed",
+    hours: ".has-m-h-small-font-size:not(.m-status)",
   },
   {
     kind: "trail",
@@ -676,6 +723,34 @@ const mountainCapitalGroups = [
     groomed: ".m-filter-value-groomed",
   },
 ];
+
+/** The times of today at Mt. Hood Meadows, as one text. */
+const realHours = (times) =>
+  Array.isArray(times)
+    ? {
+        hours: times
+          .map((time) => `${time?.beginTime} - ${time?.endTime}`)
+          .join(", "),
+      }
+    : undefined;
+
+/** Minutes after midnight at Greek Peak, such as 1260, as 21:00. */
+const clockOf = (minutes) =>
+  /^\d+$/.test(minutes ?? "")
+    ? [Math.floor(minutes / 60) % 24, minutes % 60]
+        .map((n) => String(n).padStart(2, "0"))
+        .join(":")
+    : undefined;
+
+/** One time of Cannon or Bromley, such as 2026-12-30T16:00:00-05:00, as its day and its clock. */
+const stampOf = (stamp) =>
+  String(stamp)
+    .match(/^(20\d\d-\d\d-\d\d)T(\d\d:\d\d)/)
+    ?.slice(1) ?? [];
+function stamped(open, close) {
+  const [day, time] = stampOf(close);
+  return between(stampOf(open)[1], time, day);
+}
 
 export const sources = [
   {
@@ -725,6 +800,7 @@ export const sources = [
         rows: ".lifts-trails .node--type-lift.season-winter",
         name: ".title button",
         status: ".status",
+        hours: ".field--name-field-hours",
       },
       {
         kind: "trail",
@@ -845,13 +921,16 @@ export const sources = [
         [...page.querySelectorAll("#lifts-info tr, #trails-info tr")].flatMap(
           (row) => {
             const name = row.querySelector("td")?.textContent,
-              status = row.querySelector(".label")?.textContent;
+              status = row.querySelector(".label")?.textContent,
+              isLift = !!row.closest("#lifts-info"),
+              hours = isLift && row.querySelector(cell(3))?.textContent;
             if (!name || !status || /Snowcat/i.test(name)) return [];
             return {
-              kind: row.closest("#lifts-info") ? "lift" : "trail",
+              kind: isLift ? "lift" : "trail",
               name: tidy(name),
               open: /race in progress/i.test(status) ? false : wording(status),
               groomed: !!row.querySelector(".groomed-icon"),
+              ...(hours && { hours: tidy(hours) }),
             };
           },
         ),
@@ -887,6 +966,7 @@ export const sources = [
           kind: "lift",
           name: l.name,
           open: word(l.status),
+          ...(typeof l.hours === "string" && { hours: tidy(l.hours) }),
         })),
         ...trail.map((t) => ({
           kind: "trail",
@@ -918,6 +998,8 @@ export const sources = [
             clean: /\s*\(free access\)/i,
             open: ".open_icon",
             closed: ".closed_icon",
+            // They stand between the name and the status, without a tag.
+            hours: ownText,
           },
         ],
       }).filter((l) => !/tube park|beginner area lifts/i.test(l.name));
@@ -1040,7 +1122,12 @@ export const sources = [
     },
     read: (text) =>
       JSON.parse(text).lifts.flatMap((lift) => [
-        { kind: "lift", name: lift.lift_name, open: wording(lift.lift_status) },
+        {
+          kind: "lift",
+          name: lift.lift_name,
+          open: wording(lift.lift_status),
+          ...between(lift.open_time, lift.close_time),
+        },
         ...(lift.runs ?? []).map((run) => ({
           kind: "trail",
           name: run.run_name.replace(/^[🟢🟦◆♦️\s]+/u, ""),
@@ -1116,6 +1203,7 @@ export const sources = [
           kind: "lift",
           name: tidy(lift.name),
           open: word(lift.openingStatus),
+          ...realHours(lift.openingTimesReal),
         })),
         ...rows(text, "trails")
           .filter((t) => t.trailType === "DOWNHILL_SKIING")
@@ -1141,6 +1229,7 @@ export const sources = [
           if (!["Lifts", "Terrain Parks", "Trail"].includes(title)) return [];
           return [...table.querySelectorAll("tbody tr")].flatMap((row) => {
             row.querySelector("td small")?.remove();
+            // The table of lifts has its hours in the last column.
             const [name, status, grooming, comment] = texts(row, "td").map(
               tidy,
             );
@@ -1161,6 +1250,7 @@ export const sources = [
               name,
               open: wording(status),
               ...(title === "Terrain Parks" && { park: true }),
+              ...(title === "Lifts" && comment && { hours: comment }),
             };
           });
         }),
@@ -1175,13 +1265,18 @@ export const sources = [
         const lifts = [...page.querySelectorAll(".lift_status_top")].flatMap(
           (row) => {
             const name = row.querySelector(".fw_semi_bold"),
-              status = row.querySelector('[data-update-id$="_status_text"]');
+              status = row.querySelector('[data-update-id$="_status_text"]'),
+              // The page hides hours that do not apply.
+              hours = row.querySelector(
+                '[data-update-id$="_hours"]:not([style*="none"])',
+              );
             return name && status
               ? [
                   {
                     kind: "lift",
                     name: tidy(name.textContent),
                     open: wording(status.textContent),
+                    ...(hours && { hours: tidy(hours.textContent) }),
                   },
                 ]
               : [];
@@ -1264,6 +1359,7 @@ export const sources = [
         rows: ".facility-report_item",
         name: ".facility-report_title",
         status: ".facility-report_status",
+        hours: ".facility-report_schedule-collection",
         clean: /\s+open \d.*$/i,
         groomed: '[title="Groomed"]',
       },
@@ -1350,11 +1446,20 @@ export const sources = [
           .filter(([key]) => key.endsWith("TrailsFieldEntries"))
           .flatMap(([, entries]) => entries);
       return [
-        ...lifts.map(({ title, liftStatus }) => ({
-          kind: "lift",
-          name: title,
-          open: word(liftStatus),
-        })),
+        ...lifts.map(({ title, liftStatus, dailyHours }) => {
+          // Seven entries carry the date of today, so only equal ones are clear.
+          const [first, ...others] = new Set(
+            (Array.isArray(dailyHours) ? dailyHours : []).map(
+              (day) => stamped(day?.open, day?.close)?.hours,
+            ),
+          );
+          return {
+            kind: "lift",
+            name: title,
+            open: word(liftStatus),
+            ...(first && !others.length && { hours: first }),
+          };
+        }),
         // A run lists what is true of it. The site shows one without "open" as
         // closed, unless it waits for an inspection.
         ...trails.map(({ title, trailStatus }) => ({
@@ -1446,11 +1551,13 @@ export const sources = [
         ["trail", trailsByName],
       ].flatMap(([kind, features]) =>
         Object.values(features).map(
-          ({ name, openingStatus, groomingStatus }) => ({
+          ({ name, openingStatus, groomingStatus, operatingHours }) => ({
             kind,
             name,
             open: { OPEN: true, CLOSED: false }[openingStatus] ?? null,
             groomed: groomingStatus === "GROOMED",
+            ...(kind === "lift" &&
+              between(operatingHours?.beginTime, operatingHours?.endTime)),
           }),
         ),
       );
@@ -1766,6 +1873,7 @@ export const sources = [
               kind: "lift",
               name: "Lift " + number,
               open: verdict(/\d[AP]M/i.test(title), /closed$/i.test(title)),
+              hours: name.querySelector(".scheduled-time")?.textContent,
             };
           return {
             kind: "trail",
@@ -1930,10 +2038,12 @@ export const sources = [
     groups: [
       {
         kind: "any",
-        rows: "li.item",
+        // A mountain is an item too, around those of its lifts.
+        rows: "li.item:not(.domain)",
         name: ".title .name",
         open: '.status[data-tippy^="Ouvert"]',
         closed: '.status[data-tippy^="Fermé"]',
+        hours: ".hours",
       },
     ],
     aliases: {
@@ -2559,7 +2669,9 @@ export const sources = [
     updated: whitePassDate,
     read: (text, { lifts }) => [
       ...(lifts
-        ? readStatus(lifts, { groups: [table(".content tr", "lift", 1, 2)] })
+        ? readStatus(lifts, {
+            groups: [table(".content tr", "lift", 1, 2)],
+          }).map((row) => ({ ...row, ...whitePassHours(lifts, row.name) }))
         : []),
       ...whitePassNotes(text, "li").flatMap((line) => {
         const [, name, status, features] =
@@ -2852,7 +2964,9 @@ export const sources = [
     updated: /Last Updated:?\s*(.{0,60})/i,
     snow: { base: "Snow depth", fresh: "Last 24 hours" },
     groups: [
-      table("#tsr-report-app-lift-table tbody tr", "lift", 2, 1),
+      table("#tsr-report-app-lift-table tbody tr", "lift", 2, 1, {
+        hours: cell(4),
+      }),
       {
         kind: "trail",
         rows: ".tsr-report-app-trail-list-trail",
@@ -2968,6 +3082,7 @@ export const sources = [
         rows: 'button[class*="status_lift__"]:not([aria-controls^="terrain-"])',
         name: '[class*="status_liftName__"]',
         status: '[class*="status_tag__"]',
+        hours: '[class*="status_hours__"]',
       },
       {
         kind: "trail",
@@ -3053,6 +3168,7 @@ export const sources = [
       open: ".icon-open, .icon-tick",
       closed: ".icon-close",
       groomed: kind === "trail" ? ".icon-tick" : undefined,
+      hours: kind === "lift" ? ".notes" : undefined,
     })),
     snow: {
       page: "snow",
@@ -3095,6 +3211,7 @@ export const sources = [
           kind: "lift",
           name: lift.name.replace(/\s*\(.*\)$/, ""),
           open: word(lift.status),
+          ...between(lift.operatingHours?.open, lift.operatingHours?.close),
         })),
         ...[...runs.values()].map((run) => trail(run)),
         ...(park?.name ? [trail(park, { park: true })] : []),
@@ -3266,6 +3383,7 @@ export const sources = [
       open: '[data-status="open"]',
       closed: '[data-status="closed"]',
       groomed: kind === "trail" ? '[data-groomed="true"]' : undefined,
+      hours: kind === "lift" ? '[data-note="hours"]' : undefined,
     })),
     // Each depth stands in inches and then in centimetres.
     snow: {
@@ -3279,15 +3397,28 @@ export const sources = [
     slug: "bromley",
     name: "Bromley",
     url: "https://bromley.com/snow-report",
-    // The page lists lifts only. The colors are those of its own legend.
-    groups: [
-      {
-        kind: "lift",
-        rows: ".basis-full:has(> .flex svg)",
-        open: 'path[fill="#6A9769"]',
-        closed: 'path[fill="#A6002D"]',
-      },
-    ],
+    // The page lists lifts only. The colors are those of its own legend, and the
+    // hours are in the data for its scripts.
+    read(text) {
+      const hours = new Map(
+        Array.from(
+          text.matchAll(
+            /\{"name":"([^"\\]*)"[^{}]*"scheduledOpen":"([^"]*)","scheduledClose":"([^"]*)"/g,
+          ),
+          ([, name, open, close]) => [name, stamped(open, close)],
+        ),
+      );
+      return readStatus(text, {
+        groups: [
+          {
+            kind: "lift",
+            rows: ".basis-full:has(> .flex svg)",
+            open: 'path[fill="#6A9769"]',
+            closed: 'path[fill="#A6002D"]',
+          },
+        ],
+      }).map((row) => ({ ...row, ...hours.get(row.name) }));
+    },
   },
   {
     slug: "ski-sundown",
@@ -3330,6 +3461,7 @@ export const sources = [
         clean: /\s*\((?:[A-Z ]{2,}|Ski School Only)\)$/,
         open: '[data-status="open"]',
         closed: '[data-status="closed"]',
+        hours: ".trail-reports__table-item--hours",
       },
     ],
     snow: { base: "Base Depth", fresh: "24 Hour Snowfall", before: ["fresh"] },
@@ -3346,6 +3478,7 @@ export const sources = [
         name: ".col:first-child",
         status: ".status",
         groomed: /\bgroomed/i,
+        hours: ".col:nth-child(3)",
       },
     ],
   },
@@ -3360,6 +3493,7 @@ export const sources = [
         name: ".trail-title",
         status: ".w-post-elm-value",
         groomed: /\bYes\s*$/i,
+        hours: "p",
       },
     ],
   },
@@ -3438,6 +3572,8 @@ export const sources = [
         name: ".lift-col-name",
         open: ".lift-col-day.lift-open",
         closed: ".lift-col-day.lift-closed",
+        hours: ({ dataset }) =>
+          between(clockOf(dataset.liftOpen), clockOf(dataset.liftClose))?.hours,
       },
     ],
     snow: { base: "Snowmaking Depth:", fresh: "New Snow \\(24 Hrs\\)" },
@@ -3717,8 +3853,13 @@ export const sources = [
     read: (text) =>
       onPage(text, (page) => [
         ...[...page.querySelectorAll(".elementor-toggle-title")].map((row) => {
-          const [name, , , status = ""] = row.textContent.split("|");
-          return { kind: "lift", name: tidy(name), open: word(tidy(status)) };
+          const [name, , hours = "", status = ""] = row.textContent.split("|");
+          return {
+            kind: "lift",
+            name: tidy(name),
+            open: word(tidy(status)),
+            hours: tidy(hours),
+          };
         }),
         ...[...page.querySelectorAll("[data-level][data-status]")].map(
           (row) => {
@@ -3851,8 +3992,13 @@ export const sources = [
     // A run under two lifts is listed twice. `status` can say "Groomed" for a
     // run that has not opened, so only `open` counts.
     read: (text) =>
-      altaStatus(text).liftStatus.lifts.flatMap(({ name, open, runs }) => [
-        { kind: "lift", name, open },
+      altaStatus(text).liftStatus.lifts.flatMap(({ runs, ...lift }) => [
+        {
+          kind: "lift",
+          name: lift.name,
+          open: lift.open,
+          ...between(lift.opening_at, lift.closing_at),
+        },
         ...runs.map(({ name, open, groomed }) => ({
           kind: "trail",
           name,
@@ -3900,6 +4046,7 @@ export const sources = [
       rows: `#${id} tbody tr:not(.operation-status__group)`,
       name: "td:first-child .hdr-three",
       status: ".status-indicator",
+      hours: kind === "lift" ? cell(3) : undefined,
     })),
     snow: { base: "Base", fresh: "24hr", before: true },
     aliases: {
@@ -3985,6 +4132,11 @@ export const sources = [
         name: "h2",
         open: '.chair-status img[alt="open"]',
         closed: '.chair-status img[alt="closed"]',
+        // The schedule of the day stands beside the status.
+        hours: (row) =>
+          tidy(row.querySelector(".chair-schd")?.textContent ?? "").match(
+            /^open\s*hrs:\s*(.+)$/i,
+          )?.[1],
       },
       {
         kind: "trail",

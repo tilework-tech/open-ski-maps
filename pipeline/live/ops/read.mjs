@@ -96,6 +96,17 @@ function pieces(element) {
 /** The pieces of a page with bars between them, so that labels stay apart. */
 const wordsOf = (html) => onPage(html, (page) => pieces(page.body).join(" | "));
 
+/** The hours in the elements of a row that a selector or a function finds, as { hours }. */
+function hoursOf(row, find) {
+  const hours =
+    typeof find === "function"
+      ? find(row)
+      : [...row.querySelectorAll(find)]
+          .map((element) => pieces(element).join(" "))
+          .join(" ");
+  return hours ? { hours } : undefined;
+}
+
 /** Whether a row says that its run was groomed. A pattern reads its words. */
 const isGroomed = (row, mark) =>
   mark instanceof RegExp ? mark.test(pieces(row).join(" ")) : shows(row, mark);
@@ -105,15 +116,16 @@ const isGroomed = (row, mark) =>
  * gives the selectors of its rows and names, and either the element with the
  * status (`status`) or marks that only open and closed rows have (`open`,
  * `closed`). A name in several elements is a list of selectors. `clean` cuts the
- * rest. `park` is true, or a pattern for the names of terrain parks. `groomed` is a mark or a pattern that only groomed runs have. `extra`
- * holds the texts of the source's other pages.
+ * rest. `park` is true, or a pattern for the names of terrain parks. `groomed` is a mark or a pattern that only groomed runs have.
+ * `hours` selects the elements with the hours of a lift, or is a function that gives them. `extra` holds the texts of the source's other pages.
  */
 export function readStatus(text, source, extra = {}) {
   if (source.read) return source.read(text, extra);
   return onPage(text, (page) =>
     source.groups.flatMap((group) =>
       [...page.querySelectorAll(group.rows)].flatMap((row) => {
-        const { kind, name, status, open, closed, clean, groomed } = group;
+        const { kind, name, status, open, closed, clean, groomed, hours } =
+          group;
         const label = name
           ? [name].flat().map((part) => row.querySelector(part)?.textContent)
           : [row.textContent];
@@ -132,6 +144,7 @@ export function readStatus(text, source, extra = {}) {
               : verdict(OPEN.test(signs(place)), CLOSED.test(signs(place)))
             : verdict(shows(row, open), shows(row, closed)),
           ...(groomed && { groomed: isGroomed(row, groomed) }),
+          ...(hours && hoursOf(row, hours)),
         };
       }),
     ),
