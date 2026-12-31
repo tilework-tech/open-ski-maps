@@ -60,7 +60,7 @@ test('a stack update and a site deploy wait for each other', () => {
 test('dependencies run without access to AWS', () => {
   expect(workflow.permissions).toEqual({ contents: 'read' })
   for (const job of jobs) {
-    const installs = job.steps.some((step) => /\bnpm\b|\bnpx\b/.test(step.run ?? ''))
+    const installs = job.steps.some((step) => /\b(npm|npx|node)\b/.test(step.run ?? ''))
     expect(installs && job.permissions?.['id-token'] === 'write').toBe(false)
   }
   expect(deploy.permissions['id-token']).toBe('write')

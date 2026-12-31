@@ -19,10 +19,11 @@ The `deploy` workflow publishes the mountain pages but not this function, which 
    gh run list --workflow deploy-stack.yml --limit 1
    ```
 
-   The workflow runs only when someone starts it, and only from `main`. It builds both functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has. Without a change, it succeeds and does nothing.
+   The workflow runs only when someone starts it, and only from `main`. It builds both functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has. Each run also publishes the current code of both functions.
 
-   - **First time:** the workflow signs in with a role that the stack creates, so it cannot create the stack. An administrator of the AWS account creates the stack and the upload bucket once.
-   - **Permissions:** the template gives the role only what the `deploy` workflow needs. An administrator adds the rest as the inline policy `deploy-stack`. It covers the two functions, the daily rule, the viewer-request function and the upload folder. A change to IAM, DNS, the table, the site bucket or the distribution needs more, and fails and rolls back without it.
+   - **First time:** the workflow signs in with a role that the stack creates, so it cannot create the stack. An administrator of the AWS account creates the upload bucket and the stack once, with the parameters `HostedZoneId`, `SiteBucketName`, `GitHubOidcProviderArn` and `GitHubSubjectPrefix` (the prefix from step 1).
+   - **Permissions:** the template gives the role only what the `deploy` workflow needs. An administrator adds the rest as the inline policy `deploy-stack`. It covers the two functions, the daily rule, the viewer-request function and the upload folder. A change to IAM, DNS, the table, the site bucket or the distribution needs more, so an administrator extends the policy first.
+   - **After a failure:** CloudFormation rolls the stack back, which can also restore older function code. Run the `deploy` workflow to publish the current code again.
    - **Waiting:** the workflow shares a queue with `deploy`. GitHub keeps only the newest waiting run and cancels the older one, so start it when no `deploy` run is waiting. If a merge cancels it, start it again.
 
 3. Add these GitHub Actions repository variables. The first three are stack outputs.
