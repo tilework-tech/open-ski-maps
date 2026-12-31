@@ -35,5 +35,6 @@
       "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
       "label": "NWS STO and Truckee Tahoe Airport"
     }
-  }
+  },
+  "liftAccessOnly": true
 }
