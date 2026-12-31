@@ -32,12 +32,13 @@ beforeAll(async () => {
 }, 120000)
 afterAll(() => rmSync(dist, { recursive: true, force: true }))
 
+// One window for all pages, because opening one for each mountain takes seconds.
+const window = new Window()
 /** What a crawler that runs no scripts reads. */
 function head(path) {
   const html = readFileSync(join(dist, path, 'index.html'), 'utf8')
   expect(html).not.toMatch(/%[A-Z]+%/)
-  const { document } = new Window({ settings: { disableJavaScriptFileLoading: true, disableCSSFileLoading: true } })
-  document.write(html)
+  const document = new window.DOMParser().parseFromString(html, 'text/html')
   const all = (selector, name) => [...document.querySelectorAll(selector)].map((e) => e.getAttribute(name))
   const one = (selector, name) => {
     const found = all(selector, name)

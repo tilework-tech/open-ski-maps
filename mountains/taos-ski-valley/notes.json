@@ -1,0 +1,12 @@
+[
+  {
+    "id": "taos-ski-valley-boundary",
+    "targetType": "lift",
+    "targetId": "397803480",
+    "title": "Stay inside the ski area boundary",
+    "body": "The resort calls its boundary a permanent closure and does not allow skiing beyond it. Taos Pueblo land to the south is closed to the public. The computed ski lines stay inside the boundary and away from ground marked as permanently closed. Hike zones and cut-back lines do not.",
+    "category": "access",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-30T23:30:00Z"
+  }
+]

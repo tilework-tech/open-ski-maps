@@ -89,7 +89,8 @@ const byRegion = {
   Wyoming: 'antelope-butte grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
   Montana: 'big-sky blacktail-mountain bridger-bowl discovery great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain whitefish yellowstone-club',
   Idaho: 'bogus-basin brundage kelly-canyon lookout-pass lost-trail pebble-creek pomerelle schweitzer silver-mountain soldier-mountain sun-valley tamarack',
-  'New Mexico': 'pajarito-mountain red-river sandia-peak sipapu',
+  'New Mexico': 'angel-fire pajarito-mountain red-river sandia-peak sipapu ski-apache ski-santa-fe taos-ski-valley',
+  Arizona: 'arizona-snowbowl sunrise-park',
   Nevada: 'diamond-peak mount-rose',
   California:
     'bear-mountain bear-valley china-peak dodge-ridge donner-ski-ranch heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
@@ -114,8 +115,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(447)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(447)
+  expect(listed).toHaveLength(453)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(453)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -136,6 +137,8 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('utah').sort()).toEqual(byRegion.Utah.split(' '))
   expect(found('montana').sort()).toEqual(byRegion.Montana.split(' '))
   expect(found('idaho').sort()).toEqual(byRegion.Idaho.split(' '))
+  expect(found('new mexico').sort()).toEqual(byRegion['New Mexico'].split(' '))
+  expect(found('arizona').sort()).toEqual(byRegion.Arizona.split(' '))
   expect(found('wyoming').sort()).toEqual(byRegion.Wyoming.split(' '))
   expect(found('michigan').sort()).toEqual(byRegion.Michigan.split(' '))
   expect(found('Boyne Highlands')).toEqual(['the-highlands'])

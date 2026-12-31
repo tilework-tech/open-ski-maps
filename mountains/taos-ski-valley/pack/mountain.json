@@ -1,0 +1,284 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "taos-ski-valley-new-mexico",
+  "slug": "taos-ski-valley",
+  "name": "Taos Ski Valley",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://www.skitaos.com/",
+  "center": [
+    36.5789,
+    -105.451
+  ],
+  "bounds": [
+    -105.49011,
+    36.54736,
+    -105.41189,
+    36.61044
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      36.5789,
+      -105.451
+    ],
+    "metersPerDegree": [
+      110970.7,
+      89500.2
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 3794,
+    "base_m": 2850
+  },
+  "stats": {
+    "lifts": 12,
+    "trails": 172,
+    "vertical_m": 944,
+    "trailLength_km": 69.2,
+    "easy": 35,
+    "intermediate": 22,
+    "advanced": 41,
+    "expert": 62,
+    "glades": 3,
+    "lit": 0,
+    "longestRun_m": 3163
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Kachina Peak",
+      "point": [
+        435,
+        1936
+      ]
+    },
+    {
+      "name": "The Bavarian Restaurant",
+      "point": [
+        1100,
+        144
+      ]
+    },
+    {
+      "name": "Whistlestop Cafe",
+      "point": [
+        -471,
+        -562
+      ]
+    },
+    {
+      "name": "Rio Hondo Learning Center",
+      "point": [
+        -254,
+        -1906
+      ]
+    },
+    {
+      "name": "Lift 1",
+      "point": [
+        -142,
+        -573
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Taos Ski Valley",
+      "icon": "peak",
+      "target": [
+        -60,
+        68
+      ],
+      "elevation_m": 3435,
+      "eye": [
+        656,
+        1013,
+        -3200
+      ],
+      "width_m": 4522
+    },
+    {
+      "name": "Rio Hondo Learning Center",
+      "icon": "camera",
+      "target": [
+        -290,
+        -1730
+      ],
+      "eye": [
+        231,
+        520,
+        -1127
+      ],
+      "labels": [
+        "705586471",
+        "53215268",
+        "53215494",
+        "53215560",
+        "257380916",
+        "257382133",
+        "846884911"
+      ],
+      "readout": [
+        -254,
+        -1906
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        700,
+        1900
+      ],
+      "eye": [
+        1497,
+        900,
+        -89
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        4,
+        6
+      ],
+      "eye": [
+        0,
+        7538,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4898
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.56187,
+        -105.44656
+      ],
+      "elevation_m": 3794
+    },
+    "base": {
+      "coordinates": [
+        36.59572,
+        -105.45358
+      ],
+      "elevation_m": 2850
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ABQ/147,183/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAXX/observations?limit=240",
+      "label": "NWS ABQ and Angel Fire Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ABQ and Angel Fire Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:36:03.930Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:04:50Z",
+    "elevation": [
+      "NM_CO_Southern_San_Luis_TL_2015 16%",
+      "NM_CO_SouthernSanLuis_2015 84%"
+    ],
+    "warnings": [
+      "2 elevation rasters are listed but missing",
+      "0.8% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 1043 m and 366 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

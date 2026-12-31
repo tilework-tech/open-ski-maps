@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "ski-apache-new-mexico",
+  "slug": "ski-apache",
+  "name": "Ski Apache",
+  "region": "Sacramento Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://www.skiapache.com/",
+  "center": [
+    33.3926,
+    -105.7997
+  ],
+  "bounds": [
+    -105.83195,
+    33.36555,
+    -105.76745,
+    33.41965
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      33.3926,
+      -105.7997
+    ],
+    "metersPerDegree": [
+      110912.3,
+      93037.2
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3491,
+    "base_m": 2943
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 46,
+    "vertical_m": 548,
+    "trailLength_km": 32.7,
+    "easy": 7,
+    "intermediate": 16,
+    "advanced": 22,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 3263
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Lookout Mountain",
+      "point": [
+        -1086,
+        218
+      ]
+    },
+    {
+      "name": "Main Lodge",
+      "point": [
+        997,
+        -524
+      ]
+    },
+    {
+      "name": "Elk Lodge",
+      "point": [
+        1426,
+        276
+      ]
+    },
+    {
+      "name": "Lincoln Triple Chair #2",
+      "point": [
+        -562,
+        -127
+      ]
+    },
+    {
+      "name": "Elk Quad Chair #8",
+      "point": [
+        581,
+        341
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Ski Apache",
+      "icon": "peak",
+      "target": [
+        -215,
+        -237
+      ],
+      "elevation_m": 3283,
+      "eye": [
+        2412,
+        789,
+        -815
+      ],
+      "width_m": 2254
+    },
+    {
+      "name": "Main Lodge",
+      "icon": "camera",
+      "target": [
+        826,
+        -466
+      ],
+      "eye": [
+        1090,
+        520,
+        -368
+      ],
+      "labels": [
+        "63080973",
+        "14503870",
+        "14505588",
+        "14505589",
+        "257374956",
+        "257375333",
+        "257375596"
+      ],
+      "readout": [
+        997,
+        -524
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1600,
+        0
+      ],
+      "eye": [
+        -1489,
+        900,
+        -182
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -1,
+        2
+      ],
+      "eye": [
+        0,
+        3757,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2441
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        33.38972,
+        -105.81035
+      ],
+      "elevation_m": 3491
+    },
+    "base": {
+      "coordinates": [
+        33.39034,
+        -105.78458
+      ],
+      "elevation_m": 2943
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/EPZ/131,125/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KSRR/observations?limit=240",
+      "label": "NWS EPZ and Sierra Blanca Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS EPZ and Sierra Blanca Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:28:15.228Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:08:51Z",
+    "elevation": [
+      "NM_SouthEast_2018_D19 27%",
+      "NM_RioHondo_2014 73%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 678 m and 574 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

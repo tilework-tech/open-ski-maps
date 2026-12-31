@@ -1,0 +1,269 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "angel-fire-new-mexico",
+  "slug": "angel-fire",
+  "name": "Angel Fire Resort",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "website": "https://www.angelfireresort.com/",
+  "center": [
+    36.3794,
+    -105.2488
+  ],
+  "bounds": [
+    -105.29338,
+    36.34335,
+    -105.20422,
+    36.41545
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      36.3794,
+      -105.2488
+    ],
+    "metersPerDegree": [
+      110967,
+      89729.9
+    ]
+  },
+  "radius_m": 4000,
+  "elevation": {
+    "summit_m": 3290,
+    "base_m": 2617
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 106,
+    "vertical_m": 673,
+    "trailLength_km": 55.7,
+    "easy": 30,
+    "intermediate": 49,
+    "advanced": 27,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 4126
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "https://unofficialnetworks.com/2026/09/17/angel-fire-night-skiing-paused-2026-27/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 801,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 2048,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 801,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Cieneguilla Mountain",
+      "point": [
+        864,
+        -255
+      ]
+    },
+    {
+      "name": "Summit Haus",
+      "point": [
+        1091,
+        378
+      ]
+    },
+    {
+      "name": "The Lodge",
+      "point": [
+        -2194,
+        -903
+      ]
+    },
+    {
+      "name": "Village Haus",
+      "point": [
+        -2147,
+        -844
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Angel Fire Resort",
+      "icon": "peak",
+      "target": [
+        200,
+        -150
+      ],
+      "elevation_m": 3034,
+      "eye": [
+        -1900,
+        2300,
+        -6100
+      ],
+      "width_m": 5200
+    },
+    {
+      "name": "The Lodge",
+      "icon": "camera",
+      "target": [
+        -2145,
+        -730
+      ],
+      "eye": [
+        -310,
+        520,
+        -1107
+      ],
+      "labels": [
+        "1150327481",
+        "14447568",
+        "63707920",
+        "257379455",
+        "257379457"
+      ],
+      "readout": [
+        -2194,
+        -903
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        0
+      ],
+      "eye": [
+        -1295,
+        900,
+        757
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        177,
+        0
+      ],
+      "eye": [
+        0,
+        6344,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4123
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        36.37265,
+        -105.22255
+      ],
+      "elevation_m": 3290
+    },
+    "base": {
+      "coordinates": [
+        36.38676,
+        -105.27306
+      ],
+      "elevation_m": 2617
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/ABQ/155,174/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KAXX/observations?limit=240",
+      "label": "NWS ABQ and Angel Fire Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS ABQ and Angel Fire Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:52:19.732Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:05:49Z",
+    "elevation": [
+      "NM_North_Central_FEMA_R6_Lidar_2016_D17 100%"
+    ],
+    "warnings": [
+      "4 elevation rasters are listed but missing"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 604 m and 254 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

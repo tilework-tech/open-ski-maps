@@ -519,7 +519,8 @@
     },
     {
       "rank": 33,
-      "status": "next",
+      "slug": "taos-ski-valley",
+      "status": "live",
       "name": "Taos Ski Valley",
       "state": "NM",
       "country": "US",
@@ -1094,7 +1095,8 @@
     },
     {
       "rank": 69,
-      "status": "next",
+      "slug": "angel-fire",
+      "status": "live",
       "name": "Angel Fire Resort",
       "state": "NM",
       "country": "US",
@@ -1749,7 +1751,8 @@
     },
     {
       "rank": 110,
-      "status": "next",
+      "slug": "arizona-snowbowl",
+      "status": "live",
       "name": "Arizona Snowbowl",
       "state": "AZ",
       "country": "US",
@@ -1796,7 +1799,8 @@
     },
     {
       "rank": 113,
-      "status": "next",
+      "slug": "ski-santa-fe",
+      "status": "live",
       "name": "Ski Santa Fe",
       "state": "NM",
       "country": "US",
@@ -1811,7 +1815,8 @@
     },
     {
       "rank": 114,
-      "status": "next",
+      "slug": "ski-apache",
+      "status": "live",
       "name": "Ski Apache",
       "state": "NM",
       "country": "US",
@@ -2018,7 +2023,8 @@
     },
     {
       "rank": 127,
-      "status": "next",
+      "slug": "sunrise-park",
+      "status": "live",
       "name": "Sunrise Park Resort",
       "state": "AZ",
       "country": "US",

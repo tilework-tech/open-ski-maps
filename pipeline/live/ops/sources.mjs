@@ -28,6 +28,7 @@ import { idaho } from "./idaho.mjs";
 import { between } from "./hours.mjs";
 import { midwest } from "./midwest.mjs";
 import { rockies } from "./rockies.mjs";
+import { southwest } from "./southwest.mjs";
 import {
   aspen,
   boyne,
@@ -4817,6 +4818,7 @@ export const sources = [
     },
   },
   ...idaho,
+  ...southwest,
 ].map((source) => ({
   provider: source.slug,
   ...source,

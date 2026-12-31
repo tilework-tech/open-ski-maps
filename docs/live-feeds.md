@@ -99,6 +99,14 @@ The function never answers 403 or 404, because the distribution replaces those w
 
 Schweitzer comes from the public directory of Mountain Powder. Its cross-country trails are an area of their own there and are left out.
 
+[Six resorts in New Mexico and Arizona](../pipeline/live/ops/southwest.mjs) each have their own page. These points need care:
+
+- **Taos:** robots.txt disallows `/api/`. The reader takes the report from the data that the weather page streams to its own scripts. Both morning and night grooming count.
+- **Ski Santa Fe:** lifts, trails and the state of the mountain come from three lists. If the mountain is closed, every lift and run counts as closed. Without that state there is no status, because a lift can keep “Open” from last season. “Groomed Today” stays for weeks, so grooming is left out.
+- **Sections:** Arizona Snowbowl, Sunrise and others split some runs that the map draws whole, such as Casino and Upper Casino. `sections` in the source joins them. If the sections disagree, the run has no status.
+- **Ski Apache:** the page shows the last report until the next one is posted, with its date. The usual limit of two days applies.
+- **Angel Fire:** the time on the page belongs to the snow report and has no date, so the report counts as undated.
+
 Planned lift hours without an opening status, as at Arctic Valley, are not a status. Read the legend of the page too, because “Open” can mean open for the season, as at Snowy Range.
 
 A [saved mountain](offline-maps.md) keeps its last report on the visitor's device, for times without a connection or an answer. The map marks it "Saved" with the time of `fetchedAt`, and refuses it by the same rules as any other report: after 12 hours, or on another day at the resort.
@@ -207,7 +215,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-254 mapped mountains.
+260 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -405,6 +413,12 @@ Checked 2026-12-30.
 | Whitefish Mountain Resort | whitefish | The site has an empty robots.txt. The published policies do not limit automated reading or reuse of the report. | [Terms](https://skiwhitefish.com/policies/) | [Contact](https://skiwhitefish.com/contact-us) |
 | Bridger Bowl | bridger-bowl | Robots.txt allows the public snow report. It gives a status for each lift and none for the runs. The website terms allow personal use only and prohibit robots and the collection of data. Only facts are kept. | [Terms](https://bridgerbowl.com/terms-of-use) | [Contact](https://bridgerbowl.com/contact) |
 | Discovery Ski Area | discovery | Robots.txt allows the public trail report and asks for 30 seconds between requests. The site publishes no website terms. | None found | [Contact](https://www.skidiscovery.com/snow-report/) |
+| Taos Ski Valley | taos-ski-valley | Robots.txt allows the public weather page and disallows /api/. The report is read from the data inside the page, never from /api/. It gives no date. | None found | [Contact](https://www.skitaos.com/contact) |
+| Angel Fire Resort | angel-fire | Robots.txt allows the public status page. It lists lifts, runs and grooming. Only its snow report gives a time, without a date. | None found | [Contact](https://www.angelfireresort.com/contact-us/) |
+| Ski Santa Fe | ski-santa-fe | Robots.txt allows the public JSON lists that the report page loads without a key. The terms allow personal use only and prohibit automated systems. Only facts are kept. Grooming is left out, because old marks stay in the list. | [Terms](https://www.skisantafe.com/terms-of-service) | [Contact](https://www.skisantafe.com/) |
+| Ski Apache | ski-apache | Robots.txt allows the dated status page. The terms prohibit systematic or automated data collection. Only facts are kept. | [Terms](https://www.skiapache.com/terms-conditions/) | [Contact](https://www.skiapache.com/contact/) |
+| Arizona Snowbowl | arizona-snowbowl | Robots.txt allows the public conditions page. The terms allow personal use only and prohibit robots. Only facts are kept. The page gives no date. | [Terms](https://www.snowbowl.ski/website-terms-of-use/) | [Contact](https://www.snowbowl.ski/contact-us/) |
+| Sunrise Park Resort | sunrise-park | Robots.txt allows the dated snow report. It lists lifts, runs and grooming. | None found | [Contact](https://sunrise.ski/contact-us/) |
 
 ### Allowed only with a key or an agreement
 

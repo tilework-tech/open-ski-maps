@@ -38,6 +38,7 @@ const regions = [
   ['Montana', 'MT', 'Rockies & Southwest'],
   ['Idaho', 'ID', 'Rockies & Southwest'],
   ['Nevada', 'NV', 'West Coast & Alaska'],
+  ['Arizona', 'AZ', 'Rockies & Southwest'],
   ['Québec', 'QC', 'Eastern Canada'],
   ['Ontario', 'ON', 'Eastern Canada'],
   ['New Brunswick', 'NB', 'Eastern Canada'],

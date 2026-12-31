@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sunrise Park Resort",
+  "slug": "sunrise-park",
+  "region": "White Mountains",
+  "state": "Arizona",
+  "country": "US",
+  "center": [33.9564, -109.5678],
+  "website": "https://sunrise.ski/",
+  "lifts": {
+    "1233220786": {
+      "name": "Cyclone Cord"
+    }
+  },
+  "trails": {
+    "380570794": {
+      "name": "Phoenician"
+    }
+  },
+  "navigation": false,
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGZ/143,25/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJTC/observations?limit=240",
+      "label": "NWS FGZ and Springerville Municipal Airport"
+    }
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://sunrise.ski/events/night-skiing-4/"
+  }
+}

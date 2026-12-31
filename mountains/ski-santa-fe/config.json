@@ -1,0 +1,23 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Santa Fe",
+  "slug": "ski-santa-fe",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [35.7913, -105.7895],
+  "website": "https://www.skisantafe.com/",
+  "lodges": {
+    "91810954": {
+      "name": "La Casa Lodge"
+    },
+    "91963392": {
+      "name": "Totemoff's Bar & Grill"
+    }
+  },
+  "lifts": {
+    "104595681": {
+      "name": "Millennium"
+    }
+  }
+}

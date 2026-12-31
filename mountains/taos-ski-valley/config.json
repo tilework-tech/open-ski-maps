@@ -1,0 +1,42 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Taos Ski Valley",
+  "slug": "taos-ski-valley",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [36.5789, -105.4509],
+  "website": "https://www.skitaos.com/",
+  "lodges": {
+    "659603918": {
+      "name": "Phoenix Grill"
+    },
+    "659603919": {
+      "name": "Whistlestop Cafe"
+    },
+    "176070113": {
+      "name": "The Bavarian Restaurant"
+    },
+    "705586471": {
+      "name": "Rio Hondo Learning Center"
+    }
+  },
+  "trails": {
+    "53769969": {
+      "name": "Powderhorn"
+    },
+    "53800726": {
+      "park": false
+    },
+    "1039923618": {
+      "park": true
+    }
+  },
+  "lifts": {
+    "53215570": null,
+    "257380915": null,
+    "257382133": {
+      "name": "Pioneers"
+    }
+  }
+}

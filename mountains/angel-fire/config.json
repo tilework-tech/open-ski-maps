@@ -1,0 +1,110 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Angel Fire Resort",
+  "slug": "angel-fire",
+  "region": "Sangre de Cristo Mountains",
+  "state": "New Mexico",
+  "country": "US",
+  "center": [36.3794, -105.2488],
+  "website": "https://www.angelfireresort.com/",
+  "lodges": {
+    "1150327481": {
+      "name": "The Lodge"
+    },
+    "1182661872": {
+      "name": "Village Haus"
+    },
+    "820071661": {
+      "name": "Summit Haus"
+    }
+  },
+  "lifts": {
+    "63707920": {
+      "name": "Dream Catcher (Lift #1)"
+    },
+    "257379455": {
+      "name": "Polar Coaster Carpet"
+    },
+    "257379456": {
+      "retired": true
+    },
+    "257379457": {
+      "name": "Ski School Carpet"
+    }
+  },
+  "trails": {
+    "1317300475": null,
+    "1317300478": null,
+    "1317300479": null,
+    "1317300480": null,
+    "1317300481": null,
+    "1317300482": null,
+    "1469348586": {
+      "lit": false
+    },
+    "776370525": {
+      "name": "Upper El Sol"
+    }
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "https://unofficialnetworks.com/2026/09/17/angel-fire-night-skiing-paused-2026-27/"
+  },
+  "cameras": [
+    {
+      "name": "Angel Fire Resort",
+      "icon": "peak",
+      "target": [200, -150],
+      "elevation_m": 3034,
+      "eye": [-1900, 2300, -6100],
+      "width_m": 5200
+    },
+    {
+      "name": "The Lodge",
+      "icon": "camera",
+      "target": [-2145, -730],
+      "eye": [-310, 520, -1107],
+      "labels": [
+        "1150327481",
+        "14447568",
+        "63707920",
+        "257379455",
+        "257379457"
+      ],
+      "readout": [-2194, -903],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [600, 0],
+      "eye": [-1295, 900, 757],
+      "layers": ["steepness"],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [177, 0],
+      "eye": [0, 6344, 1],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4123
+    }
+  ],
+  "areas": [
+    {
+      "name": "Cieneguilla Mountain"
+    },
+    {
+      "name": "Summit Haus"
+    },
+    {
+      "name": "The Lodge"
+    },
+    {
+      "name": "Village Haus"
+    }
+  ]
+}

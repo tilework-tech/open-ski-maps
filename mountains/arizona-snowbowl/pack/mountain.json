@@ -1,0 +1,275 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "arizona-snowbowl-arizona",
+  "slug": "arizona-snowbowl",
+  "name": "Arizona Snowbowl",
+  "region": "San Francisco Peaks",
+  "state": "Arizona",
+  "country": "US",
+  "website": "https://www.snowbowl.ski/",
+  "center": [
+    35.3306,
+    -111.6969
+  ],
+  "bounds": [
+    -111.7299,
+    35.30356,
+    -111.6639,
+    35.35764
+  ],
+  "timezone": "America/Phoenix",
+  "projection": {
+    "origin": [
+      35.3306,
+      -111.6969
+    ],
+    "metersPerDegree": [
+      110947.6,
+      90919.6
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3577,
+    "base_m": 2788
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 57,
+    "vertical_m": 789,
+    "trailLength_km": 24.8,
+    "easy": 15,
+    "intermediate": 24,
+    "advanced": 14,
+    "expert": 4,
+    "glades": 2,
+    "lit": 0,
+    "longestRun_m": 961
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Agassiz Peak",
+      "point": [
+        1741,
+        517
+      ]
+    },
+    {
+      "name": "Agassiz Lodge",
+      "point": [
+        -810,
+        -7
+      ]
+    },
+    {
+      "name": "Hart Prairie Lodge",
+      "point": [
+        -1215,
+        -34
+      ]
+    },
+    {
+      "name": "Arizona Gondola",
+      "point": [
+        1024,
+        496
+      ]
+    },
+    {
+      "name": "Grand Canyon Express",
+      "point": [
+        482,
+        468
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Arizona Snowbowl",
+      "icon": "peak",
+      "target": [
+        -216,
+        10
+      ],
+      "elevation_m": 3277,
+      "eye": [
+        -1836,
+        580,
+        -349
+      ],
+      "width_m": 2442
+    },
+    {
+      "name": "Agassiz Lodge",
+      "icon": "camera",
+      "target": [
+        -633,
+        27
+      ],
+      "eye": [
+        -1130,
+        520,
+        -215
+      ],
+      "labels": [
+        "396320187",
+        "16829173",
+        "141682844",
+        "608752598",
+        "608752599",
+        "657700205",
+        "868878244"
+      ],
+      "readout": [
+        -810,
+        -7
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1600,
+        -400
+      ],
+      "eye": [
+        84,
+        900,
+        -1498
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        -3
+      ],
+      "eye": [
+        0,
+        4070,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2645
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        35.32742,
+        -111.68119
+      ],
+      "elevation_m": 3577
+    },
+    "base": {
+      "coordinates": [
+        35.33364,
+        -111.71371
+      ],
+      "elevation_m": 2788
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGZ/74,95/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KFLG/observations?limit=240",
+      "label": "NWS FGZ and Flagstaff Pulliam Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS FGZ and Flagstaff Pulliam Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:27:16.923Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:08:51Z",
+    "elevation": [
+      "AZ_Coconino_2019_B19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 973 m and 285 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

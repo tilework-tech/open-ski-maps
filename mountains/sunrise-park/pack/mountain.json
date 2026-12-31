@@ -1,0 +1,266 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "sunrise-park-arizona",
+  "slug": "sunrise-park",
+  "name": "Sunrise Park Resort",
+  "region": "White Mountains",
+  "state": "Arizona",
+  "country": "US",
+  "website": "https://sunrise.ski/",
+  "center": [
+    33.9564,
+    -109.5678
+  ],
+  "bounds": [
+    -109.60567,
+    33.92485,
+    -109.52993,
+    33.98795
+  ],
+  "timezone": "America/Phoenix",
+  "projection": {
+    "origin": [
+      33.9564,
+      -109.5678
+    ],
+    "metersPerDegree": [
+      110922.4,
+      92432
+    ]
+  },
+  "radius_m": 3500,
+  "elevation": {
+    "summit_m": 3329,
+    "base_m": 2852
+  },
+  "stats": {
+    "lifts": 7,
+    "trails": 52,
+    "vertical_m": 477,
+    "trailLength_km": 43.3,
+    "easy": 22,
+    "intermediate": 16,
+    "advanced": 11,
+    "expert": 3,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 3099
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://sunrise.ski/events/night-skiing-4/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 701,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1792,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 701,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 10,
+      "cliffs": false,
+      "lidarShare": 0.2097
+    }
+  },
+  "areas": [
+    {
+      "name": "Sunrise Peak",
+      "point": [
+        815,
+        88
+      ]
+    },
+    {
+      "name": "Geronimo Triple",
+      "point": [
+        516,
+        1683
+      ]
+    },
+    {
+      "name": "Fort Apache Triple",
+      "point": [
+        271,
+        477
+      ]
+    },
+    {
+      "name": "Spirit Ridge Quad",
+      "point": [
+        525,
+        -663
+      ]
+    },
+    {
+      "name": "Pony Double",
+      "point": [
+        217,
+        -1777
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Sunrise Park Resort",
+      "icon": "peak",
+      "target": [
+        130,
+        184
+      ],
+      "elevation_m": 3148,
+      "eye": [
+        -707,
+        933,
+        -2924
+      ],
+      "width_m": 4456
+    },
+    {
+      "name": "Base area",
+      "icon": "camera",
+      "target": [
+        399,
+        -1655
+      ],
+      "eye": [
+        -270,
+        520,
+        -1118
+      ],
+      "labels": [
+        "151171078",
+        "151182048",
+        "151182932"
+      ],
+      "readout": [
+        357,
+        -1830
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -500,
+        100
+      ],
+      "eye": [
+        1468,
+        900,
+        -307
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        2
+      ],
+      "eye": [
+        0,
+        7428,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4827
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        33.94043,
+        -109.56231
+      ],
+      "elevation_m": 3329
+    },
+    "base": {
+      "coordinates": [
+        33.97265,
+        -109.56425
+      ],
+      "elevation_m": 2852
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/FGZ/143,25/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJTC/observations?limit=240",
+      "label": "NWS FGZ and Springerville Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS FGZ and Springerville Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T23:27:35.392Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:08:51Z",
+    "elevation": [
+      "AZ_USFSR3_D23 21%",
+      "USGS 1/3 arc-second 79%"
+    ],
+    "warnings": [
+      "1 m lidar covers 21% of the map, so all cliff flags are missing"
+    ]
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}
