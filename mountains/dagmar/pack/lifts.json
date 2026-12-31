@@ -1,0 +1,12 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257947944","name":"Favourite","archetype":"quad","seats":4,"path":[[-239,-36],[-215,0],[-182,50],[-139,115],[-106,166],[-96,180]],"detachable":false,"rise_m":46,"minutes":1.9,"estimated":true},
+{"id":"257947945","name":"West Magic Carpet","archetype":"carpet","seats":1,"path":[[-205,-60],[-176,-27]],"rise_m":4,"minutes":1,"estimated":true},
+{"id":"257947946","name":"Rendez-Vous","archetype":"triple","seats":3,"path":[[-158,-109],[-133,-90],[-102,-66],[-64,-37],[-23,-6],[26,31],[62,59],[106,92]],"detachable":false,"rise_m":53,"minutes":2.4,"estimated":true},
+{"id":"257947947","name":"East Magic Carpet","archetype":"carpet","seats":1,"path":[[-113,-170],[-76,-125]],"rise_m":7,"minutes":1.4,"estimated":true},
+{"id":"257947948","name":"Little Momma","archetype":"triple","seats":3,"path":[[-70,-189],[-52,-157],[-32,-123],[-11,-87],[12,-48]],"detachable":false,"rise_m":23,"minutes":1.2,"estimated":true},
+{"id":"257947949","name":"Big Daddy","archetype":"quad","seats":4,"path":[[-10,-201],[6,-168],[30,-121],[54,-73],[81,-20],[111,39],[128,73]],"detachable":false,"rise_m":49,"minutes":2.3,"estimated":true}
+]
+}

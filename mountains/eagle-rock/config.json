@@ -1,0 +1,59 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Eagle Rock Ski Resort",
+  "slug": "eagle-rock",
+  "region": "Schuylkill County",
+  "state": "Pennsylvania",
+  "country": "US",
+  "center": [
+    40.9267,
+    -76.1066
+  ],
+  "website": "https://ddresorts.com/eagle-rock/amenities/snow-sports/",
+  "nightSkiing": {
+    "available": false,
+    "source": "https://ddresorts.com/eagle-rock/wp-content/uploads/sites/4/ER-Ski-Calendar-2025.jpg"
+  },
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "trails": {
+    "386389037": {
+      "lit": false
+    },
+    "386389039": {
+      "lit": false
+    },
+    "386389041": {
+      "lit": false
+    },
+    "386389045": {
+      "lit": false
+    },
+    "386389058": {
+      "lit": false
+    },
+    "386389060": {
+      "lit": false
+    },
+    "1347715713": {
+      "lit": false
+    }
+  },
+  "lifts": {
+    "256647615": {
+      "name": "Soaring Heights 1"
+    },
+    "256647616": {
+      "name": "Soaring Heights 2"
+    },
+    "386387300": null
+  },
+  "lodges": {
+    "386383949": {
+      "name": "Base Lodge"
+    },
+    "386382688": {
+      "name": "Panorama Lodge"
+    }
+  }
+}

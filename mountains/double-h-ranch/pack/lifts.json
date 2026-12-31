@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1334599315","name":"Double Chair","archetype":"double","seats":2,"path":[[12,123],[-4,66],[-21,2],[-42,-75],[-54,-119]],"rise_m":28,"minutes":1.8,"estimated":true},
+{"id":"1334599318","name":"Carpet","archetype":"carpet","seats":1,"path":[[-37,137],[-37,86]],"rise_m":5,"minutes":1.2,"estimated":true}
+]
+}

@@ -1,0 +1,8 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256768928","name":"Quad Chair","archetype":"quad","seats":4,"path":[[16,-130],[10,-91],[-3,-12],[-17,70],[-27,131]],"rise_m":39,"minutes":1.9,"estimated":true},
+{"id":"256768930","name":"Magic carpet","archetype":"carpet","seats":1,"path":[[-32,-143],[-58,-129],[-83,-115]],"rise_m":7,"minutes":1.4,"estimated":true}
+]
+}

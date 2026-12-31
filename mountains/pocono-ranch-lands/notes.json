@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pocono-ranch-lands-private",
+    "targetType": "lodge",
+    "targetId": "1220663809",
+    "category": "access",
+    "title": "Private community",
+    "body": "Pocono Ranch Lands is a private community. Only property owners and their guests may ski here. The hill is not open to the public. The association treats skiing outside its posted hours as trespassing.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T09:00:00Z"
+  },
+  {
+    "id": "pocono-ranch-lands-season",
+    "targetType": "lodge",
+    "targetId": "1220663809",
+    "category": "access",
+    "title": "Season not confirmed",
+    "body": "The association's rules of May 2025 cover the ski area, but no public page says that the lift runs this winter. Ask the association before you go.",
+    "author": "Open Ski Maps",
+    "createdAt": "2026-12-31T09:00:00Z"
+  }
+]

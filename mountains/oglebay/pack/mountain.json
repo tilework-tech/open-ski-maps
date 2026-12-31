@@ -1,0 +1,234 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "oglebay-west-virginia",
+  "slug": "oglebay",
+  "name": "Oglebay Ski and Snowboard Area",
+  "region": "Ohio County",
+  "state": "West Virginia",
+  "country": "US",
+  "website": "https://oglebay.com/explore/winter-sports/",
+  "center": [
+    40.1094,
+    -80.6519
+  ],
+  "bounds": [
+    -80.68709,
+    40.08238,
+    -80.61671,
+    40.13642
+  ],
+  "timezone": "America/New_York",
+  "projection": {
+    "origin": [
+      40.1094,
+      -80.6519
+    ],
+    "metersPerDegree": [
+      111037.8,
+      85257.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 388,
+    "base_m": 337
+  },
+  "stats": {
+    "lifts": 1,
+    "trails": 2,
+    "vertical_m": 51,
+    "trailLength_km": 0.7,
+    "easy": 2,
+    "intermediate": 0,
+    "advanced": 0,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 338
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://wvtourism.com/night-skiing/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Lodge",
+      "point": [
+        -17,
+        97
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Oglebay Ski and Snowboard Area",
+      "icon": "peak",
+      "target": [
+        -37,
+        -62
+      ],
+      "elevation_m": 369,
+      "eye": [
+        188,
+        465,
+        -1488
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Lodge",
+      "icon": "camera",
+      "target": [
+        -40,
+        276
+      ],
+      "eye": [
+        144,
+        520,
+        -1141
+      ],
+      "labels": [
+        "1246737233",
+        "1246736919"
+      ],
+      "readout": [
+        -17,
+        97
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -400,
+        -200
+      ],
+      "eye": [
+        325,
+        900,
+        -1464
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -25,
+        -31
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        40.10853,
+        -80.65245
+      ],
+      "elevation_m": 388
+    },
+    "base": {
+      "coordinates": [
+        40.11075,
+        -80.65269
+      ],
+      "elevation_m": 337
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PBZ/57,49/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHLG/observations?limit=240",
+      "label": "NWS PBZ and Wheeling, Wheeling Ohio County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PBZ and Wheeling, Wheeling Ohio County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:37:49.433Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:27:04Z",
+    "elevation": [
+      "WV_FEMAR3_Southcentral_2018_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

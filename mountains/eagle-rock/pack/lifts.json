@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256647615","name":"Soaring Heights 1","archetype":"double","seats":2,"path":[[-68,-327],[-42,-274],[-11,-214],[21,-151],[45,-103],[75,-46],[101,7],[126,55],[153,107],[187,175],[214,228],[234,267],[270,337]],"rise_m":151,"minutes":5.6,"estimated":true},
+{"id":"256647616","name":"Soaring Heights 2","archetype":"double","seats":2,"path":[[-78,-324],[-51,-272],[-19,-210],[12,-149],[37,-100],[67,-43],[93,8],[119,58],[145,109],[181,179],[207,231],[228,270],[264,340]],"rise_m":151,"minutes":5.6,"estimated":true},
+{"id":"1468975566","name":"Beginner Surface Lift","archetype":"carpet","seats":1,"path":[[133,258],[182,335]],"rise_m":11,"minutes":2.2,"estimated":true}
+]
+}

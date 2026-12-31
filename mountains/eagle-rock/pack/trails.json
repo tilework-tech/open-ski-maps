@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"386389037","name":"Nestling","difficulty":"intermediate","path":[[266,347],[63,384],[-2,371],[-72,318],[-89,292],[-107,236]],"grooming":"classic","lit":false,"length_m":451,"drop_m":31,"maxSlope_deg":11},
+{"id":"386389039","name":"Baldy","difficulty":"easy","path":[[69,370],[26,332],[-8,293],[-17,282],[-89,153]],"grooming":"classic","lit":false,"length_m":273,"drop_m":34,"maxSlope_deg":17},
+{"id":"386389041","name":"Tin Pan Alley","difficulty":"advanced","path":[[69,370],[70,342],[48,314],[19,298],[-8,293]],"grooming":"classic","lit":false,"length_m":125,"drop_m":14,"maxSlope_deg":17},
+{"id":"386389043","name":"Half Pipe","difficulty":"intermediate","path":[[156,382],[95,310],[25,213],[0,181],[-25,130],[-47,113]],"park":true,"halfpipe":true,"grooming":"no","length_m":343,"drop_m":50,"maxSlope_deg":18},
+{"id":"386389045","name":"Claw Run","difficulty":"easy","path":[[181,347],[122,256]],"grooming":"classic","lit":false,"length_m":109,"drop_m":12,"maxSlope_deg":9},
+{"id":"386389058","name":"Break Point","difficulty":"intermediate","path":[[-114,221],[-140,191],[-161,167],[-258,127],[-313,112],[-261,39],[-216,0],[-138,-31],[-86,-71],[-75,-79],[-42,-121],[-29,-173],[-84,-303]],"grooming":"classic","lit":false,"length_m":804,"drop_m":117,"maxSlope_deg":22},
+{"id":"386389060","name":"Predator","difficulty":"advanced","path":[[-88,140],[-80,92],[-65,41],[-86,-71]],"grooming":"classic","lit":false,"length_m":230,"drop_m":79,"maxSlope_deg":30},
+{"id":"1347715713","name":"Screaming Eagle","difficulty":"advanced","path":[[-6,148],[27,75],[5,41],[-21,11],[-30,-37],[-47,-115]],"grooming":"unknown","lit":false,"length_m":304,"drop_m":89,"maxSlope_deg":26},
+{"id":"1468975565","name":"Predator","difficulty":"advanced","path":[[-130,190],[-90,146]],"grooming":"unknown","length_m":60,"drop_m":10,"maxSlope_deg":19}
+]
+}

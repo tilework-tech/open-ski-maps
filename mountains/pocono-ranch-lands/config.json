@@ -1,0 +1,32 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pocono Ranch Lands Ski Mountain",
+  "slug": "pocono-ranch-lands",
+  "region": "Pike County",
+  "state": "Pennsylvania",
+  "country": "US",
+  "center": [
+    41.1636,
+    -74.9614
+  ],
+  "website": "https://www.prlpoa.com/",
+  "navigation": false,
+  "reviewedRoutesOnly": true,
+  "lifts": {
+    "1220663807": {
+      "name": "Double Chair",
+      "archetype": "double",
+      "seats": 2,
+      "detachable": false
+    }
+  },
+  "trails": {
+    "1220663797": null,
+    "1298862321": null
+  },
+  "lodges": {
+    "1220663809": {
+      "name": "Chalet"
+    }
+  }
+}

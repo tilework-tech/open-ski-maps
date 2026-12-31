@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sapphire Valley Ski Resort",
+  "slug": "sapphire-valley",
+  "region": "Jackson County",
+  "state": "North Carolina",
+  "country": "US",
+  "center": [
+    35.1228,
+    -83.0594
+  ],
+  "website": "https://sapphirevalleyresorts.com/amenities/ski-sapphire-valley/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://sapphirevalleyresorts.com/wp-content/uploads/2026/12/2026-27-ski-calendar-499x1024.png"
+  },
+  "reviewedRoutesOnly": true,
+  "lifts": {
+    "256768928": {
+      "name": "Quad Chair"
+    },
+    "1247000297": null
+  },
+  "lodges": {
+    "942737521": {}
+  }
+}

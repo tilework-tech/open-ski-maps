@@ -1,0 +1,77 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Dagmar Ski Resort",
+  "slug": "dagmar",
+  "region": "Durham Region",
+  "state": "Ontario",
+  "country": "CA",
+  "center": [
+    44.0103,
+    -79.0586
+  ],
+  "website": "https://www.skidagmar.com/",
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.skidagmar.com/"
+  },
+  "reviewedRoutesOnly": true,
+  "trails": {
+    "1240646817": {
+      "difficulty": null,
+      "park": true
+    },
+    "1240646818": {
+      "difficulty": null,
+      "park": true,
+      "name": "Compound Snow Zone"
+    },
+    "1240646819": {
+      "difficulty": null,
+      "park": true
+    },
+    "1240646820": {
+      "difficulty": null,
+      "park": true
+    },
+    "1240646821": {
+      "difficulty": null,
+      "park": true
+    },
+    "1240646822": {
+      "difficulty": null,
+      "park": true
+    },
+    "1240646808": {
+      "name": "The Glades",
+      "glade": true
+    }
+  },
+  "lifts": {
+    "257947944": {
+      "name": "Favourite",
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    },
+    "257947946": {
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "257947948": {
+      "archetype": "triple",
+      "seats": 3,
+      "detachable": false
+    },
+    "257947949": {
+      "archetype": "quad",
+      "seats": 4,
+      "detachable": false
+    }
+  },
+  "lodges": {
+    "380495058": {
+      "name": "Main Chalet"
+    }
+  }
+}
