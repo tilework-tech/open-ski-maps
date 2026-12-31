@@ -675,6 +675,66 @@ const mountainCapitalGroups = [
 
 export const sources = [
   {
+    slug: "lookout-pass",
+    name: "Lookout Pass",
+    url: "https://skilookout.com/snow-report/",
+    updated: /Last updated:\s*(\w+ \d+, 20\d\d)/i,
+    groups: [
+      {
+        kind: "lift",
+        rows: ".powderwatch-lift .lift-header",
+        name: "h4",
+        clean: /^Chair \d+:\s*/i,
+        status: ".lift-status",
+      },
+      {
+        kind: "trail",
+        rows: ".slopes-table .slope-row",
+        name: ".trail-name",
+        status: ".status-badge",
+        park: /\bpark$/i,
+        groomed: ".groomed-badge.yes",
+      },
+    ],
+    // Chair numbers on the snow report identify the corresponding OSM lifts.
+    aliases: {
+      "Timberwolf Triple": "Timber Wolf Chair 2",
+      "Northstar Double": "North Star Chair 3",
+      "Success Triple": "Chair 4",
+    },
+  },
+  {
+    slug: "grand-targhee",
+    aliases: {
+      "North Pole Terrain Park": "North Pole",
+      "Screaming Cheetah": "Screaming Cheatah",
+      "Crazy Horse Woods": "Croazy Horse Woods",
+      "Instructor Chute": "Instructor's Chute",
+      "Lost Groomers": "Lost Groomer",
+      "Chief Joseph Bowl": "Chief Joe Bowl",
+    },
+    name: "Grand Targhee Resort",
+    url: "https://www.grandtarghee.com/mountain/reports-hours/lifts-trails-report",
+    groups: [
+      {
+        kind: "lift",
+        rows: ".lifts-trails .node--type-lift.season-winter",
+        name: ".title button",
+        status: ".status",
+      },
+      {
+        kind: "trail",
+        // Downhill runs are grouped by lift. Mary's hike-to terrain has its own zone.
+        rows: ".lifts-trails .accordion-content .node--type-trail.season-winter, .lifts-trails .node--type-trail.zone-79.season-winter",
+        name: ".title",
+        clean: /^(?:Beginner|Intermediate|Advanced|Expert|Terrain Park)\s+/i,
+        status: ".status",
+        groomed: /\bGroomed \((?:AM|PM)\)\s+(?:Open|Closed)$/i,
+        park: /terrain park$/i,
+      },
+    ],
+  },
+  {
     slug: "arapahoe-basin",
     name: "Arapahoe Basin",
     page: "https://www.arapahoebasin.com/snow-report/",

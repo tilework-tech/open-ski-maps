@@ -269,6 +269,10 @@ const away = ([x, z], paths) =>
   );
 // Until every map is refreshed, the others still hold lines from an older search.
 for (const slug of [
+  "grand-targhee",
+  "lookout-pass",
+  "pebble-creek",
+  "soldier-mountain",
   "jackson-hole",
   "jay-peak",
   "sugarloaf",
@@ -400,6 +404,7 @@ for (const slug of navigable)
     () => {
       const pack = load(slug),
         { cutback, corridors } = pack.navigation,
+        { liftAccessOnly } = readJson(join(folder(slug), "../config.json"), {}),
         exclusions = readJson(
           join(folder(slug), "../ski-line-exclusions.json"),
           [],
@@ -411,7 +416,9 @@ for (const slug of navigable)
         const spots = steps(line),
           zones = spots.map((p) => pack.navigation.at(...p).zone);
         assert.ok(
-          zones.every((z) => z === "clear" || z === "hike-in"),
+          zones.every(
+            (z) => z === "clear" || (!liftAccessOnly && z === "hike-in"),
+          ),
           line.id,
         );
         const ways = [...spots, ...steps({ path: line.approach ?? [] })];

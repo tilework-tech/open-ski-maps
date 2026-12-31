@@ -1,0 +1,258 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "kelly-canyon-idaho",
+  "slug": "kelly-canyon",
+  "name": "Kelly Canyon Ski Resort",
+  "region": "Big Hole Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "website": "https://kellycanyonresort.com/",
+  "center": [
+    43.6391,
+    -111.6206
+  ],
+  "bounds": [
+    -111.65778,
+    43.6121,
+    -111.58342,
+    43.6661
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      43.6391,
+      -111.6206
+    ],
+    "metersPerDegree": [
+      111106.4,
+      80690.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2037,
+    "base_m": 1770
+  },
+  "stats": {
+    "lifts": 4,
+    "trails": 55,
+    "vertical_m": 267,
+    "trailLength_km": 26.5,
+    "easy": 13,
+    "intermediate": 28,
+    "advanced": 14,
+    "expert": 0,
+    "glades": 0,
+    "lit": 30,
+    "longestRun_m": 2218
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Kelly Canyon Ski Lodge",
+      "point": [
+        -737,
+        -777
+      ]
+    },
+    {
+      "name": "Gold Rush",
+      "point": [
+        -246,
+        312
+      ]
+    },
+    {
+      "name": "Gun Powder",
+      "point": [
+        -51,
+        580
+      ]
+    },
+    {
+      "name": "Lost Treasure",
+      "point": [
+        -449,
+        -307
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Kelly Canyon Ski Resort",
+      "icon": "peak",
+      "target": [
+        -167,
+        -54
+      ],
+      "elevation_m": 1936,
+      "eye": [
+        -815,
+        717,
+        -2164
+      ],
+      "width_m": 1850
+    },
+    {
+      "name": "Kelly Canyon Ski Lodge",
+      "icon": "camera",
+      "target": [
+        -674,
+        -609
+      ],
+      "eye": [
+        -405,
+        520,
+        -1076
+      ],
+      "labels": [
+        "203012596",
+        "203012594",
+        "257184851",
+        "257184852",
+        "375130141"
+      ],
+      "readout": [
+        -737,
+        -777
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1000,
+        0
+      ],
+      "eye": [
+        1391,
+        900,
+        -560
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        3,
+        -4
+      ],
+      "eye": [
+        0,
+        3085,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2005
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.63425,
+        -111.62138
+      ],
+      "elevation_m": 2037
+    },
+    "base": {
+      "coordinates": [
+        43.6456,
+        -111.63002
+      ],
+      "elevation_m": 1770
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/139,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIDA/observations?limit=240",
+      "label": "NWS PIH and Idaho Falls Regional Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS PIH and Idaho Falls Regional Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:37:00.656Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:30:21Z",
+    "elevation": [
+      "ID_SouthernID_2018_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

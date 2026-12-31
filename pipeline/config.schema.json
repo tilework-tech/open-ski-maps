@@ -190,6 +190,10 @@
         "type": ["object", "null"]
       }
     },
+    "liftAccessOnly": {
+      "type": "boolean",
+      "description": "Limit computed ski lines to ground reachable without a hike. Hike zones and cut-back lines remain visible."
+    },
     "navigation": {
       "type": "boolean",
       "description": "Compute hike zones, cut-back lines, tree density and ski lines by default on maps that offer Backcountry. Set to false to skip them."

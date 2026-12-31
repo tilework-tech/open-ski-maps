@@ -1,0 +1,39 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Kelly Canyon Ski Resort",
+  "slug": "kelly-canyon",
+  "region": "Big Hole Mountains",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    43.6406,
+    -111.6129
+  ],
+  "timezone": "America/Denver",
+  "website": "https://kellycanyonresort.com/",
+  "lifts": {
+    "257184850": null,
+    "1286138680": null
+  },
+  "trails": {
+    "1106950873": {
+      "difficulty": null,
+      "park": true
+    },
+    "1106950875": {
+      "difficulty": null,
+      "park": true
+    },
+    "1106950876": {
+      "difficulty": null,
+      "park": true
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/139,79/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIDA/observations?limit=240",
+      "label": "NWS PIH and Idaho Falls Regional Airport"
+    }
+  }
+}

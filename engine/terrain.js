@@ -70,6 +70,8 @@ const readMask = (kind, size) =>
  // smaller size there, with an edge as steep as that of the full one.
  mask.g=max(mask.g,clamp(2.*rough.g-.6,0.,1.));
 `;
+const woodPars =
+  "uniform sampler2D woodMap;\nuniform float densityOn;\nuniform vec4 frame;\nflat varying float wood;\n";
 const ANISOTROPY = 4;
 const plainMap = (pixels, size) =>
   sampled(
@@ -173,6 +175,8 @@ export function landscape(scene, pack, land, gl, sunDepth) {
     cloudiness: { value: 0 },
     coverMap: { value: covers[0] },
     coverHalf: { value: covers[1] },
+    // The size of the mask that needs no decoding.
+    woodMap: { value: covers[1] ?? covers[0] },
     steepMap: { value: hazards },
     styleId: { value: 0 },
     treesOn: { value: 1 },
@@ -196,7 +200,10 @@ export function landscape(scene, pack, land, gl, sunDepth) {
       near = kind === "near",
       tree = kind.startsWith("tree"),
       warns = near || kind === "tree-steep";
-    const tinted = !!navigation;
+    const tinted = !!navigation,
+      // A whole tree has the tint of the ground at its foot, also where its
+      // crown hangs over a run.
+      rooted = tree && tinted;
     mat.customProgramCacheKey = () =>
       kind + (near && nightRuns ? "-lit" : "") + (tinted ? "-ways" : "");
     mat.onBeforeCompile = (s) => {
@@ -215,17 +222,20 @@ export function landscape(scene, pack, land, gl, sunDepth) {
       else placeGround(s, spacing);
       s.vertexShader =
         "varying vec3 loc;\n" +
+        (rooted ? woodPars : "") +
         swap(
           s.vertexShader,
           "#include <project_vertex>",
           `
  #include <project_vertex>
  loc=transformed;
+ ${rooted ? "wood=densityOn>0.?textureLod(woodMap,spot.xz/frame.x+.5,0.).r:0.;" : ""}
  `,
         );
       s.fragmentShader =
         `
  varying vec3 loc;
+ ${rooted ? "flat varying float wood;" : ""}
  uniform sampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
  uniform sampler2D coverMap,coverHalf,steepMap,lights;
  ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
@@ -265,7 +275,8 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  ${
    near
      ? `
- float timber=smoothstep(.42,.75,mask.r)*treesOn;
+ // Snow shows between the trees of a glade. Dense woods hide it.
+ float wood=mask.r,timber=smoothstep(.5,1.,wood)*treesOn;
  if(rainAmount>0.){
   float wet=clamp(.57+patchy*3.+fleck*.13,0.,1.);
   float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
@@ -376,6 +387,7 @@ ${ribsGLSL}
       // The old textures went with the context.
       covers = coverMaps(again.cover);
       [uniforms.coverMap.value, uniforms.coverHalf.value] = covers;
+      uniforms.woodMap.value = covers[1] ?? covers[0];
       if (lights) uniforms.lights.value = lights = litMap(again.lights);
       if (ways) uniforms.wayMap.value = ways = wayMap(pack);
     },
@@ -412,8 +424,7 @@ ${ribsGLSL}
       }
       const zones = !!navigation && state.shows("zones"),
         density = !!navigation && state.shows("density");
-      if ((zones || density) && !ways)
-        uniforms.wayMap.value = ways = wayMap(pack);
+      if (zones && !ways) uniforms.wayMap.value = ways = wayMap(pack);
       canopy.visible = wood;
       stand.hero.material = warning ? cut : plain;
       for (const mesh of trees.children) mesh.material = warning ? cut : plain;

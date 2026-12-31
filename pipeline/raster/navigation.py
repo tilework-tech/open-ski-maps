@@ -570,6 +570,8 @@ def safe_ground(ground, zones, lines):
     grid, size = ground.grid, ground.grid.size
     safe = ((zones <= HIKE_IN) & ~nd.binary_dilation(ground.cliff, iterations=1) & (ground.slope <= 42)
             & ~grid.mask(lines["buildings"], 40) & ~grid.mask(lines.get("closed", []), BESIDE))
+    if lines.get("liftAccessOnly"):
+        safe &= zones == CLEAR
     if lines.get("exclusions"):
         # Map z increases southward with row number. Block every touched cell
         # and a one-cell margin for path smoothing and rounding.
