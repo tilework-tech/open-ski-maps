@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Anthony Lakes",
+  "slug": "anthony-lakes",
+  "region": "Elkhorn Mountains",
+  "state": "Oregon",
+  "country": "US",
+  "center": [44.9648, -118.2352],
+  "website": "https://anthonylakes.com/",
+  "lifts": {
+    "170512683": {
+      "name": "Rock Garden"
+    },
+    "257530671": {
+      "name": "Wonder Carpet"
+    },
+    "257530672": {
+      "name": "Handle Tow"
+    }
+  },
+  "lodges": {
+    "778107118": {
+      "url": "https://anthonylakes.com/lodge-amenities/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOI/76,159/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KBKE/observations?limit=240",
+      "label": "NWS BOI and Baker City Municipal Airport"
+    }
+  }
+}

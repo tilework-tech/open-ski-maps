@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"150727650","name":"Sugar","difficulty":"intermediate","path":[[-169,128],[-176,122],[-199,82],[-205,69],[-216,59],[-234,47],[-233,37],[-192,2],[-119,-29]],"grooming":"unknown","length_m":256,"drop_m":45,"maxSlope_deg":24},
+{"id":"150727651","name":"Lasso","difficulty":"easy","path":[[-192,2],[-164,-43],[-152,-81],[-142,-93],[-31,-139]],"grooming":"unknown","length_m":234,"drop_m":47,"maxSlope_deg":24},
+{"id":"150727652","name":"Homestead","difficulty":"intermediate","path":[[-74,168],[-51,167],[1,150],[38,147],[127,147],[171,147]],"grooming":"unknown","length_m":249,"drop_m":19,"maxSlope_deg":16},
+{"id":"150727653","name":"Accelerator","difficulty":"advanced","path":[[171,147],[185,103],[204,69],[229,42]],"grooming":"unknown","length_m":128,"drop_m":38,"maxSlope_deg":20},
+{"id":"150727654","name":"Race Way","difficulty":"intermediate","path":[[127,147],[127,58],[94,-58]],"grooming":"unknown","length_m":220,"drop_m":67,"maxSlope_deg":21},
+{"id":"150727655","name":"Skip's Run","difficulty":"intermediate","path":[[-89,163],[-31,-139]],"grooming":"unknown","length_m":318,"drop_m":80,"maxSlope_deg":22},
+{"id":"150727657","name":"Face","difficulty":"intermediate","path":[[38,147],[84,-125]],"grooming":"unknown","length_m":287,"drop_m":80,"maxSlope_deg":22},
+{"id":"150727658","name":"Fir Street","difficulty":"easy","path":[[-74,168],[-89,163],[-169,128],[-119,-29],[-31,-139],[63,-173],[123,-166]],"grooming":"unknown","length_m":579,"drop_m":101,"maxSlope_deg":21},
+{"id":"150727659","name":"Fox Run","difficulty":"intermediate","path":[[171,147],[185,145],[210,137],[226,121],[231,90],[230,63],[229,42],[205,-32],[174,-45],[140,-41],[117,-43],[94,-58],[84,-125],[123,-166]],"grooming":"unknown","length_m":472,"drop_m":83,"maxSlope_deg":22}
+]
+}

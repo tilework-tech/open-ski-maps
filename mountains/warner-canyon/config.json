@@ -1,0 +1,16 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Warner Canyon",
+  "slug": "warner-canyon",
+  "region": "Warner Mountains",
+  "state": "Oregon",
+  "country": "US",
+  "center": [42.2364, -120.2975],
+  "website": "https://www.warner-canyon.com/",
+  "lodges": {
+    "1151090253": {
+      "name": "The Lodge at Warner Canyon",
+      "url": "https://www.warner-canyon.com/rent-the-lodge"
+    }
+  }
+}

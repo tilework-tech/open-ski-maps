@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"722314704","name":"Alpine Lodge","point":[137,-194],"url":"https://cooperspur.com/downhill-riding/"}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[121,-186],[152,-187],[152,-200],[137,-200],[137,-195],[121,-194],[121,-186]]}
+]
+}

@@ -92,15 +92,15 @@ const byRegion = {
   Colorado: 'arapahoe-basin aspen-highlands aspen-mountain aspen-snowmass beaver-creek breckenridge buttermilk copper-mountain crested-butte cuchara-mountain-park echo-mountain eldora granby-ranch howelsen-hill kendall-mountain keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
   Utah: 'alta beaver-mountain brian-head brighton cherry-peak deer-valley eagle-point nordic-valley park-city powder-mountain snowbasin snowbird solitude sundance utah-olympic-park wasatch-peaks-ranch woodward-park-city',
   Wyoming: 'antelope-butte grand-targhee hogadon-basin jackson-hole meadowlark pine-creek sleeping-giant snow-king-mountain snowy-range white-pine',
-  Montana: 'big-sky blacktail-mountain bridger-bowl discovery great-divide montana-snowbowl red-lodge-mountain showdown turner-mountain whitefish yellowstone-club',
-  Idaho: 'bogus-basin brundage kelly-canyon lookout-pass lost-trail pebble-creek pomerelle schweitzer silver-mountain soldier-mountain sun-valley tamarack',
+  Montana: 'bear-paw-ski-bowl big-sky blacktail-mountain bridger-bowl discovery great-divide maverick-mountain montana-snowbowl red-lodge-mountain showdown teton-pass turner-mountain whitefish yellowstone-club',
+  Idaho: 'bogus-basin brundage dollar-mountain kelly-canyon lookout-pass lost-trail magic-mountain-id pebble-creek pomerelle schweitzer silver-mountain soldier-mountain sun-valley tamarack',
   'New Mexico': 'angel-fire pajarito-mountain red-river sandia-peak sipapu ski-apache ski-cloudcroft ski-santa-fe taos-ski-valley',
   Arizona: 'arizona-snowbowl mount-lemmon-ski-valley sunrise-park',
   Nevada: 'diamond-peak lee-canyon mount-rose sky-tavern',
   California:
     'alta-sierra badger-pass bear-mountain bear-valley boreal china-peak dodge-ridge donner-ski-ranch granlibakken heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort soda-springs sugar-bowl tahoe-donner',
-  Washington: '49-degrees-north alpental bluewood crystal-mountain mission-ridge mt-baker mt-spokane stevens-pass summit-at-snoqualmie white-pass',
-  Oregon: 'hoodoo mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge willamette-pass',
+  Washington: '49-degrees-north alpental bluewood crystal-mountain loup-loup mission-ridge mt-baker mt-spokane sitzmark stevens-pass summit-at-snoqualmie white-pass',
+  Oregon: 'anthony-lakes cooper-spur hoodoo mount-ashland mt-bachelor mt-hood-meadows mt-hood-skibowl timberline-lodge warner-canyon willamette-pass',
   Alaska: 'alyeska arctic-valley eaglecrest ski-land',
   Québec:
     'belle-neige bromont camp-fortune centre-de-plein-air-de-la-haute-gaspesie centre-de-plein-air-de-levis centre-de-ski-le-relais centre-de-ski-mont-bechervaise centre-de-ski-mont-belu centre-de-ski-saint-georges centre-vorlage club-ski-beauce do-mi-ski gallix le-massif le-valinouet mont-adstock mont-apic mont-biencourt mont-blanc mont-cascades-ski mont-castor mont-chalco mont-chilly mont-fortin mont-grand-fonds mont-habitant mont-kanasuta mont-lac-vert mont-orford mont-orignal mont-rigaud mont-sainte-anne mont-sauvage mont-ste-marie mont-sutton mont-ti-basse mont-tremblant mont-video mont-villa-saguenay owls-head parc-du-mont-comi parc-du-mont-saint-mathieu petit-chamonix pin-rouge ski-chantecler ski-garceau ski-la-reserve ski-la-tuque ski-mont-avalanche ski-mont-gabriel ski-montcalm ski-morin-heights ski-saint-bruno sommet-edelweiss sommet-olympia sommet-saint-sauveur station-de-ski-du-mont-bellevue station-de-ski-mont-edouard station-de-ski-mont-miller station-du-mont-gleason station-petit-chic-chocs station-touristique-baie-des-sables station-touristique-du-massif-du-sud station-touristique-stoneham station-touristique-val-saint-come tobo-ski val-direne val-neigette vallee-bleue vallee-du-parc',
@@ -120,8 +120,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(549)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(549)
+  expect(listed).toHaveLength(559)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(559)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

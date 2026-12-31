@@ -1,0 +1,12 @@
+# Loup Loup Ski Bowl · source notes
+
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. Extract and checks dated 2026-12-31.
+
+- **Status:** [open for 2026–27](https://skitheloup.org/).
+- **Left out:** the tubing hill, mapped as a [line](https://www.openstreetmap.org/way/1361889819) and an [area](https://www.openstreetmap.org/way/1361889820).
+- **Lodge:** [Wolf Den Day Lodge](https://skitheloup.org/plan-your-visit/wolf-den-day-lodge/) is the [largest building](https://www.openstreetmap.org/way/266484154) at the base. This is an inference.
+- **Uphill travel:** on operating days only with a pass and on [designated routes](https://skitheloup.org/mountain/winter-fun/uphill-travel/). On other days nobody may travel on or between the runs. `liftAccessOnly` therefore keeps the ski lines on ground that a lift serves, without a way up.
+- **Ski lines:** the 18 lines stay inside the [ski area](https://www.openstreetmap.org/way/266484152) or on land that the [Surface Management Agency layer](https://gis.blm.gov/arcgis/rest/services/lands/BLM_Natl_SMA_LimitedScale/MapServer/1) of the Bureau of Land Management and the [ownership layer](https://apps.fs.usda.gov/arcx/rest/services/EDW/EDW_BasicOwnership_01/MapServer/0) of the Forest Service both list as National Forest. `ski-line-exclusions.json` holds all other land, including the state forest, 80 m around the pits in [USGS USMIN](https://energy.usgs.gov/arcgis/rest/services/Hosted/USMin_Prospect_and_mine_related_map_features/FeatureServer) and 55 m on each side of State Route 20. The nearest excluded ground is 625 m from any line.
+- **Closures:** the [fire closure layer](https://services1.arcgis.com/gGHDlz6USftL5Pau/arcgis/rest/services/R06_FireClosureOrders_PublicView/FeatureServer) of the Forest Service holds only expired orders here. Parts of the [Methow Wildlife Area](https://wdfw.wa.gov/places-to-go/wildlife-areas/methow-wildlife-area) close in winter, but the nearest is about 4 km away. The forest’s own order pages could not be read. Nobody has checked the lines on the ground, and they imply no right of access. Hike zones and cut-back lines describe terrain only.
+- **Weather:** the nearest station reports no clouds or weather type, so the map uses [Omak Airport](https://api.weather.gov/stations/KOMK).
+- [USGS 3DEP](https://www.usgs.gov/3d-elevation-program) 1 m lidar: WA_CentralWildfire_D22 93% and WA_NorthCentral_2021_B21 7%.

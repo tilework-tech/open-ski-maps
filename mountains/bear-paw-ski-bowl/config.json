@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Bear Paw Ski Bowl",
+  "slug": "bear-paw-ski-bowl",
+  "region": "Bear Paw Mountains",
+  "state": "Montana",
+  "country": "US",
+  "center": [48.1647, -109.6702],
+  "website": "https://www.bearpawskibowl.org/",
+  "usgsSurveys": [
+    {
+      "survey": "MT_DNRCphase1_2018_C21/MT_DNRCphase1_2_2018",
+      "heights": "feet"
+    }
+  ],
+  "lifts": {
+    "5724534": {
+      "name": "Double Chair"
+    },
+    "1213984616": {
+      "name": "Rope Tow"
+    }
+  },
+  "lodges": {
+    "1586433350": {
+      "name": "Base Lodge",
+      "url": "https://www.bearpawskibowl.org/"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/TFX/154,170/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHVR/observations?limit=240",
+      "label": "NWS TFX and Havre City-County Airport"
+    }
+  }
+}

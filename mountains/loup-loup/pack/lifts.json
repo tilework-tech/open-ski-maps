@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"257772433","name":"Quad Chair","archetype":"quad","seats":4,"path":[[533,-157],[525,-152],[496,-137],[455,-116],[385,-80],[310,-41],[254,-12],[243,-6],[228,2],[132,52],[33,104],[-54,149],[-124,185],[-193,221],[-247,249],[-349,302],[-382,319],[-408,333],[-440,349],[-476,368]],"rise_m":372,"minutes":10},
+{"id":"257772434","name":"Jr. Poma","archetype":"surface","seats":1,"path":[[434,-244],[194,-85]],"rise_m":61,"minutes":2.1,"estimated":true},
+{"id":"257772435","name":"Peanut Rope Tow","archetype":"surface","seats":1,"path":[[566,-166],[553,-243]],"surface":"rope","rise_m":6,"minutes":0.6,"estimated":true}
+]
+}

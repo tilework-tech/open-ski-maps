@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"341689333","name":"Magic Mountain Lodge","point":[-36,-216],"url":"https://magicmountainresort.com/"}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[-45,-225],[-43,-220],[-44,-207],[-37,-207],[-36,-212],[-17,-213],[-17,-221],[-36,-221],[-39,-226],[-45,-225]]}
+]
+}

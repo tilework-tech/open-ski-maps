@@ -1,0 +1,259 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "loup-loup-washington",
+  "slug": "loup-loup",
+  "name": "Loup Loup Ski Bowl",
+  "region": "Okanogan Highlands",
+  "state": "Washington",
+  "country": "US",
+  "website": "https://skitheloup.org/",
+  "center": [
+    48.3919,
+    -119.9183
+  ],
+  "bounds": [
+    -119.95881,
+    48.36492,
+    -119.87779,
+    48.41888
+  ],
+  "timezone": "America/Los_Angeles",
+  "projection": {
+    "origin": [
+      48.3919,
+      -119.9183
+    ],
+    "metersPerDegree": [
+      111199.1,
+      74058.4
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 1611,
+    "base_m": 1236
+  },
+  "stats": {
+    "lifts": 3,
+    "trails": 18,
+    "vertical_m": 375,
+    "trailLength_km": 10.5,
+    "easy": 9,
+    "intermediate": 2,
+    "advanced": 7,
+    "expert": 0,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 2061
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Little Buck Mountain",
+      "point": [
+        -625,
+        473
+      ]
+    },
+    {
+      "name": "Wolf Den Day Lodge",
+      "point": [
+        422,
+        -317
+      ]
+    },
+    {
+      "name": "Jr. Poma",
+      "point": [
+        194,
+        -85
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Loup Loup Ski Bowl",
+      "icon": "peak",
+      "target": [
+        129,
+        109
+      ],
+      "elevation_m": 1469,
+      "eye": [
+        1872,
+        655,
+        -977
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Wolf Den Day Lodge",
+      "icon": "camera",
+      "target": [
+        262,
+        -234
+      ],
+      "eye": [
+        1020,
+        520,
+        -532
+      ],
+      "labels": [
+        "266484154",
+        "257772433",
+        "257772434",
+        "257772435"
+      ],
+      "readout": [
+        422,
+        -317
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        600
+      ],
+      "eye": [
+        624,
+        900,
+        1364
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -34,
+        5
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        48.38859,
+        -119.92473
+      ],
+      "elevation_m": 1611
+    },
+    "base": {
+      "coordinates": [
+        48.39339,
+        -119.91066
+      ],
+      "elevation_m": 1236
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/67,138/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOMK/observations?limit=240",
+      "label": "NWS OTX and Omak Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS OTX and Omak Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T08:43:09.057Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T08:02:36Z",
+    "elevation": [
+      "WA_CentralWildfire_D22 93%",
+      "WA_NorthCentral_2021_B21 7%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 437 m and 279 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

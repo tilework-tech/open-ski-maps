@@ -1,0 +1,33 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"1213984617","name":"Bikini Beach","difficulty":"easy","path":[[240,-86],[272,-89],[298,-107],[322,-133],[344,-154],[352,-160],[369,-194]],"grooming":"unknown","length_m":180,"drop_m":29,"maxSlope_deg":13},
+{"id":"1213984618","name":"Screaming Eagle","difficulty":"easy","path":[[1,55],[26,47],[61,42],[109,42],[128,27],[183,-18],[236,-81],[240,-86]],"grooming":"unknown","length_m":300,"drop_m":58,"maxSlope_deg":20},
+{"id":"1213984619","name":"Little Bear","difficulty":"easy","path":[[-104,-49],[-102,-34],[-99,-22],[-93,20],[-100,54],[-93,67],[-90,74],[-84,86],[-72,101],[-55,137],[-51,146],[-47,153]],"grooming":"unknown","length_m":220,"drop_m":23,"maxSlope_deg":28},
+{"id":"1213984620","name":"T-CUp","difficulty":"easy","path":[[-47,153],[-36,165],[-24,178],[-19,214],[-14,248],[27,277],[89,277],[166,259],[216,214],[233,176],[240,152],[255,124],[277,87],[284,52],[292,0],[306,-37],[309,-45],[325,-86],[344,-154]],"grooming":"unknown","length_m":765,"drop_m":103,"maxSlope_deg":29},
+{"id":"1213984621","name":"Chippewa","difficulty":"easy","path":[[-24,178],[-3,201],[13,208],[28,213],[49,214],[77,210],[116,203],[162,190],[193,172],[216,157],[240,152]],"grooming":"unknown","length_m":296,"drop_m":52,"maxSlope_deg":26},
+{"id":"1213984622","name":"G-S","difficulty":"easy","path":[[-6,134],[7,120],[30,112],[67,100],[98,78],[132,49],[155,35],[180,28],[201,16],[227,-3],[258,-19],[306,-37]],"grooming":"unknown","length_m":370,"drop_m":80,"maxSlope_deg":26},
+{"id":"1213984623","name":"Route 9","difficulty":"easy","path":[[-6,134],[-6,114],[-6,109],[-4,83],[-2,70],[1,55],[11,30],[19,7],[21,-1],[23,-14],[23,-17],[20,-40],[16,-58],[8,-84],[6,-103]],"grooming":"unknown","length_m":245,"drop_m":17,"maxSlope_deg":21},
+{"id":"1213984624","name":"Bear Paw","difficulty":"easy","path":[[6,-103],[57,-105],[87,-111],[96,-113],[132,-127],[171,-134],[199,-139],[216,-145],[244,-155],[294,-195],[350,-211]],"grooming":"unknown","length_m":377,"drop_m":83,"maxSlope_deg":19},
+{"id":"1213984625","name":"Don't Ask","difficulty":"easy","path":[[216,-145],[217,-181],[216,-208],[218,-240],[218,-267]],"grooming":"unknown","length_m":124,"drop_m":23,"maxSlope_deg":16},
+{"id":"1213984626","name":"Boardwalk","difficulty":"easy","path":[[218,-267],[242,-268],[271,-263],[292,-256],[318,-244],[353,-220]],"grooming":"unknown","length_m":147,"drop_m":11,"maxSlope_deg":24},
+{"id":"1213984627","name":"Eats","difficulty":"easy","path":[[171,-134],[184,-120],[193,-108],[209,-100],[214,-96],[236,-81]],"grooming":"unknown","length_m":87,"drop_m":17,"maxSlope_deg":18},
+{"id":"1213984628","name":"Z-Trail","difficulty":"intermediate","path":[[-55,137],[-6,114]],"grooming":"unknown","length_m":56,"drop_m":16,"maxSlope_deg":26},
+{"id":"1213984629","name":"The Chutes","difficulty":"intermediate","path":[[-93,67],[-69,52],[-36,37],[-10,15],[21,-1],[37,-9],[51,-15],[76,-25],[111,-41],[158,-70],[196,-86],[214,-96]],"grooming":"unknown","length_m":362,"drop_m":92,"maxSlope_deg":29},
+{"id":"1213984630","name":"Bear Paw","difficulty":"intermediate","path":[[-104,-49],[-80,-61],[-77,-62],[-48,-72],[-26,-77],[6,-103]],"grooming":"unknown","length_m":134,"drop_m":49,"maxSlope_deg":28},
+{"id":"1213984631","name":"Bent Knee","difficulty":"intermediate","path":[[-104,-49],[-58,-37],[-22,-28],[-1,-21],[20,-15],[23,-14],[37,-9],[61,-1],[83,6],[128,27]],"grooming":"unknown","length_m":257,"drop_m":76,"maxSlope_deg":28},
+{"id":"1213984632","name":"Round Day","difficulty":"intermediate","path":[[-373,-4],[-345,-22],[-297,-58]],"grooming":"unknown","length_m":98,"drop_m":29,"maxSlope_deg":26},
+{"id":"1213984633","name":"Upper North Bowl","difficulty":"intermediate","path":[[-297,-58],[-274,-96],[-257,-137],[-233,-177],[-208,-199],[-179,-214]],"grooming":"unknown","length_m":221,"drop_m":90,"maxSlope_deg":29},
+{"id":"1213984634","name":"Snowdance","difficulty":"intermediate","path":[[-179,-214],[-152,-194],[-145,-177],[-142,-172],[-137,-150],[-128,-134],[-113,-115],[-99,-98],[-93,-87],[-80,-61]],"grooming":"unknown","length_m":190,"drop_m":28,"maxSlope_deg":30},
+{"id":"1213984635","name":"Lower North Bowl","difficulty":"intermediate","path":[[6,-103],[12,-139],[16,-168],[22,-198],[42,-221],[68,-215],[117,-230],[132,-241],[141,-248],[160,-260],[163,-261],[179,-265],[218,-267]],"grooming":"unknown","length_m":326,"drop_m":73,"maxSlope_deg":25},
+{"id":"1213984636","name":"Big Knife","difficulty":"intermediate","path":[[87,-111],[99,-148],[115,-173],[127,-203],[132,-241]],"grooming":"unknown","length_m":144,"drop_m":38,"maxSlope_deg":22},
+{"id":"1213984637","name":"Little Bear","difficulty":"intermediate","path":[[-36,165],[-13,141],[-6,134]],"grooming":"unknown","length_m":44,"drop_m":5,"maxSlope_deg":21},
+{"id":"1213984638","name":"Screaming Eagle","difficulty":"advanced","path":[[-213,152],[-181,124],[-147,106],[-120,93],[-90,74],[-49,66],[-21,64],[1,55]],"grooming":"unknown","length_m":258,"drop_m":91,"maxSlope_deg":30},
+{"id":"1213984639","name":"The Face","difficulty":"advanced","path":[[-366,34],[-341,67],[-317,94],[-280,115],[-255,127],[-213,152]],"grooming":"unknown","length_m":216,"drop_m":88,"maxSlope_deg":28},
+{"id":"1213984640","name":"Many Rocks","difficulty":"advanced","path":[[-213,152],[-179,169],[-141,176],[-104,174],[-75,162],[-51,146]],"grooming":"unknown","length_m":187,"drop_m":67,"maxSlope_deg":28},
+{"id":"1213984641","name":"Bear Paw","difficulty":"advanced","path":[[-353,29],[-280,16],[-248,3],[-218,-12],[-178,-47],[-120,-54]],"grooming":"unknown","length_m":280,"drop_m":118,"maxSlope_deg":31},
+{"id":"1213984642","name":"Lower North Bowl","difficulty":"advanced","path":[[-145,-177],[-107,-183],[-55,-189],[-8,-198],[22,-198]],"grooming":"unknown","length_m":183,"drop_m":68,"maxSlope_deg":30},
+{"id":"1213984643","name":"Four Souls","difficulty":"advanced","path":[[-179,-214],[-162,-228],[-145,-236],[-110,-244],[-80,-255],[-43,-266],[-19,-278],[-2,-285],[46,-286],[85,-281],[121,-279],[163,-261]],"grooming":"unknown","length_m":388,"drop_m":129,"maxSlope_deg":32}
+]
+}

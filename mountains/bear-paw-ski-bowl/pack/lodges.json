@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"lodges": [
+{"id":"1586433350","name":"Base Lodge","point":[341,-161],"url":"https://www.bearpawskibowl.org/"}
+],
+"places": [],
+"buildings": [
+{"height_m":22,"path":[[337,-156],[336,-166],[345,-167],[346,-156],[337,-156]]}
+]
+}

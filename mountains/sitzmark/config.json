@@ -1,0 +1,30 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Sitzmark",
+  "slug": "sitzmark",
+  "region": "Okanogan Highlands",
+  "state": "Washington",
+  "country": "US",
+  "center": [48.8636, -119.1652],
+  "website": "https://www.facebook.com/SitzmarkSkiArea",
+  "lifts": {
+    "386253973": {
+      "name": "Double Chair"
+    },
+    "386274492": {
+      "name": "Rope Tow"
+    }
+  },
+  "lodges": {
+    "lodge-ornl-13087487": {
+      "name": "Base Lodge"
+    }
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/OTX/95,156/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOMK/observations?limit=240",
+      "label": "NWS OTX and Omak Airport"
+    }
+  }
+}

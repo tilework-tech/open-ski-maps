@@ -1,0 +1,9 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"170512683","name":"Rock Garden","archetype":"triple","seats":3,"path":[[372,-494],[322,-456],[245,-396],[203,-364],[155,-327],[110,-293],[36,-236],[-90,-140],[-188,-64],[-293,17],[-303,25],[-320,37],[-350,60],[-399,98]],"rise_m":244,"minutes":7.3,"estimated":true},
+{"id":"257530671","name":"Wonder Carpet","archetype":"carpet","seats":1,"path":[[417,-350],[441,-343]],"rise_m":4,"minutes":0.6,"estimated":true},
+{"id":"257530672","name":"Handle Tow","archetype":"surface","seats":1,"path":[[388,-348],[287,-270]],"surface":"rope","rise_m":21,"minutes":0.9,"estimated":true}
+]
+}

@@ -10523,5 +10523,195 @@
     "night": true,
     "source": "https://www.alpinevalleyohio.com/",
     "liveOps": false
+  },
+  {
+    "slug": "maverick-mountain",
+    "name": "Maverick Mountain",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -113.1347,
+      45.436
+    ],
+    "status": "live",
+    "vertical": 1581,
+    "trails": 23,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.skimaverick.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "teton-pass",
+    "name": "Teton Pass",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -112.8121,
+      47.9307
+    ],
+    "status": "live",
+    "vertical": 919,
+    "trails": 39,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.skitetonmt.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "bear-paw-ski-bowl",
+    "name": "Bear Paw Ski Bowl",
+    "state": "MT",
+    "region": "MT",
+    "center": [
+      -109.6752,
+      48.1622
+    ],
+    "status": "live",
+    "vertical": 873,
+    "trails": 27,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.bearpawskibowl.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "magic-mountain-id",
+    "name": "Magic Mountain",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -114.285,
+      42.187
+    ],
+    "status": "live",
+    "vertical": 623,
+    "trails": 32,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://magicmountainresort.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "dollar-mountain",
+    "name": "Sun Valley - Dollar Mountain",
+    "state": "ID",
+    "region": "ID",
+    "center": [
+      -114.3437,
+      43.6825
+    ],
+    "status": "live",
+    "vertical": 640,
+    "trails": 28,
+    "lifts": 5,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.sunvalley.com/The-Mountain/Dollar-Mountain",
+    "liveOps": false
+  },
+  {
+    "slug": "loup-loup",
+    "name": "Loup Loup Ski Bowl",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -119.9183,
+      48.3919
+    ],
+    "status": "live",
+    "vertical": 1230,
+    "trails": 18,
+    "lifts": 3,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skitheloup.org/",
+    "liveOps": false
+  },
+  {
+    "slug": "sitzmark",
+    "name": "Sitzmark",
+    "state": "WA",
+    "region": "WA",
+    "center": [
+      -119.161,
+      48.8632
+    ],
+    "status": "live",
+    "vertical": 502,
+    "trails": 11,
+    "lifts": 2,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.facebook.com/SitzmarkSkiArea",
+    "liveOps": false
+  },
+  {
+    "slug": "anthony-lakes",
+    "name": "Anthony Lakes",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -118.2395,
+      44.9594
+    ],
+    "status": "live",
+    "vertical": 807,
+    "trails": 23,
+    "lifts": 3,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://anthonylakes.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "warner-canyon",
+    "name": "Warner Canyon",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -120.2973,
+      42.2334
+    ],
+    "status": "live",
+    "vertical": 764,
+    "trails": 21,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://www.warner-canyon.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "cooper-spur",
+    "name": "Cooper Spur",
+    "state": "OR",
+    "region": "OR",
+    "center": [
+      -121.6071,
+      45.4107
+    ],
+    "status": "live",
+    "vertical": 335,
+    "trails": 9,
+    "lifts": 1,
+    "glades": false,
+    "backcountry": false,
+    "night": false,
+    "source": "https://cooperspur.com/",
+    "liveOps": false
   }
 ]

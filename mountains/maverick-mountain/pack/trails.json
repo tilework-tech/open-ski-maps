@@ -1,0 +1,29 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"769385584","name":"Upper Traverse","difficulty":"easy","path":[[-728,-290],[-742,-321],[-746,-350],[-727,-380],[-685,-395],[-636,-404],[-588,-402],[-576,-402],[-541,-391],[-528,-383],[-503,-369],[-484,-349],[-449,-311],[-432,-286],[-420,-268],[-411,-246],[-470,-68],[-516,72]],"grooming":"unknown","length_m":832,"drop_m":109,"maxSlope_deg":33},
+{"id":"769385585","name":"","difficulty":"intermediate","path":[[-677,-303],[-614,-335],[-588,-402]],"grooming":"unknown","length_m":146,"drop_m":32,"maxSlope_deg":18},
+{"id":"769385586","name":"Ripper","difficulty":"advanced","path":[[-528,-383],[-445,-455],[-350,-490],[-219,-553],[-150,-615],[10,-684]],"grooming":"unknown","length_m":669,"drop_m":239,"maxSlope_deg":30},
+{"id":"769385587","name":"Widow Maker","difficulty":"expert","path":[[-484,-349],[-363,-395],[-268,-408],[-151,-410],[-23,-420],[233,-406]],"grooming":"unknown","length_m":783,"drop_m":286,"maxSlope_deg":33},
+{"id":"769385588","name":"Granite Gateway","difficulty":"easy","path":[[10,-684],[77,-663],[136,-646],[186,-589],[233,-406],[269,-273],[281,-242],[331,-196],[355,-170],[361,-146],[351,-105],[383,-53],[428,19]],"grooming":"unknown","length_m":896,"drop_m":124,"maxSlope_deg":21},
+{"id":"769385589","name":"Sleepy Hollow","difficulty":"advanced","path":[[-432,-286],[-233,-251],[-218,-249],[3,-219],[161,-152],[383,-53]],"grooming":"unknown","length_m":913,"drop_m":320,"maxSlope_deg":28},
+{"id":"769385590","name":"Rock'N Roll","difficulty":"advanced","path":[[-233,-251],[-178,-165],[402,59]],"grooming":"unknown","length_m":768,"drop_m":255,"maxSlope_deg":29},
+{"id":"769385591","name":"","difficulty":"easy","path":[[269,-273],[357,-255],[394,-228],[405,-179],[419,-149],[411,-124],[427,-79],[428,19]],"grooming":"unknown","length_m":395,"drop_m":53,"maxSlope_deg":24},
+{"id":"769385592","name":"Thin Air","difficulty":"intermediate","path":[[-588,-402],[-465,-638],[-455,-704],[-446,-764],[-421,-812],[-379,-837],[-306,-833],[-209,-790],[10,-684]],"grooming":"unknown","length_m":955,"drop_m":248,"maxSlope_deg":22},
+{"id":"769385594","name":"Enchanted Forest","difficulty":"advanced","path":[[-686,-215],[-550,-34]],"grooming":"unknown","length_m":234,"drop_m":61,"maxSlope_deg":23},
+{"id":"769385595","name":"Showtime","difficulty":"expert","path":[[-628,-265],[-138,-89]],"grooming":"unknown","length_m":560,"drop_m":207,"maxSlope_deg":31},
+{"id":"769385597","name":"Ridge","difficulty":"intermediate","path":[[-701,-270],[-769,-249],[-803,-214],[-799,-159],[-767,-105],[-602,32],[-516,72],[-456,100],[-433,211],[-394,335],[-393,340],[-157,499],[-115,530]],"grooming":"unknown","length_m":1235,"drop_m":286,"maxSlope_deg":26},
+{"id":"769385598","name":"Upper Belly","difficulty":"intermediate","path":[[-456,100],[-332,164],[-309,170],[-146,209]],"grooming":"unknown","length_m":358,"drop_m":136,"maxSlope_deg":27},
+{"id":"769385599","name":"Lower Belly","difficulty":"expert","path":[[-118,261],[-49,261],[34,229],[91,201],[155,200],[224,199],[386,196]],"grooming":"unknown","length_m":545,"drop_m":157,"maxSlope_deg":31},
+{"id":"769385600","name":"Midway Traverse","difficulty":"easy","path":[[-44,-47],[-70,-40],[-87,-31],[-111,-9],[-145,18],[-159,51],[-170,94],[-171,144],[-162,173],[-146,209],[-118,261],[-107,309],[-109,340],[-111,375],[-108,417],[-95,440],[-89,463],[-90,487],[-100,509],[-115,530],[-126,545],[-167,581]],"grooming":"unknown","length_m":739,"drop_m":55,"maxSlope_deg":32},
+{"id":"769385601","name":"T. Lee","difficulty":"intermediate","path":[[-89,463],[-49,453],[-23,433],[-11,388],[17,346],[51,317],[85,290],[155,200]],"grooming":"unknown","length_m":391,"drop_m":112,"maxSlope_deg":27},
+{"id":"769385602","name":"Remely","difficulty":"intermediate","path":[[13,444],[158,373],[268,343],[322,317],[430,229]],"grooming":"unknown","length_m":492,"drop_m":122,"maxSlope_deg":24},
+{"id":"769385603","name":"Chutes","difficulty":"expert","path":[[256,271],[371,230]],"grooming":"unknown","length_m":129,"drop_m":42,"maxSlope_deg":29},
+{"id":"769385604","name":"Field of Dreams","difficulty":"intermediate","path":[[105,530],[191,548],[273,550],[333,546],[445,521]],"grooming":"unknown","length_m":360,"drop_m":96,"maxSlope_deg":30},
+{"id":"769385605","name":"Rule","difficulty":"intermediate","path":[[-90,487],[-21,513],[64,550],[130,600],[170,634],[247,655],[300,677],[356,678]],"grooming":"unknown","length_m":509,"drop_m":116,"maxSlope_deg":20},
+{"id":"769385606","name":"Easy Street","difficulty":"easy","path":[[-167,581],[-158,589],[-145,600],[-125,605],[-78,605],[-40,612],[-3,628],[42,656],[81,665],[107,679],[151,719],[197,736],[249,770],[310,826],[323,828],[334,815],[356,715],[356,678],[360,663],[380,640],[410,571],[441,530],[445,521],[483,451],[490,410],[483,362],[486,303],[473,261]],"grooming":"unknown","length_m":1186,"drop_m":138,"maxSlope_deg":22},
+{"id":"769385607","name":"Toll Road","difficulty":"intermediate","path":[[-470,-68],[-463,-54],[-456,-56],[-433,-100],[-403,-124],[-378,-148],[-370,-152],[-366,-145],[-393,-48],[-394,-19],[-394,-9],[-387,-11],[-377,-39],[-349,-65],[-294,-108],[-274,-126],[-260,-141],[-249,-152],[-241,-151],[-238,-147],[-300,-21],[-311,134],[-309,170],[-313,196],[-339,259],[-394,335]],"grooming":"unknown","length_m":1053,"drop_m":120,"maxSlope_deg":34},
+{"id":"769385608","name":"Discovery Area","difficulty":"novice","path":[[584,204],[796,280]],"grooming":"unknown","length_m":228,"drop_m":34,"maxSlope_deg":11}
+]
+}

@@ -1,0 +1,7 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"150727656","name":"The Homestead Chair","archetype":"double","seats":2,"path":[[139,-162],[108,-114],[79,-70],[40,-9],[-47,127],[-74,168]],"rise_m":102,"minutes":2.9,"estimated":true}
+]
+}
