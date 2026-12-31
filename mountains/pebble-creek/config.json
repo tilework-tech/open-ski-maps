@@ -1,0 +1,35 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Pebble Creek",
+  "slug": "pebble-creek",
+  "region": "Portneuf Range",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    42.7721,
+    -112.1528
+  ],
+  "timezone": "America/Denver",
+  "website": "https://pebblecreekskiarea.com/",
+  "lifts": {
+    "257187755": {
+      "seats": 3
+    }
+  },
+  "lodges": {
+    "lodge-ornl-944381": {
+      "name": "Day Lodge"
+    }
+  },
+  "formerWays": [
+    341909172,
+    1298249075
+  ],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/PIH/116,42/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KPIH/observations?limit=240",
+      "label": "NWS PIH and Pocatello Regional Airport"
+    }
+  }
+}

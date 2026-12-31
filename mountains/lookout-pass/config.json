@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Lookout Pass",
+  "slug": "lookout-pass",
+  "region": "Bitterroot Range",
+  "state": "Idaho",
+  "country": "US",
+  "center": [
+    47.451,
+    -115.7203
+  ],
+  "timezone": "America/Los_Angeles",
+  "website": "https://skilookout.com/",
+  "liftAccessOnly": true,
+  "lifts": {
+    "257036062": {
+      "seats": 3
+    },
+    "257036489": {
+      "seats": 3
+    }
+  },
+  "lodges": {
+    "828505881": {
+      "name": "Base Lodge"
+    }
+  },
+  "trails": {
+    "1108858734": {
+      "name": "Eagle's Flight"
+    }
+  }
+}

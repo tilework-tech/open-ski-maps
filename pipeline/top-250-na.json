@@ -891,7 +891,8 @@
     },
     {
       "rank": 57,
-      "status": "next",
+      "slug": "grand-targhee",
+      "status": "live",
       "name": "Grand Targhee Resort",
       "state": "WY",
       "country": "US",
@@ -2019,7 +2020,8 @@
     },
     {
       "rank": 129,
-      "status": "next",
+      "slug": "lookout-pass",
+      "status": "live",
       "name": "Lookout Pass",
       "state": "ID",
       "country": "US",
@@ -2096,7 +2098,8 @@
     },
     {
       "rank": 134,
-      "status": "next",
+      "slug": "pebble-creek",
+      "status": "live",
       "name": "Pebble Creek",
       "state": "ID",
       "country": "US",
@@ -2788,7 +2791,8 @@
     },
     {
       "rank": 178,
-      "status": "next",
+      "slug": "kelly-canyon",
+      "status": "live",
       "name": "Kelly Canyon Ski Resort",
       "state": "ID",
       "country": "US",
@@ -2851,7 +2855,8 @@
     },
     {
       "rank": 182,
-      "status": "next",
+      "slug": "soldier-mountain",
+      "status": "live",
       "name": "Soldier Mountain Ski Area",
       "state": "ID",
       "country": "US",
@@ -3401,7 +3406,8 @@
     },
     {
       "rank": 217,
-      "status": "next",
+      "slug": "pomerelle",
+      "status": "live",
       "name": "Pomerelle Mountain Resort",
       "state": "ID",
       "country": "US",

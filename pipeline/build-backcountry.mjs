@@ -32,10 +32,14 @@ let offered = 0;
 for (const slug of slugs) {
   const folder = join(mountains, slug, "pack"),
     pack = readPack(folder),
-    { navigation } = readJson(join(mountains, slug, "config.json"), {});
+    { navigation, liftAccessOnly } = readJson(
+      join(mountains, slug, "config.json"),
+      {},
+    );
   await navigate(pack, {
     work: join(root, ".cache", slug),
     navigation,
+    liftAccessOnly,
     exclusions: readJson(join(mountains, slug, "ski-line-exclusions.json"), []),
     ...flags,
   });

@@ -591,6 +591,17 @@ test('explorer map finishes tiles that it left behind and came back to', async (
   await expect.poll(() => stretch(page)).toBeLessThan(1.1)
   await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
 })
+test('explorer map keeps its controls and live count, without a key to statuses', async ({ page }) => {
+  await page.goto('/explore')
+  await settled(page)
+  const map = page.getByRole('region', { name: 'Regional map' })
+  await expect(map.locator('#pins button').first()).toBeVisible()
+  await expect(map).not.toContainText(/3D Live|Queued|Planned/)
+  for (const label of ['Zoom in', 'Zoom out', 'Fit all mountains', 'Map scale'])
+    await expect(map.getByLabel(label)).toBeVisible()
+  await expect(page.locator('#live-count')).toHaveText(`${live.length} live 3D maps`)
+  await expect(page.locator('#live-count .dot')).toBeVisible()
+})
 test('explorer map fits, names and filters mountains from coast to coast', async ({ page }) => {
   test.skip(!!process.env.SITE_URL, 'Needs the development server, which serves the catalog as a module')
   const west = [
@@ -629,11 +640,6 @@ test('explorer map fits, names and filters mountains from coast to coast', async
   await settled(page)
   // Dozens of regions must not push the map off the screen.
   expect((await map.boundingBox())!.y).toBeLessThan(380)
-  const legend = (await page.locator('.legend').boundingBox())!
-  for (const pin of await map.locator('#pins button').all()) {
-    const { x, y } = (await pin.boundingBox())!
-    expect(x > legend.x + legend.width || y > legend.y + legend.height).toBe(true)
-  }
   const labels = await map.locator('#pins button').evaluateAll((nodes) => nodes.map((n) => n.getAttribute('aria-label')).join())
   for (const name of ['Alyeska', 'Brian Head', 'Killington', 'Marble Mountain']) expect(labels).toContain(name)
 })

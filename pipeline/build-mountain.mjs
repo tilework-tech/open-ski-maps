@@ -541,6 +541,7 @@ async function build() {
     canopy,
     fresh: flags.fresh,
     navigation: config.navigation,
+    liftAccessOnly: config.liftAccessOnly,
     exclusions: readJson(join(home, "ski-line-exclusions.json"), []),
   });
   save(pack);

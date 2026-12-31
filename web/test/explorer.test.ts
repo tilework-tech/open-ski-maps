@@ -82,9 +82,9 @@ const byRegion = {
   Tennessee: 'ober-mountain',
   Colorado: 'arapahoe-basin beaver-creek breckenridge eldora keystone loveland-basin monarch-mountain purgatory steamboat telluride vail winter-park wolf-creek',
   Utah: 'deer-valley park-city powder-mountain snowbasin snowbird',
-  Wyoming: 'jackson-hole',
+  Wyoming: 'grand-targhee jackson-hole',
   Montana: 'big-sky',
-  Idaho: 'sun-valley',
+  Idaho: 'kelly-canyon lookout-pass pebble-creek pomerelle soldier-mountain sun-valley',
   Nevada: 'diamond-peak mount-rose',
   California:
     'bear-mountain bear-valley china-peak dodge-ridge donner-ski-ranch heavenly homewood june-mountain kirkwood mammoth-mountain mountain-high mt-baldy mt-shasta-ski-park northstar palisades-tahoe sierra-at-tahoe snow-summit snow-valley-mountain-resort sugar-bowl',
@@ -109,8 +109,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(381)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(381)
+  expect(listed).toHaveLength(387)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(387)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])
@@ -129,8 +129,8 @@ test('the table finds a mountain by its state or province, with or without accen
   expect(found('colorado').sort()).toEqual(byRegion.Colorado.split(' '))
   expect(found('utah').sort()).toEqual(['deer-valley', 'park-city', 'powder-mountain', 'snowbasin', 'snowbird'])
   expect(found('montana')).toEqual(['big-sky'])
-  expect(found('idaho')).toEqual(['sun-valley'])
-  expect(found('wyoming')).toEqual(['jackson-hole'])
+  expect(found('idaho').sort()).toEqual(byRegion.Idaho.split(' '))
+  expect(found('wyoming').sort()).toEqual(byRegion.Wyoming.split(' '))
   expect(found('british columbia').sort()).toEqual(byRegion['British Columbia'].split(' '))
   expect(found('val saint-come')).toEqual(['station-touristique-val-saint-come'])
 })
