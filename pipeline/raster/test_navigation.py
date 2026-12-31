@@ -1,5 +1,6 @@
 import math
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -488,6 +489,28 @@ class Choice(unittest.TestCase):
                 self.assertAlmostEqual(fall, line["drop"], delta=6)
                 if line["hike"]:
                     self.assertEqual(list(line["approach"][-1]), list(line["path"][0]))
+
+    def test_no_line_begins_partway_along_another_on_a_ridge_with_two_knobs(self):
+        """A line can run over a second knob, which is also a place to hike to."""
+        height = valley(X, Z) + 15 * np.cos(X / 200) * np.sin(Z / 130)
+        lines = [c["path"] for c in navigate(height, np.full(X.shape, GLADED))["corridors"]]
+        self.assertGreater(len(lines), 1)
+        for i, line in enumerate(lines):
+            for other in lines[:i] + lines[i + 1:]:
+                if away(line[0], [other]) <= 1.5:
+                    self.assertEqual(list(line[0]), list(other[0]))
+
+    def test_no_line_ends_where_another_begins_between_winding_runs(self):
+        """A run can be the end of one line and the start of the next. Short lines on a busy hill find such places."""
+        rng = np.random.default_rng(90)
+        height = valley(X, Z) + 8 * np.sin(X / rng.uniform(60, 200)) * np.sin(Z / rng.uniform(60, 200))
+        runs = [np.c_[np.linspace(20, 1000, 12), np.linspace(rng.uniform(-900, 900), 0, 12)
+                      + np.r_[0, rng.uniform(-120, 120, 10), 0]].tolist() for _ in range(3)]
+        with mock.patch.multiple(navigation, LEAST_DROP=(0.02, 15, 15), APART=20, MOST_LINES=60):
+            lines = [c["path"] for c in navigate(height, np.full(X.shape, GLADED), runs=runs)["corridors"]]
+        self.assertGreater(len(lines), 1)
+        tops = {tuple(line[0]) for line in lines}
+        self.assertFalse(tops & {tuple(line[-1]) for line in lines})
 
     def test_even_a_wide_open_mountain_gets_a_short_list(self):
         found = navigate(valley(X, Z) + 0.2 * np.minimum(X, 0), np.full(X.shape, OPEN))

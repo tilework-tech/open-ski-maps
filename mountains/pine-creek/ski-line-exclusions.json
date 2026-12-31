@@ -1,0 +1,140 @@
+[
+  {
+    "source": "© OpenStreetMap contributors · Hull of the mapped lifts and runs · https://www.openstreetmap.org/way/257372987",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [42.068756, -110.859512],
+      [42.122844, -110.859512],
+      [42.122844, -110.823785],
+      [42.103873, -110.823785],
+      [42.10403, -110.82493],
+      [42.104033, -110.825124],
+      [42.103673, -110.828477],
+      [42.103614, -110.828699],
+      [42.103531, -110.828833],
+      [42.103381, -110.828949],
+      [42.101717, -110.829443],
+      [42.099646, -110.829878],
+      [42.095677, -110.830622],
+      [42.095322, -110.830604],
+      [42.088911, -110.829385],
+      [42.088764, -110.829296],
+      [42.088675, -110.829184],
+      [42.088516, -110.828778],
+      [42.087823, -110.823785],
+      [42.068756, -110.823785],
+      [42.068756, -110.859512]
+    ]
+  },
+  {
+    "source": "© OpenStreetMap contributors · Hull of the mapped lifts and runs · https://www.openstreetmap.org/way/257372987",
+    "license": "ODbL-1.0",
+    "landuse": "outside the ski area",
+    "coordinates": [
+      [42.068756, -110.786888],
+      [42.068756, -110.823785],
+      [42.087823, -110.823785],
+      [42.087705, -110.822933],
+      [42.087608, -110.821621],
+      [42.087743, -110.819996],
+      [42.087811, -110.819786],
+      [42.08806, -110.819317],
+      [42.090524, -110.816022],
+      [42.090619, -110.815924],
+      [42.090987, -110.815783],
+      [42.091136, -110.815769],
+      [42.091552, -110.815827],
+      [42.092799, -110.816177],
+      [42.102144, -110.819667],
+      [42.102696, -110.819922],
+      [42.103318, -110.820595],
+      [42.103387, -110.820754],
+      [42.10352, -110.821207],
+      [42.103873, -110.823785],
+      [42.122844, -110.823785],
+      [42.122844, -110.786888],
+      [42.068756, -110.786888]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management Surface Management Agency · https://gis.blm.gov/wyarcgis/rest/services/lands/BLM_WY_Surface_Management_Agency_HUB/MapServer/1",
+    "license": "Public domain",
+    "landuse": "land outside the county parcel",
+    "coordinates": [
+      [42.097437, -110.817507],
+      [42.094462, -110.816395],
+      [42.094465, -110.817375],
+      [42.094492, -110.817462],
+      [42.094551, -110.817514],
+      [42.097424, -110.81752],
+      [42.097437, -110.817507]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management Surface Management Agency · https://gis.blm.gov/wyarcgis/rest/services/lands/BLM_WY_Surface_Management_Agency_HUB/MapServer/1",
+    "license": "Public domain",
+    "landuse": "land outside the county parcel",
+    "coordinates": [
+      [42.10263, -110.819491],
+      [42.103774, -110.821062],
+      [42.103789, -110.821066],
+      [42.103627, -110.820528],
+      [42.10358, -110.82042],
+      [42.103497, -110.820284],
+      [42.103434, -110.820209],
+      [42.102894, -110.819632],
+      [42.102749, -110.819531],
+      [42.102628, -110.819474],
+      [42.10263, -110.819491]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management Surface Management Agency · https://gis.blm.gov/wyarcgis/rest/services/lands/BLM_WY_Surface_Management_Agency_HUB/MapServer/1",
+    "license": "Public domain",
+    "landuse": "land outside the county parcel",
+    "coordinates": [
+      [42.08743, -110.822963],
+      [42.087427, -110.820446],
+      [42.087415, -110.820428],
+      [42.087319, -110.821627],
+      [42.08736, -110.822345],
+      [42.087419, -110.822979],
+      [42.08743, -110.822963]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management Surface Management Agency · https://gis.blm.gov/wyarcgis/rest/services/lands/BLM_WY_Surface_Management_Agency_HUB/MapServer/1",
+    "license": "Public domain",
+    "landuse": "land outside the county parcel",
+    "coordinates": [
+      [42.10352, -110.828823],
+      [42.103044, -110.829034],
+      [42.102679, -110.829541],
+      [42.102675, -110.829558],
+      [42.10341, -110.829339],
+      [42.10353, -110.829286],
+      [42.103595, -110.829243],
+      [42.103714, -110.829131],
+      [42.103814, -110.82899],
+      [42.103891, -110.828825],
+      [42.103926, -110.828713],
+      [42.103929, -110.828701],
+      [42.10352, -110.828823]
+    ]
+  },
+  {
+    "source": "U.S. Bureau of Land Management Surface Management Agency · https://gis.blm.gov/wyarcgis/rest/services/lands/BLM_WY_Surface_Management_Agency_HUB/MapServer/1",
+    "license": "Public domain",
+    "landuse": "land outside the county parcel",
+    "coordinates": [
+      [42.096286, -110.830905],
+      [42.098193, -110.830544],
+      [42.09818, -110.830529],
+      [42.096384, -110.830509],
+      [42.096329, -110.830543],
+      [42.09629, -110.830622],
+      [42.096286, -110.830905]
+    ]
+  }
+]

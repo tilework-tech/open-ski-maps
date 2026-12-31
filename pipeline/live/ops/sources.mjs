@@ -2716,6 +2716,50 @@ export const sources = [
     },
   },
   {
+    slug: "granby-ranch",
+    name: "Granby Ranch",
+    url: "https://granbyranch.com/mountain-info/",
+    updated: /Updated (\w+ \d+, 20\d\d) at/,
+    aliases: {
+      "Pony Carpet (Ski School Only)": null,
+      // Nothing proves that this is the Deer Run of the map.
+      "Deer Trail": null,
+      "Spyder's Web": "Spider's Web",
+    },
+    read(text) {
+      const kinds = {
+        lifts: "lift",
+        "east mountain": "trail",
+        "west mountain": "trail",
+      };
+      return onPage(text, (page) =>
+        [...page.querySelectorAll(".gbr-trail-section")].flatMap((section) => {
+          // The other sections hold uphill routes and Nordic trails.
+          const kind =
+            kinds[
+              tidy(
+                section.querySelector(".gbr-trail-trigger__label").textContent,
+              ).toLowerCase()
+            ];
+          if (!kind) return [];
+          return [...section.querySelectorAll(".gbr-trail-row")].map((row) => ({
+            kind,
+            name: tidy(row.querySelector(".gbr-trail-row__name").textContent),
+            open: verdict(
+              row.matches(".gbr-trail-row--open"),
+              row.matches(".gbr-trail-row--closed"),
+            ),
+            ...(kind === "trail" && {
+              groomed: !!row.querySelector(".gbr-trail-row__groomed"),
+            }),
+            ...(row.querySelector(".gbr-diff--terrain-park") && { park: true }),
+          }));
+        }),
+      );
+    },
+    snow: { base: "Base", fresh: "24 Hour" },
+  },
+  {
     slug: "hoodoo",
     name: "Hoodoo Ski Area",
     url: "https://hoodoo.com/the-mountain/mountain-lift-status/",

@@ -83,7 +83,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **Mount Timothy:** the lift list and the snow report have separate dates. Snow that is older than the lift list is left out.
 - **Purden:** "CLOSED" counts even though the day of the next opening stands below it. "OPEN" beside a day or a condition is a plan, not a status.
 
-Planned lift hours without an opening status, as at Arctic Valley, are not a status.
+Planned lift hours without an opening status, as at Arctic Valley, are not a status. Read the legend of the page too, because “Open” can mean open for the season, as at Snowy Range.
 
 A [saved mountain](offline-maps.md) keeps its last report on the visitor's device, for times without a connection or an answer. The map marks it "Saved" with the time of `fetchedAt`, and refuses it by the same rules as any other report: after 12 hours, or on another day at the resort.
 
@@ -171,7 +171,7 @@ Checked 2026-12-30.
 
 ### Allowed and wired
 
-212 mapped mountains.
+213 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -336,6 +336,7 @@ Checked 2026-12-30.
 | Alta Ski Area | alta | Robots.txt allows the public status page, which carries its lifts and runs. The website terms prohibit automated access without written permission. Only facts are kept. | [Terms](https://www.alta.com/privacy-policy) | [Contact](https://www.alta.com/contact) |
 | Sundance Mountain Resort | sundance | Robots.txt allows the public mountain report. The site publishes no website terms. It dates only its weather. | None found | [Contact](https://www.sundanceresort.com/contact/) |
 | Beaver Mountain | beaver-mountain | Robots.txt allows the public conditions page. The website terms limit use to personal use. Only facts are kept. | [Terms](https://www.skithebeav.com/terms-conditions/) | [Contact](https://www.skithebeav.com/contact-us/) |
+| Granby Ranch | granby-ranch | robots.txt allows the dated report of lifts, runs, parks and snow. The website terms grant personal use and restrict copying and deep links, but do not mention automated reading. Only facts are kept. | [Terms](https://granbyranch.com/terms-conditions/) | [Contact](https://granbyranch.com/contact-us/) |
 
 ### Allowed only with a key or an agreement
 
@@ -350,7 +351,7 @@ Checked 2026-12-30.
 
 ### Blocked by robots.txt, a firewall or a challenge
 
-37 mapped mountains.
+38 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -393,10 +394,11 @@ Checked 2026-12-30.
 | Mountain High | mountain-high | robots.txt disallows the whole website. | None found | [Contact](https://www.mthigh.com/) |
 | Pebble Creek | pebble-creek | Robots.txt disallows /umbraco/, which serves the trail conditions and snow report data. | None found | [Contact](https://pebblecreekskiarea.com/contact-us/) |
 | Soldier Mountain Ski Area | soldier-mountain | The site returned HTTP 403 for robots.txt. The reader cannot confirm access. | None found | [Contact](https://soldiermountain.com/) |
+| Snow King Mountain | snow-king-mountain | robots.txt allows the website, but it answers an identified program with a bot challenge. No report was read. | None found | [Contact](https://snowkingmountain.com/) |
 
 ### No feed that a program can read
 
-139 mapped mountains.
+143 mapped mountains.
 
 | Provider | Mountains | Basis | Terms | Ask |
 | --- | --- | --- | --- | --- |
@@ -546,5 +548,9 @@ Checked 2026-12-30.
 | Kelly Canyon Ski Resort | kelly-canyon | The snow report gives snow measurements and grooming without individual opening status. The terms limit use to personal, noncommercial purposes. | [Terms](https://kellycanyonresort.com/terms-and-conditions) | [Contact](https://kellycanyonresort.com/) |
 | Pomerelle Mountain Resort | pomerelle | The conditions page gives totals. The lift table lists scheduled hours and has empty status cells. Run icons mark difficulty. | None found | [Contact](https://www.pomerelle.com/contact) |
 | Wasatch Peaks Ranch | wasatch-peaks-ranch | Private club. No public status report was found, and its website closed the connection before it answered with robots.txt. | None found | [Contact](https://www.wasatchpeaksranch.com/) |
+| Silverton Mountain | silverton-mountain | The snow report page gives a forecast and road news, without an opening status for the lift or any run. | None found | [Contact](https://silvertonmountain.com/) |
+| Ski Cooper | ski-cooper | The daily report of lifts and runs exists only as pictures, without text that a program can read. | None found | [Contact](https://www.skicooper.com/contact-us/) |
+| Snowy Range Ski Area | snowy-range | The lift report explains “Open” as open for the season and has no date. On 30 December 2026 it listed the Virginian lift as open while the home page listed it as closed. | None found | [Contact](https://snowyrangeski.com/hours-and-directions/) |
+| Pine Creek Ski Area | pine-creek | The website gives planned lift hours and public days. Its conditions page still shows the end of last season. | None found | [Contact](https://www.pinecreekskiresort.com/contact-info) |
 
 <!-- coverage: end -->

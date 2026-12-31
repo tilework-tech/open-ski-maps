@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Silverton Mountain",
+  "slug": "silverton-mountain",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    37.8743,
+    -107.6579
+  ],
+  "website": "https://silvertonmountain.com/",
+  "liftAccessOnly": true,
+  "backcountry": {
+    "17141564": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    },
+    "17141589": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    },
+    "17141779": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    },
+    "138507821": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    },
+    "1191696469": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    },
+    "1191698062": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    },
+    "1191698064": {
+      "accessLabel": "BLM closure · Resort guests only, November 1 to season end"
+    }
+  }
+}

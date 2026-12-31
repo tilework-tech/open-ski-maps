@@ -677,9 +677,14 @@ def corridors(ground, zones, lines):
     found, beside = [], nd.maximum_filter(slope, 3)
     while len(found) < MOST_LINES:
         cost = (price[a] * weight[a] + price[b] * weight[b]) / 2
-        coming, _ = paths.tree(np.where((before[b] < 0) | (before[b] == a), out_of, np.inf) * cost, sources, begin)
+        # A found line can cross a place to hike to. Another line starts there only if the found one does.
+        # In the same way, a line ends on a found line only where that one ends too.
+        free = (before[sources] < 0) | (before[sources] == sources)
+        last = (after[ends.cells] < 0) | (after[ends.cells] == ends.cells)
+        coming, _ = paths.tree(np.where((before[b] < 0) | (before[b] == a), out_of, np.inf) * cost,
+                               sources[free], begin[free])
         going, _ = paths.tree(np.where((after[a] < 0) | (after[a] == b), into, np.inf) * cost,
-                              ends.cells, finish, back=True)
+                              ends.cells[last], finish[last], back=True)
         whole = (coming >= 0) & (going >= 0) & ~edge
         if not whole.any():
             break

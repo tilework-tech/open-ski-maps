@@ -2434,7 +2434,8 @@
     },
     {
       "rank": 155,
-      "status": "next",
+      "slug": "silverton-mountain",
+      "status": "live",
       "name": "Silverton Mountain",
       "state": "CO",
       "country": "US",
@@ -2449,7 +2450,8 @@
     },
     {
       "rank": 156,
-      "status": "next",
+      "slug": "snow-king-mountain",
+      "status": "live",
       "name": "Snow King Mountain",
       "state": "WY",
       "country": "US",
@@ -2608,7 +2610,8 @@
     },
     {
       "rank": 166,
-      "status": "next",
+      "slug": "ski-cooper",
+      "status": "live",
       "name": "Ski Cooper",
       "state": "CO",
       "country": "US",
@@ -3176,7 +3179,8 @@
     },
     {
       "rank": 202,
-      "status": "next",
+      "slug": "granby-ranch",
+      "status": "live",
       "name": "Granby Ranch",
       "state": "CO",
       "country": "US",
@@ -3428,7 +3432,8 @@
     },
     {
       "rank": 218,
-      "status": "next",
+      "slug": "snowy-range",
+      "status": "live",
       "name": "Snowy Range",
       "state": "WY",
       "country": "US",
@@ -3474,7 +3479,8 @@
     },
     {
       "rank": 221,
-      "status": "next",
+      "slug": "pine-creek",
+      "status": "live",
       "name": "Pine Creek Ski Area",
       "state": "WY",
       "country": "US",

@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Ski Cooper",
+  "slug": "ski-cooper",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.3544,
+    -106.2888
+  ],
+  "website": "https://www.skicooper.com/",
+  "liftAccessOnly": true,
+  "lodges": {
+    "462175498": {
+      "url": "https://www.tennesseepass.com/nordic-center"
+    }
+  }
+}

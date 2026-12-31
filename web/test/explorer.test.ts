@@ -80,9 +80,9 @@ const byRegion = {
   Virginia: 'bryce massanutten the-homestead wintergreen',
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
-  Colorado: 'arapahoe-basin beaver-creek breckenridge eldora keystone loveland-basin monarch-mountain purgatory steamboat telluride vail winter-park wolf-creek',
+  Colorado: 'arapahoe-basin beaver-creek breckenridge eldora granby-ranch keystone loveland-basin monarch-mountain purgatory silverton-mountain ski-cooper steamboat telluride vail winter-park wolf-creek',
   Utah: 'alta beaver-mountain brighton deer-valley park-city powder-mountain snowbasin snowbird solitude sundance wasatch-peaks-ranch',
-  Wyoming: 'grand-targhee jackson-hole',
+  Wyoming: 'grand-targhee jackson-hole pine-creek snow-king-mountain snowy-range',
   Montana: 'big-sky',
   Idaho: 'kelly-canyon lookout-pass pebble-creek pomerelle soldier-mountain sun-valley',
   Nevada: 'diamond-peak mount-rose',
@@ -109,8 +109,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(393)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(393)
+  expect(listed).toHaveLength(399)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(399)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

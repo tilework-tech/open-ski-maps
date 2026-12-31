@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"153859387","name":"10th Mountain Chair","archetype":"double","seats":2,"path":[[-1035,-608],[-992,-578],[-951,-550],[-887,-505],[-816,-456],[-751,-411],[-692,-369],[-638,-332],[-583,-293],[-506,-240],[-438,-193],[-363,-141],[-300,-97],[-213,-36],[-162,-1],[-101,42],[-50,77],[69,160],[136,207],[204,254],[263,295],[311,328],[335,345],[353,357]],"rise_m":333,"minutes":12.5,"estimated":true},
+{"id":"153860391","name":"Piney Basin Triple Chair","archetype":"triple","seats":3,"path":[[236,-880],[244,-811],[255,-727],[264,-646],[276,-550],[287,-459],[296,-385],[307,-296],[318,-208],[328,-127],[342,-13],[352,73],[365,182],[376,273],[389,377],[399,455],[405,509]],"rise_m":296,"minutes":10.4,"estimated":true},
+{"id":"258663199","name":"Magic Carpet","archetype":"carpet","seats":1,"path":[[-1106,-582],[-1089,-571],[-911,-458]],"rise_m":31,"minutes":5.5,"estimated":true},
+{"id":"258663200","name":"Buckeye Platter","archetype":"surface","seats":1,"path":[[-974,-648],[-354,-469],[-337,-464],[-105,-394],[72,-340]],"rise_m":202,"minutes":8,"estimated":true},
+{"id":"770741766","name":"Little Horse","archetype":"surface","seats":2,"path":[[1117,717],[712,625],[401,555]],"surface":"t-bar","rise_m":214,"minutes":5.5,"estimated":true}
+]
+}

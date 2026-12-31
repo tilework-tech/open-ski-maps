@@ -1,0 +1,276 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "snow-king-mountain-wyoming",
+  "slug": "snow-king-mountain",
+  "name": "Snow King Mountain",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "website": "https://snowkingmountain.com/",
+  "center": [
+    43.4657,
+    -110.7601
+  ],
+  "bounds": [
+    -110.79717,
+    43.4387,
+    -110.72303,
+    43.4927
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      43.4657,
+      -110.7601
+    ],
+    "metersPerDegree": [
+      111103,
+      80922.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 2421,
+    "base_m": 1902
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 46,
+    "vertical_m": 519,
+    "trailLength_km": 21,
+    "easy": 7,
+    "intermediate": 18,
+    "advanced": 13,
+    "expert": 8,
+    "glades": 1,
+    "lit": 0,
+    "longestRun_m": 3042
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Snow King Mountain",
+      "point": [
+        -301,
+        394
+      ]
+    },
+    {
+      "name": "Rafferty Center",
+      "point": [
+        314,
+        -803
+      ]
+    },
+    {
+      "name": "Rafferty Chairlift",
+      "point": [
+        602,
+        62
+      ]
+    },
+    {
+      "name": "Cougar Triple",
+      "point": [
+        51,
+        -41
+      ]
+    },
+    {
+      "name": "Sunnyside",
+      "point": [
+        445,
+        390
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Snow King Mountain",
+      "icon": "peak",
+      "target": [
+        278,
+        75
+      ],
+      "elevation_m": 2224,
+      "eye": [
+        -592,
+        711,
+        -2215
+      ],
+      "width_m": 2028
+    },
+    {
+      "name": "Rafferty Center",
+      "icon": "camera",
+      "target": [
+        360,
+        -629
+      ],
+      "eye": [
+        -297,
+        520,
+        -1111
+      ],
+      "labels": [
+        "1294886316",
+        "206185260",
+        "206185262",
+        "969252277",
+        "1125559598",
+        "1285965652"
+      ],
+      "readout": [
+        314,
+        -803
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -600,
+        0
+      ],
+      "eye": [
+        -156,
+        900,
+        -1492
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        116,
+        3
+      ],
+      "eye": [
+        0,
+        3381,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2197
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.46177,
+        -110.75459
+      ],
+      "elevation_m": 2421
+    },
+    "base": {
+      "coordinates": [
+        43.47252,
+        -110.76074
+      ],
+      "elevation_m": 1902
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/RIW/42,138/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KJAC/observations?limit=240",
+      "label": "NWS RIW and Jackson, Jackson Hole Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS RIW and Jackson, Jackson Hole Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T01:08:41.677Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T23:59:25Z",
+    "elevation": [
+      "WY_North_Converse_2020_D20 100%"
+    ],
+    "warnings": [
+      "Freeride run 1286136785 (unnamed) went to backcountry. Review it, then set trails.1286136785.difficulty or formerWays"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 533 m and 370 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

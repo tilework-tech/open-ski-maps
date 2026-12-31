@@ -1,0 +1,40 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Snow King Mountain",
+  "slug": "snow-king-mountain",
+  "region": "Rocky Mountains",
+  "state": "Wyoming",
+  "country": "US",
+  "center": [
+    43.4657,
+    -110.7587
+  ],
+  "website": "https://snowkingmountain.com/",
+  "liftAccessOnly": true,
+  "lodges": {
+    "333389198": {
+      "name": "Aurora",
+      "description": "Restaurant in the top station of the Summit Gondola.",
+      "url": "https://snowkingmountain.com/aurora/"
+    },
+    "1294886316": {}
+  },
+  "backcountry": {
+    "39057881": {
+      "accessLabel": "National Elk Refuge · Closed in winter"
+    },
+    "39059625": {
+      "accessLabel": "National Elk Refuge · Closed in winter"
+    },
+    "39061526": {
+      "accessLabel": "National Elk Refuge · Closed in winter"
+    },
+    "199208151": {
+      "accessLabel": "Winter wildlife closure · December 1 to May 1"
+    },
+    "448424589": {
+      "accessLabel": "National Elk Refuge · Closed in winter"
+    },
+    "1286136785": null
+  }
+}
