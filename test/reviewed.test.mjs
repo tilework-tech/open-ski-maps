@@ -14,6 +14,12 @@ const live = catalog.filter((m) => m.status === "live");
 // data, review the difference and update the row.
 // slug, mapped runs, lifts, lit runs, off-map features, notes
 const counts = [
+  ["arapahoe-basin", 160, 9, 0, 0, 1],
+  ["loveland-basin", 114, 7, 0, 0, 1],
+  ["wolf-creek", 162, 11, 0, 1, 1],
+  ["purgatory", 112, 12, 0, 0, 1],
+  ["eldora", 66, 10, 0, 0, 1],
+  ["monarch-mountain", 79, 9, 0, 0, 1],
   ["hudson-bay-mountain", 44, 4, 0, 42, 1],
   ["powder-king", 40, 3, 0, 10, 1],
   ["troll-resort", 38, 5, 0, 2, 1],
@@ -659,6 +665,11 @@ const lifts = {
 };
 // Every outline and warned route, by count.
 const outlines = {
+  "arapahoe-basin": 13,
+  "loveland-basin": 1,
+  "wolf-creek": 31,
+  eldora: 7,
+  "monarch-mountain": 9,
   eaglecrest: 3,
   "grouse-mountain": 1,
   "mt-seymour": 4,
@@ -773,6 +784,7 @@ const outlines = {
   "baldy-mountain-bc": 11,
 };
 const steep = {
+  "wolf-creek": 1,
   "grouse-mountain": 2,
   hoodoo: 15,
   "manning-park": 4,
@@ -1159,8 +1171,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("375 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 375);
+test("381 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 381);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1555,4 +1567,11 @@ test("RED's gate stands where the resort describes it, and is marked approximate
   assert.ok(gate.approximate);
   for (const run of ["Silver Sheep", "Rino's Run"])
     assert.ok(near(run) < 10, run);
+});
+
+test("Wolf Creek shows the posted uphill route with its pass reminder", () => {
+  const tour = load("wolf-creek").offmap.find(
+    (f) => f.kind === "tour" && /Kelly Boyce.*Divide/.test(f.name),
+  );
+  assert.match(tour?.accessLabel ?? "", /uphill pass/i);
 });

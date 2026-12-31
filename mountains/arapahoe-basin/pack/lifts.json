@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"17144372","name":"Lenawee Express","archetype":"six","seats":6,"path":[[633,-768],[607,-725],[587,-691],[557,-642],[502,-551],[431,-434],[372,-336],[338,-280],[280,-184],[249,-133],[183,-23],[111,96],[47,201],[36,220],[20,246]],"detachable":true,"rise_m":309,"minutes":4.1,"estimated":true},
+{"id":"17144445","name":"Molly Hogan Lift","archetype":"quad","seats":4,"path":[[91,-1628],[115,-1599],[155,-1551],[171,-1532]],"rise_m":18,"minutes":0.9,"estimated":true},
+{"id":"37353337","name":"Pallavicini Lift","archetype":"double","seats":2,"path":[[-22,-1606],[-27,-1558],[-33,-1494],[-42,-1398],[-44,-1380],[-47,-1342],[-57,-1241],[-65,-1153],[-74,-1065],[-81,-986],[-89,-900],[-99,-798],[-105,-742],[-109,-690],[-115,-630]],"rise_m":403,"minutes":7.7,"estimated":true},
+{"id":"37353338","name":"Black Mountain Express","archetype":"quad","seats":4,"path":[[198,-1652],[210,-1582],[227,-1475],[240,-1401],[256,-1306],[262,-1268],[273,-1201],[281,-1153],[285,-1127],[307,-995],[321,-911],[332,-845],[338,-808]],"detachable":true,"rise_m":218,"minutes":3,"estimated":true},
+{"id":"102018790","name":"Zuma Lift","archetype":"quad","seats":4,"path":[[-666,1336],[-615,1274],[-559,1207],[-506,1144],[-478,1110],[-441,1066],[-394,1009],[-314,914],[-239,823],[-155,723],[-100,656],[-29,571],[53,472],[95,423],[107,408]],"rise_m":339,"minutes":9.2,"estimated":true},
+{"id":"258683225","name":"Molly's Magic Carpet","archetype":"carpet","seats":1,"path":[[95,-1600],[106,-1578]],"rise_m":3,"minutes":0.6,"estimated":true},
+{"id":"677913293","name":"Beavers","archetype":"quad","seats":4,"path":[[-1044,-444],[-1037,-439],[-1014,-424],[-982,-403],[-949,-382],[-880,-337],[-818,-296],[-755,-256],[-667,-199],[-543,-118],[-509,-95],[-305,37],[-228,87],[-167,127],[-151,137],[-74,188]],"rise_m":457,"minutes":9},
+{"id":"685993650","name":"Lazy J Tow","archetype":"surface","seats":1,"path":[[5,253],[16,287],[27,324],[39,359]],"surface":"rope","rise_m":5,"minutes":0.8,"estimated":true},
+{"id":"1125353383","name":"Pika Place","archetype":"carpet","seats":1,"path":[[216,-1638],[230,-1622]],"rise_m":1,"minutes":0.5,"estimated":true}
+]
+}

@@ -1,0 +1,283 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "arapahoe-basin-colorado",
+  "slug": "arapahoe-basin",
+  "name": "Arapahoe Basin",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.arapahoebasin.com/",
+  "center": [
+    39.6267,
+    -105.8746
+  ],
+  "bounds": [
+    -105.90954,
+    39.59968,
+    -105.83966,
+    39.65372
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.6267,
+      -105.8746
+    ],
+    "metersPerDegree": [
+      111028.6,
+      85857.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3946,
+    "base_m": 3193
+  },
+  "stats": {
+    "lifts": 9,
+    "trails": 160,
+    "vertical_m": 753,
+    "trailLength_km": 73,
+    "easy": 6,
+    "intermediate": 32,
+    "advanced": 52,
+    "expert": 70,
+    "glades": 22,
+    "lit": 0,
+    "longestRun_m": 1901
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "Arapahoe Basin 2025 Master Development Plan, page 15"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Lenawee Mountain",
+      "point": [
+        1634,
+        -365
+      ]
+    },
+    {
+      "name": "Arapahoe Basin Base Lodge",
+      "point": [
+        247,
+        -1736
+      ]
+    },
+    {
+      "name": "il Rifugio",
+      "point": [
+        -48,
+        184
+      ]
+    },
+    {
+      "name": "Black Mountain Lodge",
+      "point": [
+        389,
+        -841
+      ]
+    },
+    {
+      "name": "Steilhang Hut",
+      "point": [
+        300,
+        -89
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Arapahoe Basin",
+      "icon": "peak",
+      "target": [
+        -37,
+        -363
+      ],
+      "elevation_m": 3660,
+      "eye": [
+        -1644,
+        1125,
+        -3235
+      ],
+      "width_m": 4184
+    },
+    {
+      "name": "Arapahoe Basin Base Lodge",
+      "icon": "camera",
+      "target": [
+        329,
+        -1576
+      ],
+      "eye": [
+        -521,
+        520,
+        -1025
+      ],
+      "labels": [
+        "37353340",
+        "17144445",
+        "37353337",
+        "37353338",
+        "258683225",
+        "1125353383"
+      ],
+      "readout": [
+        247,
+        -1736
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        1200,
+        0
+      ],
+      "eye": [
+        -473,
+        900,
+        -1423
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -2,
+        4
+      ],
+      "eye": [
+        0,
+        6976,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 4533
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.62869,
+        -105.85892
+      ],
+      "elevation_m": 3946
+    },
+    "base": {
+      "coordinates": [
+        39.63736,
+        -105.88506
+      ],
+      "elevation_m": 3193
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/32,59/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KCCU/observations?limit=240",
+      "label": "NWS BOU and Copper Mountain - Red Cliff Pass"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "Forest gaps filled from ESA WorldCover 2021 v200",
+      "url": "https://esa-worldcover.org/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOU and Copper Mountain - Red Cliff Pass",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:38:31.697Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:27:18Z",
+    "elevation": [
+      "CO_DRCOG_2020_B20 27%",
+      "CO_Central_Western_2016 73%"
+    ],
+    "warnings": [
+      "1.0% of the forest map comes from ESA WorldCover, because Meta canopy data is missing there"
+    ]
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 917 m and 348 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}
