@@ -2,7 +2,7 @@ import * as T from "three";
 
 // Folded fans of needles with a second, irregular lip of snow. The third
 // member component carries the shade for the existing forest palette.
-export function boughs() {
+export function boughs(slots) {
   const g = new T.InstancedBufferGeometry(),
     vertices = [],
     members = [];
@@ -64,5 +64,20 @@ export function boughs() {
   g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
   g.setAttribute("member", new T.Float32BufferAttribute(members, 3));
   g.computeVertexNormals();
+  const ids = new T.InstancedBufferAttribute(
+    new Float32Array(4 * slots),
+    4,
+  ).setUsage(T.DynamicDrawUsage);
+  g.setAttribute("first", ids);
+  g.setAttribute(
+    "stand",
+    new T.InstancedBufferAttribute(
+      new Float32Array([0, 0, 0, -1]),
+      4,
+      false,
+      slots,
+    ),
+  );
+  g.instanceCount = 0;
   return g;
 }

@@ -1,0 +1,29 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Purgatory Resort",
+  "slug": "purgatory",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    37.6233,
+    -107.8361
+  ],
+  "website": "https://www.purgatory.ski/",
+  "reviewedRoutesOnly": true,
+  "lodges": {
+    "339464500": {
+      "name": "Powderhouse"
+    },
+    "760620945": {},
+    "339463898": {},
+    "684260644": {}
+  },
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/GJT/113,35/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KTEX/observations?limit=240",
+      "label": "NWS GJT and Telluride Regional Airport"
+    }
+  }
+}

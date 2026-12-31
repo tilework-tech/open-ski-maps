@@ -199,14 +199,16 @@ function markdown(text) {
 export function forAgents(slug, provider, name, site, more) {
   const api = `https://api.${site}/api/v1/dor/agent-friendly/`;
   const rows = (text, kind) =>
-    markdown(text ?? "").map((row) => ({
-      kind,
-      name: row.Name,
-      open: word(row.Status),
-      ...(kind === "trail" && {
-        groomed: /^groomed/.test(row["Groom Status"]),
-      }),
-    }));
+    markdown(text ?? "")
+      .filter((row) => !more?.exclude?.(row))
+      .map((row) => ({
+        kind,
+        name: row.Name,
+        open: word(row.Status),
+        ...(kind === "trail" && {
+          groomed: /^groomed/.test(row["Groom Status"]),
+        }),
+      }));
   return {
     slug,
     provider,

@@ -655,7 +655,101 @@ function hudsonBay(text) {
   });
 }
 
+const mountainCapitalGroups = [
+  {
+    kind: "lift",
+    rows: 'li[class*="m-lift-status-"]',
+    name: "h3",
+    open: ".m-status-open",
+    closed: ".m-status-closed",
+  },
+  {
+    kind: "trail",
+    rows: "li.m-filter-target.m-filter-status",
+    name: "h4",
+    open: ".m-status-open",
+    closed: ".m-status-closed",
+    groomed: ".m-filter-value-groomed",
+  },
+];
+
 export const sources = [
+  {
+    slug: "arapahoe-basin",
+    name: "Arapahoe Basin",
+    page: "https://www.arapahoebasin.com/snow-report/",
+    ...sharedPowder("Arapahoe Basin"),
+    aliases: {
+      "Pika Place Carpet": "Pika Place",
+      "West Gully": "West Gullly",
+      "North Fork": "Noth Fork",
+      "Bailey Bros.": "Bailey Brothers",
+      "4th Alley (West Alley)": "4th Alley",
+      "1st Alley - David's Run": "David's Run",
+      "SG 1": "Steep Gully 1",
+      "SG 2": "Steep Gully 2",
+      "SG 3": "Steep Gully 3",
+      "SG 4": "Steep Gully 4",
+      "SG 5": "Steep Gully 5",
+    },
+  },
+  forAgents("eldora", "eldora", "Eldora", "eldora.com", {
+    page: "https://www.eldora.com/the-mountain/current-conditions/trail-lift-status/",
+    exclude: (row) =>
+      ["Nordic", "Uphill"].includes(row.Sector) ||
+      /school only|race (?:team )?training|lessons only/i.test(
+        [row.Hours, row["Additional Notes"]].join(" "),
+      ),
+    aliases: { Sunkid: "Sun Kid", "4 O'Clock": "Four O'Clock Trail" },
+  }),
+  {
+    slug: "purgatory",
+    name: "Purgatory Resort",
+    url: "https://www.purgatory.ski/mountain/weather-conditions-webcams/",
+    groups: [
+      ...mountainCapitalGroups,
+      {
+        kind: "trail",
+        park: true,
+        rows: 'li[class*="m-terrain-status-"]',
+        name: "h3",
+        open: ".m-status-open",
+        closed: ".m-status-closed",
+      },
+    ],
+    aliases: {
+      "666 (formerly No Mercy)": "666",
+      "Purgatory Express #1": "Purgatory Village Express #1",
+      "Engineer Double #2": "Engineer Lift #2",
+      "Twilight Double #4": "Twilight Lift #4",
+      "Grizzly Double #5": "Grizzly Lift #5",
+      "Needles Triple #6": "Needles Lift #6",
+      "Graduate Triple #7": "Graduate Lift #7",
+      "Columbine Triple #9": "Columbine Lift #9",
+    },
+  },
+  {
+    slug: "monarch-mountain",
+    name: "Monarch Mountain",
+    url: "https://skimonarch.com/conditions/",
+    updated: /Last Updated:\s*(\w+ \d{1,2}, 20\d\d)/i,
+    groups: [
+      table(".lifts-table tbody tr", "lift", 1, 2),
+      ...[true, false].map((park) => {
+        const symbol = '[data-label="Difficulty"] ellipse[fill="#FF9800"]';
+        return {
+          kind: "trail",
+          rows:
+            ".trails-table tbody tr" +
+            (park ? ":has(" + symbol + ")" : ":not(:has(" + symbol + "))"),
+          name: '[data-label="Trail"]',
+          status: '[data-label="Status"]',
+          groomed: '[data-label="Groomed"] circle[fill="#48A75E"]',
+          park,
+        };
+      }),
+    ],
+  },
   rockies("fernie", "Fernie Alpine Resort", "skifernie.com", {
     "Mighty Moose Platter": "Mighty Moose",
   }),
@@ -2690,23 +2784,7 @@ export const sources = [
       Perseverance: "Perseverence",
     },
     url: "https://www.willamettepass.ski/weather-conditions-webcams/lifts-trails/",
-    groups: [
-      {
-        kind: "lift",
-        rows: 'li[class*="m-lift-status-"]',
-        name: "h3",
-        open: ".m-status-open",
-        closed: ".m-status-closed",
-      },
-      {
-        kind: "trail",
-        rows: "li.m-filter-target.m-filter-status",
-        name: "h4",
-        open: ".m-status-open",
-        closed: ".m-status-closed",
-        groomed: ".m-filter-value-groomed",
-      },
-    ],
+    groups: mountainCapitalGroups,
   },
   {
     slug: "mount-ashland",

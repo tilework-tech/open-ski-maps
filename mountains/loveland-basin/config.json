@@ -1,0 +1,19 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Loveland Basin Ski Area",
+  "slug": "loveland-basin",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.6789,
+    -105.9107
+  ],
+  "website": "https://skiloveland.com/",
+  "reviewedRoutesOnly": true,
+  "lodges": {
+    "42646669": {},
+    "251892826": {},
+    "406202599": {}
+  }
+}

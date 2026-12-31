@@ -1,0 +1,15 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"17015343","name":"Breezeway","archetype":"double","seats":2,"path":[[847,201],[834,193],[794,170],[726,130],[683,105],[604,58],[527,13],[456,-28],[376,-76],[343,-94],[269,-138],[197,-180],[147,-209],[108,-232],[58,-262],[0,-296]],"rise_m":253,"minutes":7.4,"estimated":true},
+{"id":"17015346","name":"Panorama","archetype":"double","seats":2,"path":[[434,204],[407,232],[366,273],[319,322],[274,368],[227,416],[182,463],[137,509],[90,558],[24,625],[-21,672],[-75,728],[-130,784],[-170,825],[-209,866]],"rise_m":239,"minutes":7,"estimated":true},
+{"id":"17015352","name":"Garfield","archetype":"double","seats":2,"path":[[921,336],[907,354],[880,388],[845,433],[799,493],[753,551],[722,591],[699,621],[663,667],[620,723],[575,781],[533,835],[492,887],[458,930],[428,970],[412,989],[389,1019]],"rise_m":255,"minutes":6.6,"estimated":true},
+{"id":"96514206","name":"Tumbelina","archetype":"double","seats":2,"path":[[872,241],[836,253],[799,266],[754,282],[707,298],[652,317],[593,338],[521,363],[489,374]],"rise_m":99,"minutes":3,"estimated":true},
+{"id":"96514207","name":"Pioneer","archetype":"quad","seats":4,"path":[[891,291],[869,333],[841,388],[806,456],[769,527],[730,601],[694,671],[653,751],[621,813],[587,878],[552,945],[514,1020],[493,1060],[461,1123],[418,1205],[403,1235],[397,1247]],"rise_m":242,"minutes":8,"estimated":true},
+{"id":"258660533","name":"Safari","archetype":"carpet","seats":1,"path":[[887,23],[876,9]],"rise_m":2,"minutes":0.4,"estimated":true},
+{"id":"258660534","name":"Congo","archetype":"carpet","seats":1,"path":[[862,51],[852,31]],"rise_m":4,"minutes":0.5,"estimated":true},
+{"id":"543696695","name":"Caterpillar","archetype":"carpet","seats":1,"path":[[852,223],[725,269]],"rise_m":16,"minutes":3.2,"estimated":true},
+{"id":"1211718147","name":"Tomichi","archetype":"triple","seats":3,"path":[[-1036,-510],[-189,-343]],"rise_m":296,"minutes":6.6,"estimated":true}
+]
+}

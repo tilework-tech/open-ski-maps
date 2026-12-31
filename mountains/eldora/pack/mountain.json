@@ -1,0 +1,277 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "eldora-colorado",
+  "slug": "eldora",
+  "name": "Eldora",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "website": "https://www.eldora.com/",
+  "center": [
+    39.9415,
+    -105.5947
+  ],
+  "bounds": [
+    -105.6298,
+    39.91448,
+    -105.5596,
+    39.96852
+  ],
+  "timezone": "America/Denver",
+  "projection": {
+    "origin": [
+      39.9415,
+      -105.5947
+    ],
+    "metersPerDegree": [
+      111034.6,
+      85466.8
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 3232,
+    "base_m": 2821
+  },
+  "stats": {
+    "lifts": 10,
+    "trails": 66,
+    "vertical_m": 411,
+    "trailLength_km": 31,
+    "easy": 11,
+    "intermediate": 37,
+    "advanced": 13,
+    "expert": 5,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1558
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    },
+    "navigation": {
+      "file": "navigation.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2
+    }
+  },
+  "areas": [
+    {
+      "name": "Ute Mountain",
+      "point": [
+        900,
+        -79
+      ]
+    },
+    {
+      "name": "Lookout Grill",
+      "point": [
+        -1135,
+        77
+      ]
+    },
+    {
+      "name": "Indian Peaks Lodge",
+      "point": [
+        1004,
+        481
+      ]
+    },
+    {
+      "name": "Indian Peaks",
+      "point": [
+        -500,
+        427
+      ]
+    },
+    {
+      "name": "Sundance",
+      "point": [
+        636,
+        836
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Eldora",
+      "icon": "peak",
+      "target": [
+        -115,
+        218
+      ],
+      "elevation_m": 3076,
+      "eye": [
+        2738,
+        1096,
+        -2238
+      ],
+      "width_m": 2393
+    },
+    {
+      "name": "Indian Peaks Lodge",
+      "icon": "camera",
+      "target": [
+        865,
+        595
+      ],
+      "eye": [
+        890,
+        520,
+        -728
+      ],
+      "labels": [
+        "154719907",
+        "99641627",
+        "99641637",
+        "99641640",
+        "99641646",
+        "99645413",
+        "99645425",
+        "1125554719"
+      ],
+      "readout": [
+        1004,
+        481
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -1200,
+        -400
+      ],
+      "eye": [
+        1016,
+        900,
+        -1103
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        2,
+        4
+      ],
+      "eye": [
+        0,
+        3989,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 2592
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        39.94115,
+        -105.6077
+      ],
+      "elevation_m": 3232
+    },
+    "base": {
+      "coordinates": [
+        39.9493,
+        -105.59926
+      ],
+      "elevation_m": 2821
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/BOU/42,72/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KGNB/observations?limit=240",
+      "label": "NWS BOU and Granby-Grand County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS BOU and Granby-Grand County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-30T22:35:42.755Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-30T22:31:18Z",
+    "elevation": [
+      "CO_ArapahoRooseveltPikeNF_D23 62%",
+      "CO_DRCOG_2020_B20 38%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": true,
+    "because": [
+      "a continuous slope of 613 m and 365 ha off the runs"
+    ]
+  },
+  "files": {
+    "weather": "weather.json",
+    "navigation": "navigation.json"
+  }
+}

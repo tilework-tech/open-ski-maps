@@ -1,0 +1,27 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Arapahoe Basin",
+  "slug": "arapahoe-basin",
+  "region": "Rocky Mountains",
+  "state": "Colorado",
+  "country": "US",
+  "center": [
+    39.6267,
+    -105.8746
+  ],
+  "website": "https://www.arapahoebasin.com/",
+  "reviewedRoutesOnly": true,
+  "lodges": {
+    "1216124775": {},
+    "403401024": {}
+  },
+  "trails": {
+    "1561869960": {
+      "lit": false
+    }
+  },
+  "nightSkiing": {
+    "available": false,
+    "source": "Arapahoe Basin 2025 Master Development Plan, page 15"
+  }
+}

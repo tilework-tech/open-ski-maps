@@ -7189,5 +7189,119 @@
     "night": true,
     "source": "https://www.summitatsnoqualmie.com/alpental",
     "liveOps": true
+  },
+  {
+    "slug": "arapahoe-basin",
+    "name": "Arapahoe Basin",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.8746,
+      39.6267
+    ],
+    "status": "live",
+    "vertical": 2470,
+    "trails": 160,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.arapahoebasin.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "loveland-basin",
+    "name": "Loveland Basin Ski Area",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.9102,
+      39.6789
+    ],
+    "status": "live",
+    "vertical": 2123,
+    "trails": 114,
+    "lifts": 7,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skiloveland.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "wolf-creek",
+    "name": "Wolf Creek Ski Area",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.7859,
+      37.4642
+    ],
+    "status": "live",
+    "vertical": 1621,
+    "trails": 162,
+    "lifts": 11,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://wolfcreekski.com/",
+    "liveOps": false
+  },
+  {
+    "slug": "purgatory",
+    "name": "Purgatory Resort",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -107.8361,
+      37.6253
+    ],
+    "status": "live",
+    "vertical": 2014,
+    "trails": 112,
+    "lifts": 12,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.purgatory.ski/",
+    "liveOps": true
+  },
+  {
+    "slug": "eldora",
+    "name": "Eldora",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -105.5947,
+      39.9415
+    ],
+    "status": "live",
+    "vertical": 1348,
+    "trails": 66,
+    "lifts": 10,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://www.eldora.com/",
+    "liveOps": true
+  },
+  {
+    "slug": "monarch-mountain",
+    "name": "Monarch Mountain",
+    "state": "CO",
+    "region": "CO",
+    "center": [
+      -106.3427,
+      38.514
+    ],
+    "status": "live",
+    "vertical": 1250,
+    "trails": 79,
+    "lifts": 9,
+    "glades": true,
+    "backcountry": true,
+    "night": false,
+    "source": "https://skimonarch.com/",
+    "liveOps": true
   }
 ]
