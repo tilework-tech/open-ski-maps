@@ -861,7 +861,8 @@
     },
     {
       "rank": 55,
-      "status": "next",
+      "slug": "alta",
+      "status": "live",
       "name": "Alta Ski Area",
       "state": "UT",
       "country": "US",
@@ -954,7 +955,8 @@
     },
     {
       "rank": 61,
-      "status": "next",
+      "slug": "wasatch-peaks-ranch",
+      "status": "live",
       "membersOnly": true,
       "name": "Wasatch Peaks Ranch",
       "state": "UT",
@@ -1174,7 +1176,8 @@
     },
     {
       "rank": 75,
-      "status": "next",
+      "slug": "solitude",
+      "status": "live",
       "name": "Solitude Mountain Resort",
       "state": "UT",
       "country": "US",
@@ -1363,7 +1366,8 @@
     },
     {
       "rank": 87,
-      "status": "next",
+      "slug": "sundance",
+      "status": "live",
       "name": "Sundance Resort",
       "state": "UT",
       "country": "US",
@@ -1454,7 +1458,8 @@
     },
     {
       "rank": 93,
-      "status": "next",
+      "slug": "brighton",
+      "status": "live",
       "name": "Brighton Resort",
       "state": "UT",
       "country": "US",
@@ -2254,7 +2259,8 @@
     },
     {
       "rank": 144,
-      "status": "next",
+      "slug": "beaver-mountain",
+      "status": "live",
       "name": "Beaver Mountain",
       "state": "UT",
       "country": "US",

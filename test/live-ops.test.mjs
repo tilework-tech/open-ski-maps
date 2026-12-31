@@ -2154,6 +2154,10 @@ test("every other name that a source gives is a feature of its map", () => {
         "manning-park",
         "hoodoo",
         "eaglecrest",
+        "alta",
+        "brighton",
+        "sundance",
+        "beaver-mountain",
       ].includes(slug)
     )
       continue;

@@ -273,9 +273,14 @@ for (const slug of [
   "lookout-pass",
   "pebble-creek",
   "soldier-mountain",
+  "alta",
+  "beaver-mountain",
+  "brighton",
   "jackson-hole",
   "jay-peak",
+  "solitude",
   "sugarloaf",
+  "sundance",
   "whistler-blackcomb",
   "arapahoe-basin",
   "loveland-basin",
@@ -330,6 +335,9 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
     "alyeska",
     "beaver-creek",
     "big-sky",
+    "alta",
+    "beaver-mountain",
+    "brighton",
     "deer-valley",
     "jackson-hole",
     "jay-peak",
@@ -347,7 +355,9 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
     "powder-mountain",
     "snowbasin",
     "snowbird",
+    "solitude",
     "steamboat",
+    "sundance",
     "stevens-pass",
     "summit-at-snoqualmie",
     "telluride",
@@ -364,6 +374,11 @@ test("the reviewed maps retain their cut-back lines and ski corridors", () => {
       slug,
     );
   }
+});
+test("a private club whose slopes lead to closed land has no computed lines", () => {
+  const { mountain, navigation } = load("wasatch-peaks-ranch");
+  assert.equal(mountain.backcountry.available, true);
+  assert.ok(!navigation);
 });
 /** Shares of each zone inside a mapped outline. */
 function shares(pack, name) {

@@ -1,0 +1,76 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Solitude Mountain Resort",
+  "slug": "solitude",
+  "region": "Rocky Mountains",
+  "state": "Utah",
+  "country": "US",
+  "center": [40.6123, -111.6038],
+  "weather": {
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/SLC/109,167/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KHCR/observations?limit=240",
+      "label": "NWS SLC and Heber Valley Airport"
+    }
+  },
+  "website": "https://www.solitudemountain.com/",
+  "lodges": {
+    "974788887": {
+      "name": "The Roundhouse",
+      "description": "Between Moonbeam and Eagle Express.",
+      "url": "https://www.skiutah.com/members/roundhouse-at-solitude"
+    },
+    "130469743": {
+      "name": "Last Chance Southwest Grill",
+      "description": "In the base village."
+    }
+  },
+  "backcountry": {
+    "1465441869": {
+      "accessLabel": "Gated terrain in the ski area · Open gates only"
+    },
+    "1465441870": {
+      "accessLabel": "Gated terrain in the ski area · Open gates only"
+    },
+    "1465441871": {
+      "accessLabel": "Gated terrain in the ski area · Open gates only"
+    },
+    "1465441872": {
+      "accessLabel": "Gated terrain in the ski area · Open gates only"
+    },
+    "1465441873": {
+      "accessLabel": "Gated terrain in the ski area · Open gates only"
+    },
+    "1465441874": {
+      "accessLabel": "Gated terrain in the ski area · Open gates only"
+    },
+    "1441976983": {
+      "accessLabel": "In the ski area · Check the uphill policy"
+    },
+    "10133310": {
+      "accessLabel": "Alta · Check its uphill status"
+    }
+  },
+  "areas": [
+    {
+      "name": "Moonbeam",
+      "coordinates": [40.6232, -111.5975]
+    },
+    {
+      "name": "Solitude Village",
+      "coordinates": [40.6193, -111.5925]
+    },
+    {
+      "name": "Honeycomb Canyon",
+      "coordinates": [40.606, -111.611]
+    },
+    {
+      "name": "Summit Express",
+      "coordinates": [40.5989, -111.6065]
+    },
+    {
+      "name": "Eagle Express",
+      "coordinates": [40.6165, -111.601]
+    }
+  ]
+}

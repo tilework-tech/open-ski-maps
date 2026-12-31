@@ -521,6 +521,10 @@ const bigBear = (name) => ({
   ...sharedPowder(name, name),
 });
 
+/** Alta's page carries its lifts, runs and weather for its own scripts. */
+const altaStatus = (html) =>
+  JSON.parse(html.match(/window\.Alta = (\{.*?\});?\s*<\/script>/s)[1]);
+
 function ashlandStatus(text) {
   return onPage(text, (page) => {
     const rows = [];
@@ -3787,6 +3791,105 @@ export const sources = [
       "Schoolhouse Lift": "School House",
       Corkscrew: "Corkshrew",
     },
+  },
+  // Utah
+  {
+    slug: "alta",
+    name: "Alta Ski Area",
+    url: "https://www.alta.com/lift-terrain-status",
+    // The newest change of a lift or run. The other dates belong to the weather.
+    updated: (text) =>
+      altaStatus(text)
+        .liftStatus.lifts.flatMap((lift) => [lift, ...lift.runs])
+        .map((row) => row.updated_at)
+        .sort()
+        .at(-1),
+    // A run under two lifts is listed twice. `status` can say "Groomed" for a
+    // run that has not opened, so only `open` counts.
+    read: (text) =>
+      altaStatus(text).liftStatus.lifts.flatMap(({ name, open, runs }) => [
+        { kind: "lift", name, open },
+        ...runs.map(({ name, open, groomed }) => ({
+          kind: "trail",
+          name,
+          open,
+          groomed,
+        })),
+      ]),
+    snow(text) {
+      const { base_depth, last24 } = altaStatus(text).conditions;
+      return snowfall({
+        base: centimetres(base_depth, "in"),
+        fresh: centimetres(last24, "in"),
+      });
+    },
+    // OpenStreetMap spells these names differently.
+    aliases: {
+      "Patsey Marley": "Patsy Marley",
+      "3 Bears": "Three Bears",
+      "Santa Claus": "Santa Clause",
+      "East Baldy Traverse (EBT)": "East Baldy Traverse",
+      "Spiney Chutes": "Spiney Chutes Area",
+    },
+  },
+  boyne("brighton", "Brighton Resort", "brightonresort.com", "br", {
+    page: "https://www.brightonresort.com/conditions",
+    aliases: {
+      "My-O-My": "My oh My",
+      "Rockin's R": "Rockin' R",
+    },
+  }),
+  {
+    slug: "sundance",
+    name: "Sundance Mountain Resort",
+    url: "https://www.sundanceresort.com/mountain-report/",
+    // The time stands beside the weather.
+    updated: /Updated (\w{3} \d{1,2}) \d/,
+    undated: true,
+    groups: [
+      ["lift-status", "lift"],
+      ["trails-winter", "trail"],
+      ["terrain-parks", "trail", true],
+    ].map(([id, kind, park]) => ({
+      kind,
+      park,
+      rows: `#${id} tbody tr:not(.operation-status__group)`,
+      name: "td:first-child .hdr-three",
+      status: ".status-indicator",
+    })),
+    snow: { base: "Base", fresh: "24hr", before: true },
+    aliases: {
+      "Center Isle": "Center Aisle",
+      "Warren Miller's Beyond The Edge": "Beyond the Edge",
+    },
+  },
+  {
+    slug: "beaver-mountain",
+    name: "Beaver Mountain",
+    url: "https://www.skithebeav.com/mountain/conditions/",
+    updated: /Today['’]s Mountain Conditions\s*(\d{1,2}\/\d{1,2}\/20\d\d)/,
+    // Each run has one mark, and the page counts the groomed runs as open.
+    read: (text) =>
+      onPage(text, (page) =>
+        [
+          ...page.querySelectorAll(
+            ".lifts .accordion-item > a, .list_trails li",
+          ),
+        ].map((row) => {
+          const status = tidy(row.querySelector("span").textContent),
+            groomed = /^groomed$/i.test(status);
+          return {
+            kind: row.matches("a") ? "lift" : "trail",
+            name: ownText(row),
+            // The parks have a rating of their own.
+            ...(row.matches(".terrain") && { park: true }),
+            open: groomed || word(status),
+            groomed,
+          };
+        }),
+      ),
+    snow: { base: "Current Depth", fresh: "24 Hours" },
+    aliases: { "Rodeo Grounds": "Rodeo Grounds Terrain Park" },
   },
   ...community,
 ].map((source) => ({
