@@ -35,5 +35,6 @@
       "observations": "https://api.weather.gov/stations/KL35/observations?limit=240",
       "label": "NWS SGX and Big Bear City Airport"
     }
-  }
+  },
+  "liftAccessOnly": true
 }

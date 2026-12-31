@@ -16,5 +16,6 @@
       "observations": "https://api.weather.gov/stations/KCXP/observations?limit=500",
       "label": "NWS REV and Carson City Airport"
     }
-  }
+  },
+  "liftAccessOnly": true
 }

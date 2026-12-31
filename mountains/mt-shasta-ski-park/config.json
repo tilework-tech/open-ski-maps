@@ -16,5 +16,6 @@
       "description": "At the base of the Douglas and Marmot lifts.",
       "url": "https://www.skipark.com/"
     }
-  }
+  },
+  "liftAccessOnly": true
 }
