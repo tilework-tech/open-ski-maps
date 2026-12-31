@@ -406,6 +406,42 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   assert.deepEqual(ui.errors, []);
 });
 
+test("a close look at groomed snow stays small and leaves with its map", async (t) => {
+  const ui = await openPage(t, { width: 1440, height: 900 });
+  for (const slug of [pick("killington"), pick("whistler-blackcomb")]) {
+    await ui.open(slug);
+    await ui.set({ time: "Midday", weather: "Clear" });
+    await ui.quiet();
+    const before = (await ui.memory()).textureBytes;
+    // Fly to the middle of a groomed run, and look at it from two sides.
+    const found = await ui.page.evaluate(async () => {
+      const { pack } = window.bench,
+        run = pack.trails.find((f) => pack.ops.groomedPath(f, false));
+      if (!run) return false;
+      map.select(run.id);
+      return true;
+    });
+    assert.ok(found || slug !== "killington", "a groomed run");
+    await ui.frames(3);
+    for (let i = 0; i < 6; i++) {
+      await ui.page.evaluate(() =>
+        window.bench.root().querySelector("#zin").click(),
+      );
+      await ui.frames(3);
+    }
+    const added = ((await ui.memory()).textureBytes - before) / 1e6;
+    if (found) assert.ok(added > 0.4, added + " MB, so the run was in view");
+    assert.ok(added < 2.5, added + " MB for corduroy");
+    const left = await ui.page.evaluate(() => {
+      const renderer = renderers.at(-1).deref();
+      window.bench.close();
+      return { ...renderer.info.memory };
+    });
+    assert.deepEqual(left, { geometries: 0, textures: 0 }, slug);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
 for (const [screen, size, textures, samples] of [
   ["computer", { width: 1440, height: 900 }, 61, 63],
   ["phone", { width: 412, height: 915, dpr: 3 }, 70, 37],

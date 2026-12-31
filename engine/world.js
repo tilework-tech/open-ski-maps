@@ -57,6 +57,9 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   const light = new T.DirectionalLight(0xffffff, Math.PI * 1.23);
   const shadowSize = 2048,
     sunDepth = new T.DepthTexture(shadowSize, shadowSize, T.UnsignedShortType);
+  // Lets the GPU blend the edges of shadows between texels.
+  sunDepth.compareFunction = T.LessEqualCompare;
+  sunDepth.minFilter = sunDepth.magFilter = T.LinearFilter;
   light.shadow.mapSize.setScalar(shadowSize);
   // Shadows are read from the depth texture.
   light.shadow.map = new T.WebGLRenderTarget(shadowSize, shadowSize, {

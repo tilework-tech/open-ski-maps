@@ -125,7 +125,12 @@
     "a hill with trees to its top says so and offers no treeline to draw": 4,
     "a map with too few trees claims no treeline": 2,
     "altitudes leave a 390×844 phone its mountain": 4,
-    "altitudes leave a 360×640 phone its mountain": 4
+    "altitudes leave a 360×640 phone its mountain": 4,
+    "corduroy covers a cleared run from close up to mid distance, and stays out of the woods": 14,
+    "corduroy keeps to the ground along a flight and after a lost graphics context": 10,
+    "corduroy fades with distance and sinks into fog": 6,
+    "bare snow has soft grain and no hard-edged blocks when seen close": 3,
+    "the shadow of a building falls on close snow with soft edges, not in blocks": 3
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -179,6 +184,7 @@
     "opening a mountain sends a single copy of each grid to workers": 1,
     "close lift trips pause, resume and leave no graphics objects after switching": 76,
     "an open lift shows moving passengers and ambient visitors without a reported wait": 12,
-    "drawing the treeline costs no texture, buffer or shader": 8
+    "drawing the treeline costs no texture, buffer or shader": 8,
+    "a close look at groomed snow stays small and leaves with its map": 25
   }
 }
