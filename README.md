@@ -20,9 +20,9 @@ For days without a signal, open a mountain and choose **Layers**, then **Save of
 
 ## Add what you know
 
-You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add note** on the map, then **Copy JSON for PR**. [CONTRIBUTING.md](CONTRIBUTING.md) explains both, and the MIT layers for your own GPS tracks.
+You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add personal note** on the map. The note stays on your device and is not published. To share it, choose **Copy JSON for PR** and open a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) explains corrections and notes, and the MIT layers for your own GPS tracks.
 
-To pin an obstacle, choose **Drop map note**, tap its location and select **Terrain park feature**. Choose the type and mark it **Still here** or **Reshaped**. You can update that report from the pin. It stays on your device unless you contribute the JSON.
+To pin an obstacle, choose **Drop personal note**, tap its location and select **Terrain park feature**. Choose the type and mark it **Still here** or **Reshaped**. You can update that report from the pin. It stays on your device unless you contribute the JSON.
 
 ## Add a mountain
 

@@ -335,7 +335,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     Object.entries(layerNames)
       .map(([key, name]) => row(key, name))
       .join("") +
-    '<button id="placeNote" data-icon="drop">Drop map note</button>';
+    '<button id="placeNote" data-icon="drop">Drop personal note</button>';
   if (options.offline)
     offlineControl(options.offline, ui, (at) => weather.label(at));
   const switches = $$("#options input[data-layer]"),

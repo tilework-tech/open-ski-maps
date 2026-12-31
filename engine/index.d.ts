@@ -100,6 +100,7 @@ export interface SkiMapOptions {
   /** Shows the regional avalanche forecast in Backcountry, where a US center issues one. */
   avalanche?: boolean;
   openLink?(url: string): void;
+  /** The visitor voted for live lift and trail status, which this mountain does not have yet. */
   onInterest?(mountain: { slug: string; name: string }): void;
   layers?: Record<string, boolean>;
   renderer?: "2d";

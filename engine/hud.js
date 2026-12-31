@@ -121,7 +121,7 @@ function about(mountain, exaggeration, { avalanche }) {
       </p>`
           : ""
       }
-      <p>OpenStreetMap supplies park and halfpipe locations. The resort reports status and any counts. At close zoom, open parks show illustrative obstacles. Community pins mark the positions people chose and can go out of date.</p>
+      <p>OpenStreetMap supplies park and halfpipe locations. The resort reports status and any counts. At close zoom, open parks show illustrative obstacles. Community pins mark the positions people chose and can go out of date. Notes and pins that you add stay on this device and are not published.</p>
       <p id="weatherHelp">
         Weather is our estimate for the summit and base, from government
         forecasts and nearby stations adjusted for height. Valley cold, summit
@@ -233,13 +233,18 @@ export function hud(mountain, options, exaggeration) {
     <section id="options" hidden></section>
     ${options.group ? groupPanel : ""}
     <div id="dropHint" hidden>
-      <span>Tap terrain to place a note</span><button>Cancel</button>
+      <span>Tap terrain to place a personal note</span><button>Cancel</button>
     </div>
     <div id="locating" role="status" hidden></div>
-    <dialog id="editor" aria-labelledby="noteHeading">
+    <dialog
+      id="editor"
+      aria-labelledby="noteHeading"
+      aria-describedby="storage"
+    >
       <form>
         <small id="target"></small>
-        <h2 id="noteHeading">Add note</h2>
+        <h2 id="noteHeading">Add personal note</h2>
+        <p id="storage"></p>
         <label
           >Category<select name="category" aria-label="Category">
             <option value="tip">Tip</option>
@@ -271,13 +276,13 @@ export function hud(mountain, options, exaggeration) {
             required
             maxlength="900"
             name="body"
-            placeholder="What should others know?"
+            placeholder="What is worth remembering?"
           ></textarea>
         </label>
         <label
           >Author<input maxlength="50" name="author" placeholder="Anonymous"
         /></label>
-        <p id="storage"></p>
+        <p id="refused" role="alert"></p>
         <div>
           <button type="button">Cancel</button
           ><button type="submit">Save note</button>
@@ -289,8 +294,8 @@ export function hud(mountain, options, exaggeration) {
       <button
         id="drop"
         data-icon="drop"
-        aria-label="Drop map note"
-        title="Drop map note"
+        aria-label="Drop personal note"
+        title="Drop personal note"
       ></button>
       <button
         id="locate"

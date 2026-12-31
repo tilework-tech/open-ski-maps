@@ -355,11 +355,13 @@ export function weatherReport({
   function notes() {
     const said = ops.notes(state.previous).map((text) => node("li", "", text));
     if (state.previous)
-      for (const { title, body, show } of notesFrom(state.day)) {
+      for (const { title, body, scope, show } of notesFrom(state.day)) {
         const item = node("li"),
           button = node(show ? "button" : "span", "", title);
         button.onclick = show;
-        item.append(button, node("p", "", body));
+        item.append(button);
+        if (scope) item.append(node("small", "private", scope));
+        item.append(node("p", "", body));
         said.push(item);
       }
     $("#dayNotes").hidden = !said.length;
@@ -395,15 +397,15 @@ export function weatherReport({
       return [node("p", "", "Lift and trail reports are out of reach.")];
     const button = node("button", "");
     button.append(
-      "Want live trail updates for this mountain? ",
-      node("b", "", "Request live data here."),
+      "Live lift & trail status isn’t available here yet. ",
+      node("b", "", "Vote to prioritize it."),
     );
     button.onclick = () => {
       requested = true;
       const thanks = node(
         "p",
         "",
-        `Thanks — we noted your interest in live updates for ${mountain.name}.`,
+        `Vote recorded — we’ll use it to prioritize live status for ${mountain.name}.`,
       );
       thanks.role = "status";
       thanks.tabIndex = -1;

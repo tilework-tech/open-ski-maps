@@ -1632,6 +1632,17 @@ a[role="button"] {
   text-transform: uppercase;
   margin-bottom: 5px;
 }
+:is(#feature, #lodge, #dayNotes) small.private {
+  display: table;
+  margin: 3px 0 5px;
+  font: 500 10px/1.5 var(--mono);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #9ffae8;
+  background: #103749;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
 .beta article div {
   font-size: 10px;
   color: #aebed7;
@@ -1674,7 +1685,7 @@ a[role="button"] {
   color: var(--gold);
 }
 #editor h2 {
-  margin: 6px 0 14px;
+  margin: 6px 0;
 }
 #editor label {
   display: block;
@@ -1701,6 +1712,9 @@ a[role="button"] {
 #editor p {
   font-size: 12px;
   color: #cfdbef;
+}
+#editor #refused {
+  color: #ffb3bd;
 }
 #editor form > div {
   display: flex;
