@@ -49,5 +49,6 @@
     "1478727789": {
       "accessLabel": "Gates only · Check posted closures"
     }
-  }
+  },
+  "liftAccessOnly": true
 }

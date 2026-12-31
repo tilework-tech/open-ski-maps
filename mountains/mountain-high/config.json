@@ -32,5 +32,6 @@
       "observations": "https://api.weather.gov/stations/KPMD/observations?limit=500",
       "label": "NWS LOX and Palmdale Regional Airport"
     }
-  }
+  },
+  "liftAccessOnly": true
 }
