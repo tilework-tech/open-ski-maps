@@ -238,7 +238,11 @@ export function operations(packed) {
     if (list?.has(f.id)) return "reported";
     if (f.area || f.glade) return null;
     // A run without a status may be on the list under a name nobody matched.
-    if (list?.size) return reported(f, previous) ? "unlisted" : "unknown";
+    // One section of a partly open run may be groomed without the rest.
+    if (list?.size)
+      return reported(f, previous) && state(f, previous) !== "partial"
+        ? "unlisted"
+        : "unknown";
     return groomedPath(f, previous) ? "typical" : "unknown";
   }
   return {
