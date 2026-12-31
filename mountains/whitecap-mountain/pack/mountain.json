@@ -1,0 +1,262 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "whitecap-mountain-wisconsin",
+  "slug": "whitecap-mountain",
+  "name": "Whitecap Mountain",
+  "region": "Gogebic Range",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.whitecapresort.com/",
+  "center": [
+    46.4041,
+    -90.4033
+  ],
+  "bounds": [
+    -90.44231,
+    46.37711,
+    -90.36429,
+    46.43109
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      46.4041,
+      -90.4033
+    ],
+    "metersPerDegree": [
+      111160.4,
+      76897.5
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 542,
+    "base_m": 442
+  },
+  "stats": {
+    "lifts": 6,
+    "trails": 54,
+    "vertical_m": 100,
+    "trailLength_km": 20.4,
+    "easy": 20,
+    "intermediate": 14,
+    "advanced": 13,
+    "expert": 7,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 1147
+  },
+  "nightSkiing": {
+    "available": null
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "The Wine Hut",
+      "point": [
+        -177,
+        -604
+      ]
+    },
+    {
+      "name": "Rental and Pro Shop",
+      "point": [
+        659,
+        -400
+      ]
+    },
+    {
+      "name": "Midway",
+      "point": [
+        -152,
+        -135
+      ]
+    },
+    {
+      "name": "South Pole",
+      "point": [
+        -85,
+        192
+      ]
+    },
+    {
+      "name": "Main",
+      "point": [
+        131,
+        -340
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Whitecap Mountain",
+      "icon": "peak",
+      "target": [
+        -45,
+        -128
+      ],
+      "elevation_m": 504,
+      "eye": [
+        1763,
+        614,
+        -906
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "The Wine Hut",
+      "icon": "camera",
+      "target": [
+        -337,
+        -522
+      ],
+      "eye": [
+        1023,
+        520,
+        -526
+      ],
+      "labels": [
+        "1340591760",
+        "256907753",
+        "256907756"
+      ],
+      "readout": [
+        -177,
+        -604
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        400,
+        -200
+      ],
+      "eye": [
+        1261,
+        900,
+        -813
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        -2
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        46.40498,
+        -90.40576
+      ],
+      "elevation_m": 542
+    },
+    "base": {
+      "coordinates": [
+        46.40991,
+        -90.40376
+      ],
+      "elevation_m": 442
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/DLH/147,52/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KIWD/observations?limit=240",
+      "label": "NWS DLH and Ironwood, Gogebic-Iron County Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS DLH and Ironwood, Gogebic-Iron County Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:21:05.851Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:39:06Z",
+    "elevation": [
+      "WI_AshlandIronFlorence_2019_D19 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

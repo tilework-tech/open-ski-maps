@@ -1,0 +1,16 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"132554405","name":"Lift 3","archetype":"quad","seats":4,"path":[[186,-34],[148,-23],[86,-5],[13,16],[-14,23]],"rise_m":56,"minutes":1.6,"estimated":true},
+{"id":"132554406","name":"Lift 4","archetype":"double","seats":2,"path":[[182,-165],[145,-141],[99,-111],[30,-66],[-10,-39],[-23,-31]],"rise_m":55,"minutes":1.8,"estimated":true},
+{"id":"132555206","name":"Lift 1","archetype":"double","seats":2,"path":[[191,322],[179,323],[166,324],[139,326],[70,332],[-5,339],[-101,348],[-124,350]],"rise_m":59,"minutes":2.3,"estimated":true},
+{"id":"132555209","name":"Lift 6","archetype":"quad","seats":4,"path":[[-30,-363],[-36,-332],[-46,-278],[-57,-216],[-67,-158],[-80,-87]],"rise_m":47,"minutes":2.1,"estimated":true},
+{"id":"132555210","name":"Lift 5","archetype":"triple","seats":3,"path":[[20,-264],[5,-222],[-22,-146],[-41,-92],[-48,-74]],"rise_m":49,"minutes":1.5,"estimated":true},
+{"id":"181662476","name":"Lift 9","archetype":"carpet","seats":1,"path":[[303,100],[238,103]],"rise_m":4,"minutes":1.5,"estimated":true},
+{"id":"798496301","name":"Lift 2","archetype":"quad","seats":4,"path":[[243,201],[207,197],[146,191],[76,183],[13,177],[-32,172]],"rise_m":50,"minutes":2,"estimated":true},
+{"id":"798496318","name":"Lift 11","archetype":"surface","seats":1,"path":[[-135,-353],[-182,-220]],"surface":"rope","rise_m":24,"minutes":1,"estimated":true},
+{"id":"798496319","name":"Lift 10","archetype":"surface","seats":1,"path":[[-129,-352],[-152,-285],[-175,-219]],"surface":"rope","rise_m":23,"minutes":1,"estimated":true},
+{"id":"798496324","name":"Lift 8","archetype":"carpet","seats":1,"path":[[274,235],[264,315]],"rise_m":5,"minutes":1.9,"estimated":true}
+]
+}

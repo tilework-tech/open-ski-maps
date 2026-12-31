@@ -81,7 +81,7 @@ const byRegion = {
   'North Carolina': 'appalachian-mountain beech cataloochee hatley-pointe sugar',
   Tennessee: 'ober-mountain',
   Michigan: 'alpine-valley-mi big-powderhorn-mountain bittersweet boyne-mountain cannonsburg missaukee-mountain mount-bohemia mt-brighton mt-holly nubs-nob otsego-club pine-knob snow-snake swiss-valley the-highlands the-homestead-mi timber-ridge',
-  Wisconsin: 'cascade-mountain granite-peak',
+  Wisconsin: 'alpine-valley-wi cascade-mountain christie-mountain devils-head granite-peak little-switzerland mt-la-crosse nordic-mountain trollhaugen tyrol-basin whitecap-mountain wilmot-mountain',
   Minnesota: 'afton-alps lutsen-mountains welch-village',
   'South Dakota': 'terry-peak',
   Colorado: 'arapahoe-basin aspen-highlands aspen-mountain aspen-snowmass beaver-creek breckenridge buttermilk copper-mountain crested-butte cuchara-mountain-park echo-mountain eldora granby-ranch howelsen-hill kendall-mountain keystone loveland-basin monarch-mountain powderhorn purgatory silverton-mountain ski-cooper steamboat sunlight-mountain telluride vail winter-park wolf-creek',
@@ -115,8 +115,8 @@ test('regions hold all live maps between them', () => {
     expect(live.map((m) => m.slug).sort()).toEqual(byRegion[name as keyof typeof byRegion].split(' '))
   }
   const listed = Object.values(byRegion).flatMap((slugs) => slugs.split(' '))
-  expect(listed).toHaveLength(476)
-  expect(selectMountains(MountainRegistry, {})).toHaveLength(476)
+  expect(listed).toHaveLength(486)
+  expect(selectMountains(MountainRegistry, {})).toHaveLength(486)
 })
 test('the site speaks of mountains everywhere, not of one coast', () => {
   for (const file of ['README.md', 'web/index.html', 'web/src/main.ts', 'web/docs.md', 'pack.schema.json'])

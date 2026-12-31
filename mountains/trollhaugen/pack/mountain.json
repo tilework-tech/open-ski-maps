@@ -1,0 +1,254 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "trollhaugen-wisconsin",
+  "slug": "trollhaugen",
+  "name": "Trollhaugen Ski Area",
+  "region": "St. Croix Valley",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://trollhaugen.com/",
+  "center": [
+    45.3495,
+    -92.6197
+  ],
+  "bounds": [
+    -92.65798,
+    45.32251,
+    -92.58142,
+    45.37649
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      45.3495,
+      -92.6197
+    ],
+    "metersPerDegree": [
+      111139.8,
+      78366.1
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 362,
+    "base_m": 290
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 30,
+    "vertical_m": 72,
+    "trailLength_km": 7.6,
+    "easy": 7,
+    "intermediate": 11,
+    "advanced": 11,
+    "expert": 1,
+    "glades": 1,
+    "lit": 29,
+    "longestRun_m": 638
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "OpenStreetMap lit runs"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Convention Center",
+      "point": [
+        210,
+        -117
+      ]
+    },
+    {
+      "name": "Chair 2",
+      "point": [
+        -75,
+        128
+      ]
+    },
+    {
+      "name": "Chair 1",
+      "point": [
+        212,
+        345
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Trollhaugen Ski Area",
+      "icon": "peak",
+      "target": [
+        76,
+        101
+      ],
+      "elevation_m": 335,
+      "eye": [
+        1160,
+        503,
+        -1134
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Convention Center",
+      "icon": "camera",
+      "target": [
+        81,
+        9
+      ],
+      "eye": [
+        822,
+        520,
+        -804
+      ],
+      "labels": [
+        "769061044",
+        "256898644",
+        "256898645",
+        "256898646",
+        "256898647",
+        "256898648",
+        "256898649",
+        "256898651"
+      ],
+      "readout": [
+        210,
+        -117
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        600,
+        600
+      ],
+      "eye": [
+        1496,
+        900,
+        107
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        0,
+        36
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        45.34875,
+        -92.6241
+      ],
+      "elevation_m": 362
+    },
+    "base": {
+      "coordinates": [
+        45.35025,
+        -92.61742
+      ],
+      "elevation_m": 290
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MPX/129,90/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KOEO/observations?limit=240",
+      "label": "NWS MPX and L O Simenstad Municipal Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MPX and L O Simenstad Municipal Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T06:21:08.243Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:40:13Z",
+    "elevation": [
+      "WI_12County_B22 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

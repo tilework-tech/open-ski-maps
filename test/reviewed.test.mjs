@@ -54,6 +54,16 @@ const counts = [
   ["welch-village", 57, 10, 0, 13, 0],
   ["cascade-mountain", 58, 11, 46, 0, 0],
   ["granite-peak", 58, 7, 6, 35, 0],
+  ["alpine-valley-wi", 22, 15, 2, 6, 0],
+  ["christie-mountain", 24, 4, 0, 4, 0],
+  ["devils-head", 25, 8, 0, 3, 0],
+  ["little-switzerland", 29, 7, 0, 21, 0],
+  ["mt-la-crosse", 23, 4, 23, 4, 0],
+  ["nordic-mountain", 21, 6, 16, 9, 0],
+  ["trollhaugen", 30, 8, 29, 11, 0],
+  ["tyrol-basin", 18, 5, 0, 14, 0],
+  ["whitecap-mountain", 54, 6, 0, 11, 0],
+  ["wilmot-mountain", 24, 10, 21, 33, 0],
   ["terry-peak", 28, 5, 0, 17, 0],
   ["brian-head", 72, 13, 0, 112, 1],
   ["nordic-valley", 41, 6, 0, 14, 1],
@@ -592,6 +602,20 @@ const lifts = {
   "mission-ridge": [
     ["Chair 2 - Wenatchee Express", { archetype: "bubble-4", seats: 4 }],
   ],
+  "alpine-valley-wi": [
+    ["Super Glide", { archetype: "quad", detachable: true }],
+    ["Snowdrift", { archetype: "triple", seats: 3 }],
+  ],
+  "christie-mountain": [["T-Bar", { surface: "t-bar" }]],
+  "little-switzerland": [
+    ["Red Quad", { archetype: "quad", seats: 4 }],
+    ["Chair 3", { archetype: "double" }],
+  ],
+  "tyrol-basin": [["Beginner Rope Tow", { surface: "rope" }]],
+  "wilmot-mountain": [
+    ["Lift 4", { archetype: "double" }],
+    ["Lift 10", { surface: "rope" }],
+  ],
   steamboat: [["Christie Peak Express", { midUnload: 7, seats: 6 }]],
   telluride: [
     ["Chondola", { archetype: "chondola", seats: 4 }],
@@ -852,6 +876,7 @@ const outlines = {
   "aspen-highlands": 6,
   "copper-mountain": 3,
   "crested-butte": 117,
+  "christie-mountain": 3,
   "granite-peak": 3,
   "boyne-mountain": 1,
   "the-highlands": 1,
@@ -1243,6 +1268,7 @@ const areas = {
   "copper-mountain": ["Union Meadows"],
   "crested-butte": ["Headwall", "Spellbound Bowl"],
   "granite-peak": ["Kingdom", "Beyond", "Westwood"],
+  "christie-mountain": ["Timber Pup", "Maple Grove"],
   belleayre: ["Belleayre Glades", "Papoose Landing Learning Area"],
   bromley: ["Everglade", "Avalanche Glade", "The Plunge"],
   "hunter-mountain": ["Woodstock"],
@@ -1407,8 +1433,8 @@ const warnings = {
   heavenly: /Gates only · Unpatrolled/,
 };
 
-test("476 mountains are live, and each has its own pack folder", () => {
-  assert.equal(live.length, 476);
+test("486 mountains are live, and each has its own pack folder", () => {
+  assert.equal(live.length, 486);
   assert.deepEqual(live.map((m) => m.slug).sort(), [...slugs].sort());
   assert.deepEqual(
     [...counts.map(([slug]) => slug), "killington"].sort(),
@@ -1896,10 +1922,12 @@ test("Afton Alps shows the chairs that its resort lists, and no removed ones", (
       .sort(),
   );
 });
-test("Granite Peak never sends skiers beyond its leased ground in the state park", () => {
-  const { mountain, navigation } = load("granite-peak");
-  assert.equal(mountain.backcountry.available, false);
-  assert.equal(navigation, null);
+test("no route leads from Granite Peak or Devil's Head into closed state land", () => {
+  for (const slug of ["granite-peak", "devils-head"]) {
+    const { mountain, navigation } = load(slug);
+    assert.equal(mountain.backcountry.available, false, slug);
+    assert.equal(navigation, null, slug);
+  }
 });
 test("Midwest terrain parks are the ones that their resorts name", () => {
   for (const [slug, names] of [
@@ -1915,6 +1943,22 @@ test("Midwest terrain parks are the ones that their resorts name", () => {
       ],
     ],
     ["welch-village", ["Heidi's Hollow", "Ski Bob"]],
+    ["christie-mountain", ["Rusty's Revenge"]],
+    ["devils-head", ["Devil's Air Park"]],
+    [
+      "little-switzerland",
+      ["41 Park", "Expedition Supply Park", "Happy Trail Park"],
+    ],
+    ["mt-la-crosse", Array(3).fill("Area 23 Terrain Park")],
+    [
+      "nordic-mountain",
+      ["Poma Park", "Shortcut", "Skier's Outlet Park", "Thunder"],
+    ],
+    [
+      "trollhaugen",
+      ["Güttenhaugen", "Tomtebakken", "Valgrind Park", "Valhalla Park"],
+    ],
+    ["wilmot-mountain", ["The Gully", "The Rope"]],
   ])
     assert.deepEqual(
       load(slug)

@@ -1,0 +1,43 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Tyrol Basin",
+  "slug": "tyrol-basin",
+  "region": "Driftless Area",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://tyrolbasin.com/",
+  "center": [43.0462, -89.7809],
+  "nightSkiing": {
+    "available": true,
+    "source": "https://tyrolbasin.com/wp-content/uploads/New-Trail-Map-2023-2024.pdf"
+  },
+  "lifts": {
+    "256889930": {
+      "name": "Chair A"
+    },
+    "256889931": {
+      "name": "Chair B"
+    },
+    "256889932": {
+      "name": "Chair C"
+    },
+    "1013345197": {
+      "name": "Barnyard Rope Tow"
+    },
+    "1013345198": {
+      "name": "Beginner Rope Tow",
+      "surface": "rope"
+    }
+  },
+  "trails": {
+    "730941082": {
+      "name": "Nisse Sti"
+    }
+  },
+  "lodges": {
+    "416821320": {
+      "name": "Chalet"
+    },
+    "416821321": {}
+  }
+}

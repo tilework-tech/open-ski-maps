@@ -1,0 +1,33 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Nordic Mountain",
+  "slug": "nordic-mountain",
+  "region": "Waushara County",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.nordicmountain.com/",
+  "center": [44.1206, -89.1838],
+  "lifts": {
+    "256897934": {
+      "name": "Terrain Park Rope Tow"
+    },
+    "256897936": {
+      "name": "Element Handle Tow"
+    },
+    "256897937": null
+  },
+  "trails": {
+    "736284361": null,
+    "736284376": {
+      "glade": true
+    },
+    "736284377": {
+      "glade": true
+    }
+  },
+  "lodges": {
+    "734699865": {
+      "name": "Main Lodge"
+    }
+  }
+}

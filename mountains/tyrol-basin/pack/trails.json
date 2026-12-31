@@ -1,0 +1,24 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"730937805","name":"Bump Buster","difficulty":"advanced","path":[[45,153],[48,-130]],"grooming":"unknown","length_m":291,"drop_m":67,"maxSlope_deg":20},
+{"id":"730937806","name":"Twister","difficulty":"advanced","path":[[11,179],[10,137],[10,122],[8,97],[-5,24],[-6,-5],[-4,-65],[1,-136]],"grooming":"unknown","length_m":325,"drop_m":70,"maxSlope_deg":25},
+{"id":"730937807","name":"Tobel","difficulty":"intermediate","path":[[83,147],[111,69],[182,-171]],"grooming":"unknown","length_m":341,"drop_m":73,"maxSlope_deg":20},
+{"id":"730937808","name":"Sunrise","difficulty":"intermediate","path":[[97,144],[186,135],[197,126],[285,-53]],"grooming":"unknown","length_m":308,"drop_m":49,"maxSlope_deg":17},
+{"id":"730937809","name":"Gentle Ben","difficulty":"easy","path":[[285,-53],[304,-70],[315,-84],[316,-102],[310,-117],[282,-150],[256,-168],[221,-184]],"grooming":"unknown","length_m":192,"drop_m":21,"maxSlope_deg":17},
+{"id":"730937810","name":"Trollway","difficulty":"easy","path":[[285,-53],[205,-171]],"grooming":"unknown","length_m":144,"drop_m":19,"maxSlope_deg":11},
+{"id":"730937811","name":"Barnyard","difficulty":"advanced","path":[[111,69],[146,66],[165,61],[185,53],[195,28],[194,-167]],"grooming":"unknown","length_m":303,"drop_m":52,"maxSlope_deg":16},
+{"id":"730937812","name":"Sutter's Ridge","difficulty":"intermediate","path":[[-22,192],[-35,163],[-49,142],[-51,138],[-64,106],[-61,78],[-52,48],[-52,27],[-54,6],[-53,-14],[-48,-43],[-33,-79],[-22,-100],[-6,-136]],"grooming":"unknown","length_m":358,"drop_m":71,"maxSlope_deg":26},
+{"id":"730941080","name":"Yodeler","difficulty":"advanced","path":[[-320,-52],[-288,-82],[-261,-108],[-243,-117],[-215,-125],[-164,-126],[-130,-116],[-84,-112],[-79,-115],[-25,-140]],"grooming":"unknown","length_m":338,"drop_m":72,"maxSlope_deg":29},
+{"id":"730941081","name":"Shelley's Way","difficulty":"easy","path":[[10,137],[-49,142],[-99,143],[-110,138]],"grooming":"unknown","length_m":122,"drop_m":15,"maxSlope_deg":22},
+{"id":"730941082","name":"Nisse Sti","difficulty":"easy","path":[[-110,138],[-115,125],[-122,96],[-133,66],[-136,47],[-133,14],[-124,-17],[-108,-49],[-91,-71],[-71,-90],[-20,-135]],"grooming":"unknown","length_m":324,"drop_m":50,"maxSlope_deg":20},
+{"id":"730941083","name":"Upper Sandy's","difficulty":"intermediate","path":[[-22,192],[-95,189],[-116,182]],"grooming":"unknown","length_m":96,"drop_m":8,"maxSlope_deg":15},
+{"id":"730941084","name":"Lower Sandy's","difficulty":"intermediate","path":[[-116,182],[-132,158],[-150,93],[-166,42],[-171,3],[-172,-9],[-169,-22],[-160,-35],[-139,-58],[-110,-83],[-79,-115]],"grooming":"unknown","length_m":349,"drop_m":56,"maxSlope_deg":23},
+{"id":"730941085","name":"Double Diamond","difficulty":"expert","path":[[-306,-20],[-260,-22],[-212,-18],[-172,-9]],"grooming":"unknown","length_m":145,"drop_m":46,"maxSlope_deg":35},
+{"id":"730941086","name":"Nutcracker","difficulty":"advanced","path":[[-255,56],[-171,3]],"grooming":"unknown","length_m":106,"drop_m":38,"maxSlope_deg":28},
+{"id":"730941087","name":"Dare Devil","difficulty":"advanced","path":[[-243,-117],[-235,-95],[-222,-83],[-194,-76],[-160,-67],[-139,-58]],"grooming":"unknown","length_m":131,"drop_m":30,"maxSlope_deg":25},
+{"id":"730941088","name":"West Ridge Trail","difficulty":"easy","path":[[-306,-20],[-292,-8],[-278,13],[-255,56],[-214,117],[-172,142],[-132,158]],"grooming":"unknown","length_m":259,"drop_m":19,"maxSlope_deg":18},
+{"id":"1013345199","name":"Hans Down","difficulty":"intermediate","path":[[165,35],[166,-85]],"grooming":"unknown","length_m":122,"drop_m":23,"maxSlope_deg":15}
+]
+}

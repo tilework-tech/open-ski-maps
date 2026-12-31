@@ -1,0 +1,268 @@
+{
+  "format": "OpenSkiMountainPack",
+  "version": 1,
+  "id": "devils-head-wisconsin",
+  "slug": "devils-head",
+  "name": "Devil's Head Ski Area",
+  "region": "Baraboo Hills",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.devilsheadresort.com/",
+  "center": [
+    43.4226,
+    -89.6274
+  ],
+  "bounds": [
+    -89.66445,
+    43.3956,
+    -89.59035,
+    43.4496
+  ],
+  "timezone": "America/Chicago",
+  "projection": {
+    "origin": [
+      43.4226,
+      -89.6274
+    ],
+    "metersPerDegree": [
+      111102.1,
+      80980
+    ]
+  },
+  "radius_m": 3000,
+  "elevation": {
+    "summit_m": 435,
+    "base_m": 283
+  },
+  "stats": {
+    "lifts": 8,
+    "trails": 25,
+    "vertical_m": 152,
+    "trailLength_km": 11.9,
+    "easy": 10,
+    "intermediate": 3,
+    "advanced": 10,
+    "expert": 1,
+    "glades": 0,
+    "lit": 0,
+    "longestRun_m": 916
+  },
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/"
+  },
+  "terrain": {
+    "dem": {
+      "file": "dem.bin",
+      "size": 601,
+      "type": "uint16",
+      "spacing_m": 10,
+      "scale": 0.25
+    },
+    "far": {
+      "file": "far.bin",
+      "size": 321,
+      "type": "uint16",
+      "spacing_m": 125,
+      "scale": 0.25
+    },
+    "canopy": {
+      "file": "canopy.bin",
+      "size": 1536,
+      "type": "uint8"
+    },
+    "hazards": {
+      "file": "hazards.bin",
+      "size": 601,
+      "type": "uint8",
+      "planes": 2,
+      "resolution_m": 2,
+      "cliffs": true,
+      "lidarShare": 1
+    }
+  },
+  "areas": [
+    {
+      "name": "Devil's Head Lodge",
+      "point": [
+        0,
+        524
+      ]
+    },
+    {
+      "name": "Chair 4",
+      "point": [
+        193,
+        -414
+      ]
+    },
+    {
+      "name": "Chair 0",
+      "point": [
+        -519,
+        47
+      ]
+    },
+    {
+      "name": "Chair 4¼",
+      "point": [
+        330,
+        -45
+      ]
+    },
+    {
+      "name": "Chair 000",
+      "point": [
+        -281,
+        -496
+      ]
+    }
+  ],
+  "cameras": [
+    {
+      "name": "Devil's Head Ski Area",
+      "icon": "peak",
+      "target": [
+        -28,
+        -6
+      ],
+      "elevation_m": 377,
+      "eye": [
+        209,
+        593,
+        1902
+      ],
+      "width_m": 1680
+    },
+    {
+      "name": "Devil's Head Lodge",
+      "icon": "camera",
+      "target": [
+        -20,
+        345
+      ],
+      "eye": [
+        125,
+        520,
+        1143
+      ],
+      "labels": [
+        "208286091",
+        "208286544",
+        "256892316",
+        "256892317",
+        "256892319",
+        "256892321",
+        "256892324",
+        "256892325"
+      ],
+      "readout": [
+        0,
+        524
+      ],
+      "width_m": 1800
+    },
+    {
+      "name": "Backcountry Steepness",
+      "icon": "angle",
+      "target": [
+        -200,
+        200
+      ],
+      "eye": [
+        989,
+        900,
+        1128
+      ],
+      "layers": [
+        "steepness"
+      ],
+      "width_m": 2500
+    },
+    {
+      "name": "Top-Down",
+      "icon": "focus",
+      "target": [
+        -108,
+        1
+      ],
+      "eye": [
+        0,
+        2801,
+        1
+      ],
+      "narrow": {
+        "scale": 1.25
+      },
+      "width_m": 1820
+    }
+  ],
+  "weather": {
+    "summit": {
+      "coordinates": [
+        43.42633,
+        -89.62502
+      ],
+      "elevation_m": 435
+    },
+    "base": {
+      "coordinates": [
+        43.41904,
+        -89.62528
+      ],
+      "elevation_m": 283
+    },
+    "nws": {
+      "forecast": "https://api.weather.gov/gridpoints/MKX/30,80/forecast/hourly",
+      "observations": "https://api.weather.gov/stations/KDLL/observations?limit=240",
+      "label": "NWS MKX and Baraboo Wisconsin Dells Airport"
+    }
+  },
+  "attribution": [
+    {
+      "text": "© OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/copyright",
+      "license": "ODbL-1.0"
+    },
+    {
+      "text": "USGS 3DEP lidar and 3DHP streams",
+      "url": "https://www.usgs.gov/3d-elevation-program",
+      "license": "Public domain"
+    },
+    {
+      "text": "Terrain Tiles by Mapzen, distributed by AWS · USGS 3DEP, GMTED2010 and SRTM",
+      "url": "https://registry.opendata.aws/terrain-tiles/",
+      "license": "Public domain (USGS)"
+    },
+    {
+      "text": "Canopy height adapted from Meta and WRI (2026). Imagery © 2016 Vantor",
+      "url": "https://registry.opendata.aws/dataforgood-fb-forestsv2/",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "text": "Weather estimated from National Weather Service data · NWS MKX and Baraboo Wisconsin Dells Airport",
+      "url": "https://www.weather.gov/disclaimer",
+      "license": "Public domain"
+    }
+  ],
+  "license": {
+    "data": "ODbL-1.0",
+    "notice": "Layers derived from OpenStreetMap are under the Open Database License. Notes are CC0-1.0."
+  },
+  "generated": {
+    "at": "2026-12-31T05:48:34.347Z",
+    "by": "pipeline/build-mountain.mjs",
+    "osm": "2026-12-31T05:40:13Z",
+    "elevation": [
+      "WI_8County_2020_A20 100%"
+    ],
+    "warnings": []
+  },
+  "backcountry": {
+    "available": false,
+    "because": []
+  },
+  "files": {
+    "weather": "weather.json"
+  }
+}

@@ -1,0 +1,27 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"736284362","name":"Skier's Outlet Park","difficulty":"advanced","path":[[150,203],[187,215],[208,209],[226,168],[239,132],[266,61],[267,29],[241,3]],"park":true,"grooming":"no","lit":true,"length_m":292,"drop_m":38,"maxSlope_deg":19},
+{"id":"736284363","name":"Thunder","difficulty":"intermediate","path":[[150,203],[267,29]],"park":true,"grooming":"no","lit":true,"length_m":213,"drop_m":38,"maxSlope_deg":16},
+{"id":"736284364","name":"Shortcut","difficulty":"easy","path":[[123,194],[134,96],[211,8],[230,-6],[242,-6],[247,-2],[248,3],[241,3]],"park":true,"grooming":"no","lit":true,"length_m":273,"drop_m":41,"maxSlope_deg":17},
+{"id":"736284365","name":"Gentle Giant","difficulty":"easy","path":[[94,190],[113,84],[112,69],[104,-82]],"grooming":"unknown","lit":true,"length_m":277,"drop_m":38,"maxSlope_deg":16},
+{"id":"736284366","name":"Dynamite","difficulty":"intermediate","path":[[31,189],[32,146],[27,128],[17,110],[19,86],[43,22],[53,-5],[83,-62],[98,-90]],"grooming":"unknown","lit":true,"length_m":303,"drop_m":45,"maxSlope_deg":15},
+{"id":"736284367","name":"Nordy's Narrows","difficulty":"advanced","path":[[-69,182],[-58,187],[-11,180],[3,162],[3,138],[-14,110],[-4,75],[8,50],[33,32],[43,22]],"grooming":"unknown","lit":true,"length_m":252,"drop_m":40,"maxSlope_deg":22},
+{"id":"736284368","name":"Lightning","difficulty":"advanced","path":[[-82,199],[-69,182],[-65,177],[-57,151],[-57,116],[-27,61],[11,11],[83,-62]],"grooming":"unknown","lit":true,"length_m":323,"drop_m":56,"maxSlope_deg":22},
+{"id":"736284369","name":"Avalanche","difficulty":"advanced","path":[[-102,182],[-75,110],[-54,48],[-47,34],[24,-44],[43,-72],[63,-112]],"grooming":"unknown","lit":true,"length_m":347,"drop_m":56,"maxSlope_deg":23},
+{"id":"736284370","name":"Hari Kari","difficulty":"intermediate","path":[[-126,170],[-54,-24],[-46,-34],[9,-72],[20,-86],[46,-117]],"grooming":"unknown","lit":true,"length_m":350,"drop_m":56,"maxSlope_deg":17},
+{"id":"736284371","name":"Menords","difficulty":"intermediate","path":[[-184,114],[-160,95],[-151,88],[-139,81],[-130,75],[-125,67],[-123,55],[-125,39],[-122,26],[-117,18],[-112,10],[-100,-45],[-103,-81]],"grooming":"unknown","length_m":234,"drop_m":39,"maxSlope_deg":19},
+{"id":"736284372","name":"Nitro","difficulty":"intermediate","path":[[-200,88],[-173,37],[-168,27],[-124,-59],[-103,-81],[-80,-98],[-61,-102],[-50,-102],[20,-86]],"grooming":"unknown","lit":true,"length_m":331,"drop_m":45,"maxSlope_deg":18},
+{"id":"736284373","name":"Learning Area","difficulty":"novice","path":[[-86,-102],[-29,-193]],"grooming":"unknown","lit":true,"length_m":108,"drop_m":10,"maxSlope_deg":6},
+{"id":"736284375","name":"Crisis","difficulty":"intermediate","path":[[-168,27],[-181,-41],[-171,-83],[-88,-205]],"grooming":"unknown","length_m":264,"drop_m":41,"maxSlope_deg":18},
+{"id":"736284376","name":"Take 8 Glade","difficulty":"expert","path":[[-232,46],[-214,-10],[-200,-54],[-206,-85],[-208,-106],[-177,-157],[-158,-193]],"glade":true,"grooming":"unknown","length_m":262,"drop_m":41,"maxSlope_deg":27},
+{"id":"736284377","name":"Solsbury Glade","difficulty":"expert","path":[[-373,-132],[-242,-149],[-177,-157]],"glade":true,"grooming":"unknown","length_m":199,"drop_m":27,"maxSlope_deg":23},
+{"id":"736284378","name":"Memory Lane","difficulty":"easy","path":[[-217,70],[-232,46],[-264,-4],[-285,-33],[-305,-51],[-354,-74],[-373,-92],[-376,-113],[-373,-132],[-356,-156],[-329,-171],[-283,-176],[-158,-193],[-131,-196],[-88,-205],[-25,-218]],"grooming":"unknown","length_m":642,"drop_m":50,"maxSlope_deg":19},
+{"id":"736284409","name":"Poma Park","difficulty":"easy","path":[[-50,-102],[-2,-166]],"park":true,"grooming":"no","lit":true,"length_m":80,"drop_m":8,"maxSlope_deg":9},
+{"id":"1301808071","name":"","difficulty":"easy","path":[[-217,70],[-200,88],[-184,114],[-157,149],[-135,166],[-126,170],[-116,174],[-102,182],[-89,194],[-82,199]],"grooming":"unknown","lit":true,"length_m":191,"drop_m":11,"maxSlope_deg":8},
+{"id":"1301808072","name":"","difficulty":"easy","path":[[-82,199],[-57,213],[-39,214],[-13,207],[13,194],[31,189],[52,186],[94,190]],"grooming":"unknown","lit":true,"length_m":186,"drop_m":20,"maxSlope_deg":13},
+{"id":"1301808073","name":"","difficulty":"easy","path":[[94,190],[123,194],[150,203]],"grooming":"unknown","lit":true,"length_m":58,"drop_m":4,"maxSlope_deg":6},
+{"id":"1301808074","name":"","difficulty":"easy","path":[[134,96],[112,69]],"grooming":"unknown","lit":true,"length_m":35,"drop_m":4,"maxSlope_deg":11}
+]
+}

@@ -1,0 +1,30 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"181663860","name":"Stateline","difficulty":"intermediate","path":[[-130,358],[204,333]],"grooming":"unknown","lit":true,"length_m":340,"drop_m":59,"maxSlope_deg":21},
+{"id":"181663861","name":"Shenanigan","difficulty":"intermediate","path":[[-136,346],[-99,327],[192,306]],"grooming":"unknown","length_m":338,"drop_m":59,"maxSlope_deg":23},
+{"id":"798496302","name":"Lower Cat Trail","difficulty":"easy","path":[[-47,132],[-42,94],[-53,85],[-63,94],[-73,104],[-87,127],[-92,155],[-85,182],[-68,213],[-17,252]],"grooming":"unknown","lit":true,"length_m":263,"drop_m":14,"maxSlope_deg":21},
+{"id":"798496303","name":"Meadows","difficulty":"easy","path":[[-150,342],[-148,308],[-113,281],[-73,253],[-17,252],[15,251],[158,261],[200,242],[245,225]],"grooming":"unknown","lit":true,"length_m":456,"drop_m":57,"maxSlope_deg":15},
+{"id":"798496304","name":"Sunnyside","difficulty":"intermediate","path":[[-47,178],[-24,192],[36,205],[245,225]],"grooming":"unknown","lit":true,"length_m":303,"drop_m":49,"maxSlope_deg":17},
+{"id":"798496305","name":"Paradise","difficulty":"intermediate","path":[[-47,162],[-19,151],[244,183]],"grooming":"unknown","lit":true,"length_m":299,"drop_m":47,"maxSlope_deg":18},
+{"id":"798496306","name":"Broadway","difficulty":"easy","path":[[-55,146],[0,115],[224,112]],"grooming":"unknown","length_m":290,"drop_m":42,"maxSlope_deg":14},
+{"id":"798496307","name":"Upper Cat Trail","difficulty":"easy","path":[[-37,-46],[-45,-49],[-51,-41],[-47,45],[-52,74],[-53,85]],"grooming":"unknown","lit":true,"length_m":146,"drop_m":13,"maxSlope_deg":12},
+{"id":"798496308","name":"Upper Cat Trail","difficulty":"easy","path":[[-52,74],[0,115]],"grooming":"unknown","lit":true,"length_m":66,"drop_m":5,"maxSlope_deg":11},
+{"id":"798496309","name":"Walter's Folly","difficulty":"easy","path":[[-19,32],[-12,44],[84,54],[187,45],[202,22],[198,-29]],"grooming":"unknown","length_m":299,"drop_m":56,"maxSlope_deg":21},
+{"id":"798496310","name":"Exhibition","difficulty":"advanced","path":[[-7,36],[191,-14]],"grooming":"unknown","lit":true,"length_m":211,"drop_m":54,"maxSlope_deg":20},
+{"id":"798496311","name":"Superior","difficulty":"advanced","path":[[-17,9],[180,-49]],"grooming":"unknown","lit":true,"length_m":213,"drop_m":55,"maxSlope_deg":25},
+{"id":"798496312","name":"Sundance","difficulty":"intermediate","path":[[-16,-19],[187,-141]],"grooming":"unknown","lit":true,"length_m":243,"drop_m":55,"maxSlope_deg":21},
+{"id":"798496313","name":"Sidewinder","difficulty":"advanced","path":[[-31,-46],[167,-180]],"grooming":"unknown","lit":true,"length_m":245,"drop_m":53,"maxSlope_deg":25},
+{"id":"798496314","name":"Competition","difficulty":"advanced","path":[[-38,-67],[59,-222]],"grooming":"unknown","lit":true,"length_m":190,"drop_m":50,"maxSlope_deg":22},
+{"id":"798496315","name":"Snowbowl","difficulty":"advanced","path":[[-59,-75],[3,-273]],"grooming":"unknown","lit":true,"length_m":213,"drop_m":47,"maxSlope_deg":23},
+{"id":"798496316","name":"Ridge Run","difficulty":"advanced","path":[[-69,-79],[-15,-344]],"grooming":"unknown","lit":true,"length_m":275,"drop_m":49,"maxSlope_deg":23},
+{"id":"798496317","name":"Inspiration","difficulty":"intermediate","path":[[-95,-85],[-47,-362]],"grooming":"unknown","lit":true,"length_m":285,"drop_m":46,"maxSlope_deg":18},
+{"id":"798496320","name":"The Rope","difficulty":null,"path":[[-189,-236],[-193,-309],[-149,-350]],"grooming":"unknown","lit":true,"park":true,"length_m":135,"drop_m":21,"maxSlope_deg":18},
+{"id":"798496321","name":"The Gully","difficulty":null,"path":[[-174,-133],[-99,-357]],"grooming":"unknown","lit":true,"park":true,"length_m":240,"drop_m":42,"maxSlope_deg":16},
+{"id":"798496322","name":"Turtle","difficulty":"easy","path":[[237,99],[303,98]],"grooming":"unknown","lit":true,"length_m":66,"drop_m":4,"maxSlope_deg":4},
+{"id":"798496323","name":"Turtle","difficulty":"easy","path":[[238,106],[303,105]],"grooming":"unknown","lit":true,"length_m":65,"drop_m":4,"maxSlope_deg":4},
+{"id":"798496325","name":"Bunny East","difficulty":"easy","path":[[267,316],[275,308],[285,251],[280,236]],"grooming":"unknown","lit":true,"length_m":85,"drop_m":5,"maxSlope_deg":6},
+{"id":"798496326","name":"Bunny West","difficulty":"easy","path":[[260,316],[256,303],[262,252],[270,235]],"grooming":"unknown","lit":true,"length_m":84,"drop_m":5,"maxSlope_deg":5}
+]
+}

@@ -1,0 +1,37 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Whitecap Mountain",
+  "slug": "whitecap-mountain",
+  "region": "Gogebic Range",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.whitecapresort.com/",
+  "center": [
+    46.4071,
+    -90.4004
+  ],
+  "lifts": {
+    "1340407222": {
+      "name": "Rope Tow"
+    }
+  },
+  "trails": {
+    "549564748": {
+      "name": "Courchevel Switchback"
+    },
+    "549475855": {
+      "name": "Grindelwald"
+    }
+  },
+  "lodges": {
+    "1340591760": {
+      "name": "The Wine Hut"
+    },
+    "1340643601": {
+      "name": "Rental and Pro Shop"
+    },
+    "1340662006": {
+      "name": "Whitecap Lodge"
+    }
+  }
+}

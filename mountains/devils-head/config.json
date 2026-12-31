@@ -1,0 +1,55 @@
+{
+  "$schema": "../../pipeline/config.schema.json",
+  "name": "Devil's Head Ski Area",
+  "slug": "devils-head",
+  "region": "Baraboo Hills",
+  "state": "Wisconsin",
+  "country": "US",
+  "website": "https://www.devilsheadresort.com/",
+  "center": [43.4216, -89.6298],
+  "navigation": false,
+  "nightSkiing": {
+    "available": true,
+    "source": "https://www.devilsheadresort.com/ski-resort-mountain-sauk-merrimac-wi-wisconsin/lift-tickets/"
+  },
+  "lifts": {
+    "208286544": {
+      "name": "Chair 0"
+    },
+    "256892319": {
+      "name": "Chair 1"
+    },
+    "256892320": {
+      "name": "Chair 000"
+    },
+    "256892321": {
+      "name": "Chair 3"
+    },
+    "256892324": {
+      "name": "Chair 4"
+    },
+    "256892325": {
+      "name": "Chair 4¼"
+    }
+  },
+  "trails": {
+    "755068676": {
+      "difficulty": null,
+      "park": true
+    },
+    "1301655762": null,
+    "1301655763": null,
+    "1301655764": null
+  },
+  "lodges": {
+    "208286091": {
+      "name": "Devil's Head Lodge"
+    },
+    "208286099": {
+      "name": "Cliffhaus"
+    },
+    "1222515207": {
+      "name": "Avalanche Bar & Grill"
+    }
+  }
+}

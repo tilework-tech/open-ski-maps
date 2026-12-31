@@ -1,0 +1,11 @@
+{
+"license": "ODbL-1.0",
+"source": "OpenStreetMap contributors",
+"features": [
+{"id":"256889930","name":"Chair A","archetype":"triple","seats":3,"path":[[166,-175],[151,-125],[132,-63],[106,23],[88,81],[75,125],[66,155]],"rise_m":76,"minutes":2.6,"estimated":true},
+{"id":"256889931","name":"Chair B","archetype":"triple","seats":3,"path":[[13,-135],[10,-84],[7,-42],[2,41],[-3,126],[-5,158],[-7,188]],"rise_m":73,"minutes":2.4,"estimated":true},
+{"id":"256889932","name":"Chair C","archetype":"triple","seats":3,"path":[[-31,-146],[-157,-97],[-185,-85],[-255,-57],[-284,-46],[-324,-31]],"rise_m":76,"minutes":2.4,"estimated":true},
+{"id":"1013345197","name":"Barnyard Rope Tow","archetype":"surface","seats":1,"path":[[176,-84],[178,52]],"surface":"rope","rise_m":26,"minutes":1,"estimated":true},
+{"id":"1013345198","name":"Beginner Rope Tow","archetype":"surface","seats":1,"path":[[136,-180],[125,-139]],"surface":"rope","rise_m":3,"minutes":0.3,"estimated":true}
+]
+}
