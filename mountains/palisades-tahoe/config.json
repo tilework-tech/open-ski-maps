@@ -100,5 +100,6 @@
     "847810336": {
       "transfer": true
     }
-  }
+  },
+  "liftAccessOnly": true
 }

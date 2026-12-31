@@ -38,5 +38,6 @@
       "observations": "https://api.weather.gov/stations/KTRK/observations?limit=240",
       "label": "NWS REV and Truckee Tahoe Airport"
     }
-  }
+  },
+  "liftAccessOnly": true
 }

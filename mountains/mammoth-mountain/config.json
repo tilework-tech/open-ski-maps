@@ -156,5 +156,6 @@
       "width_m": 7020
     }
   ],
-  "navigation": true
+  "navigation": true,
+  "liftAccessOnly": true
 }
