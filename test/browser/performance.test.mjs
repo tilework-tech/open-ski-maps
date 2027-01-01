@@ -241,6 +241,21 @@ async function openPage(
         await page.waitForTimeout(100);
       return page.workers().length;
     },
+    /**
+     * Wait for the small shapes of the ground, which change the picture once. Two
+     * workers prepare the map, and a third one makes them and ends.
+     */
+    async shaped() {
+      for (let i = 0; i < 400; i++) {
+        if (workers.length > 2 && !page.workers().length) break;
+        await page.waitForTimeout(50);
+      }
+      assert.ok(
+        workers.length > 2 && !page.workers().length,
+        "shapes are made",
+      );
+      await this.frames(6);
+    },
     async held() {
       for (let i = 0; i < 3; i++) await cdp.send("HeapProfiler.collectGarbage");
       const { usedSize, backingStorageSize } = await cdp.send(
@@ -1121,7 +1136,7 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
   // Real maps hold no status, so the invented resort stands in for them.
   await ui.open("testberg");
   await ui.set({ time: "Midday", weather: "Clear" });
-  await ui.frames(6);
+  await ui.shaped();
   // Reading the lines draws the map again. What was on the page before that has
   // to be the same picture, or the map would show lines of a moment ago.
   const lines = async () => {
