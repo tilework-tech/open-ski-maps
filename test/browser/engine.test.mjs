@@ -3444,6 +3444,8 @@ test("Backcountry without computed layers closes once nothing in it shows", asyn
     { name: "Above", target: [0, 0], eye: [0, 7000, 1], width_m: 4400 },
   ];
   await ui.mount(raw);
+  // After sunset, the edge of a lit run has nearly the color of a road.
+  await ui.set({ time: "Midday", weather: "Clear" });
   await click("Backcountry");
   await click("Layers");
   assert.ok(await routes.isChecked());
