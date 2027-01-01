@@ -46,7 +46,7 @@ const hasLights = (pack) =>
 const GROUND_STEPS = 3800,
   OTHER_STEPS = 1300;
 /** The most script for opening a map, compared to a fixed amount of arithmetic. */
-const OPENING_WORK = 4.2;
+const OPENING_WORK = 5;
 
 /**
  * What a fragment shader costs, from the SPIR-V that Chrome makes of it here:

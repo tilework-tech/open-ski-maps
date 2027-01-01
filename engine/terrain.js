@@ -98,6 +98,10 @@ const grainGLSL = `
   return clamp(.5+1.2*mix(bumps(at),bumps(at*.5),next)/length(vec2(next,1.-next)),0.,1.);
  }
 `;
+// How far the ground turns from the sun, as a slope and as a small dent in it.
+const turnedGLSL = `
+ float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
+`;
 // Names for the light and air over the ground and its water.
 const lookGLSL = `
  uniform vec4 frame;
@@ -355,7 +359,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
                 s.fragmentShader,
                 "#include <normal_fragment_maps>",
                 // The survey goes over the bumps of the grid where there is one.
-                bumpsGLSL + (streamed ? fine.normalGLSL : ""),
+                bumpsGLSL + (streamed ? fine.normalGLSL : "") + turnedGLSL,
               )
             : s.fragmentShader,
           "#include <opaque_fragment>",
@@ -364,7 +368,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
  vec2 uv0=loc.xz/frame.x+.5;
 ${near ? readMask(maskKind, maskSize) + soften(maskKind, extent / maskSize) : ""}
 ${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
-${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" : ""}
+${kind === "tree-steep" ? " vec3 steep=warnings(cells,share);" : ""}
+${warns ? " vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
@@ -376,8 +381,6 @@ ${placeGLSL} bool night=styleId==3.;
      ? `
  // Full sun makes all snow white. Let slopes and bumps that turn from it keep
  // some shade, or the shape of open ground would not show.
- vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
- float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
  tone=mix(tone,shade,sun*min(.5,.9*turned+3.4*dent));
  // Snow shows between the trees of a glade. Dense woods hide it. A few trees on
  // open ground leave it white, because their texels would show as blocks.
