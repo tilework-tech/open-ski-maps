@@ -250,7 +250,7 @@ export function software(canvas, state, place, pack, ui) {
       scale = 0.45;
       draw();
     },
-    updateLifts() {},
+    highlight() {},
     redraw: draw,
     copy(target) {
       target.width = canvas.width;

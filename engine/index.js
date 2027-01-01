@@ -130,7 +130,12 @@ export function mountSkiMap(container, source, options = {}) {
         gl =
           options.renderer === "2d"
             ? null
-            : canvas.getContext("webgl2", { alpha: false, antialias: roomy });
+            : canvas.getContext("webgl2", {
+                alpha: false,
+                antialias: roomy,
+                // Keeps the glow along lit runs even where they meet.
+                stencil: true,
+              });
       // Covers a failure before the renderer exists to clean up after itself.
       if (gl) {
         // Without this, a browser that drops the context while files load never

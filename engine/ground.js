@@ -1,6 +1,30 @@
 import * as T from "three";
 import { swap } from "./shader.js";
 
+/**
+ * The height of the ground as its triangles draw it, which lie between every
+ * second node of the elevation grid. Uses the same diagonal as the tiles, even
+ * across steep contours.
+ */
+export function drawnGround({ spacing, radius, height }) {
+  const step = spacing * 2;
+  return (x, z) => {
+    const u = (x + radius) / step,
+      v = (z + radius) / step,
+      a = Math.floor(u) * step - radius,
+      b = Math.floor(v) * step - radius,
+      i = u - Math.floor(u),
+      j = v - Math.floor(v);
+    return (
+      height(a + step, b) * Math.min(i, 1 - j) +
+      height(a, b + step) * Math.min(j, 1 - i) +
+      (i + j < 1
+        ? height(a, b) * (1 - i - j)
+        : height(a + step, b + step) * (i + j - 1))
+    );
+  };
+}
+
 /** Geometry for the tiles of `tileData`. What tiles share, they share here. */
 export function groundTiles(tiles) {
   const shared = new Map();

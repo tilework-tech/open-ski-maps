@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createCanvas } from "@napi-rs/canvas";
-import { mapLine, traceLine } from "../engine/lines.js";
+import { drape, mapLine, traceLine } from "../engine/lines.js";
 import { createPack } from "../engine/pack.js";
 import { ribbons } from "../engine/ribbons.js";
 import { drawRoutes } from "../engine/routes.js";
@@ -104,7 +104,7 @@ test("on a sharp screen lines keep their place and width, and still end at its e
     const f = pack.trails.find((f) => f.difficulty === "intermediate"),
       state = { ops: pack.ops, layers: { trails: true, closed: true } },
       view = { width: 60, height: 20 };
-    drawRoutes(ctx, new Map([[f, line]]), null, state, 0, view);
+    drawRoutes(ctx, new Map([[f, line]]), null, state, view);
     const { data } = ctx.getImageData(20 * ratio, 0, 1, 20 * ratio);
     let covered = 0;
     for (let i = 3; i < data.length; i += 4) covered += data[i] / 255;
@@ -394,4 +394,39 @@ test("a day before that nobody recorded has the lines of a map without a report"
       assert.ok(today.equals(before), `${f.id} ${highlight ? "selected" : ""}`);
     }
   }
+});
+test("a draped line follows the drawn ground between its points, and no point is wasted", () => {
+  const ground = (x, z) => 40 * Math.sin(x / 130) + 25 * Math.cos(z / 90),
+    path = [
+      [-400, 10],
+      [150, 220],
+      [700, 180],
+    ],
+    { points, stops } = drape(path, ground, { within: 0.25 });
+  assert.deepEqual(
+    stops.map((i) => [points[i][0], points[i][2]]),
+    path,
+  );
+  let worst = 0;
+  for (let i = 1; i < points.length; i++) {
+    const [a, b] = [points[i - 1], points[i]];
+    for (let t = 0; t <= 1; t += 0.05) {
+      const [x, y, z] = a.map((v, k) => v + (b[k] - v) * t);
+      worst = Math.max(worst, Math.abs(ground(x, z) - y));
+    }
+  }
+  // Twice the limit, because a hump can lie between two places that were measured.
+  assert.ok(worst < 0.5, worst + " m from the ground");
+  assert.ok(points.length < 60, points.length + " points for 1,100 m");
+  // Flat ground needs the points of the path alone.
+  assert.equal(drape(path, () => 7, { within: 0.25 }).points.length, 3);
+  // Without a limit, every look at the ground stays.
+  const close = drape(path, () => 7, { apart: 10 }).points;
+  for (let i = 1; i < close.length; i++)
+    assert.ok(
+      Math.hypot(
+        close[i][0] - close[i - 1][0],
+        close[i][2] - close[i - 1][2],
+      ) <= 10.001,
+    );
 });

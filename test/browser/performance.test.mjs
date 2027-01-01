@@ -15,6 +15,7 @@ import {
   pinMemory,
   hideUnsteadyText,
   phoneTextures,
+  watchLines,
 } from "../../bench/probe.js";
 import { lodRig } from "../../bench/lod-rig.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
@@ -74,6 +75,7 @@ async function openPage(
   await page.addInitScript(pinMemory, 8);
   if (process.env.SMOOTH) await page.addInitScript(claimCard);
   await page.addInitScript(installProbe);
+  await page.addInitScript(watchLines);
   await page.addInitScript(() => {
     const proto = CanvasRenderingContext2D.prototype;
     const read = proto.getImageData;
@@ -97,7 +99,7 @@ async function openPage(
     // three.js announces each renderer here. Hold it weakly, or the test
     // itself would keep closed maps alive.
     window.renderers = [];
-    window.__THREE_DEVTOOLS__ = new EventTarget();
+    window.__THREE_DEVTOOLS__ ??= new EventTarget();
     window.__THREE_DEVTOOLS__.addEventListener("observe", (e) => {
       if (e.detail.isWebGLRenderer) renderers.push(new WeakRef(e.detail));
     });
@@ -123,11 +125,12 @@ async function openPage(
         for (let i = 0; i < n; i++) await new Promise(window.__probe.native);
       }, n),
     memory: () => page.evaluate(() => window.__probe.memory()),
-    // The trail lines, which only the map's own overlay draws.
+    /** A name for the exact picture of the trail lines. */
     lines: () =>
-      page.evaluate(() => {
-        const c = window.bench.root().querySelector("#trace");
-        return c.toDataURL();
+      page.evaluate(async () => {
+        const { data } = await window.trailLines(),
+          sum = await crypto.subtle.digest("SHA-256", data);
+        return new Uint8Array(sum).join();
       }),
     /**
      * Wait until the map stops preparing things in idle time, and draws nothing
@@ -918,6 +921,15 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
   await ui.open("testberg");
   await ui.set({ time: "Midday", weather: "Clear" });
   await ui.frames(6);
+  // Reading the lines draws the map again. What was on the page before that has
+  // to be the same picture, or the map would show lines of a moment ago.
+  const lines = async () => {
+    const shown = await ui.page.screenshot(),
+      exact = await ui.lines();
+    await ui.frames();
+    assert.ok(shown.equals(await ui.page.screenshot()), "nothing is stale");
+    return exact;
+  };
   // Another size and the layer switch both draw every line again.
   const redrawn = async () => {
     for (const right of ["40px", "0"]) {
@@ -930,33 +942,33 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
     await ui.frames();
     await ui.set({ layers: { trails: true } });
     await ui.frames();
-    return ui.lines();
+    return lines();
   };
   for (const [dx, dy] of [
     [60, 0],
     [-140, 90],
     [25, -60],
   ]) {
-    const start = await ui.lines(),
+    const start = await lines(),
       { during, settled } = await turn(ui, dx, dy);
     assert.notEqual(settled.lines, start);
     assert.equal(during.lines, settled.lines, "also while the drag is held");
     assert.equal(settled.lines, await redrawn());
   }
   // The camera stays put, but what the lines show changes.
-  const open = await ui.lines();
+  const open = await lines();
   await ui.set({ layers: { closed: true } });
   await ui.frames();
-  assert.notEqual(await ui.lines(), open, "closed runs appear");
+  assert.notEqual(await lines(), open, "closed runs appear");
   await ui.set({ layers: { closed: false } });
   await ui.frames();
-  assert.equal(await ui.lines(), open, "closed runs leave");
+  assert.equal(await lines(), open, "closed runs leave");
   await ui.set({ previous: true });
   await ui.frames();
-  assert.notEqual(await ui.lines(), open, "yesterday had other closures");
+  assert.notEqual(await lines(), open, "yesterday had other closures");
   await ui.set({ previous: false });
   await ui.frames();
-  assert.equal(await ui.lines(), open);
+  assert.equal(await lines(), open);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -1453,6 +1465,66 @@ async function streamedPage(t, size, { answer, init, raw = detailed() } = {}) {
   };
   return { ...ui, asked, look, picture };
 }
+test("a trail line stays whole on the map's ground and on surveyed ground, from near to far", async (t) => {
+  // One straight run across bumps of up to 4.5 m, seen from down the slope.
+  const raw = detailed(),
+    z = -420;
+  raw.trails.features = [
+    {
+      ...raw.trails.features[1],
+      path: [
+        [-900, z],
+        [500, z],
+      ],
+    },
+  ];
+  delete raw.trails.features[0].grooming;
+  for (const [device, size] of [
+    ["desktop", undefined],
+    ["phone", { width: 390, height: 844, dpr: 2 }],
+  ]) {
+    const ui = await streamedPage(t, size, { raw });
+    await ui.set({ layers: { trees: false, lifts: false, places: false } });
+    for (const range of [8000, 3000, 1400, 1000, 600, 250, 100]) {
+      await ui.look([-200, z], [0, 0.5 * range, -0.87 * range]);
+      await ui.quiet();
+      const { columns, scale } = await ui.page.evaluate(async () => {
+        const { data, width, height } = await window.trailLines(),
+          columns = [];
+        for (let x = 0; x < width; x++) {
+          let n = 0;
+          for (let y = 0; y < height; y++)
+            n += data[(y * width + x) * 4 + 3] / 255;
+          columns.push(n);
+        }
+        return { columns, scale: width / innerWidth };
+      });
+      // How far the run reaches to each side, in pixels of the page.
+      const { width, height } = size ?? { width: 1050, height: 720 },
+        fov = width / height < 0.86 ? 53 : 36,
+        reach = Math.min(
+          width / 2,
+          (700 / range / Math.tan((fov * Math.PI) / 360)) * (height / 2),
+        );
+      // Ends nearer to the eye or farther from it move a little.
+      const thick = columns.slice(
+          Math.ceil((width / 2 - reach * 0.88) * scale),
+          Math.floor((width / 2 + reach * 0.88) * scale),
+        ),
+        name = `${device} at ${range} m`,
+        usual = thick.toSorted((a, b) => a - b)[thick.length >> 1] / scale;
+      assert.ok(usual > 3.8 && usual < 6, `${name}: ${usual} px wide`);
+      const thin = thick.filter((n) => n / scale < usual * 0.7).length;
+      assert.ok(
+        thin <= Math.ceil(thick.length * 0.01),
+        `${name}: ${thin} of ${thick.length} columns are broken`,
+      );
+    }
+    assert.ok(ui.asked.length > 0, "the survey was there close up");
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
 /** The share of pixels that differ clearly. */
 function changed(a, b) {
   let n = 0;

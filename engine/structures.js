@@ -83,6 +83,7 @@ function pitch(p, y, bottom) {
   return { geo, front };
 }
 
+/** Buildings and street lamps. `solid` holds what makes up the buildings. */
 export function structures(scene, pack) {
   const { height, radius } = pack;
   const labels = [...pack.lodges, ...pack.places];
@@ -228,7 +229,7 @@ export function structures(scene, pack) {
     // The scene update closure outlives the scratch meshes and matrices.
     shells.length = windows.length = trim.length = 0;
   }
-  return (state) => {
+  function update(state) {
     lodges.visible = state.layers.places;
     const night = state.style === 3;
     bulbsMesh.visible = night;
@@ -240,5 +241,6 @@ export function structures(scene, pack) {
           ? [0.09, 0.2, 0.28]
           : [4.8, 1.78, 0.31]),
     );
-  };
+  }
+  return { solid: lodges, update };
 }
