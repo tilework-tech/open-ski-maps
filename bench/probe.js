@@ -431,6 +431,26 @@ export function watchLines() {
   };
 }
 
+/**
+ * The middle of the dot of the visitor in a screenshot, in its pixels, and how
+ * many of them it has. On the 3D map it is paint on the snow. The button for it,
+ * near the right side, has the same blue.
+ */
+export function visitorDot({ data, width }) {
+  let n = 0,
+    x = 0,
+    y = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const across = (i / 4) % width;
+    if (across > width * 0.8) continue;
+    if ([31, 125, 255].some((v, k) => Math.abs(data[i + k] - v) > 8)) continue;
+    n++;
+    x += across;
+    y += Math.floor(i / 4 / width);
+  }
+  return { n, x: x / n, y: y / n };
+}
+
 /** Chrome reports refused WebGL calls as warnings. Each is a missing picture. */
 export const isError = (message) =>
   message.type() === "error" || /INVALID_|WebGL: too/.test(message.text());

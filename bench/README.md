@@ -27,6 +27,24 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Marks on the mountain, 1 January 2027
+
+Notes, park pins, exits, hazards, the visitor and the chosen place moved from page elements over the map into the 3D scene. The busy map has 12 notes, the 2 markers of Backcountry and a visitor with a 60 m circle.
+
+| Killington in software rendering                |  Before |   After |
+| ----------------------------------------------- | ------: | ------: |
+| Median orbit frame, phone, duel.mjs, 5 rounds   |  456 ms |  453 ms |
+| The same with the busy map                      |  474 ms |  468 ms |
+| Median orbit frame, desktop, busy map, 4 rounds |  625 ms |  646 ms |
+| Load to interactive, phone slowed 4×, 5 visits  | 8478 ms | 8410 ms |
+| Page blocked during load                        | 1250 ms | 1243 ms |
+| GPU textures                                    | 58.2 MB | 58.3 MB |
+| GPU buffers                                     | 11.7 MB | 11.7 MB |
+
+Rounds on the desktop spread over 27 to 78 ms, so its difference is no finding. No real phone was available.
+
+Stakes first compiled behind the loading cover, which made a start in Backcountry about 4% slower. They now rise after the first picture.
+
 ## Shaders on phones
 
 Run [phones.mjs](phones.mjs) before and after any change to the shader of the ground. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
