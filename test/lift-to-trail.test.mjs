@@ -488,7 +488,10 @@ test("on real mountains no way down bends faster than people can ski", () => {
   for (const slug of ["killington", "snowbird", "jay-peak"]) {
     const { trails, lifts, height } = load(slug),
       place = resort({ lifts, trails, height });
-    for (const { ways } of place.lifts.departures()) {
+    assert.ok(place.lifts.departures().length > 4, "lifts run on " + slug);
+    for (const { ways } of place.lifts
+      .departures()
+      .map((feed) => ({ ways: feed.ways() }))) {
       assert.ok(!ways[0].resting, "every summit has a run on " + slug);
       for (const way of ways) {
         // Two people side by side, to see who swings wide in a bend.
@@ -509,4 +512,38 @@ test("on real mountains no way down bends faster than people can ski", () => {
       }
     }
   }
+});
+
+test("riders cost nothing from an overview and little up close", () => {
+  const { trails, lifts, height } = load("killington");
+  let samples = 0;
+  const place = resort({
+    lifts,
+    trails,
+    height(x, z) {
+      samples++;
+      return height(x, z);
+    },
+  });
+  const during = (work) => {
+    samples = 0;
+    work();
+    return samples;
+  };
+  const top = lifts.find((l) => l.name === "Canyon Quad").path.at(-1),
+    summit = new T.Vector3(top[0], height(...top), top[1]);
+  place.look(summit, [3000, 3500, 3000]);
+  assert.equal(
+    during(() => place.people(0, 5000)),
+    0,
+  );
+  // Idle time finds the ways down, so the first close view does not wait.
+  while (place.lifts.prepare());
+  place.look(summit, [-100, 120, 150]);
+  place.people(16, 200);
+  for (let t = 32; t < 400; t += 16)
+    assert.ok(during(() => place.people(t, 200)) < 2500);
+  // A new report with the same open runs changes nothing.
+  place.report();
+  assert.ok(during(() => place.people(416, 200)) < 2500);
 });

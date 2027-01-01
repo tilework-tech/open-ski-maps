@@ -505,6 +505,7 @@ export function createLifts(
     ...moving.map((line) => line.speed * line.rush),
   );
   let nearest = 0,
+    dark = false,
     last,
     dirty = true;
   const viewer = new T.Vector3(Infinity, Infinity, Infinity);
@@ -546,15 +547,11 @@ export function createLifts(
               : 0x241c36,
       );
     }
-    // Nobody takes a chair at night without a lit run to ski down. Cabins and
-    // two-way links also take people who do not ski.
-    for (const { path, start } of served)
-      path.empty =
-        !!exits &&
-        night &&
-        !path.lift.transfer &&
-        !/^(gondola|chondola)$/.test(path.lift.archetype) &&
-        exits(start)[0].resting;
+    dark = night;
+    for (const line of served) {
+      line.path.empty = undefined;
+      line.found = false;
+    }
     for (const path of paths)
       style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
   }
@@ -723,6 +720,16 @@ export function createLifts(
     last = t;
     dirty = false;
     viewer.copy(camera.position);
+    // Only a lift whose line or passengers can show has to know about its runs.
+    if (dark)
+      for (const line of served)
+        if (
+          line.path.open &&
+          line.pads.some(
+            ({ foot }) => foot.distanceToSquared(viewer) < 1400 ** 2,
+          )
+        )
+          empty(line);
     let closest = queue.update(viewer, dt);
 
     people?.clear();
@@ -802,31 +809,56 @@ export function createLifts(
     if (part) {
       detail(part);
       dirty = true;
+      return true;
     }
-    return !!part;
+    // Find the ways down one lift at a time, before the first close view.
+    const line = exits && served.find(({ path, found }) => path.open && !found);
+    if (line) {
+      line.found = true;
+      exits(line.start);
+    }
+    return !!line;
   }
   /**
-   * The people who left the open lifts by `time`, in the milliseconds of `tick`.
-   * Each entry has the `ways` down from one summit, and `each` visits the people
-   * on them, as `departed` in passengers.js explains.
+   * Nobody takes a chair at night without a lit run to ski down. Cabins and
+   * two-way links also take people who do not ski.
    */
-  function departures() {
-    if (!group.visible || !exits) return [];
-    return served
-      .filter(({ path }) => path.open && !path.empty)
-      .map((line) => {
-        const ways = exits(line.start);
-        return {
-          ways,
-          each: (time, visit) =>
-            people.departed(
-              line,
-              ways,
-              last === undefined ? 0 : Math.max(0, time - last) * 0.001,
-              visit,
-            ),
-        };
-      });
+  const empty = ({ path, start }) =>
+    (path.empty ??=
+      !!exits &&
+      dark &&
+      !path.lift.transfer &&
+      !/^(gondola|chondola)$/.test(path.lift.archetype) &&
+      exits(start)[0].resting === true);
+  for (const line of served) {
+    const { foot } = line.pads[1];
+    line.feed = {
+      near: (eye, within) =>
+        within === Infinity || foot.distanceToSquared(eye) < within ** 2,
+      ways: () => exits(line.start),
+      each: (time, since, until, visit) =>
+        people.departed(
+          line,
+          exits(line.start),
+          last === undefined ? 0 : Math.max(0, time - last) * 0.001,
+          since,
+          until,
+          visit,
+        ),
+    };
+  }
+  /**
+   * The open lifts with a top `within` some meters of the eye. `ways` finds the
+   * ways down from there, and `each` visits the people on them by a time in the
+   * milliseconds of `tick`, as `departed` in passengers.js explains.
+   */
+  function departures(eye = viewer, within = Infinity) {
+    const out = [];
+    if (group.visible && exits)
+      for (const line of served)
+        if (line.path.open && line.feed.near(eye, within) && !empty(line))
+          out.push(line.feed);
+    return out;
   }
   update();
   tick(0, { position: viewer });

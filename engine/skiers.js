@@ -163,7 +163,7 @@ export function skiers(
     up = new T.Vector3();
   const candidates = [],
     crowds = new Map(),
-    inSight = new Set();
+    ranked = [];
   let close,
     meshes,
     eye,
@@ -175,6 +175,7 @@ export function skiers(
     last,
     visible = false;
   function select(camera, range) {
+    eye = camera.position;
     frustum.setFromProjectionMatrix(
       projection.multiplyMatrices(
         camera.projectionMatrix,
@@ -187,16 +188,32 @@ export function skiers(
     const overview = range >= RANGE,
       fed = new Map();
     feeds = [];
-    inSight.clear();
     // From an overview, only an eye right beside a lift sees its passengers.
-    for (const { ways, each } of lifts?.departures() ?? []) {
-      for (const { run, at, until } of ways)
-        if (at < TOP) fed.set(run, Math.max(until, fed.get(run) ?? 0));
-      const near = ways.filter((way) =>
-        sees(way.bounds, overview ? PEOPLE[1] : RANGE),
-      );
-      if (near.length) feeds.push(each);
-      for (const way of near) inSight.add(way);
+    const within = overview ? PEOPLE[1] : RANGE;
+    for (const feed of lifts?.departures(
+      eye,
+      overview ? 2 * within : Infinity,
+    ) ?? []) {
+      let since = Infinity,
+        until = 0;
+      for (const way of feed.ways()) {
+        const { run, at, shown } = way;
+        if (at < TOP) fed.set(run, Math.max(way.until, fed.get(run) ?? 0));
+        shown.length = 0;
+        if (!sees(way.bounds, within)) continue;
+        for (const { sphere, from, to } of way.stretches) {
+          if (
+            sphere.distanceToPoint(eye) >= within ||
+            !frustum.intersectsSphere(sphere)
+          )
+            continue;
+          if (shown.at(-1) === from) shown[shown.length - 1] = to;
+          else shown.push(from, to);
+          since = Math.min(since, from);
+          until = Math.max(until, to);
+        }
+      }
+      if (until) feeds.push({ feed, since, until });
     }
     nearby = [];
     if (overview || !state.layers.trails) return;
@@ -211,32 +228,31 @@ export function skiers(
       if (slopes.usable(run)) nearby.push({ run, top });
     }
   }
-  /** Stand someone on the snow at `center`, heading `along` the map. */
-  function add(rider, turn, size, grip = 1, lift = 0, fresh = 0) {
-    along.y = 0;
-    along.normalize();
-    side.set(-along.z, 0, along.x);
-    for (const axis of [along, side]) {
-      const dx = axis.x,
-        dz = axis.z;
-      // Off the ramp, the skis turn from level to the slope of the snow.
-      axis.y =
-        (grip *
-          (snow(center.x + dx, center.z + dz) -
-            snow(center.x - dx, center.z - dz))) /
-        2;
-      axis.normalize();
-    }
-    up.crossVectors(side, along).normalize();
-    center.y += lift;
-    const candidate = (candidates[count++] ??= { pose: new T.Matrix4() });
+  /** Someone at `center` who may be drawn, if enough others are farther away. */
+  function enter(fresh) {
+    const candidate =
+      (ranked[count] =
+      candidates[count] ??=
+        {
+          pose: new T.Matrix4(),
+        });
+    count++;
     candidate.range = center.distanceToSquared(eye);
     // Whoever just left a ramp keeps the close model that they arrived in.
     candidate.rank = candidate.range * (1 - 0.95 * fresh);
-    candidate.board = rider.board;
-    candidate.color = rider.color;
-    candidate.turn = turn;
-    candidate.grip = grip;
+    return candidate;
+  }
+  /** Stand someone on the snow at `center`, heading `along` the map. */
+  function stand(candidate, size, lift = 0) {
+    const { grip } = candidate;
+    along.y = 0;
+    along.normalize();
+    side.set(-along.z, 0, along.x);
+    // Off the ramp, the skis turn from level to the slope of the snow.
+    tilt(along, grip);
+    tilt(side, grip);
+    up.crossVectors(side, along).normalize();
+    center.y += lift;
     candidate.pose
       .makeBasis(
         along.multiplyScalar(size),
@@ -244,6 +260,14 @@ export function skiers(
         side.multiplyScalar(size),
       )
       .setPosition(center);
+  }
+  function tilt(axis, grip) {
+    const { x, z } = axis;
+    axis.y =
+      (grip *
+        (snow(center.x + x, center.z + z) - snow(center.x - x, center.z - z))) /
+      2;
+    axis.normalize();
   }
   const person = new T.Sphere(new T.Vector3(), 10);
   /** Whether someone at a place can show, also if only in part. */
@@ -258,7 +282,9 @@ export function skiers(
       const d = (rider.start + time * 0.001 * speed) % length;
       if (d <= top + 4 || d >= length - 4) continue;
       sample(run, d, center);
-      if (center.distanceToSquared(eye) >= RANGE ** 2) continue;
+      center.y = snow(center.x, center.z);
+      if (center.distanceToSquared(eye) >= RANGE ** 2 || !inView(center))
+        continue;
       sample(run, d + 4, along);
       sample(run, d - 4, side);
       // A trail that descends overall can still cross a ridge. Check the
@@ -273,12 +299,16 @@ export function skiers(
         turn = Math.sin(phase);
       center.addScaledVector(side, width * turn);
       center.y = snow(center.x, center.z);
-      if (!inView(center)) continue;
       // The tangent includes the carve velocity.
       along.addScaledVector(side, width * frequency * Math.cos(phase));
-      add(
-        rider,
-        turn,
+      const candidate = enter(0);
+      candidate.board = rider.board;
+      candidate.color = rider.color;
+      candidate.turn = turn;
+      candidate.grip = 1;
+      candidate.way = undefined;
+      stand(
+        candidate,
         zoom *
           (1 - smoothstep(rise, 0, 0.6)) *
           smoothstep(d - top, 4, 60) *
@@ -288,8 +318,7 @@ export function skiers(
     }
   }
   const heading = new T.Vector3(),
-    foot = new T.Vector3(),
-    rider = {};
+    foot = new T.Vector3();
   /** The line that one person takes: from the seat onto turns of their own. */
   function track(way, at, abeam, whim, target) {
     way.place(at, target, heading);
@@ -307,40 +336,44 @@ export function skiers(
     target.z += (x / length) * shift;
     return turn * Math.min(1, swing / 3);
   }
-  function glide(way, seconds, abeam, board, color, whim) {
-    if (!inSight.has(way)) return;
-    const at = way.reach(seconds, whim);
+  function glide(way, seconds, person) {
+    const at = way.reach(seconds, person.whim);
     way.place(at, center);
-    center.y = snow(center.x, center.z);
-    const distance = center.distanceTo(eye);
-    // Passengers do not show from farther away. Those who ski on grow
-    // over the first stretch of the run.
-    const passenger = 1 - smoothstep(distance, ...PEOPLE),
-      shown = Math.max(passenger, zoom * far(distance) * smoothstep(at, 0, 50));
-    if (shown <= 0 || !inView(center)) return;
-    const turn = track(way, at, abeam, whim, center);
+    const distance = center.distanceTo(eye),
+      // Passengers do not show from farther away. Those who ski on grow over
+      // the first stretch of the run.
+      size =
+        Math.max(
+          1 - smoothstep(distance, ...PEOPLE),
+          zoom * far(distance) * smoothstep(at, 0, 50),
+        ) * smoothstep(way.seconds - seconds, 0, way.resting ? 6 : 4);
+    if (size <= 0 || !inView(center)) return;
+    const candidate = enter(1 - smoothstep(at, 40, 120));
+    candidate.board = person.board;
+    candidate.color = person.color;
+    candidate.grip = smoothstep(at, 0, 8);
+    candidate.way = way;
+    candidate.at = at;
+    candidate.person = person;
+    candidate.size = size;
+  }
+  /** Place a lift rider who made it into the picture. */
+  function settle(candidate) {
+    const { way, at, person, size } = candidate,
+      { side: abeam, whim } = person;
+    candidate.turn = track(way, at, abeam, whim, center);
     track(way, at + 0.5, abeam, whim, along);
     track(way, at - 0.5, abeam, whim, side);
     along.sub(side);
     center.y = snow(center.x, center.z);
-    rider.board = board;
-    rider.color = color;
     // The ramp meets the snow along its middle, a little above the surface.
-    const settle = smoothstep(at, 0, 12);
+    const loose = 1 - smoothstep(at, 0, 12);
     let lift = 0;
-    if (settle < 1) {
+    if (loose) {
       track(way, 0, abeam, whim, foot);
-      lift = (way.start.y - snow(foot.x, foot.z)) * (1 - settle);
+      lift = (way.start.y - snow(foot.x, foot.z)) * loose;
     }
-    const leaving = way.resting ? 6 : 4;
-    add(
-      rider,
-      turn,
-      shown * smoothstep(way.seconds - seconds, 0, leaving),
-      smoothstep(at, 0, 8),
-      lift,
-      1 - smoothstep(at, 40, 120),
-    );
+    stand(candidate, size, lift);
   }
   function tick(now, camera, range, dirty) {
     if (dirty) select(camera, range);
@@ -353,18 +386,22 @@ export function skiers(
     close?.clear();
     count = 0;
     for (const part of nearby) loop(part);
-    for (const each of feeds) each(time, glide);
+    for (const { feed, since, until } of feeds)
+      feed.each(time, since, until, glide);
     if (count && !meshes) {
       meshes = [model(false), model(true), shadows()];
       scene.add(...meshes);
     }
     // Rank after testing the whole frustum, including trails late in the pack.
-    const ranked = candidates.slice(0, count).sort((a, b) => a.rank - b.rank);
+    ranked.length = count;
+    ranked.sort((a, b) => a.rank - b.rank);
     // With too many, the farthest ones shrink away, so that none blinks.
     const edge = count > LIMIT ? Math.sqrt(ranked[LIMIT].rank) : Infinity;
     count = Math.min(count, LIMIT);
     for (let i = 0; i < count; i++) {
-      const { board, color, turn, grip, range, rank, pose: frame } = ranked[i];
+      const candidate = ranked[i];
+      if (candidate.way) settle(candidate);
+      const { board, color, turn, grip, range, rank, pose: frame } = candidate;
       if (edge < Infinity)
         frame.scale(
           up.setScalar(1 - smoothstep(Math.sqrt(rank), 0.8 * edge, edge)),

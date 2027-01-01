@@ -532,6 +532,7 @@ export function world(
       style = appearance;
     }
     dirty = true;
+    prepare();
   }
   function move(target, pos, instant = false) {
     if (instant || ui.still()) {
@@ -743,10 +744,24 @@ export function world(
       return [v.x, v.z];
     }
   }
+  let disposed = false,
+    started = false,
+    preparing = false;
+  const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+  /** Get close-up lifts and the ways down from them ready in idle time. */
+  function prepare() {
+    if (!started || preparing) return;
+    preparing = true;
+    later(function next() {
+      if (disposed) return;
+      const busy = flight || navigating || keys.size;
+      preparing = busy || lifts.prepare();
+      if (preparing) later(next);
+    });
+  }
   resize();
   update();
   camera(0, true);
-  let disposed = false;
   /**
    * Compile every shader and finish the first frame, so the map appears
    * complete when the loading cover goes. Close-up lifts follow in idle time.
@@ -779,13 +794,8 @@ export function world(
     // Draw now. Browsers hold animation frames back in a background tab, and
     // in another site's frame that is scrolled out of view.
     render(performance.now());
-    const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
-    const prepare = () => {
-      if (disposed) return;
-      const busy = flight || navigating || keys.size;
-      if (busy || lifts.prepare()) later(prepare);
-    };
-    later(prepare);
+    started = true;
+    prepare();
   }
   // The GPU forgets shadows and global settings when it drops the page.
   canvas.addEventListener(

@@ -284,40 +284,52 @@ export function passengers(group, snow, near) {
       }
     }
   }
+  /** Everyone who rides a line, by carrier, with what never changes of them. */
+  function crowd(line) {
+    return Array.from({ length: line.n }, (_, i) => {
+      const n = load(line, i);
+      return Array.from({ length: n }, (_, j) => ({
+        whim: whim(i, j),
+        side: across(line.cabin(i), seat(n, j)) - line.start.lane,
+        board: onBoard(i, j),
+        color: coat(i, j),
+      }));
+    });
+  }
   /**
-   * Calls `visit(way, seconds, side, board, color, whim)` for everyone who left
-   * the ramp, `seconds` after that, until they reach the end of their way down.
+   * Calls `visit(way, seconds, person)` for everyone who left the ramp, `seconds`
+   * after that, on the parts of their way down that show. `way.shown` has the
+   * seconds at the start and end of each such part, all between `from` and `until`.
    * `ahead` is how long ago the line was last moved.
    */
-  function departed(line, ways, ahead, visit) {
-    const { at, offset, speed, summit, n: carriers } = line,
+  function departed(line, ways, ahead, from, until, visit) {
+    const { at, offset, speed, summit } = line,
       { seconds } = (line.unloading ??= unloading(speed)),
-      { cycle } = at;
-    const longest =
-      1.2 * (seconds + Math.max(...ways.map((way) => way.seconds)));
-    for (let i = 0; i < carriers; i++) {
-      const n = load(line, i),
-        cabin = line.cabin(i);
-      let d =
-        (at((offset + ahead * speed) % cycle, i) - summit + cycle) % cycle;
+      riders = (line.crowd ??= crowd(line)),
+      { cycle } = at,
+      now = (offset + ahead * speed) % cycle,
+      // Nobody's pace is more than an eighth off.
+      nearest = ((seconds + from) / 1.14) * speed,
+      farthest = 1.14 * (seconds + until) * speed;
+    for (let i = 0; i < riders.length; i++)
       // Whoever rode this carrier on its earlier trips is farther down.
-      for (; d < longest * speed; d += cycle)
-        for (let j = 0; j < n; j++) {
-          const own = whim(i, j),
-            since = pace(d / speed, own) - seconds;
-          if (since < 0) continue;
-          const way = ways[Math.floor(own * 997) % ways.length];
-          if (since < way.seconds)
-            visit(
-              way,
-              since,
-              across(cabin, seat(n, j)) - line.start.lane,
-              onBoard(i, j),
-              coat(i, j),
-              own,
-            );
-        }
-    }
+      for (
+        let d = (at(now, i) - summit + cycle) % cycle;
+        d < farthest;
+        d += cycle
+      )
+        if (d >= nearest)
+          for (const person of riders[i]) {
+            const since = pace(d / speed, person.whim) - seconds;
+            if (since < 0) continue;
+            const way = ways[Math.floor(person.whim * 997) % ways.length],
+              { shown } = way;
+            for (let k = 0; k < shown.length; k += 2)
+              if (since >= shown[k] && since < shown[k + 1]) {
+                visit(way, since, person);
+                break;
+              }
+          }
   }
   return { ...people, ride, arrive, leave, departed };
 }

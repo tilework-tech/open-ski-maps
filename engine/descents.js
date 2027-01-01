@@ -13,9 +13,12 @@ const STEP = 6,
 const REACH = 140,
   HANDY = 65,
   HOP = 45;
+// Points of one stretch of a way, which shows or hides as a whole.
+const STRETCH = 16;
 // Skiers leave the ramp straight for this many meters.
 const STRAIGHT = STEP + 1;
 // The tightest turn of a line, and the length of one step along it, in meters.
+// STEP is a multiple of that.
 const RADIUS = 9,
   STRIDE = 2;
 // Half the width of a terminal with its landing, and some room beside it.
@@ -146,33 +149,43 @@ function link(from, to) {
  * ahead. No turn is tighter than RADIUS, however sharp the corners of the line.
  */
 function steer(from, line) {
-  const out = [];
-  let { x, z } = from,
-    angle = Math.atan2(from.dz, from.dx),
+  const out = [],
+    near = (2 * RADIUS) ** 2,
+    last = line.length - 1,
+    cos = Math.cos(STRIDE / RADIUS),
+    sin = Math.sin(STRIDE / RADIUS);
+  let { x, z, dx, dz } = from,
     closest = Infinity;
   // Everything within a turn is skipped, so that nobody circles around a point.
-  for (let i = 0, left = line.length * STEP * 2; left > 0; left -= STRIDE) {
-    while (
-      i < line.length - 1 &&
-      Math.hypot(line[i].x - x, line[i].z - z) < 2 * RADIUS
-    )
+  for (let i = 0, n = 1; n < line.length * 2 * (STEP / STRIDE); n++) {
+    let toX = line[i].x - x,
+      toZ = line[i].z - z,
+      squared = toX * toX + toZ * toZ;
+    while (i < last && squared < near) {
       i++;
-    const { x: tx, z: tz, width } = line[i];
-    // Go on to the end of the line, or as close to it as the last turn allows.
-    if (i === line.length - 1) {
-      const rest = Math.hypot(tx - x, tz - z);
-      if (rest < STRIDE || rest > closest) break;
-      closest = rest;
+      toX = line[i].x - x;
+      toZ = line[i].z - z;
+      squared = toX * toX + toZ * toZ;
     }
-    const turn = Math.atan2(tz - z, tx - x) - angle;
-    angle += clamp(
-      Math.atan2(Math.sin(turn), Math.cos(turn)),
-      -STRIDE / RADIUS,
-      STRIDE / RADIUS,
-    );
-    x += Math.cos(angle) * STRIDE;
-    z += Math.sin(angle) * STRIDE;
-    out.push({ x, z, width, dx: Math.cos(angle), dz: Math.sin(angle) });
+    // Go on to the end of the line, or as close to it as the last turn allows.
+    if (i === last) {
+      if (squared < STRIDE ** 2 || squared > closest) break;
+      closest = squared;
+    }
+    const length = Math.sqrt(squared),
+      ahead = dx * toX + dz * toZ,
+      aside = dx * toZ - dz * toX;
+    if (ahead > cos * length) {
+      dx = toX / length;
+      dz = toZ / length;
+    } else {
+      const turn = aside < 0 ? -sin : sin;
+      [dx, dz] = [dx * cos - dz * turn, dx * turn + dz * cos];
+    }
+    x += dx * STRIDE;
+    z += dz * STRIDE;
+    if (n % (STEP / STRIDE) === 0)
+      out.push({ x, z, width: line[i].width, dx, dz });
   }
   return out;
 }
@@ -299,16 +312,18 @@ function way(line, snow) {
       a = (0.5 - t) ** 2 / 2,
       b = 0.75 - t * t,
       c = (0.5 + t) ** 2 / 2;
-    for (const [axis, values] of [
-      ["x", x],
-      ["z", z],
-    ]) {
-      const now = values[i],
-        from = i ? values[i - 1] : 2 * now - values[1],
-        to = i < n - 1 ? values[i + 1] : 2 * now - values[i - 1];
-      target[axis] = a * from + b * now + c * to;
-      if (heading)
-        heading[axis] = (t - 0.5) * from - 2 * t * now + (t + 0.5) * to;
+    const nowX = x[i],
+      nowZ = z[i],
+      fromX = i ? x[i - 1] : 2 * nowX - x[1],
+      fromZ = i ? z[i - 1] : 2 * nowZ - z[1],
+      toX = i < n - 1 ? x[i + 1] : 2 * nowX - x[i - 1],
+      toZ = i < n - 1 ? z[i + 1] : 2 * nowZ - z[i - 1];
+    target.x = a * fromX + b * nowX + c * toX;
+    target.y = y[i];
+    target.z = a * fromZ + b * nowZ + c * toZ;
+    if (heading) {
+      heading.x = (t - 0.5) * fromX - 2 * t * nowX + (t + 0.5) * toX;
+      heading.z = (t - 0.5) * fromZ - 2 * t * nowZ + (t + 0.5) * toZ;
     }
     return target;
   }
@@ -316,12 +331,25 @@ function way(line, snow) {
     const i = clamp(Math.floor(at / step), 0, n - 2);
     return lerp(width[i], width[i + 1], clamp(at / step - i, 0, 1));
   }
+  // Short stretches with the seconds at their ends, to tell which ones show.
+  const stretches = [];
+  for (let i = 0; i < n - 1; i += STRETCH) {
+    const end = Math.min(n - 1, i + STRETCH),
+      box = new T.Box3();
+    for (let k = i; k <= end; k++)
+      box.expandByPoint(point.set(x[k], y[k], z[k]));
+    const sphere = box.getBoundingSphere(new T.Sphere());
+    sphere.radius += 12;
+    stretches.push({ sphere, from: time[i], to: time[end] });
+  }
   return {
     seconds: time[n - 1],
     reach,
     place,
     swing,
     bounds: bounds.expandByScalar(12),
+    stretches,
+    shown: [],
   };
 }
 
@@ -343,18 +371,24 @@ function rest(start, snow) {
     },
     place(at, target, heading) {
       target.x = x + dx * at;
+      target.y = start.y;
       target.z = z + dz * at;
       if (heading) Object.assign(heading, { x: dx, z: dz });
       return target;
     },
     swing: (at) => 11 * smoothstep(at, 0, 20),
     bounds: bounds.expandByScalar(16),
+    stretches: [
+      { sphere: bounds.getBoundingSphere(new T.Sphere()), from: 0, to: REST },
+    ],
+    shown: [],
   };
 }
 
 export function descents({ trails, ops }, snow, state) {
   let all,
     key,
+    available,
     known = new Map();
   function runs() {
     if (all) return all;
@@ -408,7 +442,7 @@ export function descents({ trails, ops }, snow, state) {
       until ??= at + leg.length * STEP;
       line.push(...stretch);
       from = stretch.at(-1);
-      length += stretch.length * STRIDE;
+      length += stretch.length * STEP;
       if (length > LONG) break;
       next = candidates(from, available, HOP).find((c) => !taken.has(c.run));
     }
@@ -434,14 +468,21 @@ export function descents({ trails, ops }, snow, state) {
    * terminal is `back` meters behind the foot, and `aside` of its middle.
    */
   function exits(foot) {
-    const now = [state.previous, state.style === 3, ops.version].join();
+    const now = ops.version * 4 + 2 * !!state.previous + (state.style === 3);
     if (key !== now) {
       key = now;
-      known = new Map();
+      // A new report often changes no run, and then every way stays.
+      const next = runs().filter(usable);
+      if (
+        next.length !== available?.length ||
+        next.some((run, i) => run !== available[i])
+      ) {
+        available = next;
+        known = new Map();
+      }
     }
     const spot = foot.x + "," + foot.z;
     if (known.has(spot)) return known.get(spot);
-    const available = runs().filter(usable);
     const near = candidates(foot, available, REACH),
       ways = [];
     for (const climb of [COAST, SKATE]) {
