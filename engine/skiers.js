@@ -14,7 +14,9 @@ const LIMIT = 96,
   // Brings the distant model to the size of the close one.
   MODEL = 1.25,
   // A lift that feeds a run this close to its top brings everyone who skis it.
-  TOP = 110;
+  TOP = 110,
+  // Others start this far down a run that begins beside an open lift.
+  BELOW = 130;
 const { smoothstep } = T.MathUtils;
 const colors = [0xff3926, 0xffb015, 0x00c8b6, 0x2776ff, 0xff2678, 0xa5de23].map(
   (c) => new T.Color(c),
@@ -196,7 +198,12 @@ export function skiers(
     ) ?? []) {
       let since = Infinity,
         until = 0;
-      for (const way of feed.ways()) {
+      const { ways, missed } = feed.exits();
+      // Where its riders do not go, others start well below the lift, so that
+      // nobody fades in beside it.
+      for (const run of missed)
+        fed.set(run, Math.max(BELOW, fed.get(run) ?? 0));
+      for (const way of ways) {
         const { run, at, shown } = way;
         if (at < TOP) fed.set(run, Math.max(way.until, fed.get(run) ?? 0));
         shown.length = 0;
