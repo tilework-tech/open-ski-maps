@@ -12,7 +12,9 @@ const STEP = 6,
 // a skier to go on from one to the next.
 const REACH = 140,
   HANDY = 65,
-  HOP = 45;
+  HOP = 45,
+  // The most runs that one lift feeds.
+  MOST = 8;
 // Points of one stretch of a way, which shows or hides as a whole.
 const STRETCH = 16;
 // Skiers leave the ramp straight for this many meters.
@@ -25,7 +27,8 @@ const RADIUS = 9,
 const TERMINAL = 23;
 // The most that a skier coasts uphill, in exaggerated meters.
 const COAST = 4,
-  // The most that they skate up to reach the only run there is.
+  // The most that they skate up to reach one of several runs, or the only one.
+  DETOUR = 12,
   SKATE = 20;
 // The speed off the ramp, on gentle and steep snow, and at the bottom, in m/s.
 export const GLIDE = 7.5;
@@ -463,7 +466,7 @@ export function descents({ trails, ops }, snow, state) {
     return out.sort((a, b) => a.distance - b.distance);
   }
   /**
-   * The ways down from the foot of a ramp: up to four open runs nearby, or one
+   * The `ways` down from the foot of a ramp: on all open runs nearby, or to one
    * place to rest if there are none. `dx` and `dz` point away from the lift. Its
    * terminal is `back` meters behind the foot, and `aside` of its middle.
    */
@@ -484,18 +487,33 @@ export function descents({ trails, ops }, snow, state) {
     const spot = foot.x + "," + foot.z;
     if (known.has(spot)) return known.get(spot);
     const near = candidates(foot, available, REACH),
-      ways = [];
-    for (const climb of [COAST, SKATE]) {
+      ways = [],
+      fed = new Set();
+    for (const climb of [COAST, DETOUR, SKATE])
       for (const candidate of near) {
-        // Cross the woods to a distant run only if there is no other.
-        if (ways.length >= 4 || (ways.length && candidate.distance > HANDY))
-          break;
+        const { run, distance } = candidate;
+        // Cross the woods, or skate far, only if there is no other run.
+        if (
+          fed.has(run) ||
+          ways.length >= MOST ||
+          (ways.length && (distance > HANDY || climb === SKATE))
+        )
+          continue;
         const made = build(foot, candidate, available, climb);
-        if (made) ways.push(made);
+        if (!made) continue;
+        ways.push(made);
+        fed.add(run);
       }
-      if (ways.length) break;
-    }
-    const found = ways.length ? ways : [rest(foot, snow)];
+    const found = {
+      ways: ways.length ? ways : [rest(foot, snow)],
+      // Runs that start here and that nobody can get to from the ramp.
+      missed: available.filter(
+        (run) =>
+          !fed.has(run) &&
+          Math.hypot(run.points[0].x - foot.x, run.points[0].z - foot.z) <
+            HANDY,
+      ),
+    };
     known.set(spot, found);
     return found;
   }

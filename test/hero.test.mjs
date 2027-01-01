@@ -212,7 +212,7 @@ test("the exit leads to a reported open descent and respects night lighting", as
   const ends = (style) =>
     descents({ trails, ops }, (x) => -x * 0.1, { style })
       .exits({ x: 10, y: -1, z: 0, dx: 1, dz: 0 })
-      .map((way) => way.place(way.reach(way.seconds), {}))
+      .ways.map((way) => way.place(way.reach(way.seconds), {}))
       .map(({ x, z }) => [x > 90, Math.round(z)]);
   assert.deepEqual(ends(1), [
     [true, 5],
