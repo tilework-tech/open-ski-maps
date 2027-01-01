@@ -1121,7 +1121,8 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
   // Real maps hold no status, so the invented resort stands in for them.
   await ui.open("testberg");
   await ui.set({ time: "Midday", weather: "Clear" });
-  await ui.frames(6);
+  // The small shapes of snow arrive in idle time and change the ground a little.
+  await ui.quiet();
   // Reading the lines draws the map again. What was on the page before that has
   // to be the same picture, or the map would show lines of a moment ago.
   const lines = async () => {
