@@ -9,6 +9,7 @@ node bench/visual-diff.mjs ../old .                             # pixels, with t
 node bench/lod-sweep.mjs ../old .                               # changes of detail while zooming
 node bench/perf-bench.mjs --compare bench/pass-4/pass2.json bench/pass-4/pass4.json
 node bench/duel.mjs ../old,. 8 mobile                           # frame time, engines take turns
+node bench/phones.mjs ../old,.                                  # registers and cycles on phones, see below
 node bench/close-up.mjs ../old .                                # pictures of the ground from close by
 node bench/still.mjs ../old,. 12 mobile                         # time for one such picture, and its shader
 ```
@@ -26,6 +27,20 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Shaders on phones
+
+Run [phones.mjs](phones.mjs) before and after any change to the shader of the ground. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
+
+```sh
+# Debian: build-essential meson ninja-build flex bison pkg-config python3-mako libdrm-dev
+#         libexpat1-dev zlib1g-dev libelf-dev libgbm-dev libepoxy-dev libarchive-dev liblua5.3-dev libxml2-dev
+curl -O https://archive.mesa3d.org/mesa-24.0.9.tar.xz && tar xf mesa-24.0.9.tar.xz && cd mesa-24.0.9
+meson setup build -Dgallium-drivers=freedreno,panfrost -Dvulkan-drivers= -Dplatforms= -Dglx=disabled \
+  -Degl=enabled -Dgbm=enabled -Dllvm=disabled -Dtools=drm-shim,freedreno -Dbuildtype=release -Dgles1=disabled
+ninja -C build && cd .. && git clone --depth 1 https://gitlab.freedesktop.org/mesa/shader-db.git && make -C shader-db run
+MESA=$PWD/mesa-24.0.9 SHADER_DB=$PWD/shader-db node bench/phones.mjs
+```
+
 ## Phone shaders, 1 January 2027
 
 Water has its own pass now, and the noise of the ground is a texture. The table shows the shader of the near ground. The numbers are static statistics from the compilers of Mesa 24.0.9 for Adreno 630 and Mali-G57. No real phone was used.
@@ -35,7 +50,9 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | Before #101        |                1428 |        13.8 |              0 |
 | Before #105        |                3518 |         140 |            124 |
 | #106               |                4636 |         183 |            165 |
-| Now                |                2253 |          34 |             32 |
+| #111               |                2253 |          34 |             32 |
+| #112               |                2231 |         153 |            138 |
+| Now                |                2233 |        20.4 |              0 |
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 
