@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { groundTiles } from "../engine/ground.js";
-import { BUMP, prepareTerrain, buffersOf } from "../engine/prepare.js";
+import { BUMP, STEPS, prepareTerrain, buffersOf } from "../engine/prepare.js";
 import { folder } from "./packs.mjs";
 import { readPack } from "../pipeline/lib/files.mjs";
 import { resort } from "./fixtures/resort.mjs";
@@ -188,8 +188,8 @@ test("the relief turns the normals of the mesh into those of the whole elevation
         b = corner(Math.ceil(i / 2), Math.floor(j / 2)),
         wanted = exact(i * 10 - 2000, j * 10 - 2000),
         bits = land.relief[j * size + i];
-      [4, 10].forEach((shift, axis) => {
-        const root = (((bits >> shift) & 63) - 32) / 31,
+      [4, 9].forEach((shift, axis) => {
+        const root = (((bits >> shift) & 31) - STEPS - 1) / STEPS,
           flat = (a[axis] + b[axis]) / 2;
         before += (flat - wanted[axis]) ** 2;
         after += (flat + BUMP * root * Math.abs(root) - wanted[axis]) ** 2;

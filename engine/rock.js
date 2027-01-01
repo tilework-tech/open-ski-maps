@@ -1,7 +1,8 @@
 // Bumps and rock: what the ground shader makes of the whole elevation grid.
 // The mesh leaves out every second height.
-import { BUMP } from "./prepare.js";
+import { BUMP, STEPS } from "./prepare.js";
 import { EXAGGERATION } from "./pack.js";
+import { COMBED, USUAL } from "./snowpack.js";
 
 // Reads the texture of `reliefPixels`. Whole numbers cannot be blended by the
 // GPU, so `nearby` gets the four around a place, and `share` the part of each.
@@ -18,8 +19,10 @@ export const reliefParsGLSL = (size) => `
  vec3 warnings(uvec4 cells,vec4 share){
   return vec3(dot(max(vec4(cells>>1&1u),.5*vec4(cells&1u)),share),dot(vec4(cells>>2&1u),share),dot(vec4(cells>>3&1u),share));
  }
- float bump(uvec4 six,vec4 share){
-  vec4 root=(vec4(six&63u)-32.)/31.;
+ // How well runs hold snow here: 1 on a closed one, 2 on an open one, 3 on corduroy.
+ float held(uvec4 cells,vec4 share){return dot(vec4(cells>>14),share);}
+ float bump(uvec4 five,vec4 share){
+  vec4 root=(vec4(five&31u)-${STEPS + 1}.)/${STEPS}.;
   return ${BUMP.toFixed(2)}*dot(root*abs(root),share);
  }
 `;
@@ -29,30 +32,41 @@ export const bumpsGLSL = `
  // The size of a pixel on the ground in meters, if it faced the eye.
  float pixel=length(vViewPosition)*abs(dFdx(vViewPosition.x/vViewPosition.z));
  vec3 even=(vec4(normal,0.)*viewMatrix).xyz,up=even;
- up.xz+=vec2(bump(cells>>4,share),bump(cells>>10,share))*(1.-smoothstep(8.,24.,pixel));
+ up.xz+=vec2(bump(cells>>4,share),bump(cells>>9,share))*(1.-smoothstep(8.,24.,pixel));
  up=normalize(vec3(up.xz,sqrt(max(.01,1.-dot(up.xz,up.xz)))).xzy);
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
  // Finish with the cells and normals early. What waits until the end takes up
  // registers until then, and phones have few.
  vec3 steep=warnings(cells,share);
+ float hold=held(cells,share);
  vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
 `;
 export const rockParsGLSL = `
+ // From how many degrees beyond the usual ones rock shows, off the runs and on
+ // open ones at the base, and the same at the summit. Below the square of a
+ // slope in bareLeast, nothing shows anywhere.
+ uniform vec4 bareFrom; uniform float bareLeast;
  // Broken stone on an upright plane, in two sizes.
  vec4 broken(vec2 q,vec2 right,vec2 down){
   return mix(EVEN,.6*textureGrad(grainMap,vec3(q/43.,1.),right/43.,down/43.)+.4*textureGrad(grainMap,vec3(q/9.7+.37,1.),right/9.7,down/9.7),shaped);
  }
  /**
   * The color of rock, and in alpha how much of it is free of snow. Where it
-  * breaks through depends on the slope alone, and the grain only frays the edge.
+  * breaks through depends on the slope, on the snow at that height and on the
+  * run there. The grain only frays the edge.
   * Snow fills what lies low in the rock first: its creases and the steps between
   * its beds. Right and down say how the place changes to the next pixels.
   */
- vec4 rocks(vec3 at,vec3 right,vec3 down,vec3 up,float cliff,float pixel,float sun,vec3 toSun,vec4 swell){
-  // No rock below 33 degrees, or 29 on a cliff.
+ vec4 rocks(vec3 at,vec3 right,vec3 down,vec3 up,float cliff,float hold,float pixel,float sun,vec3 toSun,vec4 swell){
+  // In usual snow there is no rock below 33 degrees, or 29 on a cliff.
   float run=up.y*${EXAGGERATION.toFixed(2)},climb=dot(up.xz,up.xz);
-  if(climb<.3*run*run)return vec4(0.);
-  float steep=degrees(atan(sqrt(climb),run))+4.*cliff;
+  if(climb<bareLeast*run*run)return vec4(0.);
+  // The snow of a run ends in an uneven edge. Nothing adds to that on an open one,
+  // and corduroy is even.
+  hold=min(hold+1.2*(swell.b-.5)*min(hold,1.)*clamp(3.-hold,0.,1.),max(hold,2.));
+  vec2 from=mix(bareFrom.xy,bareFrom.zw,clamp((at.y-frame.z)/frame.w,0.,1.));
+  float keeps=mix(mix(from.x,from.y,.3*min(hold,1.)+.7*clamp(hold-1.,0.,1.)),${(COMBED - USUAL).toFixed(1)},clamp(hold-2.,0.,1.));
+  float steep=degrees(atan(sqrt(climb),run))+4.*cliff-keeps;
   if(steep<33.)return vec4(0.);
   float start=smoothstep(33.,37.,steep),fray=11.*(swell.b-.5)+13.*(swell.a-.5),edge=min(.9+1.6*pixel,3.5);
   if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);

@@ -12,6 +12,7 @@ import { COLORS, groundColors } from "./palette.js";
 import { masks, reliefPixels } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
+import { bareUniforms, markRuns, runHolds } from "./snowpack.js";
 import {
   driftGLSL,
   grainGLSL,
@@ -234,6 +235,38 @@ export function landscape(scene, pack, land, gl, sun, look) {
   relief.needsUpdate = true;
   // The pack keeps the flags and heights that this was made of.
   relief.onUpdate = () => (relief.image.data = null);
+  const { runs } = land;
+  /** Shows how well runs hold snow on a day. */
+  function markAgain() {
+    const { holds, part, pixels } = runs,
+      now = part && runHolds(pack, previous);
+    if (!now?.some((hold, k) => hold !== holds[k])) return;
+    runs.holds = now;
+    markRuns(pixels, pack, now, part);
+    // A lost context gets all of it once it is back.
+    if (gl.isContextLost()) return;
+    const { renderer } = look,
+      { state, properties } = renderer;
+    // three.js could pick the wrong texture for a part. See `survey`.
+    renderer.initTexture(relief);
+    state.activeTexture(gl.TEXTURE0);
+    state.bindTexture(
+      gl.TEXTURE_2D,
+      properties.get(relief).__webglTexture,
+      gl.TEXTURE0,
+    );
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2);
+    gl.texSubImage2D(
+      gl.TEXTURE_2D,
+      0,
+      ...part,
+      gl.RED_INTEGER,
+      gl.UNSIGNED_SHORT,
+      pixels,
+    );
+  }
   const fine = pack.detail && survey(pack, land.near, look);
   const snow = corduroy(pack),
     shapes = smallShapes(look),
@@ -255,6 +288,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
     // The size of the mask that needs no decoding.
     woodMap: { value: covers[1] ?? covers[0] },
     reliefMap: { value: relief },
+    bareFrom: { value: new T.Vector4() },
+    bareLeast: { value: 1 },
     styleId: { value: 0 },
     treesOn: { value: 1 },
     trailsOn: { value: 1 },
@@ -363,7 +398,7 @@ ${
   near
     ? `${grainGLSL(...halfMask)}
  // Rock needs the most registers, so it comes before there is much to keep.
- vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun,swell);
+ vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,hold,pixel,sun,toSun,swell);
 ${readMask(maskKind, maskSize)}`
     : ""
 }
@@ -506,6 +541,7 @@ ${contourGLSL}`,
       stand.restore();
       fine?.restore();
       relief.image.data = reliefPixels(pack);
+      markRuns(relief.image.data, pack, runs.holds);
       relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
       maskFormat(gl);
@@ -563,6 +599,7 @@ ${contourGLSL}`,
       if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
         status = state.ops.version;
+        markAgain();
         // Lights stay off on runs that are closed that day.
         if (lights) {
           lights.dispose();
@@ -592,6 +629,9 @@ ${contourGLSL}`,
         cloudiness: state.sky.cloudiness,
       }))
         uniforms[name].value = +value;
+      const bare = bareUniforms(state.snowpack);
+      uniforms.bareFrom.value.fromArray(bare.from);
+      uniforms.bareLeast.value = bare.least;
       uniforms.contour.value.x = state.layers.treeline
         ? (state.treeline ?? 0)
         : 0;

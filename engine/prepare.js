@@ -6,6 +6,7 @@ import { noisePixels } from "./noise.js";
 import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
+import { steepRuns } from "./snowpack.js";
 import { coverTexture, litTexture } from "./surface.js";
 import { surface, tileData } from "./tiles.js";
 
@@ -13,11 +14,13 @@ import { surface, tileData } from "./tiles.js";
 const STRIDE = 2;
 /** The largest change to one part of a normal that `reliefPixels` can hold. */
 export const BUMP = 0.6;
+/** It holds this many steps of a change to each side of 0. */
+export const STEPS = 15;
 /**
  * What the ground shader reads for each place of the elevation grid, as 16 bits.
- * The low four are the warning flags. The rest say how the normal there differs
- * from that of the mesh: six bits each for x and z, as signed square roots, so
- * that small bumps keep their shape.
+ * The low four are the warning flags. The next ten say how the normal there
+ * differs from that of the mesh: five each for x and z, as signed square roots,
+ * so that small bumps keep their shape. `steepRuns` fills the last two.
  */
 export function reliefPixels({ flags, dem, demScale, size, spacing }) {
   const out = new Uint16Array(flags.length),
@@ -34,9 +37,12 @@ export function reliefPixels({ flags, dem, demScale, size, spacing }) {
     nz[k] /= long;
   }
   const bits = (change) =>
-    32 +
+    STEPS +
+    1 +
     Math.round(
-      31 * Math.sign(change) * Math.sqrt(Math.min(1, Math.abs(change) / BUMP)),
+      STEPS *
+        Math.sign(change) *
+        Math.sqrt(Math.min(1, Math.abs(change) / BUMP)),
     );
   for (let j = 0, k = 0; j < size; j++) {
     const north = j ? -size : 0,
@@ -65,7 +71,7 @@ export function reliefPixels({ flags, dem, demScale, size, spacing }) {
       out[k] =
         (flags[k] & 15) |
         (bits(x / long - u / mesh) << 4) |
-        (bits(z / long - v / mesh) << 10);
+        (bits(z / long - v / mesh) << 9);
     }
   }
   return out;
@@ -280,12 +286,14 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const land = {
-    relief: reliefPixels(pack),
-    ...ground(pack),
-    water: shapeWater(pack),
-    noise: noisePixels(),
-  };
+  const relief = reliefPixels(pack),
+    land = {
+      relief,
+      runs: steepRuns(relief, pack),
+      ...ground(pack),
+      water: shapeWater(pack),
+      noise: noisePixels(),
+    };
   return (density) => ({
     grids,
     land: { ...land, forest: arrange(plant(pack, density)) },
