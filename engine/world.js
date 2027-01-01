@@ -122,7 +122,7 @@ export function world(
   light.shadow.normalBias = 2.3;
   light.shadow.bias = -0.00023;
   scene.add(light, new T.AmbientLight(0xffdfec, 1.45));
-  const land = landscape(scene, pack, prepared, context, sunDepth, {
+  const land = landscape(scene, pack, prepared, context, light, {
       renderer,
       roomy,
       signal,
@@ -170,6 +170,7 @@ export function world(
     );
   }
   const { fine } = land;
+  transport.add(land.ripples);
   /** The surface under what moves, which follows streamed ground close up. */
   const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
   const cats = snowcats(transport, surface),
@@ -238,7 +239,13 @@ export function world(
     );
   function composite() {
     output.render(renderer, null, rt);
-    if (!state.layers.lifts && !cats.visible && !riders.visible) return;
+    if (
+      !state.layers.lifts &&
+      !cats.visible &&
+      !riders.visible &&
+      !land.ripples.visible
+    )
+      return;
     renderer.autoClear = false;
     renderer.render(transport, cam);
     renderer.autoClear = true;
@@ -417,14 +424,14 @@ export function world(
       orbit.update();
       dirty = true;
     }
-    // Ripples refresh the ground without resetting the wait for shadows.
-    let ripples = false;
-    if (!ui.still()) {
-      clock += t - lastFrame;
-      ripples =
-        state.layers.water &&
-        land.flow(clock, orbit.target, orbit.getDistance());
-    }
+    // Vehicles, riders and ripples rest for visitors who prefer less motion.
+    const rest = ui.still();
+    if (!rest) clock += t - lastFrame;
+    const rippled = land.flow(
+      clock,
+      orbit.target,
+      rest || !state.layers.water ? Infinity : orbit.getDistance(),
+    );
     if (fine?.tick(t - lastFrame)) dirty = true;
     lastFrame = t;
     if (flight) {
@@ -450,11 +457,17 @@ export function world(
     still = dirty ? 0 : still + 1;
     if (still === 8 && ground !== shadowGround)
       dirty = renderer.shadowMap.needsUpdate = true;
-    if (dirty || ripples) {
+    if (dirty) {
       dirty = false;
       draw();
     } else {
-      if (riders.tick(clock, cam, orbit.getDistance(), false) || changed)
+      // None of these may draw the ground again. That picture takes many times
+      // longer than all that moves over it.
+      if (
+        riders.tick(clock, cam, orbit.getDistance(), false) ||
+        changed ||
+        rippled
+      )
         composite();
       if (reused) overlay(true);
     }
@@ -513,6 +526,7 @@ export function world(
     light.color.setHex(
       night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
     );
+    land.light();
     const key = [
       state.auto,
       light.position.x,
@@ -579,12 +593,12 @@ export function world(
       Math.sqrt(2150000 / (w * h)),
     );
     renderer.setPixelRatio(ratio);
-    land.fit(ratio);
     renderer.setSize(w, h, false);
     rt.setSize(canvas.width, canvas.height);
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
     sky.fit(canvas.height);
     focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
+    land.fit(ratio, focal);
     dirty = true;
   }
   let frame,

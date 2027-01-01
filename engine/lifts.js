@@ -445,13 +445,21 @@ export function createLifts(
       detail(distant, "far");
       if (!constant(distant.kind)) {
         const { kind, look, n, meshes } = distant;
-        distant.middle = { kind, look, n, meshes };
-        detail(distant.middle, "mid");
+        distant.middle = {
+          kind,
+          look,
+          n,
+          meshes,
+          mesh: undefined,
+          tier: "mid",
+        };
+        // The opening view is too far away for these, so they wait for idle time.
+        parts.unshift(distant.middle);
       }
     }
   }
   /** Build an instance pool. A sign with no lettering has no mesh. */
-  function detail(part, tier = "near") {
+  function detail(part, tier = part.tier ?? "near") {
     const shape = geometry(part.kind, tier, part.look);
     const suffix = tier === "near" ? " detail" : tier === "mid" ? " mid" : "";
     part.mesh =

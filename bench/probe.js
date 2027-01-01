@@ -5,6 +5,9 @@ export function installProbe() {
   const p = {
     draws: 0,
     triangles: 0,
+    // Those of the cached picture: terrain, forest and buildings. What moves over
+    // it goes straight to the canvas.
+    cached: 0,
     uploaded: 0,
     programs: 0,
     textures: new Map(),
@@ -52,7 +55,13 @@ export function installProbe() {
     p.gl = gl;
     p.draws++;
     p.triangles += primitives(mode, count) * instances;
+    if (offscreen.has(gl)) p.cached += primitives(mode, count) * instances;
   };
+  // Contexts that now draw into a texture and not on their canvas.
+  const offscreen = new WeakSet();
+  wrap("bindFramebuffer", function ([, target]) {
+    offscreen[target ? "add" : "delete"](this);
+  });
   wrap("drawArrays", function ([mode, , count]) {
     drew(this, mode, count);
   });
