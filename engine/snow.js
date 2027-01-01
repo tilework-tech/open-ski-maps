@@ -5,8 +5,11 @@ import * as T from "three";
 import { maker } from "./background.js";
 import { GRAIN } from "./grain.js";
 
-/** Closer than this to what it looks at, a view can show small shapes. */
-const CLOSE = 2600;
+/**
+ * Views from closer than this ask for the small shapes. They show from about
+ * 2500 m, so most visits have them long before.
+ */
+const CLOSE = 4500;
 /** How long they take to show once they are made, in ms. */
 const RISING = 700;
 
@@ -88,13 +91,13 @@ export const woodsGLSL = (map, level, texel) => `
  // open ground leave it white.
  float wood=mask.r,stand=woodsNear(32.),timber=0.,coarse=1.,scrap=.5;
  if(stand>.1&&treesOn>0.){
-  coarse=smoothstep(1.1,3.6,pixel);
+  coarse=smoothstep(.7,1.7,pixel);
   if(coarse<1.){
    wood=mix(textureLod(${map},uv0+(swell.ab-.5)*11./frame.x,${level}.).r,wood,coarse);
    scrap=smoothstep(0.,1.,.5*(grain.b+swell.b));
   }
   timber=max(smoothstep(mix(.55,.72,coarse),1.,wood)*smoothstep(.12,.4,stand),.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood));
-  float soft=.08+.42*smoothstep(.15,2.5,pixel),share=.87*timber,duff=smoothstep(scrap-soft,scrap+soft,share*(1.+2.*soft)-soft);
+  float soft=.08+.42*smoothstep(.15,1.6,pixel),share=.87*timber,duff=smoothstep(scrap-soft,scrap+soft,share*(1.+2.*soft)-soft);
   // A thin cover of snow lies around each patch, and trees shade the rest.
   duff*=.72+.28*smoothstep(scrap,scrap+.45,share);
   tone=mix(tone,shade*1.04,.5*(1.-coarse)*timber);
@@ -110,7 +113,7 @@ export const woodsGLSL = (map, level, texel) => `
  */
 export const driftGLSL = (streamed = "") => `
  vec3 raking=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
- vec2 lean=1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196);
+ vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
  float ripple=-1.5*dot(lean,downwind(raking.xz))*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
  float worn=.5-.5*smoothstep(.8,2.4,pixel);
 ${streamed}
