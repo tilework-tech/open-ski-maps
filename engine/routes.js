@@ -185,7 +185,7 @@ export const drawn = (f, { ops, previous, layers, spotlight }) =>
   (!!spotlight && ops.grooming(f, previous) === "reported");
 /**
  * Draw the trails and routes in `lines`, from the bottom up. This alone decides
- * how each of them looks. The `pen` knows where the lines are and how to paint:
+ * how each of them looks. A `pen` knows where the lines are and how to paint:
  *
  * - `stroke(line, looks)` paints one line in several looks, one over the other.
  *   A look has a `width` in CSS pixels, an `ink` and an `alpha`, and may have a

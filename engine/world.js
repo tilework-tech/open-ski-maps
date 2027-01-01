@@ -12,7 +12,7 @@ import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
-import { drawnGround } from "./ground.js";
+import { drawnGround } from "./lines.js";
 import { occluder } from "./occlusion.js";
 import { remoteness } from "./ribbons.js";
 import { snowLines } from "./snowlines.js";
@@ -140,7 +140,7 @@ export function world(
       },
     }),
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
-    props = structures(scene, pack);
+    updateProps = structures(scene, pack);
   const snow = drawnGround(pack),
     transport = new T.Scene(),
     lifts = createLifts(
@@ -162,7 +162,7 @@ export function world(
   const cats = snowcats(transport, surface),
     riders = skiers(transport, pack, surface, state),
     updateParks = parks(scene, pack, snow),
-    lines = snowLines(pack, snow, fine, props.solid);
+    lines = snowLines(pack, prepared.lines, fine);
   /** Show the status and the chosen feature on lines and lifts. */
   function highlight() {
     lines.update(state);
@@ -233,7 +233,12 @@ export function world(
    */
   function composite() {
     output.render(renderer, null, rt);
-    lines.look(canvas, canvas.width / w, remoteness(orbit.getDistance()));
+    lines.look(
+      cam.position,
+      canvas,
+      canvas.width / w,
+      remoteness(orbit.getDistance()),
+    );
     renderer.autoClear = false;
     renderer.render(lines.scene, cam);
     if (state.layers.lifts || cats.visible || riders.visible)
@@ -395,8 +400,14 @@ export function world(
       orbit.update();
       dirty = true;
     }
-    // Vehicles and riders rest for visitors who prefer less motion.
-    if (!ui.still()) clock += t - lastFrame;
+    // Ripples refresh the ground without resetting the wait for shadows.
+    let ripples = false;
+    if (!ui.still()) {
+      clock += t - lastFrame;
+      ripples =
+        state.layers.water &&
+        land.flow(clock, orbit.target, orbit.getDistance());
+    }
     if (fine?.tick(t - lastFrame)) dirty = true;
     lastFrame = t;
     if (flight) {
@@ -422,7 +433,7 @@ export function world(
     still = dirty ? 0 : still + 1;
     if (still === 8 && ground !== shadowGround)
       dirty = renderer.shadowMap.needsUpdate = true;
-    if (dirty) {
+    if (dirty || ripples) {
       dirty = false;
       draw();
     } else {
@@ -450,7 +461,7 @@ export function world(
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     cats.update(land.groom(state.previous), a.grooming);
-    props.update(state);
+    updateProps(state);
     highlight();
     light.position.set(
       ...[

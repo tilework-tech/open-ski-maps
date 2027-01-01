@@ -6,19 +6,20 @@
 // depth is on the canvas by then, and before the lifts and riders. Lines leave no
 // depth of their own, so everything that comes later lies on top of them.
 import * as T from "three";
-import { drape } from "./lines.js";
+import { lined, ROW, STEP } from "./linework.js";
 import { gladeStyle, paintRoutes, shown, teethStyle } from "./routes.js";
 
-/** Points in a row of their texture. Each takes two texels. */
-const ROW = 512;
 /** An instance holds a segment in its lower bits, and a look above them. */
 const SEGMENTS = 20;
 /** Most looks that can be in the picture at once, before those of areas. */
 const LOOKS = 255;
-/** How far the path and the ground may lie from the line drawn, in meters. */
-const WITHIN = 0.4;
-/** Streamed ground has more shape, so lines on it have a point this often. */
-const APART = 5;
+/** Streamed ground has more shape. Close up, lines on it bend this often. */
+const PIECE = 5;
+/** They take on that shape between these distances from the eye. */
+const SHAPE = [540, 380];
+/** Room for the pieces of lines close up. Without any left, lines stay straight. */
+const PIECES = 24000,
+  LAMP_PIECES = 3000;
 /** How high woods reach over the ground, in meters. */
 const WOODS = 34;
 /**
@@ -29,103 +30,13 @@ const WOODS = 34;
 const YIELD = [450, 1350];
 /** How strongly routes through woods show behind trees close up. */
 const THROUGH = 0.5;
-/** What buildings leave in the stencil. Nothing paints over them. */
-const SOLID_MARK = 255;
-/** Meters between two places where a glade can have a tree, and its picture. */
-const STEP = 12;
-/** Anything closer to the eye than this is cut off, in meters. */
+/** Anything closer to the eye than this is left out, in meters. */
 const NEAR = 4;
 
 const SOLID = 0,
   ROUND = 1,
   BUTT = 2,
   TEETH = 3;
-
-/**
- * The inside of an area as triangles on the drawn ground. `outline` is a closed
- * ring of [x, z], and `ground` is straight within the halves of squares `step`
- * wide that start at `origin`. Returns points as x, y and z, and an index.
- */
-export function patch(outline, ground, step, origin) {
-  const position = [],
-    index = [],
-    known = new Map();
-  const corner = ([x, z]) => {
-    const key = x + "/" + z;
-    if (!known.has(key)) {
-      known.set(key, position.length / 3);
-      position.push(x, ground(x, z), z);
-    }
-    return known.get(key);
-  };
-  const size = (ring) =>
-    ring.reduce((sum, [x, z], i) => {
-      const [a, b] = ring[(i + 1) % ring.length];
-      return sum + x * b - a * z;
-    }, 0) / 2;
-  /** The part of a ring where `side` is not negative. It has to be linear. */
-  const cut = (ring, side) => {
-    const out = [];
-    ring.forEach((p, i) => {
-      const q = ring[(i + 1) % ring.length],
-        [a, b] = [side(p), side(q)];
-      if (a >= 0) out.push(p);
-      if (a * b < 0) {
-        const t = a / (a - b);
-        out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]);
-      }
-    });
-    return out;
-  };
-  const flat = (ring) => {
-    if (ring.length < 3 || Math.abs(size(ring)) < 1e-3) return;
-    const corners = ring.map(corner),
-      faces = T.ShapeUtils.triangulateShape(
-        ring.map((p) => new T.Vector2(...p)),
-        [],
-      );
-    for (const face of faces) index.push(...face.map((k) => corners[k]));
-  };
-  /** Halve a square until the area fills it, or it is as small as the ground's. */
-  const split = (ring, x, z, wide) => {
-    if (ring.length < 3) return;
-    const half = wide / 2;
-    if (wide <= step) {
-      const beyond = ([u, v]) => u - x + (v - z) - wide;
-      flat(cut(ring, (p) => -beyond(p)));
-      flat(cut(ring, beyond));
-      return;
-    }
-    for (const [near, a] of [
-      [cut(ring, ([u]) => x + half - u), x],
-      [cut(ring, ([u]) => u - x - half), x + half],
-    ]) {
-      split(
-        cut(near, ([, v]) => z + half - v),
-        a,
-        z,
-        half,
-      );
-      split(
-        cut(near, ([, v]) => v - z - half),
-        a,
-        z + half,
-        half,
-      );
-    }
-  };
-  const ring = outline.slice(0, -1),
-    range = (k) => {
-      const all = ring.map((p) => p[k]);
-      return [Math.min(...all), Math.max(...all)];
-    },
-    [[west, east], [north, south]] = [range(0), range(1)],
-    snap = (v) => Math.floor((v - origin) / step) * step + origin,
-    [x, z] = [snap(west), snap(north)],
-    cells = Math.ceil(Math.max(east - x, south - z) / step);
-  split(ring, x, z, step * 2 ** Math.ceil(Math.log2(Math.max(1, cells))));
-  return { position, index };
-}
 
 /** Finds places on the screen, and how deep the ground lies there. */
 const placeGLSL = (fine) => `
@@ -142,8 +53,9 @@ vec2 seen(vec3 v){
  return vec2(projectionMatrix[0][0]*v.x+projectionMatrix[2][0]*v.z,projectionMatrix[1][1]*v.y+projectionMatrix[2][1]*v.z)/-v.z*.5*view.xy;
 }
 // Ground and lines are never quite the same, so lines win by about a meter, and
-// by more far away, where depth is coarse and a pixel spans many meters.
-float lift(float away){return ${fine ? "1.4" : ".9"}+.0013*away+smoothstep(${YIELD[0]}.,${YIELD[1]}.,away)*${WOODS}.;}
+// by more far away, where depth is coarse and a pixel spans many meters. Woods
+// make way there too, by as much as woods says.
+float lift(float away,float woods){return ${fine ? "1.4" : ".9"}+.0013*away+woods*${WOODS}.*smoothstep(${YIELD[0]}.,${YIELD[1]}.,away);}
 // Put a place of the screen at some distance. Without perspective, because what
 // reaches the pixels is straight on the screen.
 vec4 at(vec2 place,float away){
@@ -162,7 +74,7 @@ float away(vec3 v,vec3 up,vec2 place,float over,float aside){
 
 const lineVertex = (fine) => `
 ${placeGLSL(fine)}
-in uint entry;
+in ${fine ? "uvec2" : "uint"} entry;
 flat out vec4 paint,look;
 flat out vec2 ends;
 out vec4 run;
@@ -171,16 +83,40 @@ vec4 point(int i,int k){
  int t=2*i+k;
  return texelFetch(points,ivec2(t%${2 * ROW},t/${2 * ROW}),0);
 }
+${
+  fine
+    ? `
+// A place between two points, on the streamed ground if that is close enough to
+// see. Farther away it lies straight between them.
+vec3 between(vec4 a,vec4 b,float t){
+ vec3 p=mix(a.xyz,b.xyz,t);
+ float straight=mix(rise(a.xz),rise(b.xz),t);
+ if(t>0.&&t<1.)straight=mix(straight,rise(p.xz),smoothstep(${SHAPE[0]}.,${SHAPE[1]}.,distance(p,cameraPosition)));
+ p.y+=straight;
+ return (viewMatrix*vec4(p,1.)).xyz;
+}`
+    : ""
+}
 void main(){
- int a=int(entry&${(1 << SEGMENTS) - 1}u),b=a+1,row=int(entry>>${SEGMENTS}u);
- look=texelFetch(looks,ivec2(0,row),0);
- paint=texelFetch(looks,ivec2(1,row),0);
- vec4 more=texelFetch(looks,ivec2(2,row),0);
+ uint what=${fine ? "entry.x" : "entry"};
+ int a=int(what&${(1 << SEGMENTS) - 1}u),b=a+1,row=int(what>>${SEGMENTS}u);
  vec4 A=point(a,0),B=point(b,0);
+ ${
+   fine
+     ? `
+ // Which piece of how many this is.
+ int piece=int(entry.y&65535u),pieces=int(entry.y>>16u);
+ vec2 cut2=vec2(piece,piece+1)/float(pieces);
+ vec3 from=between(A,B,cut2.x),to=between(A,B,cut2.y);
+ vec2 along2=mix(vec2(A.w),vec2(B.w),cut2);`
+     : `
  vec3 from=stand(A.xyz),to=stand(B.xyz);
+ vec2 along2=vec2(A.w,B.w);`
+ }
  gl_Position=vec4(2.,2.,2.,1.);
  if(max(from.z,to.z)>-${NEAR}.&&min(from.z,to.z)>-${NEAR}.)return;
- // Cut off what lies behind the eye.
+ look=texelFetch(looks,ivec2(0,row),0);
+ // Leave out what lies behind the eye.
  vec2 part=vec2(0.,1.);
  float cut=(from.z+${NEAR}.)/(from.z-to.z);
  if(from.z>-${NEAR}.)part.x=cut;
@@ -193,27 +129,47 @@ void main(){
  if(any(lessThan(max(p,q),-edge))||any(greaterThan(min(p,q),edge)))return;
  float size=distance(p,q);
  if(size<.01)return;
+ paint=texelFetch(looks,ivec2(1,row),0);
  vec2 dir=(q-p)/size,normal=vec2(-dir.y,dir.x);
  bool start=position.x<.5;
- vec3 here=start?first:last,along=(to-from)/max(B.w-A.w,.01);
+ vec3 here=start?first:last,along=(to-from)/max(along2.y-along2.x,.01);
  vec2 place=start?p:q;
  vec4 facts=point(start?a:b,1);
  // Two segments share the corner between them, unless the line turns sharply.
  vec2 reach=normal*position.y*wide+dir*(start?-wide:wide);
- if((start?facts.z:facts.w)>.5&&(start?part.x==0.:part.y==1.)){
+ // 1 at the start of a line, 2 at its end, and 3 on one that is a point.
+ bool more=${fine ? "(start?piece>0:piece<pieces-1)||" : ""}mod(floor(facts.z/(start?1.:2.)),2.)<.5;
+ if(more&&(start?part.x==0.:part.y==1.)){
+  float step_;
+  vec3 other;
+  ${
+    fine
+      ? `
+  if(start?piece>0:piece<pieces-1){
+   other=between(A,B,(float(piece)+(start?-1.:2.))/float(pieces));
+   step_=(B.w-A.w)/float(pieces);
+  }else{
+   vec4 O=point(start?a-1:b+1,0),N=start?A:B;
+   float far=abs(O.w-N.w),count=pieces>1?max(1.,ceil(far/${PIECE}.)):1.;
+   other=between(N,O,1./count);
+   step_=far/count;
+  }`
+      : `
   vec4 O=point(start?a-1:b+1,0);
-  vec3 other=stand(O.xyz);
+  other=stand(O.xyz);
+  step_=abs(O.w-(start?A.w:B.w));`
+  }
   if(other.z<-${NEAR}.){
    vec2 turn=start?place-seen(other):seen(other)-place;
    float far=length(turn);
    if(far>.01){
     vec2 middle=normal+vec2(-turn.y,turn.x)/far;
     float share=dot(middle,middle)*.5;
-    // \`share\` is 2 straight on and 0 for a full turn.
+    // 2 straight on, and 0 for a full turn.
     if(share>.6){
      middle/=share;
      reach=normal*position.y*wide+dir*clamp(dot(middle,dir)*position.y*wide,-size,size);
-     along=.5*(along+(start?here-other:other-here)/max(abs(O.w-(start?A.w:B.w)),.01));
+     along=.5*(along+(start?here-other:other-here)/max(step_,.01));
     }
    }
   }
@@ -221,16 +177,17 @@ void main(){
  vec2 corner=place+reach;
  ends=vec2(size,wide-1.);
  float s=dot(corner-p,dir),t=s/size;
- vec2 near=1./-vec2(first.z,last.z),meters=mix(vec2(A.w),vec2(B.w),part);
+ vec2 near=1./-vec2(first.z,last.z),meters=mix(along2.xx,along2.yy,part);
  // Distance along the ground is straight on the screen only when divided by depth.
  float deep=max(mix(near.x,near.y,t),.1*min(near.x,near.y));
  run=vec4(position.y*wide,s,mix(meters.x*near.x,meters.y*near.y,t),deep);
  // Pixels per meter along the line, as a power of two.
  float ahead=-.02*here.z/max(length(along),.01);
- scale=log2(max(distance(seen(here+along*ahead),place)/ahead,1e-6));
+ scale=look.w>.5?log2(max(distance(seen(here+along*ahead),place)/ahead,1e-6)):0.;
  vec3 up=mat3(viewMatrix)*vec3(facts.x,sqrt(max(0.,1.-dot(facts.xy,facts.xy))),facts.y);
  float away0=-here.z,pixel=away0/(.5*view.y*projectionMatrix[1][1]);
- gl_Position=at(corner,away(here,up,corner,lift(away0)+more.x,wide*pixel));
+ float over=texelFetch(looks,ivec2(2,row),0).x;
+ gl_Position=at(corner,away(here,up,corner,lift(away0,facts.w)+over*facts.w,wide*pixel));
 }`;
 
 const lineFragment = `
@@ -312,7 +269,7 @@ void main(){
  spot=vec2(13.*position.x-6.5,mix(-2.,13.,.5+.5*position.y));
  place+=(vec2(-turn.y,turn.x)*9.*sign(way.w)-vec2(0.,5.)+spot*grown)*view.z;
  // Real trees around it do not hide it.
- gl_Position=at(place,-v.z-min(${2 * WOODS}.+lift(-v.z),-.5*v.z));
+ gl_Position=at(place,-v.z-min(${2 * WOODS}.,-.5*v.z));
 }`;
 const color = (hex) =>
   `vec3(${new T.Color()
@@ -341,114 +298,37 @@ void main(){
 }`;
 
 /**
- * The lines of a pack. `ground` gives the height of the drawn ground, and `fine`
- * is the streamed one, if any. `solid` holds the buildings.
+ * The lines of a pack, laid out by `layLines`. `fine` is the streamed ground, if
+ * any.
  */
-export function snowLines(pack, ground, fine, solid) {
-  const { trails, offmap, navigation, radius, spacing } = pack,
-    scene = new T.Scene(),
-    lines = new Map(),
-    places = [],
-    facts = [],
-    // How many strokes every segment may need, so that nothing grows later.
-    demand = { lines: 0, longest: 0, lamps: 0, trees: 0 };
+export function snowLines(
+  pack,
+  { lines: laid, points: data, rows, areas: shapes },
+  fine,
+) {
+  const scene = new T.Scene(),
+    lines = new Map(lined(pack).map((f, i) => [f, laid[i]])),
+    // The most segments that could ever be drawn, so that nothing grows later.
+    demand = { lines: 0, longest: 0, lamps: 0, signs: 0 };
   scene.name = "Snow lines";
-
-  /** The direction that the ground faces, over some meters. */
-  const facing = (x, z) => {
-    const r = spacing,
-      a = ground(x - r, z) - ground(x + r, z),
-      b = ground(x, z - r) - ground(x, z + r),
-      size = Math.hypot(a, 2 * r, b);
-    return [a / size, b / size];
-  };
-  /** Keep the points of a line, and return where they are. */
-  function store({ points, stops }, wooded) {
-    const line = {
-      first: places.length / 4,
-      count: points.length,
-      stops,
-      wooded,
-    };
-    let s = 0;
-    points.forEach(([x, y, z], i) => {
-      if (i) s += Math.hypot(x - points[i - 1][0], z - points[i - 1][2]);
-      places.push(x, y, z, s);
-      facts.push(...facing(x, z), +(i > 0), +(i < points.length - 1));
-    });
-    return line;
-  }
-  function lay(path, strokes, wooded) {
-    const line = store(drape(path, ground, { within: WITHIN }), wooded);
-    let segments = line.count - 1;
-    if (fine) {
-      // On streamed ground the line takes more points, but only there.
-      line.close = store(drape(path, ground, { apart: APART }), wooded);
-      segments = line.close.count - 1;
-      const range = (k) => {
-        const all = path.map((p) => p[k]);
-        return [Math.min(...all), Math.max(...all)];
-      };
-      line.box = [range(0), range(1)];
+  for (const [f, line] of lines) {
+    const plain = f.type === "trail" && !f.glade && !f.area,
+      strokes = plain
+        ? 5
+        : f.type === "offmap" || f.type === "corridor"
+          ? 2
+          : 3;
+    for (const part of [line, line.approach]) {
+      if (!part) continue;
+      const segments = part.count - 1;
+      demand.lines += segments * strokes * (part.wooded ? 2 : 1);
+      demand.longest = Math.max(demand.longest, segments * 2);
     }
-    demand.lines += segments * strokes * (wooded ? 2 : 1);
-    demand.longest = Math.max(demand.longest, segments * 2);
-    return line;
+    if (f.lit) demand.lamps += line.count - 1;
+    demand.signs += line.signs?.length ?? 0;
   }
-  for (const f of trails) {
-    const line = lay(f.path, f.glade || f.area ? 3 : 5, f.glade);
-    lines.set(f, line);
-    if (f.lit) demand.lamps += (line.close ?? line).count - 1;
-    if (f.glade) {
-      line.trees = signs(line);
-      demand.trees += line.trees.length;
-    }
-  }
-  for (const f of [
-    ...offmap,
-    ...(navigation?.corridors ?? []),
-    ...(navigation?.cutback ?? []),
-  ]) {
-    const line = lay(f.path, f.type === "cutback" ? 3 : 2, true);
-    if (f.approach) line.approach = lay(f.approach, 2, true);
-    lines.set(f, line);
-  }
-  /**
-   * Places for the trees along a glade: one in its middle, and others at regular
-   * steps from there. Each has a rank, and the last ranks show only close up.
-   */
-  function signs({ first, count }) {
-    const out = [],
-      at = (i, k) => places[(first + i) * 4 + k],
-      length = at(count - 1, 3),
-      most = Math.floor(length / 2 / STEP);
-    let i = 0;
-    for (let n = -most; n <= most; n++) {
-      const s = length / 2 + n * STEP;
-      while (i < count - 2 && at(i + 1, 3) < s) i++;
-      const wide = at(i + 1, 3) - at(i, 3) || 1,
-        t = (s - at(i, 3)) / wide,
-        rank = n ? 31 - Math.clz32(n & -n) : 31;
-      out.push([
-        ...[0, 1, 2].map((k) => at(i, k) + (at(i + 1, k) - at(i, k)) * t),
-        rank,
-        ...[0, 1, 2].map((k) => (at(i + 1, k) - at(i, k)) / wide),
-        // Trees of one rank take turns on both sides.
-        (n >> rank) & 2 ? 1 : -1,
-      ]);
-    }
-    return out;
-  }
-
-  const count = places.length / 4,
-    rows = Math.max(1, Math.ceil(count / ROW)),
-    data = new Float32Array(rows * ROW * 8);
-  for (let i = 0; i < count; i++)
-    for (let k = 0; k < 4; k++) {
-      data[i * 8 + k] = places[i * 4 + k];
-      data[i * 8 + 4 + k] = facts[i * 4 + k];
-    }
-  if (count >= 1 << SEGMENTS) throw new Error("This map has too many lines");
+  if (rows * ROW >= 1 << SEGMENTS)
+    throw new Error("This map has too many lines");
   const table = (data, width, height) => {
     const texture = new T.DataTexture(
       data,
@@ -460,11 +340,10 @@ export function snowLines(pack, ground, fine, solid) {
     texture.needsUpdate = true;
     return texture;
   };
-  const areas = trails.filter((f) => f.area),
+  const areas = pack.trails.filter((f) => f.area),
     styles = new Float32Array((LOOKS + 1 + areas.length) * 12),
     points = table(data, 2 * ROW, rows),
     looks = table(styles, 3, LOOKS + 1 + areas.length);
-  places.length = facts.length = 0;
 
   const uniforms = {
     points: { value: points },
@@ -481,10 +360,6 @@ export function snowLines(pack, ground, fine, solid) {
       transparent: true,
       depthWrite: false,
       side: T.DoubleSide,
-      // The stencil has to hold less than the reference.
-      stencilWrite: true,
-      stencilFunc: T.GreaterStencilFunc,
-      stencilRef: SOLID_MARK - 1,
     });
     // Shared, where the constructor would make copies.
     made.uniforms = uniforms;
@@ -517,13 +392,13 @@ export function snowLines(pack, ground, fine, solid) {
     scene.add(mesh);
     return mesh;
   }
+  // On streamed ground, an entry also names a piece of its segment.
+  const wide = fine ? 2 : 1,
+    room = (n, pieces = PIECES) => ({
+      entry: [new Uint32Array((fine ? n + pieces : n) * wide), wide],
+    });
   const stroke = material(lineVertex(fine), lineFragment),
-    strokes = many(
-      "Lines",
-      { entry: [new Uint32Array(demand.lines + 2 * demand.longest), 1] },
-      stroke,
-      2,
-    );
+    strokes = many("Lines", room(demand.lines + 2 * demand.longest), stroke, 2);
   // Runs glow once where they meet themselves or each other, or the soft light
   // would add up to spots. The stencil remembers where each ring of it has been.
   const lamps = demand.lamps
@@ -531,48 +406,37 @@ export function snowLines(pack, ground, fine, solid) {
         const paint = stroke.clone();
         paint.uniforms = uniforms;
         Object.assign(paint, {
+          stencilWrite: true,
           stencilRef: ring,
+          stencilFunc: T.NotEqualStencilFunc,
           stencilZPass: T.ReplaceStencilOp,
         });
-        return many(
-          "Lamps",
-          { entry: [new Uint32Array(demand.lamps), 1] },
-          paint,
-          1,
-        );
+        return many("Lamps", room(demand.lamps, LAMP_PIECES), paint, 1);
       })
     : [];
   const trees =
-    demand.trees > 0 &&
+    demand.signs > 0 &&
     many(
       "Signs of glades",
       {
-        foot: [new Float32Array(demand.trees * 4), 4],
-        way: [new Float32Array(demand.trees * 4), 4],
+        foot: [new Float32Array(demand.signs * 4), 4],
+        way: [new Float32Array(demand.signs * 4), 4],
       },
       material(treeVertex(fine), treeFragment),
       3,
     );
   if (areas.length) {
-    const position = [],
-      row = [],
-      index = [];
+    const { position, index, rings } = shapes,
+      row = new Uint16Array(position.length / 3);
+    let at = 0;
     areas.forEach((f, k) => {
-      const base = row.length,
-        made = patch(f.path, ground, 2 * spacing, -radius);
       lines.get(f).row = LOOKS + 1 + k;
-      for (const v of made.position) position.push(v);
-      for (const i of made.index) index.push(base + i);
-      for (let i = 0; i < made.position.length / 3; i++)
-        row.push(LOOKS + 1 + k);
+      row.fill(LOOKS + 1 + k, at, (at += rings[k]));
     });
     const geometry = new T.BufferGeometry();
-    geometry.setAttribute(
-      "position",
-      new T.Float32BufferAttribute(position, 3),
-    );
-    geometry.setAttribute("row", new T.Uint16BufferAttribute(row, 1));
-    geometry.setIndex(index);
+    geometry.setAttribute("position", new T.BufferAttribute(position, 3));
+    geometry.setAttribute("row", new T.BufferAttribute(row, 1));
+    geometry.setIndex(new T.BufferAttribute(index, 1));
     const mesh = new T.Mesh(geometry, material(fillVertex(fine), fillFragment));
     mesh.name = "Areas";
     mesh.frustumCulled = false;
@@ -580,63 +444,29 @@ export function snowLines(pack, ground, fine, solid) {
     scene.add(mesh);
   }
 
-  // Mark the places where the picture shows a building. They are all it takes,
-  // because ground in front of one would cover it there.
-  const marks = new T.Group(),
-    mark = new T.MeshBasicMaterial({
-      colorWrite: false,
-      depthWrite: false,
-      stencilWrite: true,
-      stencilRef: SOLID_MARK,
-      stencilZPass: T.ReplaceStencilOp,
-      polygonOffset: true,
-      polygonOffsetFactor: -2,
-      polygonOffsetUnits: -16,
-    });
-  for (const part of solid.children) {
-    const { geometry, isInstancedMesh, count, instanceMatrix } = part,
-      copy = isInstancedMesh
-        ? new T.InstancedMesh(geometry, mark, 0)
-        : new T.Mesh(geometry, mark);
-    if (isInstancedMesh) {
-      if (!count) continue;
-      Object.assign(copy, {
-        count,
-        instanceMatrix,
-        boundingSphere: part.boundingSphere,
-      });
-    }
-    marks.add(copy);
-  }
-  scene.add(marks);
-
   /** Fills the numbers of a mesh from the start, and sends them if any changed. */
-  function writer(mesh, names) {
+  function writer(mesh, name, spare = 0) {
     const { geometry } = mesh,
-      targets = names.map((name) => geometry.attributes[name]);
+      target = geometry.attributes[name],
+      { array, itemSize } = target;
     let n = 0,
       moved = false;
     return {
-      add(...values) {
-        targets.forEach(({ array, itemSize }, k) => {
-          for (let i = 0; i < itemSize; i++) {
-            const value = values[k * itemSize + i];
-            if (array[n * itemSize + i] === value) continue;
-            array[n * itemSize + i] = value;
-            moved = true;
-          }
-        });
+      spare,
+      add(value) {
+        if (array[n] !== value) {
+          array[n] = value;
+          moved = true;
+        }
         n++;
       },
       end() {
-        geometry.instanceCount = n;
+        geometry.instanceCount = n / itemSize;
         mesh.visible = n > 0;
         if (!moved) return;
-        for (const target of targets) {
-          target.clearUpdateRanges();
-          target.addUpdateRange(0, n * target.itemSize);
-          target.needsUpdate = true;
-        }
+        target.clearUpdateRanges();
+        target.addUpdateRange(0, n);
+        target.needsUpdate = true;
       },
     };
   }
@@ -671,48 +501,46 @@ export function snowLines(pack, ground, fine, solid) {
     }
     return known.get(key);
   }
-  /** Whether any of a line lies on the streamed ground, which reaches so far. */
-  const onFine = ({ box: [[west, east], [north, south]] }) => {
-    const { x, y, z: reach } = fine.uniforms.disc.value;
-    return (
-      reach > 0 &&
-      Math.hypot(
-        x - T.MathUtils.clamp(x, west, east),
-        y - T.MathUtils.clamp(y, north, south),
-      ) < reach
-    );
-  };
-  let state;
-  /** Take the points that a line needs now. Returns whether any line changed. */
-  function choose() {
-    let changed = false;
-    if (fine)
-      for (const line of lines.values())
-        for (const part of [line, line.approach]) {
-          if (!part) continue;
-          const now = onFine(part);
-          if (part.near !== now) changed = true;
-          part.near = now;
-        }
-    return changed;
+  // Where the eye was when lines close to it were last cut into pieces.
+  const cutFrom = new T.Vector3(Infinity, 0, 0),
+    SPAN = 50;
+  /** How many pieces a segment needs, from its first point. */
+  function piecesOf(i) {
+    const k = i * 8,
+      size = data[k + 11] - data[k + 3],
+      away = Math.hypot(
+        (data[k] + data[k + 8]) / 2 - cutFrom.x,
+        (data[k + 1] + data[k + 9]) / 2 - cutFrom.y,
+        (data[k + 2] + data[k + 10]) / 2 - cutFrom.z,
+      );
+    return away - size < SHAPE[0] + SPAN ? Math.ceil(size / PIECE) || 1 : 1;
   }
-  /** What to draw of a line: its few points, or those for streamed ground. */
-  const drawnOf = (line) => (line.near ? line.close : line);
+  let state;
   /** Paint the lines for what the map shows now. */
   function update(next) {
     state = next;
-    choose();
     known.clear();
-    areas.forEach((f) =>
-      style(lines.get(f).row, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-    );
-    const line = writer(strokes, ["entry"]),
-      rings = lamps.map((mesh) => writer(mesh, ["entry"])),
-      tree = trees && writer(trees, ["foot", "way"]);
-    const trace = (to, line, row) => {
-      const { first, count } = drawnOf(line);
+    for (const f of areas)
+      style(lines.get(f).row, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    const line = writer(strokes, "entry", PIECES),
+      rings = lamps.map((mesh) => writer(mesh, "entry", LAMP_PIECES)),
+      tree = trees && ["foot", "way"].map((name) => writer(trees, name)),
+      close = fine?.uniforms.disc.value.z > 0;
+    const trace = (to, { first, count }, row) => {
       const look = (row << SEGMENTS) >>> 0;
-      for (let i = first; i < first + count - 1; i++) to.add(look + i);
+      for (let i = first; i < first + count - 1; i++) {
+        if (!fine) {
+          to.add(look + i);
+          continue;
+        }
+        let n = close ? piecesOf(i) : 1;
+        if (n > to.spare) n = 1;
+        to.spare -= n - 1;
+        for (let piece = 0; piece < n; piece++) {
+          to.add(look + i);
+          to.add(piece + n * 65536);
+        }
+      }
     };
     const stroke = (on, looks) => {
       // Woods hide most of a line that leads through them, so a fainter copy of
@@ -743,34 +571,36 @@ export function snowLines(pack, ground, fine, solid) {
               kind: TEETH,
             },
           ]),
-        trees({ trees }, shut) {
-          for (const [x, y, z, rank, a, b, c, side] of trees)
-            tree.add(x, y, z, rank, a, b, c, shut ? 2 * side : side);
+        trees({ signs }, shut) {
+          for (const [x, y, z, rank, a, b, c, side] of signs) {
+            for (const v of [x, y, z, rank]) tree[0].add(v);
+            for (const v of [a, b, c, shut ? 2 * side : side]) tree[1].add(v);
+          }
         },
-        part(line, from, to) {
-          const { first, stops } = drawnOf(line);
-          return {
-            first: first + stops[from],
-            count: stops[to] - stops[from] + 1,
-            wooded: line.wooded,
-          };
-        },
+        part: ({ first, stops, wooded }, from, to) => ({
+          first: first + stops[from],
+          count: stops[to] - stops[from] + 1,
+          wooded,
+        }),
       },
       new Map(shown(pack, state).map((f) => [f, lines.get(f)])),
       state.highlight,
       state,
     );
-    for (const one of [line, ...rings, ...(tree ? [tree] : [])]) one.end();
+    for (const one of [line, ...rings, ...(tree || [])]) one.end();
   }
   return {
     scene,
     update,
     /** `glow` from 0 to 1 is how much of the lamps' light the lines must draw. */
-    look({ width, height }, ratio, glow) {
+    look(eye, { width, height }, ratio, glow) {
       uniforms.view.value.set(width, height, ratio);
       uniforms.glow.value = glow;
-      marks.visible = solid.visible;
-      if (choose()) update(state);
+      if (!(fine?.uniforms.disc.value.z > 0)) cutFrom.x = Infinity;
+      else if (cutFrom.distanceTo(eye) > SPAN) {
+        cutFrom.copy(eye);
+        update(state);
+      }
     },
     dispose() {
       points.dispose();

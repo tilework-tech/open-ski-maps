@@ -2,8 +2,7 @@ import { icon } from "./icons.js";
 import { lodgePanel } from "./lodge.js";
 import { contains, feet } from "./geometry.js";
 import { liftType, running } from "./lift-card.js";
-import { drawnGround } from "./ground.js";
-import { drape, mapLine, traceLine } from "./lines.js";
+import { drape, drawnGround, mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
 import { ago } from "./people.js";
 import {
@@ -14,7 +13,7 @@ import {
   shown,
   gradeOf,
 } from "./routes.js";
-import { ribbons } from "./ribbons.js";
+import { remoteness, ribbons } from "./ribbons.js";
 import { whereabouts } from "./whereabouts.js";
 
 const placeType = {
@@ -294,11 +293,15 @@ export function inspection({
   function draw() {
     // Everything is drawn in CSS pixels, on as many as the screen has.
     const ratio = extent.width ? trace.width / extent.width : 1;
+    // Close up, the 3D map has nothing to draw here. Leave a clear canvas alone,
+    // because the browser would send all of it to the screen again.
+    const empty = gl && (!state.layers.lifts || !remoteness(distance));
+    trace.hidden = empty;
+    if (empty) return;
     pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, trace.width, trace.height);
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     const line = projections.get(current);
-    trace.hidden = false;
     // The 3D map paints trails and routes on its snow.
     if (!gl) drawRoutes(pen, projections, current, state, extent);
     ribbons(pen, projections, state, distance, ratio);
@@ -335,9 +338,14 @@ export function inspection({
     return samples.get(path);
   }
   // Only a pointer asks where the lines of the 3D map are, so find them then.
-  let late = [];
+  let late = [],
+    find;
   function settle() {
-    for (const find of late) find();
+    for (const f of late) {
+      const line = sample(f);
+      find(line);
+      projections.set(f, line);
+    }
     late = [];
   }
   /** `fill` finds the points of a line on the screen. */
@@ -352,19 +360,19 @@ export function inspection({
       trace.height = down;
     }
     projections.clear();
-    late = [];
-    for (const f of [
-      ...(state.layers.lifts ? lifts : []),
-      ...shown(pack, state),
-    ]) {
-      const path = f.type === "lift" && paths?.find((l) => l.lift === f),
-        line = path ? sampleLift(path) : sample(f);
-      if (gl && f.type !== "lift") late.push(() => fill(line));
-      else {
+    find = fill;
+    if (state.layers.lifts)
+      for (const f of lifts) {
+        const path = paths?.find((l) => l.lift === f),
+          line = path ? sampleLift(path) : sample(f);
         fill(line);
-        if (line.approach) fill(line.approach);
+        projections.set(f, line);
       }
-      projections.set(f, line);
+    late = shown(pack, state);
+    if (!gl) {
+      settle();
+      for (const { approach } of projections.values())
+        if (approach) fill(approach);
     }
     draw();
   }

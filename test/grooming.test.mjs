@@ -77,7 +77,7 @@ test("machines work overnight and at opening, including early low sun but not a 
 test("lodge ridge rises above the eaves and glazed walls brighten after dark", () => {
   const scene = new T.Scene(),
     pack = createPack(resort());
-  const { update } = structures(scene, { ...pack, height: () => 0, roads: [] });
+  const update = structures(scene, { ...pack, height: () => 0, roads: [] });
   const light = (style) => {
     update({ layers: { places: true }, style });
     let brightest = 0;

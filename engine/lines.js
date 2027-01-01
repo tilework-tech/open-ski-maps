@@ -1,6 +1,36 @@
+import { EXAGGERATION } from "./pack.js";
+
 // Points of a line in flat arrays. Thousands of them move across the screen in
 // every frame of a drag, and an array of three mixed values per point would
 // make the browser allocate each number again.
+
+/**
+ * The height of the ground as its triangles draw it, which lie between every
+ * second node of the elevation grid. Uses the same diagonal as the tiles, even
+ * across steep contours.
+ */
+export function drawnGround(pack) {
+  const { spacing, radius, size, datum, demScale } = pack,
+    step = spacing * 2,
+    // The last place that still lies in a cell.
+    end = (size - 1) / 2 - 1e-9,
+    within = (v) => Math.max(0, Math.min(end, (v + radius) / step));
+  return (x, z) => {
+    const { dem } = pack,
+      u = within(x),
+      v = within(z),
+      i = u - Math.floor(u),
+      j = v - Math.floor(v),
+      k = 2 * (Math.floor(v) * size + Math.floor(u)),
+      level =
+        dem[k + 2] * Math.min(i, 1 - j) +
+        dem[k + 2 * size] * Math.min(j, 1 - i) +
+        (i + j < 1
+          ? dem[k] * (1 - i - j)
+          : dem[k + 2 * size + 2] * (i + j - 1));
+    return (level * demScale - datum) * EXAGGERATION;
+  };
+}
 
 /**
  * Lay a path over `ground`, which gives the height at (x, z). Returns the points
@@ -10,10 +40,10 @@
  * the points stay that a straight line would miss by more than so many meters,
  * and a stop that went is the one before it.
  */
-export function drape(path, ground, { apart = 5, within } = {}) {
-  const points = [],
-    stops = [],
-    add = (x, z) => points.push([x, ground(x, z), z]);
+export function drape(path, ground, { apart = 10, within } = {}) {
+  const looks = [],
+    ends = [];
+  const add = (x, z) => looks.push(x, ground(x, z), z);
   path.forEach(([x, z], i) => {
     if (i) {
       const [a, b] = path[i - 1],
@@ -22,36 +52,45 @@ export function drape(path, ground, { apart = 5, within } = {}) {
         add(a + ((x - a) * j) / n, b + ((z - b) * j) / n);
     }
     add(x, z);
-    stops.push(points.length - 1);
+    ends.push(looks.length / 3 - 1);
   });
-  if (within === undefined) return { points, stops };
-  const kept = bends(points, within),
-    before = []; // How many points stay up to each one.
-  let n = -1;
-  for (let i = 0; i < points.length; i++) before.push((n += kept[i]));
-  return {
-    points: points.filter((_, i) => kept[i]),
-    stops: stops.map((i) => before[i]),
-  };
+  const kept = within === undefined ? null : bends(looks, within),
+    points = [],
+    stops = [];
+  for (let i = 0, next = 0; i < looks.length / 3; i++) {
+    if (!kept || kept[i])
+      points.push([looks[i * 3], looks[i * 3 + 1], looks[i * 3 + 2]]);
+    for (; ends[next] === i; next++) stops.push(points.length - 1);
+  }
+  return { points, stops };
 }
 /** Which points a line needs, so that none is farther from it than `within`. */
-function bends(points, within) {
-  const kept = new Uint8Array(points.length),
-    open = [[0, points.length - 1]];
-  kept[0] = kept[points.length - 1] = 1;
+function bends(at, within) {
+  const last = at.length / 3 - 1,
+    kept = new Uint8Array(last + 1),
+    open = [0, last];
+  kept[0] = kept[last] = 1;
   while (open.length) {
-    const [from, to] = open.pop(),
-      [x, y, z] = points[from],
-      [u, v, w] = points[to].map((value, k) => value - points[from][k]),
-      size = u * u + v * v + w * w;
+    const to = open.pop(),
+      from = open.pop(),
+      x = at[from * 3],
+      y = at[from * 3 + 1],
+      z = at[from * 3 + 2],
+      u = at[to * 3] - x,
+      v = at[to * 3 + 1] - y,
+      w = at[to * 3 + 2] - z,
+      size = u * u + v * v + w * w || 1;
     let most = within * within,
       worst = 0;
     for (let i = from + 1; i < to; i++) {
-      const a = points[i][0] - x,
-        b = points[i][1] - y,
-        c = points[i][2] - z,
-        t = size ? Math.max(0, Math.min(1, (a * u + b * v + c * w) / size)) : 0,
-        off = (a - u * t) ** 2 + (b - v * t) ** 2 + (c - w * t) ** 2;
+      const a = at[i * 3] - x,
+        b = at[i * 3 + 1] - y,
+        c = at[i * 3 + 2] - z,
+        t = Math.max(0, Math.min(1, (a * u + b * v + c * w) / size)),
+        p = a - u * t,
+        q = b - v * t,
+        r = c - w * t,
+        off = p * p + q * q + r * r;
       if (off > most) {
         most = off;
         worst = i;
@@ -59,7 +98,7 @@ function bends(points, within) {
     }
     if (!worst) continue;
     kept[worst] = 1;
-    open.push([from, worst], [worst, to]);
+    open.push(from, worst, worst, to);
   }
   return kept;
 }
