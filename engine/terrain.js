@@ -11,6 +11,7 @@ import { COLORS, groundColors } from "./palette.js";
 import { masks, reliefPixels } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
+import { bareUniforms, markRuns, runHolds } from "./snowpack.js";
 import {
   driftGLSL,
   grainGLSL,
@@ -187,8 +188,13 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     T.UnsignedShortType,
   );
   relief.needsUpdate = true;
-  // The pack keeps the flags and heights that this was made of.
-  relief.onUpdate = () => (relief.image.data = null);
+  // The pack keeps the flags and heights that this was made of. Where runs cross
+  // steep ground, another report marks them again, and that needs the pixels.
+  let { holds } = land.runs;
+  const { steep } = land.runs;
+  relief.onUpdate = () => {
+    if (!steep) relief.image.data = null;
+  };
   const fine = pack.detail && survey(pack, land.near, look);
   const rivers = water(pack),
     snow = corduroy(pack),
@@ -211,6 +217,8 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     // The size of the mask that needs no decoding.
     woodMap: { value: covers[1] ?? covers[0] },
     reliefMap: { value: relief },
+    bareFrom: { value: new T.Vector4() },
+    bareLeast: { value: 1 },
     styleId: { value: 0 },
     treesOn: { value: 1 },
     trailsOn: { value: 1 },
@@ -334,7 +342,7 @@ ${
     ? woodsGLSL("coverMap", 1, extent / maskSize)
     : woodsGLSL("coverHalf", 0, extent / maskSize)
 }
- vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun,swell);
+ vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,held(cells,share),pixel,sun,toSun,swell);
  rock.a*=(1.-.8*timber)*(1.-mask.b);
 ${groomedGLSL}
 ${driftGLSL(streamed ? fine.rippleGLSL : "")}
@@ -468,6 +476,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
       stand.restore();
       fine?.restore();
       relief.image.data = reliefPixels(pack);
+      markRuns(relief.image.data, pack, holds);
       relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
       maskFormat(gl);
@@ -512,6 +521,11 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
       if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
         status = state.ops.version;
+        const now = steep ? runHolds(pack, previous) : holds;
+        if (now.some((hold, k) => hold !== holds[k])) {
+          markRuns(relief.image.data, pack, (holds = now));
+          relief.needsUpdate = true;
+        }
         // Lights stay off on runs that are closed that day.
         if (lights) {
           lights.dispose();
@@ -541,6 +555,9 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         cloudiness: state.sky.cloudiness,
       }))
         uniforms[name].value = +value;
+      const bare = bareUniforms(state.snowpack);
+      uniforms.bareFrom.value.fromArray(bare.from);
+      uniforms.bareLeast.value = bare.least;
       uniforms.contour.value.x = state.layers.treeline
         ? (state.treeline ?? 0)
         : 0;

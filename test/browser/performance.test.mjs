@@ -277,6 +277,67 @@ test("time, weather and layers change without compiling another shader", async (
   assert.deepEqual(ui.errors, []);
 });
 
+test("another day or another report changes the snow on rock without a shader, a texture or a redraw at rest", async (t) => {
+  const ui = await openPage(t);
+  await ui.open(pick("snowbird"));
+  await ui.set({ time: "Midday", weather: "Clear" });
+  await ui.quiet();
+  const before = await ui.memory(),
+    draws = () => ui.page.evaluate(() => window.__probe.draws);
+  const look = async (change) => {
+    await change();
+    await ui.frames();
+    const drawn = await draws(),
+      { programs, textureBytes } = await ui.memory();
+    assert.deepEqual(
+      { programs, textureBytes },
+      { programs: before.programs, textureBytes: before.textureBytes },
+    );
+    await ui.frames(5);
+    assert.equal(await draws(), drawn, "the map rests");
+    return PNG.sync.read(await ui.page.screenshot());
+  };
+  /** Depths in inches today and the day before. */
+  const report = (now, before) => () =>
+    ui.page.evaluate(
+      ([now, before]) => {
+        const day = (inches) => ({
+          lifts: {},
+          closedTrails: [],
+          unreportedTrails: [],
+          snow: { baseDepth_cm: inches * 2.54 },
+        });
+        return map.operations({
+          fetchedAt: new Date().toISOString(),
+          source: "Testberg",
+          today: day(now),
+          previousDay: {
+            date: "2026-12-26",
+            snapshots: [{ ...day(before), at: "2026-12-26T18:00:00Z" }],
+          },
+        });
+      },
+      [now, before],
+    );
+  /** How many pixels are rock in one picture and snow in another. */
+  const bared = (thin, deep) => {
+    let n = 0;
+    for (let i = 0; i < thin.data.length; i += 4)
+      if (thin.data[i + 1] < deep.data[i + 1] - 40) n++;
+    return n;
+  };
+  const thin = await look(report(5, 5)),
+    deep = await look(report(150, 5));
+  assert.ok(bared(thin, deep) > 5000, bared(thin, deep) + " pixels");
+  const earlier = await look(() =>
+    ui.set({ previous: true, minutes: 720, time: "Midday", weather: "Clear" }),
+  );
+  assert.ok(bared(earlier, deep) > 5000, "the day before had less snow");
+  const again = await look(() => ui.set({ previous: false }));
+  assert.ok(bared(again, deep) < 200, "and today has as much as before");
+  assert.deepEqual(ui.errors, []);
+});
+
 test("Backcountry costs one small texture, when it first opens, and no shader", async (t) => {
   const ui = await openPage(t),
     folder = mkdtempSync(tmpdir() + "/computed-") + "/";

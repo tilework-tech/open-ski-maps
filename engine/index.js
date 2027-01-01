@@ -31,6 +31,7 @@ import {
 import { offlineControl } from "./offline.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
+import { bareSlopes } from "./snowpack.js";
 import { software } from "./software.js";
 import { maskFormat } from "./terrain.js";
 import { MARKS, timeline } from "./timeline.js";
@@ -251,6 +252,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     readAt = saved.at;
   }
   const sky = weather.atmosphere(new Date(), data.today);
+  /** How much rock shows. The weather that a pack brings along is too old to say. */
+  const snowpack = (w, previous) =>
+    bareSlopes({
+      snow: ops.snow(previous),
+      fresh: readAt && { base: w.base?.snow, summit: w.summit?.snow },
+      vertical: pack.vertical,
+    });
   const state = {
     ops,
     // The first sky is painted before the controls run, so start it right.
@@ -260,6 +268,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     time: "Live",
     weatherChoice: "Live",
     weather: data.today,
+    snowpack: snowpack(data.today, false),
     sky,
     // The previous day opens at midday.
     day: "",
@@ -874,10 +883,16 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         state.weatherChoice,
         enabled,
       );
-    const next = sky(state.layers.weather);
-    if (next.time !== state.sky.time || next.weather !== state.sky.weather)
+    const next = sky(state.layers.weather),
+      lies = snowpack(w, previous);
+    if (
+      next.time !== state.sky.time ||
+      next.weather !== state.sky.weather ||
+      JSON.stringify(lies) !== JSON.stringify(state.snowpack)
+    )
       dissolve();
     state.sky = next;
+    state.snowpack = lies;
     state.measured = sky(true).weather;
     state.auto = state.time === "Live";
     state.style = state.sky.style;

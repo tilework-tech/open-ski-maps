@@ -4378,12 +4378,16 @@ test("bare snow has texture and no hard-edged blocks when seen close", async (t)
 });
 
 /**
- * Mounts open ground without runs, seen from above. `ground` and `flags` give the
- * height in meters and the warning flags at a place, and `trees` its canopy class.
+ * Mounts open ground, seen from above. `ground` and `flags` give the height in
+ * meters and the warning flags at a place, and `trees` its canopy class. `runs`
+ * are trails, whose lines stay hidden. Without any, no feature is on the map.
  */
-async function mountGround(ui, { ground, flags, trees, eye = [0, 420, 60] }) {
+async function mountGround(
+  ui,
+  { ground, flags, trees, eye = [0, 420, 60], runs = [] },
+) {
   await ui.page.evaluate(
-    async ([ground, flags, trees, eye]) => {
+    async ([ground, flags, trees, eye, runs]) => {
       const { encodeGrid } = await import("/engine/pack.js"),
         read = (code) => (code ? (0, eval)(`(${code})`) : () => 0),
         raw = resort({}, { ground: read(ground), trees: read(trees) }),
@@ -4399,8 +4403,18 @@ async function mountGround(ui, { ground, flags, trees, eye = [0, 420, 60] }) {
       );
       for (const list of [raw.trails, raw.lifts, raw.roads, raw.streams])
         list.features = [];
+      raw.trails.features = runs.map((run) => ({
+        name: run.id,
+        difficulty: "expert",
+        length_m: 900,
+        drop_m: 600,
+        maxSlope_deg: 45,
+        ...run,
+      }));
       raw.lodges.lodges = raw.lodges.places = raw.lodges.buildings = [];
-      raw.operations.today.closedTrails = [];
+      // No real pack has a status of its own.
+      if (runs.length) raw.operations = undefined;
+      else raw.operations.today.closedTrails = [];
       raw.mountain.cameras[0] = {
         ...raw.mountain.cameras[0],
         target: [500, 500],
@@ -4409,9 +4423,9 @@ async function mountGround(ui, { ground, flags, trees, eye = [0, 420, 60] }) {
       };
       window.map = mountSkiMap(document.querySelector("#host"), raw);
       await map.ready;
-      map.set({ time: "Midday", weather: "Clear" });
+      map.set({ time: "Midday", weather: "Clear", layers: { trails: false } });
     },
-    [ground, flags, trees, eye].map((v) =>
+    [ground, flags, trees, eye, runs].map((v) =>
       typeof v === "function" ? v.toString() : v,
     ),
   );
@@ -4424,6 +4438,30 @@ const darkness = ({ data }, limit = 150) => {
   for (let i = 0; i < data.length; i += 4) if (data[i + 1] < limit) n++;
   return (n * 4) / data.length;
 };
+/** The same for its columns from `left` up to `right`. */
+const darkColumns = ({ data, width }, left, right) => {
+  const inside = data.filter((_, k) => {
+    const x = (k >> 2) % width;
+    return x >= left && x < right;
+  });
+  // Rock is darker than the ridges of corduroy.
+  return darkness({ data: inside }, 120);
+};
+/** Shows a report from now. Depths are in inches, and `today` may name runs. */
+async function reportSnow(ui, [base, top = base], today = {}) {
+  const shown = await ui.page.evaluate(
+    ([base, top, today]) =>
+      map.operations({
+        fetchedAt: new Date().toISOString(),
+        source: "Testberg",
+        today: { lifts: {}, closedTrails: [], unreportedTrails: [], ...today },
+        snow: { baseDepth_cm: base * 2.54, baseMax_cm: top * 2.54 },
+      }),
+    [base, top, today],
+  );
+  assert.equal(shown, true);
+  await ui.frames();
+}
 
 test("steepness flags mark the ground only while their layer shows", async (t) => {
   const shots = [];
@@ -4469,6 +4507,104 @@ test("rock breaks through snow on a cliff, and not on a slope to ski", async (t)
       await look("lidar", steep, () => 8),
     ];
   assert.ok(lidar > plain + 0.1, `${lidar} with a cliff, ${plain} without`);
+});
+
+test("thin snow bares a slope that usually holds it, and deep snow fills a steeper one", async (t) => {
+  const look = async (name, ground) => {
+    const ui = await openPage(t, { width: 900, height: 600 }),
+      rock = {};
+    await mountGround(ui, { ground });
+    rock.usual = darkness(await ui.shot(name + " without a report"));
+    for (const [kind, inches] of Object.entries({ thin: 8, deep: 130 })) {
+      await reportSnow(ui, [inches]);
+      rock[kind] = darkness(await ui.shot(`${name} with ${kind} snow`));
+    }
+    // A report that ends takes its snow with it.
+    await ui.page.evaluate(() => map.operations(null));
+    await ui.frames();
+    assert.equal(darkness(await ui.shot(name + " after it")), rock.usual);
+    assert.deepEqual(ui.errors, []);
+    return rock;
+  };
+  // 33 degrees.
+  const slope = await look("slope", (x) => 1300 + 0.649 * x);
+  assert.ok(slope.usual < 0.15, "rock in a usual winter: " + slope.usual);
+  assert.ok(slope.thin > 0.35, "rock in thin snow: " + slope.thin);
+  assert.ok(slope.deep < 0.01, "rock in deep snow: " + slope.deep);
+  // 45 degrees.
+  const face = await look("face", (x) => 2200 + x);
+  assert.ok(face.usual > 0.35, "rock in a usual winter: " + face.usual);
+  assert.ok(face.thin >= face.usual, "rock in thin snow: " + face.thin);
+  assert.ok(face.deep < 0.1, "rock in deep snow: " + face.deep);
+  // 60 degrees. No amount of snow hides a cliff.
+  const cliff = await look("wall", (x) => 3700 + 1.732 * x);
+  assert.ok(cliff.deep > 0.35, "rock on a cliff in deep snow: " + cliff.deep);
+});
+
+test("the foot of a mountain is barer than its top when the report says so", async (t) => {
+  const rock = [];
+  // The same slope of 39 degrees, at the base of the resort and at its summit.
+  for (const ground of [
+    (x) => Math.max(0, 75 + 0.81 * x),
+    (x) => Math.max(0, 445 + 0.81 * x),
+  ]) {
+    const ui = await openPage(t, { width: 900, height: 600 });
+    await mountGround(ui, { ground });
+    await reportSnow(ui, [15, 100]);
+    rock.push(darkness(await ui.shot("height " + rock.length)));
+    assert.deepEqual(ui.errors, []);
+  }
+  const [foot, top] = rock;
+  assert.ok(foot > top + 0.3, `${foot} at the foot, ${top} at the top`);
+});
+
+test("a steep run holds a strip of snow between walls of rock", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  // 43 degrees, seen from in front. The run goes straight down in the middle.
+  await mountGround(ui, {
+    ground: (x) => 2100 + 0.93 * x,
+    eye: [-330, 220, 0],
+    runs: [
+      {
+        id: "chute",
+        path: [
+          [1000, 500],
+          [0, 500],
+        ],
+      },
+    ],
+  });
+  const look = async (name) => {
+    const shot = await ui.shot("chute " + name);
+    return {
+      run: darkColumns(shot, 430, 470),
+      walls: (darkColumns(shot, 50, 350) + darkColumns(shot, 550, 850)) / 2,
+    };
+  };
+  const plain = await look("without a report");
+  assert.ok(plain.walls > 0.3, "rock beside the run: " + plain.walls);
+  assert.ok(plain.run < 0.1, "rock on the run: " + plain.run);
+
+  await reportSnow(ui, [40]);
+  const open = await look("open");
+  assert.ok(open.walls > 0.3 && open.run < 0.1, JSON.stringify(open));
+  // A closed one is barer, and the walls stay as they are.
+  await reportSnow(ui, [40], { closedTrails: ["chute"] });
+  const closed = await look("closed");
+  assert.ok(closed.run > open.run + 0.1, JSON.stringify(closed));
+  assert.equal(closed.walls, open.walls);
+
+  // In a dry spell, rock also breaks through an open run, but not where
+  // machines hold the snow.
+  await reportSnow(ui, [5]);
+  const dry = await look("dry");
+  assert.ok(dry.run > open.run + 0.1, JSON.stringify(dry));
+  assert.ok(dry.run < dry.walls, JSON.stringify(dry));
+  await reportSnow(ui, [5], { groomedTrails: ["chute"] });
+  const groomed = await look("groomed");
+  assert.ok(groomed.run < 0.02, "rock on corduroy: " + groomed.run);
+  assert.ok(groomed.walls > 0.5, "rock beside corduroy: " + groomed.walls);
+  assert.deepEqual(ui.errors, []);
 });
 
 test("close snow shows every height of the grid, also those between the corners of the mesh", async (t) => {
