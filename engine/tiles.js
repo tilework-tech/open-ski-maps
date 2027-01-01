@@ -1,16 +1,8 @@
 /**
- * Shape a height grid of n by n cells as rectangular tiles, so the renderer can
- * skip the ground behind the camera. The surface and its shading match one
- * single mesh. `tile` is [columns, rows]. `solid(i, j)` leaves out cells, for
- * example under more detailed terrain.
- *
- * A vertex takes 8 bytes: its height in `level`, and in `tilt` the x and z of
- * its normal as 16-bit fractions. `cell` counts columns and rows from the
- * tile's `corner`, which counts them from the middle of the grid. Tiles of the
- * same shape share `cell` and `index`.
+ * The heights of a grid of n by n cells, and at each corner the sum of the
+ * normals of the triangles there, by their area.
  */
-export function tileData({ n, spacing, elevation, tile, solid }) {
-  const [wide, deep] = tile;
+export function surface({ n, spacing, elevation, solid }) {
   const side = n + 1,
     y = new Float32Array(side * side),
     nx = new Float32Array(side * side),
@@ -43,6 +35,23 @@ export function tileData({ n, spacing, elevation, tile, solid }) {
       ny[d] += 2 * spacing;
       nz[d] += z1 + z2;
     }
+  return { side, y, nx, ny, nz };
+}
+
+/**
+ * Shape a height grid of n by n cells as rectangular tiles, so the renderer can
+ * skip the ground behind the camera. The surface and its shading match one
+ * single mesh. `tile` is [columns, rows]. `solid(i, j)` leaves out cells, for
+ * example under more detailed terrain.
+ *
+ * A vertex takes 8 bytes: its height in `level`, and in `tilt` the x and z of
+ * its normal as 16-bit fractions. `cell` counts columns and rows from the
+ * tile's `corner`, which counts them from the middle of the grid. Tiles of the
+ * same shape share `cell` and `index`.
+ */
+export function tileData({ n, spacing, elevation, tile, solid }) {
+  const [wide, deep] = tile;
+  const { side, y, nx, ny, nz } = surface({ n, spacing, elevation, solid });
   function cells(columns, rows, keep) {
     const index = [];
     for (let j = 0; j < rows; j++)

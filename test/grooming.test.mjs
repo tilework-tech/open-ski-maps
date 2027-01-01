@@ -156,41 +156,16 @@ test("groomer follows the slope, reverses, rests with its clock and leaves at mi
   assert.equal(seen, 0);
 });
 
-test("corduroy follows a turn and leaves the adjoining mogul trail bare", async () => {
+const along = (...path) => ({ path });
+/** Whether corduroy covers each of some points. */
+const covers = (field, points) => points.map(([x, z]) => field(x, z) !== null);
+const all = (points, value = true) => points.map(() => value);
+
+test("corduroy follows a turn and leaves the mogul trail beside it bare", async () => {
   const { groomingField } = await import("../engine/grooming.js");
-  const run = {
-    path: [
-      [0, -100],
-      [0, 0],
-      [100, 0],
-    ],
-  };
   const across = groomingField(
-    [run],
-    [
-      {
-        path: [
-          [54, 4],
-          [54, 40],
-        ],
-      },
-      {
-        area: true,
-        path: [
-          [70, -30],
-          [99, -30],
-          [99, 30],
-          [70, 30],
-          [70, -30],
-        ],
-      },
-      {
-        path: [
-          [-50, -60],
-          [50, -60],
-        ],
-      },
-    ],
+    [along([0, -100], [0, 0], [100, 0])],
+    [along([40, 24], [120, 24])],
     0,
     0,
   );
@@ -201,14 +176,65 @@ test("corduroy follows a turn and leaves the adjoining mogul trail bare", async 
     [30, 12],
   ])
     assert.notEqual(across(x, z), null);
-  assert.equal(across(0, -60), null);
-  assert.equal(across(42, -42), null);
-  assert.equal(across(54, 0), null);
-  assert.equal(across(84, 0), null);
+  for (const z of [18, 24]) assert.equal(across(72, z), null);
   assert.equal(across(6, -30), across(6, -42));
   assert.notEqual(across(6, -30), across(12, -30));
   assert.equal(across(30, 6), across(36, 6));
   assert.notEqual(across(30, 6), across(30, 12));
+});
+
+test("nothing that meets a groomed run cuts a gap across it", async () => {
+  const { groomingField } = await import("../engine/grooming.js");
+  const run = along([0, -150], [0, 150]),
+    lane = [];
+  for (let z = -140; z <= 140; z += 3)
+    for (const x of [-9, 0, 9]) lane.push([x, z]);
+  const bowl = [
+    [-60, -40],
+    [60, -40],
+    [60, 40],
+    [-60, 40],
+    [-60, -40],
+  ];
+  for (const [name, other] of Object.entries({
+    "a run across it": along([-90, 0], [90, 0]),
+    "a run at a slant": along([-40, -100], [40, 100]),
+    "a run that ends on it": along([90, 60], [0, 0]),
+    "a run that shares a stretch": along([-70, -80], [0, -40], [0, 40]),
+    "a path in the backcountry": {
+      ...along([-90, 0], [90, 0]),
+      type: "offmap",
+    },
+    "a glade": { ...along([-90, 0], [90, 0]), glade: true },
+    "a bowl around it": { path: bowl, area: true },
+  }))
+    assert.deepEqual(
+      covers(groomingField([run], [other], 0, 0), lane),
+      all(lane),
+      name,
+    );
+});
+
+test("a groomed run keeps its width where a run crosses it, and narrows in a bowl", async () => {
+  const { groomingField } = await import("../engine/grooming.js");
+  const run = along([0, -150], [0, 150]),
+    edges = [];
+  for (let z = -60; z <= 60; z += 3) edges.push([-24, z], [24, z]);
+  const at = (other) => covers(groomingField([run], other, 0, 0), edges);
+  assert.deepEqual(at([]), all(edges));
+  assert.deepEqual(at([along([-90, 0], [90, 0])]), all(edges));
+  assert.deepEqual(
+    at([{ ...along([-90, 0], [90, 0]), type: "offmap" }]),
+    all(edges),
+  );
+  const bowl = [
+    [-60, -90],
+    [60, -90],
+    [60, 90],
+    [-60, 90],
+    [-60, -90],
+  ];
+  assert.deepEqual(at([{ path: bowl, area: true }]), all(edges, false));
 });
 
 test("corduroy fills a wide run, also around the outside of a bend", async () => {

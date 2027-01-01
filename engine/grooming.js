@@ -10,10 +10,13 @@ const side = 768,
 const wrap = (cell) => ((cell % side) + side) % side;
 /** Machines groom this far to each side of the line of a run, in meters. */
 const REACH = 28,
-  // An ungroomed line keeps at least this much for itself.
+  // An ungroomed line keeps at least this much for itself, outside of a lane.
   CORE = 8;
 // Corduroy fades out over this distance beside ungroomed snow.
 const MARGIN = 6;
+// A machine crosses whatever meets its run. This far to each side of the line,
+// corduroy stays whole.
+const LANE = 12;
 // Each cell holds whole 1/32 m of distance, and in its five low bits how much
 // corduroy there is.
 const METER = 32,
@@ -114,6 +117,77 @@ const groomedParts = (path) =>
   bareParts = (path) =>
     cached(plain, path, () => parts(simplify(path, 0.5), true));
 
+/**
+ * Takes out the stretches of ungroomed lines that cross a groomed run, or lie on
+ * one. Machines drive through there, so the run keeps its width. Lines beside a
+ * run stay, and so do areas.
+ */
+function beside(exclusions, runs) {
+  // The groomed parts near each square of ground.
+  const square = 2 * REACH,
+    near = new Map(),
+    key = (x, z) => Math.floor(x / square) + "," + Math.floor(z / square);
+  for (const { path } of runs.filter((run) => run.path.length > 1))
+    for (const { from, to } of groomedParts(path)) {
+      const [a, b] = from,
+        [u, v] = [to[0] - a, to[1] - b],
+        part = { a, b, u, v, long: u * u + v * v },
+        steps = Math.ceil(Math.sqrt(part.long) / square),
+        seen = new Set();
+      for (let s = 0; s <= steps; s++)
+        for (let dx = -square; dx <= square; dx += square)
+          for (let dz = -square; dz <= square; dz += square)
+            seen.add(key(a + (u * s) / steps + dx, b + (v * s) / steps + dz));
+      for (const at of seen) {
+        if (!near.has(at)) near.set(at, []);
+        near.get(at).push(part);
+      }
+    }
+  /** Whether a groomed run takes a place on a line with direction u, v. */
+  const taken = (x, z, u, v) => {
+    let least = square * square,
+      turn = 0;
+    for (const p of near.get(key(x, z)) ?? []) {
+      const t = ((x - p.a) * p.u + (z - p.b) * p.v) / p.long,
+        on = Math.max(0, Math.min(1, t)),
+        d = (x - p.a - on * p.u) ** 2 + (z - p.b - on * p.v) ** 2;
+      if (d >= least) continue;
+      least = d;
+      // The sine of the angle between the two lines.
+      turn = Math.abs(p.u * v - p.v * u) / Math.sqrt(p.long * (u * u + v * v));
+    }
+    return least < CORE ** 2 || (least < square ** 2 && turn > 0.5);
+  };
+  return exclusions.flatMap((f) => {
+    if (!f.path || f.area) return [f];
+    const pieces = [];
+    let piece = [];
+    const end = () => {
+      if (piece.length > 1) pieces.push({ ...f, path: piece });
+      piece = [];
+    };
+    for (let k = 1; k < f.path.length; k++) {
+      const [a, b] = f.path[k - 1],
+        [u, v] = [f.path[k][0] - a, f.path[k][1] - b],
+        steps = Math.ceil(Math.hypot(u, v) / 8);
+      for (let s = 0; s < steps; s++) {
+        const [t0, t1] = [s / steps, (s + 1) / steps],
+          mid = (t0 + t1) / 2;
+        if (taken(a + u * mid, b + v * mid, u, v)) {
+          end();
+          continue;
+        }
+        if (!piece.length) piece.push([a + u * t0, b + v * t0]);
+        // Whole stretches stay one part.
+        else if (s) piece.pop();
+        piece.push([a + u * t1, b + v * t1]);
+      }
+    }
+    end();
+    return pieces;
+  });
+}
+
 /** Whether a line comes within `width` of some cells. */
 const reaches = (path, [i0, j0, i1, j1], width) => {
   let [west, north, east, south] = [Infinity, Infinity, -Infinity, -Infinity];
@@ -189,9 +263,12 @@ function paint(data, runs, exclusions, cells) {
       }
     }
   }
-  /** Leaves corduroy in a cell for as much as `spare` meters allow. */
+  /** Leaves corduroy in a cell for as much as `spare` meters or the lane allow. */
   const limit = (at, spare) => {
-    const level = Math.max(0, Math.min(FULL, (spare / MARGIN) * FULL)) | 0;
+    const lane = LANE + MARGIN - Math.abs(metersAt(data[at])),
+      level =
+        Math.max(0, Math.min(FULL, (Math.max(spare, lane) / MARGIN) * FULL)) |
+        0;
     if (level < (data[at] & FULL)) data[at] = (data[at] & ~FULL) | level;
   };
   // Beyond the reach there are distances for the cells that an edge crosses.
@@ -243,7 +320,12 @@ export function groomingField(runs, exclusions, cx, cz) {
   const data = new Int16Array(side * side),
     i0 = Math.round(cx / step) - side / 2,
     j0 = Math.round(cz / step) - side / 2;
-  paint(data, runs, exclusions, [i0, j0, i0 + side - 1, j0 + side - 1]);
+  paint(data, runs, beside(exclusions, runs), [
+    i0,
+    j0,
+    i0 + side - 1,
+    j0 + side - 1,
+  ]);
   return (x, z) => {
     const i = Math.round(x / step),
       j = Math.round(z / step);
@@ -317,6 +399,7 @@ export function corduroy(pack) {
         Math.max(Math.abs(center.x - cx), Math.abs(center.y - cz)) < SLACK
       )
         return;
+      if (!ready) excluded = beside(excluded, runs);
       const i = Math.round(cx / step),
         j = Math.round(cz / step),
         right = i - center.x / step,
@@ -365,7 +448,7 @@ export const ribsParsGLSL = `
  }
 `;
 // Runs before the haze, which covers corduroy like the snow around it. `mask`
-// keeps corduroy off trees and water.
+// keeps corduroy off trees and water. Snow that machines hold covers `rock`.
 export const ribsGLSL = `
  vec2 perX=dFdx(loc.xz),perY=dFdy(loc.xz);
  if(ribbed && dist<${SEEN}.){
@@ -382,12 +465,15 @@ export const ribsGLSL = `
   vec2 slope=vec2(mix(meters.y-meters.x,meters.w-meters.z,part.y),mix(meters.z-meters.x,meters.w-meters.y,part.x))/${step}.;
   float footprint=length(vec2(dot(slope,perX),dot(slope,perY)));
   vec2 inside=smoothstep(vec2(0.),vec2(80.),${half}.-abs(loc.xz-ribCenter));
+  // The cover clears 8 m on each side of a run. Beyond that the woods end it,
+  // seen over some meters, so one tree alone does not. Rock stays off the lane.
+  float aside=smoothstep(7.,13.,abs(across));
   float groomed=smoothstep(0.,1.,dot(vec4(raw&${FULL}),share)/${FULL}.)*(1.-smoothstep(${REACH - 4}.,${REACH}.,abs(across)))
-   *(1.-smoothstep(.12,.45,mask.r))*(1.-mask.b)*(1.-rock)
+   *(1.-timber)*(1.-mask.b)*(1.-aside*smoothstep(.35,.7,woodsNear(16.)))*(1.-rock.a*smoothstep(${LANE}.,${LANE + MARGIN}.,abs(across)))
    *inside.x*inside.y*(1.-smoothstep(${SEEN - 500}.,${SEEN}.,dist));
+  rock.a*=1.-groomed;
   if(groomed>0.){
-   vec3 sky=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
-   float light=dot(slope,sky.xz);
+   float light=dot(slope,toSun.xz);
    // Ridges join into wider ones, and those into the lanes of the machines, as
    // they grow small.
    float near=1.-smoothstep(.2,.42,footprint/2.),middle=1.-smoothstep(.2,.42,footprint/4.);
