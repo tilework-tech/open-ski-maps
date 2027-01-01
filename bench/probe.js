@@ -310,6 +310,15 @@ export function phoneTextures() {
   };
 }
 
+/** Runs in the page. Hides every compressed texture format. */
+export function plainTextures() {
+  const { prototype } = WebGL2RenderingContext,
+    { getExtension } = prototype;
+  prototype.getExtension = function (name) {
+    return /compress/.test(name) ? null : getExtension.call(this, name);
+  };
+}
+
 /** Chrome reports refused WebGL calls as warnings. Each is a missing picture. */
 export const isError = (message) =>
   message.type() === "error" || /INVALID_|WebGL: too/.test(message.text());

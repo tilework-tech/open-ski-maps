@@ -2,7 +2,7 @@ import * as T from "three";
 import { REST } from "./bc7.js";
 import { BARE, FOREST, GAP, LEAN, LINE } from "./eac.js";
 import { EXAGGERATION } from "./pack.js";
-import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
+import { corduroy, groomedGLSL, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
 import { water, waterGLSL, waterParsGLSL } from "./water.js";
@@ -11,6 +11,13 @@ import { COLORS, groundColors } from "./palette.js";
 import { masks, reliefPixels } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
+import {
+  driftGLSL,
+  grainGLSL,
+  grainParsGLSL,
+  smallShapes,
+  woodsGLSL,
+} from "./snow.js";
 import {
   beyondGLSL,
   densityGLSL,
@@ -86,21 +93,13 @@ const readMask = (kind, size) =>
 const woodPars =
   "uniform sampler2D woodMap;\nuniform float densityOn;\nuniform vec4 frame;\nflat varying float wood;\n";
 const ANISOTROPY = 4;
-// Soft grain of snow and forest floor, from 0 to 1. Its size follows that of a
-// pixel in meters, so it has no edges close up and does not shimmer far away.
-// Two sizes, each twice the other, blend into each other as the view moves.
-const grainGLSL = `
+// Noise around 0, for the banks of water.
+const noiseGLSL = `
  float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  float bumps(vec2 q){
   vec2 i=floor(q),f=q-i;
   f*=f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y)-.5;
- }
- float grain(vec2 at,float pixel){
-  float size=log2(clamp(pixel*6.,.6,48.)),next=fract(size),scale=exp2(-floor(size));
-  // Turn the grid away from the edges of the terrain.
-  at=mat2(.8,.6,-.6,.8)*at*scale;
-  return clamp(.5+1.2*mix(bumps(at),bumps(at*.5),next)/length(vec2(next,1.-next)),0.,1.);
  }
 `;
 const plainMap = (pixels, size) =>
@@ -114,15 +113,6 @@ const plainMap = (pixels, size) =>
     ),
     true,
   );
-// How much of the ground around a place is forest, over some meters. The mask
-// alone has hard steps, because each of its texels is a wood or is not.
-const soften = (kind, texel) => {
-  const [map, size] =
-    kind === "plain" ? ["coverMap", texel] : ["coverHalf", 2 * texel];
-  return `
-#define woodsNear(meters) textureLod(${map},uv0,log2(meters/${size.toFixed(4)})).r
-`;
-};
 /** The two textures of the ground mask. The second may be missing. */
 const coverMaps = ({ kind, size, data, half }) =>
   half
@@ -202,6 +192,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   const fine = pack.detail && survey(pack, land.near, look);
   const rivers = water(pack),
     snow = corduroy(pack),
+    shapes = smallShapes(look.signal, look.wake),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
   let ways = null;
@@ -211,6 +202,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     densityOn: { value: 0 },
     ...snow.uniforms,
     ...rivers.uniforms,
+    ...shapes.uniforms,
     sunDepth: { value: sunDepth },
     lights: { value: lights },
     cloudiness: { value: 0 },
@@ -300,7 +292,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
  ${warns ? reliefParsGLSL(size) : ""}
- ${near ? grainGLSL + ribsParsGLSL + rockParsGLSL + waterParsGLSL : ""}
+ ${near ? noiseGLSL + grainParsGLSL + ribsParsGLSL + rockParsGLSL + waterParsGLSL : ""}
  ${streamed ? fine.parsGLSL : ""}
  ` +
         swap(
@@ -316,7 +308,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
           `
  float dist=length(vViewPosition)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
  vec2 uv0=loc.xz/frame.x+.5;
-${near ? readMask(maskKind, maskSize) + soften(maskKind, extent / maskSize) : ""}
+${near ? readMask(maskKind, maskSize) + grainGLSL : ""}
 ${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
 ${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
@@ -336,27 +328,32 @@ ${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" :
  vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
  float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
  tone=mix(tone,shade,sun*min(.5,.9*turned+3.4*dent));
- // Snow shows between the trees of a glade. Dense woods hide it. A few trees on
- // open ground leave it white, because their texels would show as blocks.
- float wood=mask.r,stand=woodsNear(32.);
- float timber=max(smoothstep(.72,1.,wood)*smoothstep(.12,.4,stand),.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood))*treesOn;
- float fleck=grain(loc.xz,pixel);
+${
+  // The half size is a texture of its own, or the second size of one.
+  maskKind === "plain"
+    ? woodsGLSL("coverMap", 1, extent / maskSize)
+    : woodsGLSL("coverHalf", 0, extent / maskSize)
+}
+ vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun,swell);
+ rock.a*=(1.-.8*timber)*(1.-mask.b);
+${groomedGLSL}
+${driftGLSL(streamed ? fine.rippleGLSL : "")}
  if(rainAmount>0.){
-  float wet=clamp(.57+patchy*3.+fleck*.13,0.,1.);
+  float wet=clamp(.57+patchy*3.+ripple*.3,0.,1.);
   float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
   tone=mix(tone,night?vec3(.09,.15,.32):vec3(.24,.34,.44),wet*.85)+vec3(.45,.58,.67)*gloss*(.34+wet)*(night?.48:1.);
  }
  
- vec3 forest=mix(woodsDark,woodsLight,sun*.76)+patchy*.52+fleck*.058;
- tone=mix(tone,forest*vec3(.61,.81,.74),timber);
- tone+=patchy*.36+(fleck-.5)*.036;
+ vec3 forest=(mix(woodsDark,woodsLight,sun*.76)+patchy*.52)*vec3(.61,.81,.74);
+ // Close up, needles and twigs are browner and lie in light and dark flecks.
+ forest*=mix(vec3(1.),mix(night?vec3(1.15,1.,.9):vec3(1.5,.86,.62),vec3(.8,.94,.92),smoothstep(.2,.7,grain.a))*(.66+.74*scrap),1.-coarse);
+ tone=mix(tone,forest,timber);
+ tone+=patchy*.36;
  if(styleId==1.){
+ // Contour lines shape the overview. Close up, one would look like a seam.
  float line=abs(fract(elev/25.+.5)-.5)*25.;
- tone*=1.-.27*(1.-smoothstep(.02,.15+fwidth(elev),line));
+ tone*=1.-.27*(1.-smoothstep(.02,.15+fwidth(elev),line))*smoothstep(.55,1.5,pixel);
  }
- ${streamed ? fine.toneGLSL : ""}
- vec4 rock=rocks(vec3(loc.x,elev,loc.z),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun);
- rock.a*=(1.-.8*timber)*(1.-mask.b);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
  }
@@ -494,6 +491,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         fineShadow,
         snow,
         rivers,
+        shapes,
         stand,
         fine,
       ])
@@ -501,6 +499,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     },
     detail(cam, focus, pushed) {
       snow.focus(cam.position, focus);
+      shapes.follow(cam.position.distanceTo(focus) - pushed);
       stand.thin(cam.position, focus, pushed, cam);
       return fine?.follow(cam, focus, pushed);
     },

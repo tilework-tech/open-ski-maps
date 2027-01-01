@@ -15,6 +15,7 @@ import {
   pinMemory,
   hideUnsteadyText,
   phoneTextures,
+  plainTextures,
 } from "../../bench/probe.js";
 import { lodRig } from "../../bench/lod-rig.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
@@ -618,13 +619,7 @@ test("the ground looks the same in every texture format a device may have", asyn
     assert.deepEqual(ui.errors, []);
     return { shots, bytes: (await ui.memory()).textureBytes };
   }
-  const whole = await album(() => {
-    const { prototype } = WebGL2RenderingContext,
-      { getExtension } = prototype;
-    prototype.getExtension = function (name) {
-      return /compress/.test(name) ? null : getExtension.call(this, name);
-    };
-  });
+  const whole = await album(plainTextures);
   for (const [device, init] of [["a computer"], ["a phone", phoneTextures]]) {
     const { shots, bytes } = await album(init);
     for (const [view, pixels] of Object.entries(shots)) {
@@ -1451,7 +1446,7 @@ async function streamedPage(t, size, { answer, init, raw = detailed() } = {}) {
       await ui.page.waitForTimeout(500);
     }
   };
-  return { ...ui, asked, look, picture };
+  return { ...ui, asked, folder, look, picture };
 }
 /** The share of pixels that differ clearly. */
 function changed(a, b) {
@@ -1531,6 +1526,94 @@ test("fine ground shows the survey's bumps, and the far view stays as it was", a
   assert.ok(near > 0.1, near + " of the close view changed");
   assert.deepEqual(fine.errors, []);
   assert.deepEqual(plain.errors, []);
+});
+
+test("fine ground comes in bit by bit on the way closer", async (t) => {
+  const ui = await streamedPage(t, { width: 720, height: 450 }),
+    spot = [100, -100];
+  await ui.set({ layers: { trails: false, trees: false } });
+  // Have the tiles ready, so that only the range decides how much shows.
+  await ui.look(spot, [160, 110, 200]);
+  await ui.quiet();
+  await ui.page.evaluate(() => {
+    window.nextFrames = async (n) => {
+      while (n--) await new Promise(window.__probe.native);
+    };
+  });
+  await ui.page.evaluate(lodRig, spot);
+  const steps = await ui.page.evaluate(async () => {
+    const steps = [];
+    for (let d = 2200; d > 250; d *= 0.96)
+      steps.push({ d, ...(await window.sweep(d, d * 0.96)) });
+    return steps;
+  });
+  const total = steps.reduce((sum, { over }) => sum + over, 0),
+    worst = steps.reduce((a, b) => (b.over > a.over ? b : a));
+  assert.ok(total > 1, total + "% in all steps: the survey does come in");
+  assert.ok(
+    worst.over < 3.3,
+    `${worst.over.toFixed(2)}% changed at once at ${Math.round(worst.d)} m`,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("fine ground that arrives late grows out of the map's own ground", async (t) => {
+  const held = [],
+    ui = await streamedPage(
+      t,
+      { width: 720, height: 450 },
+      { answer: (route) => void held.push(route) },
+    );
+  await ui.set({ layers: { trails: false, trees: false } });
+  await ui.look([100, -100], [160, 110, 200]);
+  for (let i = 0; i < 100 && !held.length; i++)
+    await ui.page.waitForTimeout(100);
+  await ui.quiet();
+  // How much of the picture changes from each frame to the next.
+  await ui.page.evaluate(() => {
+    const renderer = renderers.at(-1).deref(),
+      gl = renderer.getContext(),
+      draw = renderer.render;
+    window.steps = [];
+    let first = null,
+      last = null;
+    const share = (a, b) => {
+      let n = 0;
+      for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 16) n++;
+      return (400 * n) / a.length;
+    };
+    window.overall = () => share(first, last);
+    renderer.render = function (scene, camera) {
+      draw.call(this, scene, camera);
+      if (!scene.getObjectByName("Lifts")) return;
+      const [w, h] = [gl.drawingBufferWidth, gl.drawingBufferHeight],
+        now = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, now);
+      if (last) window.steps.push(share(last, now));
+      first ??= now;
+      last = now;
+    };
+  });
+  // Motion only from here on, because a map that holds still shows it at once.
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  while (held.length) {
+    const route = held.shift();
+    await route.fulfill({
+      path:
+        ui.folder + new URL(route.request().url()).pathname.split("/pack/")[1],
+    });
+    await ui.page.waitForTimeout(1500);
+  }
+  await ui.page.waitForTimeout(3000);
+  const { steps, overall } = await ui.page.evaluate(() => ({
+    steps: window.steps,
+    overall: window.overall(),
+  }));
+  // Lifts move in every frame too, and a slow processor draws few frames.
+  const most = Math.max(...steps);
+  assert.ok(overall > 15, overall + "% in the end: the survey does come in");
+  assert.ok(most < overall / 3, `${most}% of ${overall}% in one frame`);
+  assert.deepEqual(ui.errors, []);
 });
 
 test("where nothing was surveyed, a close look shows the map's own ground", async (t) => {

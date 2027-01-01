@@ -1,3 +1,4 @@
+import { grain } from "./grain.js";
 import { join, prepare, MASK_GRIDS } from "./prepare.js";
 import { shapeTile } from "./survey-tile.js";
 import Preparer from "./worker.js?worker&inline";
@@ -145,4 +146,33 @@ export function helper(signal) {
       if (broken) fail();
       else worker.postMessage({ part: "survey", id, job, bytes });
     });
+}
+
+/** The texture of small shapes, from a worker that stops right after. */
+export function maker(signal) {
+  return new Promise((resolve, reject) => {
+    let worker;
+    const stop = () => {
+      worker?.terminate();
+      reject(signal.reason);
+    };
+    const done = (data) => {
+      signal.removeEventListener("abort", stop);
+      worker?.terminate();
+      resolve(data);
+    };
+    signal.throwIfAborted();
+    signal.addEventListener("abort", stop, { once: true });
+    try {
+      worker = new Preparer();
+      worker.onmessage = ({ data }) => done(data);
+      worker.onerror = (e) => {
+        e.preventDefault();
+        done(grain());
+      };
+      worker.postMessage({ part: "grain" });
+    } catch {
+      done(grain());
+    }
+  });
 }

@@ -7,7 +7,12 @@ import { PNG } from "pngjs";
 import { createServer } from "vite";
 import { after, before } from "./hooks.mjs";
 import { compile } from "../../pipeline/lib/validate.mjs";
-import { claimCard, pinMemory } from "../../bench/probe.js";
+import {
+  claimCard,
+  phoneTextures,
+  pinMemory,
+  plainTextures,
+} from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
 import { createPack } from "../../engine/pack.js";
 import { avalancheOrg } from "../fixtures/avalanche.mjs";
@@ -72,6 +77,7 @@ async function openPage(
     motion,
     memory = 8,
     card = process.env.SMOOTH,
+    textures,
   },
 ) {
   const page = await browser.newPage({
@@ -90,6 +96,7 @@ async function openPage(
   t.after(() => page.close());
   await page.addInitScript(pinMemory, memory);
   if (card) await page.addInitScript(claimCard);
+  if (textures) await page.addInitScript(textures);
   await page.goto(base + "test/browser/page.html");
   await page.waitForFunction(() => window.mountSkiMap);
   if (box)
@@ -3987,7 +3994,7 @@ test("corduroy fades with distance and sinks into fog", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
-test("bare snow has soft grain and no hard-edged blocks when seen close", async (t) => {
+test("bare snow has texture and no hard-edged blocks when seen close", async (t) => {
   const ui = await openPage(t, { width: 900, height: 600 }),
     distances = [60, 150],
     shot = await mountRun(ui, distances);
@@ -4005,10 +4012,11 @@ test("bare snow has soft grain and no hard-edged blocks when seen close", async 
         low = Math.min(low, data[at]);
         high = Math.max(high, data[at]);
         for (const next of [at + 4, at + 4 * width])
-          if (Math.abs(data[next] - data[at]) > 4) steps++;
+          if (Math.abs(data[next] - data[at]) > 20) steps++;
       }
-    assert.ok(high - low >= 4, `grain at ${distance} m: ${high - low}`);
-    assert.ok(steps < 20, `${steps} hard steps at ${distance} m`);
+    assert.ok(high - low >= 12, `texture at ${distance} m: ${high - low}`);
+    // Ridges have sharp crests, but nothing is as sharp as an edge of a block.
+    assert.ok(steps < 60, `${steps} hard steps at ${distance} m`);
   }
   assert.deepEqual(ui.errors, []);
 });
@@ -4140,6 +4148,132 @@ test("a patch of thin trees puts no dark block on open snow", async (t) => {
   assert.ok(differing(...shots, 4) < 50, differing(...shots, 4) + " pixels");
 });
 
+/** The green of each pixel in part of a picture, and how finely it changes. */
+function patch({ data, width }, [left, top, wide, high]) {
+  const at = (x, y) => data[4 * ((top + y) * width + left + x) + 1];
+  /** The mean step between pixels `gap` apart, where `counts` likes the first. */
+  const contrast = (gap, counts = () => true) => {
+    let sum = 0,
+      n = 0;
+    for (let y = 0; y < high - gap; y++)
+      for (let x = 0; x < wide - gap; x++) {
+        const here = at(x, y),
+          [right, below] = [at(x + gap, y), at(x, y + gap)];
+        if (![here, right, below].every(counts)) continue;
+        sum += Math.abs(right - here) + Math.abs(below - here);
+        n += 2;
+      }
+    return n && sum / n;
+  };
+  return { at, contrast, wide, high };
+}
+
+test("close snow has wind-blown relief of its own, and distant snow is calm", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    distances = [60, 150, 400, 3000],
+    shot = await mountRun(ui, distances);
+  const seen = [];
+  for (const i of distances.keys()) {
+    // At midday, contour lines cross the overview.
+    if (distances[i] === 3000) await ui.set({ time: "Golden Hour" });
+    const { contrast } = patch(await shot(i, false), [300, 200, 300, 200]);
+    seen.push(contrast(distances[i] === 3000 ? 1 : 3));
+  }
+  const [hand, close, mid, distant] = seen;
+  for (const [range, contrast] of [
+    ["60 m", hand],
+    ["150 m", close],
+    ["400 m", mid],
+  ])
+    assert.ok(contrast > 1.2, `snow at ${range} changes by ${contrast}`);
+  // Relief smaller than a pixel would shimmer while the map moves.
+  assert.ok(distant < 1, "distant snow changes by " + distant);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("snow is about as sharp as the rock that it lies between", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  // 42 degrees, where snow and rock share the slope.
+  await mountGround(ui, { ground: (x) => 2100 - 0.9 * x, eye: [90, 170, 40] });
+  const view = patch(await ui.shot("snow beside rock"), [150, 100, 600, 400]),
+    snow = view.contrast(2, (v) => v > 185),
+    rock = view.contrast(2, (v) => v < 150);
+  assert.ok(rock > 0, "some rock shows");
+  assert.ok(snow > rock * 0.2, `snow changes by ${snow}, rock by ${rock}`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("woods end in a natural edge on the snow in every texture format", async (t) => {
+  const shots = [];
+  for (const [name, textures] of Object.entries({
+    computer: undefined,
+    phone: phoneTextures,
+    plain: plainTextures,
+  })) {
+    const ui = await openPage(t, { width: 900, height: 600, textures });
+    // The map's own border is a straight line, seen from above.
+    await mountGround(ui, {
+      ground: (x) => 600 + 0.1 * x,
+      trees: (x) => (x > 502 ? 2 : 0),
+      eye: [0, 150, 15],
+    });
+    await ui.set({ layers: { trees: true } });
+    const shot = await ui.shot("edge of the woods " + name),
+      meter = 900 / 146,
+      // Where the dark floor begins in each row, in meters.
+      edge = Array.from({ length: 560 }, (_, row) => {
+        for (let x = 0, dark = 0; x < 900; x++) {
+          dark = shot.data[4 * ((row + 20) * 900 + x)] < 120 ? dark + 1 : 0;
+          if (dark === 4) return (x - 3) / meter;
+        }
+        return Infinity;
+      });
+    assert.ok(Math.max(...edge) < 146, "woods in every row");
+    const sorted = edge.toSorted((a, b) => a - b),
+      spread = sorted[504] - sorted[56];
+    assert.ok(spread > 1.5, `${name}: the edge varies by ${spread} m`);
+    assert.ok(spread < 16, `${name}: the edge varies by ${spread} m`);
+    let straight = 0;
+    for (let from = 0, k = 1; k < edge.length; k++) {
+      while (Math.abs(edge[k] - edge[from]) > 0.5) from++;
+      straight = Math.max(straight, (k - from) / meter);
+    }
+    assert.ok(straight < 9, `${name}: ${straight} m of straight edge`);
+    shots.push(shot);
+    assert.deepEqual(ui.errors, []);
+  }
+  const [computer, phone, plain] = shots;
+  for (const [name, other] of Object.entries({ phone, plain })) {
+    const share = differing(computer, other, 24) / (900 * 600);
+    assert.ok(share < 0.01, `${share} differs on ${name}`);
+  }
+});
+
+test("contour lines shape the overview and leave a close slope alone", async (t) => {
+  const line = async (eye) => {
+    const ui = await openPage(t, { width: 900, height: 600 });
+    // They run from the top of the picture to its bottom here.
+    await mountGround(ui, { ground: (x) => 600 + 0.3 * x, eye });
+    const { data } = await ui.shot("contours " + eye),
+      columns = Array.from({ length: 700 }, (_, k) => {
+        let sum = 0;
+        for (let y = 100; y < 500; y++) sum += data[4 * (y * 900 + k + 100)];
+        return sum / 400;
+      });
+    assert.deepEqual(ui.errors, []);
+    // How much darker a column is than those on both sides of it.
+    return Math.max(
+      ...columns
+        .slice(12, -12)
+        .map((v, k) => (columns[k] + columns[k + 24]) / 2 - v),
+    );
+  };
+  const close = await line([0, 150, 15]),
+    far = await line([0, 2400, 60]);
+  assert.ok(far > 8, "in the overview: " + far);
+  assert.ok(close < 4, "close up: " + close);
+});
+
 test("the shadow of a building falls on close snow with soft edges, not in blocks", async (t) => {
   const ui = await openPage(t, { width: 900, height: 600 });
   await ui.page.evaluate(async () => {
@@ -4185,7 +4319,7 @@ test("the shadow of a building falls on close snow with soft edges, not in block
       count++;
       if (data[at] < 58) dark++;
       for (const next of [at + 4, at + 4 * width])
-        if (Math.abs(data[next] - data[at]) > 9) steps++;
+        if (Math.abs(data[next] - data[at]) > 20) steps++;
     }
   assert.ok(dark > count * 0.05 && dark < count * 0.98, "an edge: " + dark);
   assert.ok(steps < 10, steps + " hard steps");
