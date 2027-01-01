@@ -4784,3 +4784,121 @@ test("zooming and panning never change the shadows of the forest", async (t) => 
   for (const { changed } of maps) assert.equal(changed, 0);
   assert.deepEqual(ui.errors, []);
 });
+
+test("3D water traces a narrow creek and a concave pond across the snow", async (t) => {
+  const ui = await openPage(t, { width: 800, height: 500 });
+  await ui.page.evaluate(async () => {
+    const raw = resort({}, { ground: () => 600, trees: () => 0 });
+    raw.streams.features = [
+      {
+        path: [
+          [-14, -110],
+          [-14, 120],
+        ],
+      },
+      {
+        lake: true,
+        path: [
+          [4, -100],
+          [100, -100],
+          [100, 100],
+          [4, 100],
+          [4, 10],
+          [18, 10],
+          [18, -10],
+          [4, -10],
+        ],
+      },
+    ];
+    // Some sources repeat a shoreline in the opposite order.
+    raw.streams.features.push({
+      lake: true,
+      path: raw.streams.features[1].path.toReversed(),
+    });
+    raw.mountain.cameras = [
+      { name: "Water", target: [0, 0], eye: [0, 100, 0.01], width_m: 110 },
+    ];
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+  });
+  await groundOnly(ui.page);
+  const show = async (water) => {
+    await ui.set({
+      time: "Midday",
+      weather: "Clear",
+      layers: {
+        water,
+        trees: false,
+        places: false,
+        lifts: false,
+        trails: false,
+      },
+    });
+    await ui.frames();
+    return ui.shot("water-" + water);
+  };
+  const clear = await show(false),
+    wet = await show(true);
+  const sample = (frame, x, z = 0) =>
+    colorAt(frame, Math.round(400 + x * 7.7), Math.round(250 + z * 7.7), 3);
+  for (const [x, z] of [
+    [-14, 0],
+    [10, 18],
+    [36, 0],
+  ]) {
+    const [r, g, b] = sample(wet, x, z);
+    assert.ok(
+      b > r + 25 && g > r + 20 && g < 175,
+      "cool dark water at " + [x, z] + " " + [r, g, b],
+    );
+    assert.ok(sample(clear, x, z)[0] > r + 60);
+  }
+  for (const x of [-4, 10])
+    assert.deepEqual(sample(wet, x), sample(clear, x), "snow at " + x);
+  const off = await show(false);
+  assert.ok(clear.data.equals(off.data));
+  const frozen = await show(true);
+  assert.ok(frozen.data.equals(wet.data));
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  await ui.page.waitForTimeout(480);
+  await ui.frames();
+  const moving = await ui.shot("ripples");
+  let glints = 0;
+  for (let y = 50; y < 450; y++)
+    for (let x = 280; x < 305; x++) {
+      const at = (y * 800 + x) * 4 + 1;
+      if (Math.abs(moving.data[at] - wet.data[at]) > 4) glints++;
+    }
+  assert.ok(glints > 50, "creek glints move");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("3D sky separates sunrise, daylight, evening, night and storm light", async (t) => {
+  const ui = await openPage(t, { width: 800, height: 500 });
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    raw.mountain.cameras[0].eye = [1000, 170, 2500];
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+  });
+  await groundOnly(ui.page);
+  const light = async (time, weather = "Clear") => {
+    await ui.set({ time, weather, layers: { weather: true } });
+    await ui.frames();
+    return colorAt(await ui.shot(time + weather), 185, 48, 20);
+  };
+  const noon = await light("Midday"),
+    morning = await light("Morning"),
+    gold = await light("Golden Hour"),
+    pink = await light("Alpenglow"),
+    night = await light("Night");
+  assert.ok(noon[2] > noon[0] + 45);
+  assert.ok(morning[0] > noon[0] + 20);
+  assert.ok(gold[0] > gold[2] + 30 && pink[0] > pink[1] + 30);
+  assert.ok(night[1] < noon[1] - 40 && night[2] < noon[2] - 60);
+  for (const weather of ["Overcast", "Snow", "Rain"]) {
+    const storm = await light("Midday", weather);
+    assert.ok(storm[2] - storm[0] < noon[2] - noon[0], weather);
+  }
+  assert.deepEqual(ui.errors, []);
+});

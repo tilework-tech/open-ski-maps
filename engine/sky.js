@@ -1,11 +1,12 @@
 import * as T from "three";
+import { groundColors } from "./palette.js";
 import { random } from "./random.js";
 
 const palettes = [
   [
-    "#884254",
-    "#ef7250",
-    "#ffb34f",
+    "#693255",
+    "#ec6045",
+    "#ffb24e",
     "#ffe2a0",
     "#ffcd7e",
     "#bf5052",
@@ -15,21 +16,21 @@ const palettes = [
     "#2b2039",
   ],
   [
-    "#13529f",
-    "#288bd2",
-    "#74c8ed",
+    "#103879",
+    "#197acb",
+    "#80d3f3",
     "#fffde8",
     "#ffffff",
-    "#c1eeff",
+    "#719bc6",
     "#e6fbff",
     "#517eab",
     "#354d7c",
     "#182c50",
   ],
   [
-    "#221842",
-    "#673a84",
-    "#ef6174",
+    "#19163c",
+    "#732d78",
+    "#ff5667",
     "#ffad78",
     "#ff9392",
     "#592c69",
@@ -39,9 +40,9 @@ const palettes = [
     "#201e42",
   ],
   [
-    "#070d29",
-    "#18285a",
-    "#516daa",
+    "#050823",
+    "#101e4a",
+    "#435fa6",
     "#b9d0f9",
     "#7a96ce",
     "#1e3262",
@@ -52,9 +53,9 @@ const palettes = [
   ],
 ];
 const dawn = [
-  "#4867a0",
-  "#98bcd7",
-  "#ffd2a3",
+  "#384e90",
+  "#94aacd",
+  "#ffbc92",
   "#fff2d5",
   "#ffdfc3",
   "#8c96bf",
@@ -87,42 +88,59 @@ const orbOf = (i) => orbs[i === 3 ? "night" : i === 1 ? "day" : "low"];
 /** Clouds between the sun and the eye. They leave the sun itself clear. */
 function clouds(ctx, r, { w, h, x, y, radius, count, vivid, wet, colors }) {
   const { body, rim, rain } = colors;
-  function cloud(x, y, size, high, color) {
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    let v = 0;
-    for (let k = 0; k <= 56; k++) {
-      v = v * 0.79 + (r() - 0.47) * 0.33;
-      const t = k / 56;
-      ctx.lineTo(
-        x + size * t,
-        y -
-          high *
-            (0.8 + v + 0.17 * Math.sin(t * 20)) *
-            Math.pow(Math.sin(t * Math.PI), 0.57),
-      );
-    }
-    for (let k = 24; k >= 0; k--)
-      ctx.lineTo(x + (size * k) / 24, y + high * r() * 0.081);
-    ctx.fill();
-  }
+  // Paint banks from the horizon forward. A long, flat base carries a
+  // cluster of uneven domes. Reuse the silhouette for the sunlit edge.
   for (let j = 0; j < count; j++) {
-    const cx = (r() * 1.3 - 0.3) * w,
-      cy = r() * h,
-      s = w * (0.02 + 0.25 * r()),
-      a = (0.018 + r() * 0.078) * h * Math.min(1, 1.35 - cy / h);
+    const depth = j / count,
+      cy = h * (0.86 - 0.8 * depth + (r() - 0.5) * 0.19),
+      size = w * (0.04 + r() * 0.11) * (0.67 + depth),
+      cx = r() * (w + size) - size,
+      high = h * (0.034 + 0.116 * depth) * (0.52 + r()),
+      peaks = 4 + Math.floor(r() * 5);
     if (
-      Math.abs(cx + s / 2 - x) < s * 0.45 + radius &&
-      Math.abs(cy - y) < radius * 1.4
+      !wet &&
+      Math.abs(cx + size * 0.5 - x) < size * 0.46 + radius &&
+      Math.abs(cy - y) < radius * 1.08
     )
       continue;
-    cloud(cx, cy, s, a, body + (vivid ? "99" : "50"));
-    cloud(cx, cy + 1, s * 0.94, a * 0.34, rim + "99");
-    cloud(cx + s * 0.23, cy + a * 0.27, s * 0.94, a * 0.09, rim + "b0");
+    const lobes = Array.from({ length: peaks }, (_, k) => [
+      (k + 0.25 + r() * 0.5) / peaks,
+      0.46 + r() * 0.74,
+      0.56 + r() * 0.63,
+    ]);
+    const outline = new Path2D();
+    outline.moveTo(cx, cy);
+    for (let i = 0; i <= 110; i++) {
+      const t = i / 110;
+      let crest = 0;
+      for (const [center, top, spread] of lobes) {
+        const d = ((t - center) * peaks) / spread;
+        crest = Math.max(crest, top * Math.sqrt(Math.max(0, 1 - d * d)));
+      }
+      outline.lineTo(
+        cx + size * t,
+        cy -
+          high *
+            (0.27 + 0.77 * crest + 0.044 * r()) *
+            Math.sin(t * Math.PI) ** 0.63,
+      );
+    }
+    outline.quadraticCurveTo(cx + size * 0.47, cy + high * 0.13, cx, cy);
+    const paint = (ink, alpha, dx, dy, scale) => {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = ink;
+      ctx.translate(dx, cy * (1 - scale) + dy);
+      ctx.scale(1, scale);
+      ctx.fill(outline);
+      ctx.restore();
+    };
+    paint(rim, 0.4, -high * 0.06, -high * 0.064, 1);
+    paint(body, vivid ? 0.88 : 0.71, 0, 0, 1);
+    paint(wet ? rain : body, 0.54, high * 0.17, 1, 0.59);
+    paint(rim, 0.22, size * 0.095, high * 0.08, 0.13);
+    paint(body, 0.32, -size * 0.12, high * 0.21, 0.052);
   }
-  if (wet)
-    for (let j = 0; j < 18; j++)
-      cloud((r() - 0.4) * w, r() * h * 0.72, w * 0.66, h * 0.18, rain + "55");
 }
 
 /** The color of the sky above the mountains, for a small picture of a day. */
@@ -172,8 +190,11 @@ const channels = (hex) =>
 const STARS = 3400,
   STAR = [228, 245, 255],
   orbX = 0.663 * WIDTH,
-  orbRadius = 0.139 * HEIGHT,
-  orbY = (atmosphere) => (atmosphere.time === "Morning" ? 0.61 : 0.45) * HEIGHT;
+  orbRadius = 0.111 * HEIGHT,
+  orbY = (atmosphere) =>
+    (({ Morning: 0.57, "Golden Hour": 0.52, Alpenglow: 0.6 })[
+      atmosphere.time
+    ] ?? 0.45) * HEIGHT;
 
 function paintClouds(canvas, rows, { night, vivid, wet, y }) {
   canvas.height = rows;
@@ -187,7 +208,7 @@ function paintClouds(canvas, rows, { night, vivid, wet, y }) {
   ctx.scale(canvas.width / WIDTH, rows / HEIGHT);
   clouds(ctx, r, {
     ...{ w: WIDTH, h: HEIGHT, x: orbX, y, radius: orbRadius },
-    ...{ count: 29, vivid, wet },
+    ...{ count: wet ? 68 : 51, vivid, wet },
     // Red, green and blue count the three colors. The rest is open sky.
     colors: { body: "#ff0000", rim: "#00ff00", rain: "#0000ff" },
   });
@@ -252,11 +273,22 @@ const vertex = `
 const fragment = `
  varying vec2 spot;
  uniform sampler2D clouds,stars;
- uniform vec3 tones[4],disc,moonShade,starColor,body,rim,rain;
+ uniform vec3 horizon,tones[4],disc,moonShade,starColor,body,rim,rain;
  uniform vec4 glow[3],cover;
  uniform float orbY,starry,intensity;
  vec3 toLinear(vec3 c){return mix(pow((c+.055)/1.055,vec3(2.4)),c/12.92,vec3(lessThanEqual(c,vec3(.04045))));}
  vec3 toScreen(vec3 c){return mix(1.055*pow(c,vec3(1./2.4))-.055,c*12.92,vec3(lessThanEqual(c,vec3(.0031308))));}
+ float wisps(vec2 uv){
+  uv.x+=floor(uv.y)*.357;
+  vec2 id=floor(uv);
+  vec2 seed=fract(sin(vec2(dot(id,vec2(41.7,117.)),dot(id,vec2(97.3,13.5))))*984.3);
+  vec2 q=fract(uv)-.5;
+  float y=q.y+(seed.x-.5)*.48+.25*q.x*q.x+.039*sin(q.x*12.+seed.y*8.);
+  float taper=1.-smoothstep(.04,.31+seed.x*.18,abs(q.x));
+  float arc=.14*taper*(seed.y+.23);
+  return taper*smoothstep(.25,.7,seed.x)*((1.-smoothstep(.0,.028,abs(y)-arc))*.83+
+    (1.-smoothstep(.0,.019,abs(y-.076-arc)-.013*taper))*.48);
+ }
  void main(){
   vec2 uv=clamp(spot,vec2(0.),vec2(1.));
   float down=1.-uv.y;
@@ -268,14 +300,28 @@ const fragment = `
   float inside=clamp((${orbRadius.toFixed(3)}-far)/edge+.5,0.,1.);
   float speck=starry>0.?texture2D(stars,uv).r:0.;
   if(speck>0.)c=toScreen(mix(toLinear(c),toLinear(starColor),speck*(1.-inside)));
+  // Fine high ice, drawn in tapering strokes at different elevations.
+  // These stay thin in clear weather without requiring a cloud texture.
+  vec2 air=vec2(uv.x*5.8,down);
+  float silk=wisps(air*vec2(1.05,6.))+wisps(air*vec2(1.73,13.)+4.7)*.56;
+  c=mix(c,rim,.27*silk*(1.-.65*starry));
   float ring=min(1.,far/${(HEIGHT * 0.74).toFixed(2)});
   vec4 light=ring<.37?mix(glow[0],glow[1],ring/.37):mix(glow[1],glow[2],(ring-.37)/.63);
-  c=mix(c,light.rgb,light.a);
-  c=mix(c,mix(disc,moonShade,speck),inside);
+  float halo=exp(-max(0.,far-${orbRadius.toFixed(3)})*.014);
+  c=mix(c,light.rgb,light.a*.64);
+  c+=glow[0].rgb*(halo*.13+.043*exp(-ring*ring*3.));
+  c+=glow[1].rgb*.052*exp(-abs(away.y)*.009-abs(away.x)*.0014);
+  c=mix(c,mix(disc,moonShade,speck)+.12*(1.-starry),inside);
   c=mix(c,cover.rgb,cover.a);
   vec3 part=texture2D(clouds,uv).rgb;
   c=c*max(0.,1.-part.r-part.g-part.b)+part.r*body+part.g*rim+part.b*rain;
-  gl_FragColor=vec4(toLinear(c)*intensity,1.);
+  // The last band of sky picks up the same light as the far slopes.
+  float bank=smoothstep(.57,1.,down+.016*sin(uv.x*43.)+.012*sin(uv.x*88.));
+  c=mix(c,horizon,bank*(.38+.34*cover.a));
+  // Sub-texel dither stays fixed while the eye moves.
+  float grain=fract(52.982*fract(dot(gl_FragCoord.xy,vec2(.06711,.00584))))-.5;
+  c+=grain/216.;
+  gl_FragColor=vec4(toLinear(max(c,vec3(0.)))*intensity,1.);
  }`;
 
 /** The sky of the scene. It fills what the terrain leaves open. */
@@ -288,6 +334,7 @@ export function createSky(scene, largestTexture) {
   canvas.width = canvas.height = 0;
   const colors = (n) => Array.from({ length: n }, () => new T.Vector4()),
     uniforms = {
+      horizon: { value: new T.Vector3() },
       window: { value: new T.Vector4() },
       clouds: { value: nothing },
       stars: { value: nothing },
@@ -369,11 +416,21 @@ export function createSky(scene, largestTexture) {
     update(style, a) {
       const p = colorsOf(style, a),
         { glow, disc } = orbOf(style);
+      uniforms.horizon.value.fromArray(groundColors(style, a).haze);
       uniforms.tones.value.forEach((v, i) => rgb(v, p[i]));
       uniforms.glow.value.forEach((v, i) => rgb(v, glow[i]));
       rgb(uniforms.disc.value, disc);
-      rgb(uniforms.body.value, p[5]);
-      rgb(uniforms.rim.value, p[4]);
+      rgb(
+        uniforms.body.value,
+        style === 3
+          ? p[5]
+          : a.wet
+            ? "#385170"
+            : a.weather === "Snow"
+              ? "#99adca"
+              : p[5],
+      );
+      rgb(uniforms.rim.value, a.wet && style !== 3 ? "#8ba1b8" : p[4]);
       uniforms.orbY.value = orbY(a);
       uniforms.starry.value = +(style === 3);
       const { cloudiness, weather, wet, veil } = a;
@@ -382,9 +439,9 @@ export function createSky(scene, largestTexture) {
         style === 3
           ? "#152443"
           : wet
-            ? "#33455d"
-            : veil
-              ? "#d1dfeb"
+            ? "#405677"
+            : veil || weather === "Snow"
+              ? "#ccdfec"
               : "#8396b2",
       ).w =
         weather === "Clear"
