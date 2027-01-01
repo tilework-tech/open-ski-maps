@@ -6,7 +6,8 @@ import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
 import { COLORS, groundColors } from "./palette.js";
-import { hazardPixels, masks } from "./prepare.js";
+import { masks, reliefPixels } from "./prepare.js";
+import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
 import {
   beyondGLSL,
@@ -111,6 +112,15 @@ const plainMap = (pixels, size) =>
     ),
     true,
   );
+// How much of the ground around a place is forest, over some meters. The mask
+// alone has hard steps, because each of its texels is a wood or is not.
+const soften = (kind, texel) => {
+  const [map, size] =
+    kind === "plain" ? ["coverMap", texel] : ["coverHalf", 2 * texel];
+  return `
+#define woodsNear(meters) textureLod(${map},uv0,log2(meters/${size.toFixed(4)})).r
+`;
+};
 /** The two textures of the ground mask. The second may be missing. */
 const coverMaps = ({ kind, size, data, half }) =>
   half
@@ -177,17 +187,16 @@ export function landscape(scene, pack, land, gl, sunDepth) {
     lights = nightRuns ? litMap(land.lights) : null,
     previous = false,
     status = null; // When live status was read. The lit runs follow it.
-  const hazards = new T.DataTexture(
-    land.hazards,
+  const relief = new T.DataTexture(
+    land.relief,
     size,
     size,
-    T.RGBAFormat,
-    T.UnsignedShort5551Type,
+    T.RedIntegerFormat,
+    T.UnsignedShortType,
   );
-  hazards.magFilter = T.LinearFilter;
-  hazards.needsUpdate = true;
-  // The pack retains the original flags for picking and context recovery.
-  hazards.onUpdate = () => (hazards.image.data = null);
+  relief.needsUpdate = true;
+  // The pack keeps the flags and heights that this was made of.
+  relief.onUpdate = () => (relief.image.data = null);
   const snow = corduroy(pack),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
@@ -204,7 +213,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
     coverHalf: { value: covers[1] },
     // The size of the mask that needs no decoding.
     woodMap: { value: covers[1] ?? covers[0] },
-    steepMap: { value: hazards },
+    reliefMap: { value: relief },
     styleId: { value: 0 },
     treesOn: { value: 1 },
     trailsOn: { value: 1 },
@@ -266,7 +275,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
         `
  varying vec3 loc;
  ${rooted ? "flat varying float wood;" : ""}
- uniform sampler2D coverMap,coverHalf,steepMap,lights;
+ uniform sampler2D coverMap,coverHalf,lights;
  ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
  uniform vec4 frame; uniform vec2 contour;
  uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,grey;
@@ -281,16 +290,24 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   float line=clamp(abs(v.g)/${GAP}.-1.,0.,1.);
   return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
- ${near ? grainGLSL + ribsParsGLSL : ""}
+ ${warns ? reliefParsGLSL(size) : ""}
+ ${near ? grainGLSL + ribsParsGLSL + rockParsGLSL : ""}
  ` +
         swap(
-          s.fragmentShader,
+          near
+            ? swap(
+                s.fragmentShader,
+                "#include <normal_fragment_maps>",
+                bumpsGLSL,
+              )
+            : s.fragmentShader,
           "#include <opaque_fragment>",
           `
  float dist=length(vViewPosition)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
  vec2 uv0=loc.xz/frame.x+.5;
-${near ? readMask(maskKind, maskSize) : ""}
-${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 danger=steep.rg*steepOn;" : ""}
+${near ? readMask(maskKind, maskSize) + soften(maskKind, extent / maskSize) : ""}
+${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
+${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
@@ -303,9 +320,16 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  ${
    near
      ? `
- // Snow shows between the trees of a glade. Dense woods hide it.
- float wood=mask.r,timber=smoothstep(.5,1.,wood)*treesOn;
- float fleck=grain(loc.xz,length(vViewPosition)*abs(dFdx(vViewPosition.x/vViewPosition.z)));
+ // Full sun makes all snow white. Let slopes and bumps that turn from it keep
+ // some shade, or the shape of open ground would not show.
+ vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
+ float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
+ tone=mix(tone,shade,sun*min(.5,.9*turned+3.4*dent));
+ // Snow shows between the trees of a glade. Dense woods hide it. A few trees on
+ // open ground leave it white, because their texels would show as blocks.
+ float wood=mask.r,stand=woodsNear(32.);
+ float timber=max(smoothstep(.72,1.,wood)*smoothstep(.12,.4,stand),.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood))*treesOn;
+ float fleck=grain(loc.xz,pixel);
  if(rainAmount>0.){
   float wet=clamp(.57+patchy*3.+fleck*.13,0.,1.);
   float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
@@ -320,12 +344,13 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  tone*=1.-.27*(1.-smoothstep(.02,.15+fwidth(elev),line));
  }
  tone=mix(tone,night?vec3(.15,.34,.535):vec3(.18,.72,.94),mask.b*waterOn);
- float rock=smoothstep(.32,.76,steep.r);
- tone=mix(tone,woodsDark+sun*.22,rock*.7);
+ vec4 rock=rocks(vec3(loc.x,elev,loc.z),up,steep.b,pixel,sun,toSun);
+ rock.a*=(1.-.8*timber)*(1.-mask.b);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
  }
 ${ribsGLSL}
+ tone=mix(tone,rock.rgb,rock.a);
  `
      : tree
        ? `
@@ -415,8 +440,8 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     /** Paint and send again what a lost GPU context forgot. */
     restore() {
       stand.restore();
-      hazards.image.data = hazardPixels(pack.flags);
-      hazards.needsUpdate = true;
+      relief.image.data = reliefPixels(pack);
+      relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
       maskFormat(gl);
       const again = masks(pack, { mask: maskKind, previous }, createCanvas);
@@ -432,7 +457,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         ...covers,
         lights,
         ways,
-        hazards,
+        relief,
         plain,
         cut,
         shadow,
