@@ -207,7 +207,8 @@ export function figures(scene, name, limit, downhill = false) {
     axis = new T.Vector3(0, 1, 0),
     joint = new T.Vector3(),
     delta = new T.Vector3();
-  function draw(base, board, color, turn = 0, sit = 0, boots = false) {
+  /** `kit` and `grip` scale the skis or board and the poles, which come and go. */
+  function draw(base, board, color, turn = 0, sit = 0, kit = 1, grip = 1) {
     if (torsos[0].count + torsos[1].count >= limit) return;
     function put(mesh) {
       part.updateMatrix();
@@ -231,14 +232,18 @@ export function figures(scene, name, limit, downhill = false) {
     part.rotation.set(0, 0, 0);
     const forward = 0.53 * sit;
     part.position.set(forward, 0, 0);
-    if (!boots) {
+    if (kit > 0) {
+      part.scale.setScalar(kit);
       part.rotation.set(0, board ? 0.19 * sit : 0, 0.095 * sit);
       put(gear[+board]);
+      part.scale.setScalar(1);
     }
-    if (poles && !board) {
+    if (poles && !board && grip > 0) {
+      part.scale.setScalar(grip);
       part.position.set(0.078 + 0.13 * bend, hip - 0.34, side);
       part.rotation.set(lean, 0, 0.035 + balance);
       put(poles);
+      part.scale.setScalar(1);
     }
     if (spray && bend > 0.48) {
       part.position.set(0, 0.012, 0);
