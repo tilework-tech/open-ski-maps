@@ -20,7 +20,7 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
  * `flats` lists places [x, z, radius, fade] in meters that keep the map's own
  * ground, because something stands on it.
  */
-export function reliefJob(pack, i, j, flats = []) {
+export function surveyJob(pack, i, j, flats = []) {
   const { radius, size, dem, demScale, datum, detail } = pack,
     spacing = 2 * pack.spacing,
     last = (size - 1) / 2,

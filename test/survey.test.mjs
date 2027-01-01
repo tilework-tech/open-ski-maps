@@ -12,7 +12,7 @@ import {
   encodeGrid,
   packFiles,
 } from "../engine/pack.js";
-import { CENTI, reliefJob, shapeTile } from "../engine/relief-tile.js";
+import { CENTI, surveyJob, shapeTile } from "../engine/survey-tile.js";
 import { tileStream } from "../engine/stream.js";
 import { detailTiles, keepDetail } from "../pipeline/lib/detail.mjs";
 import { readPack, writePack } from "../pipeline/lib/files.mjs";
@@ -131,7 +131,7 @@ test("a map has streamed ground only when its pack lists it at an address", () =
 
 const shape = (i, j, flats = []) =>
   shapeTile(
-    reliefJob(pack, i, j, flats),
+    surveyJob(pack, i, j, flats),
     pack.detail.has(i, j) ? raw.tiles[i + "-" + j] : null,
   );
 /** Height of the drawn 20 m triangles, in display meters. */

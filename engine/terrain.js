@@ -5,7 +5,7 @@ import { EXAGGERATION } from "./pack.js";
 import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
-import { relief } from "./relief.js";
+import { survey } from "./survey.js";
 import { COLORS, groundColors } from "./palette.js";
 import { hazardPixels, masks } from "./prepare.js";
 import { swap } from "./shader.js";
@@ -189,7 +189,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   hazards.needsUpdate = true;
   // The pack retains the original flags for picking and context recovery.
   hazards.onUpdate = () => (hazards.image.data = null);
-  const fine = pack.detail && relief(pack, land.near, look);
+  const fine = pack.detail && survey(pack, land.near, look);
   const snow = corduroy(pack),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.

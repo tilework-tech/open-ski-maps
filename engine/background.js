@@ -1,5 +1,5 @@
 import { join, prepare, MASK_GRIDS } from "./prepare.js";
-import { shapeTile } from "./relief-tile.js";
+import { shapeTile } from "./survey-tile.js";
 import Preparer from "./worker.js?worker&inline";
 
 /**
@@ -143,6 +143,6 @@ export function helper(signal) {
       waiting.set(id, { job, bytes, resolve, reject });
       if (!worker && !broken) start();
       if (broken) fail();
-      else worker.postMessage({ part: "relief", id, job, bytes });
+      else worker.postMessage({ part: "survey", id, job, bytes });
     });
 }

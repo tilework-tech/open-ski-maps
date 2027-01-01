@@ -1,7 +1,7 @@
 // Prepares one part of a map away from the page. See prepare.js. An error here
 // makes the page do the work itself.
 import { buffersOf, prepare, prepareMask, prepareTerrain } from "./prepare.js";
-import { shapeTile } from "./relief-tile.js";
+import { shapeTile } from "./survey-tile.js";
 
 const answer = (made) => self.postMessage(made, buffersOf(made));
 // `link` leads to the other worker, which plants the forest that this one saw.
@@ -25,7 +25,7 @@ const parts = {
   },
   grids: ({ raw }) => answer(prepare(raw)),
   /** One tile of streamed ground. A damaged one must not stop the next. */
-  relief({ id, job, bytes }) {
+  survey({ id, job, bytes }) {
     let made, error;
     try {
       made = shapeTile(job, bytes);

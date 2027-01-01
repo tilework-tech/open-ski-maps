@@ -5,7 +5,7 @@
 import * as T from "three";
 import { helper } from "./background.js";
 import { DETAIL, EXAGGERATION, clamp } from "./pack.js";
-import { CENTI, KNOWN, reliefJob } from "./relief-tile.js";
+import { CENTI, KNOWN, surveyJob } from "./survey-tile.js";
 import { swap } from "./shader.js";
 import { tileStream } from "./stream.js";
 
@@ -117,7 +117,7 @@ const share = (distance, reach) =>
  * `prepare`. `wake` asks for another frame, and `add` puts something into the
  * scene and gets its shaders ready.
  */
-export function relief(
+export function survey(
   pack,
   near,
   { renderer, roomy, still, signal, wake, add, fetch: get = fetch },
@@ -144,7 +144,7 @@ export function relief(
       }
     }
     flats ??= footings(pack);
-    const made = await shape(reliefJob(pack, i, j, flats), bytes);
+    const made = await shape(surveyJob(pack, i, j, flats), bytes);
     // Only now is it known to be a tile, and not the page of a captive network.
     if (bytes) {
       files.delete(key);
