@@ -39,35 +39,58 @@ function village(group) {
  `,
     );
   };
-  let pos = [],
-    color = [],
-    indices = [];
+  // A village can have thousands of buildings. Fixed arrays hold as many corners
+  // as 16 bits can number, and each mesh gets a copy of the part in use.
+  const MOST = 1 << 16;
+  let pos, color, indices;
+  let points = 0,
+    used = 0;
   function finish() {
-    if (!indices.length) return;
-    const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-    g.setAttribute("color", new T.Uint8BufferAttribute(color, 4, true));
-    g.setIndex(indices);
+    if (!used) return;
+    const g = new T.BufferGeometry(),
+      attribute = (array, size, whole) =>
+        new T.BufferAttribute(array.slice(0, points * size), size, whole);
+    g.setAttribute("position", attribute(pos, 3));
+    g.setAttribute("color", attribute(color, 4, true));
+    g.setIndex(new T.BufferAttribute(indices.slice(0, used), 1));
     const mesh = new T.Mesh(g, material);
     mesh.castShadow = true;
     group.add(mesh);
-    pos = [];
-    color = [];
-    indices = [];
+    points = used = 0;
   }
   function point(x, y, z, tint, h = 60) {
-    pos.push(x, y, z);
-    color.push(
-      ...rgb(tint),
-      T.MathUtils.clamp(Math.round(128 + 2 * h), 0, 255),
-    );
-    return pos.length / 3 - 1;
+    pos[points * 3] = x;
+    pos[points * 3 + 1] = y;
+    pos[points * 3 + 2] = z;
+    const [red, green, blue] = rgb(tint),
+      at = points * 4;
+    color[at] = red;
+    color[at + 1] = green;
+    color[at + 2] = blue;
+    color[at + 3] = Math.max(0, Math.min(255, Math.round(128 + 2 * h)));
+    return points++;
+  }
+  function triangle(a, b, c) {
+    if (used + 3 > indices.length) {
+      const more = new Uint16Array(indices.length * 2);
+      more.set(indices);
+      indices = more;
+    }
+    indices[used++] = a;
+    indices[used++] = b;
+    indices[used++] = c;
   }
   function quad(a, b, c, d) {
-    indices.push(a, b, c, a, c, d);
+    triangle(a, b, c);
+    triangle(a, c, d);
   }
   function build(path, high, height, detail) {
-    if (pos.length > 3 * 62000) finish();
+    pos ??= new Float32Array(3 * MOST);
+    color ??= new Uint8Array(4 * MOST);
+    indices ??= new Uint16Array(6 * MOST);
+    // Four corners at each point of the outline and wherever the ridge cuts it, and
+    // one where it cuts the roof.
+    if (points + 10 * (path.length + 2) > MOST) finish();
     const outline = path.map(([x, z]) => new T.Vector2(x, -z));
     if (outline[0].equals(outline.at(-1))) outline.pop();
     if (T.ShapeUtils.isClockWise(outline)) outline.reverse();
@@ -173,7 +196,7 @@ function village(group) {
     for (const tri of T.ShapeUtils.triangulateShape(outline, [])) {
       const face = tri.map((i) => ring[i]);
       if (face.every((v) => v.d >= 0) || face.every((v) => v.d <= 0)) {
-        indices.push(...face.map((v) => v.cap));
+        triangle(face[0].cap, face[1].cap, face[2].cap);
         continue;
       }
       for (const sign of [-1, 1]) {
@@ -188,7 +211,7 @@ function village(group) {
           }
         });
         for (let j = 2; j < poly.length; j++)
-          indices.push(poly[0], poly[j - 1], poly[j]);
+          triangle(poly[0], poly[j - 1], poly[j]);
       }
     }
     return {
@@ -480,6 +503,8 @@ function streetlights(scene, { roads, radius, height }) {
     bulbs.length,
   );
   bulbs.forEach((m, i) => lamp.setMatrixAt(i, m));
+  // After water, which would paint over those in front of it.
+  lamp.renderOrder = 6;
   scene.add(lamp);
   return lamp;
 }
@@ -494,13 +519,18 @@ export function structures(scene, pack) {
     ...pack.places.filter((l) => l.kind !== "peak"),
   ];
   for (const { path, height_m = 12, name } of pack.buildings) {
-    const x = path.reduce((s, p) => s + p[0], 0) / path.length,
-      z = path.reduce((s, p) => s + p[1], 0) / path.length;
+    let x = 0,
+      z = 0;
+    for (const p of path) {
+      x += p[0] / path.length;
+      z += p[1] / path.length;
+    }
+    const within = (l, reach) =>
+      (l.x - x) ** 2 + (l.z - z) ** 2 < reach * reach;
     const lodge = pack.lodges.some(
-      (l) => (name && l.name === name) || Math.hypot(l.x - x, l.z - z) < 38,
+      (l) => (name && l.name === name) || within(l, 38),
     );
-    const detail =
-      lodge || labels.some((l) => Math.hypot(l.x - x, l.z - z) < 115);
+    const detail = lodge || labels.some((l) => within(l, 115));
     const building = shells.build(path, height_m, pack.height, detail);
     decorate(building, lodge, detail);
   }

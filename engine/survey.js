@@ -439,6 +439,8 @@ export function survey(
  even=mix(even,leaning(textureLod(tiltMap,tiltAt,4.).rg),known);
  up=normalize(mix(up,leaning(texture2D(tiltMap,tiltAt).rg),known));
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
+ // The relief under low sun. The tone at the end says why it is there.
+ float raking=dot(up-even,normalize(vec3(toSun.x,.1*toSun.y,toSun.z)))*3.6*known;
 `,
     /**
      * Sunlit snow is almost white and ground in shadow is even, so neither shows
@@ -446,8 +448,7 @@ export function survey(
      * they lie on, as if the sun stood low in the same direction.
      */
     toneGLSL: `
- vec3 raking=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
- float ripple=dot(up-even,raking)*3.6*(1.-.6*timber)*known;
+ float ripple=raking*(1.-.6*timber);
  // Almost white snow needs some shade before a slope in the sun can look brighter.
  tone=mix(tone,shade*.97,clamp(.08*sun*known-ripple,0.,.82));
  tone+=clamp(ripple*.5,0.,.5)*(snow-shade)*(1.-.75*sun);

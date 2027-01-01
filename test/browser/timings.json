@@ -213,6 +213,9 @@
     "zooming in on the forest never swaps its detail all at once": 90,
     "zooming in on a lift station never swaps its detail all at once": 70,
     "lifts stay in the picture when the ground lifts the eye": 15,
+    "water ripples over a picture of the ground that is never drawn again": 8,
+    "shaders stay small enough for the compilers and registers of phones": 14,
+    "opening a large map keeps the page busy only briefly": 16,
     "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60
   }
 }

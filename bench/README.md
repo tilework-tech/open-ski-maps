@@ -14,12 +14,37 @@ node bench/duel.mjs ../old,. 8 mobile                           # frame time, en
 Run nothing else during a speed test, and check for leftover Chrome processes first. Set `GPU=1` on a computer with a graphics card.
 
 - [probe.js](probe.js) counts work where the engine meets WebGL. It must never hold a map, context or texture. An early version did, and every closed map looked like a 73 MB leak.
+- `cached` in the probe counts the triangles drawn into textures and not on the canvas. It grows when the cached ground is drawn again.
 - A full circle in 24 frames turns 15° per frame. The slow orbit turns 1.5° and shows what the engine saves between similar frames.
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
 - `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
+
+## Phone shaders, 1 January 2027
+
+Water has its own pass now, and the noise of the ground is a texture. The table shows the shader of the near ground. The numbers are static statistics from the compilers of Mesa 24.0.9 for Adreno 630 and Mali-G57. No real phone was used.
+
+| Near ground shader | Adreno instructions | Mali cycles | Register fills |
+| ------------------ | ------------------: | ----------: | -------------: |
+| Before #101        |                1428 |        13.8 |              0 |
+| Before #105        |                3518 |         140 |            124 |
+| #106               |                4636 |         183 |            165 |
+| Now                |                2253 |          34 |             32 |
+
+Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
+
+Trail lines had the same cost on the snow. The table shows Killington at 390×844 with 3 device pixels, as medians of displayed frames in software rendering. At rest, only lifts and riders move.
+
+| Frame                 | Before #105 |   #106 |   #110 |    Now |
+| --------------------- | ----------: | -----: | -----: | -----: |
+| Overview, turning     |      717 ms | 833 ms | 567 ms | 467 ms |
+| Overview, at rest     |       83 ms |  83 ms | 183 ms | 100 ms |
+| Run close up, turning |      433 ms | 483 ms | 467 ms | 400 ms |
+| Run close up, at rest |       33 ms |  33 ms | 100 ms |  50 ms |
+
+Still to do: measure on real phones.
 
 ## Trail lines on the snow, 1 January 2027
 

@@ -32,20 +32,12 @@ export const bumpsGLSL = `
  up.xz+=vec2(bump(cells>>4,share),bump(cells>>10,share))*(1.-smoothstep(8.,24.,pixel));
  up=normalize(vec3(up.xz,sqrt(max(.01,1.-dot(up.xz,up.xz)))).xzy);
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
+ // Finish with the cells and normals early. What waits until the end takes up
+ // registers until then, and phones have few.
+ vec3 steep=warnings(cells,share);
+ vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
 `;
 export const rockParsGLSL = `
- // Broken stone: two random numbers for the nearest of some scattered points,
- // and how far the border to the next one is.
- vec3 facet(vec2 q){
-  vec2 i=floor(q),f=q-i,who=i;
-  float first=8.,second=8.;
-  for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){
-   vec2 c=vec2(x,y),away=c+.1+.8*vec2(hash(i+c),hash(i+c+37.))-f;
-   float d=dot(away,away);
-   if(d<first){second=first;first=d;who=i+c;}else second=min(second,d);
-  }
-  return vec3(hash(who+11.),hash(who+71.),sqrt(second)-sqrt(first));
- }
  /**
   * The color of rock, and in alpha how much of it is free of snow. Where it
   * breaks through depends on the slope alone, and the noise only frays the edge.
@@ -62,8 +54,8 @@ export const rockParsGLSL = `
   // Turned away from the axes, or the noise would end rock along straight lines.
   vec2 on=mat2(.8,.6,-.6,.8)*at.xz,warp=on+vec2(bumps(on/9.),bumps(on.yx/9.+7.))*5.*coarse;
   vec3 block=vec3(.5),chip=block;
-  if(coarse>0.)block=mix(block,facet(warp/12.),coarse);
-  if(fine>0.)chip=mix(chip,facet(warp/3.9+9.),fine);
+  if(coarse>0.)block=mix(block,facet(warp/12.,pixel/12.),coarse);
+  if(fine>0.)chip=mix(chip,facet(warp/3.9+9.,pixel/3.9),fine);
   // Layers a few meters thick dip to one side. A break shifts them.
   float layer=(at.y+dot(at.xz,vec2(.16,-.11))+13.*bumps(on/60.)+7.*bumps(on/23.)+4.*block.x+1.6*chip.y)/8.;
   float rise=fract(layer),soft=clamp(pixel/7.,.03,.5);

@@ -1,6 +1,8 @@
 // The heavy work of opening a map: decoding the grids, painting the ground mask,
 // shaping the terrain and planting the forest. It has no DOM and no WebGL, so
 // workers can do it, and the page does the same when it cannot have them.
+import { shapeWater } from "./channels.js";
+import { noisePixels } from "./noise.js";
 import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
@@ -278,7 +280,12 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const land = { relief: reliefPixels(pack), ...ground(pack) };
+  const land = {
+    relief: reliefPixels(pack),
+    ...ground(pack),
+    water: shapeWater(pack),
+    noise: noisePixels(),
+  };
   return (density) => ({
     grids,
     land: { ...land, forest: arrange(plant(pack, density)) },
