@@ -192,11 +192,13 @@ export function maker(signal) {
     );
     function alone() {
       const baking = bake();
-      later(function go() {
+      later(function go(rest) {
         if (signal.aborted) return;
-        const { done, value } = baking.next();
-        if (done) resolve(value);
-        else later(go);
+        do {
+          const { done, value } = baking.next();
+          if (done) return resolve(value);
+        } while (rest?.timeRemaining() > 8);
+        later(go);
       });
     }
     try {

@@ -535,7 +535,13 @@ test("a map opens the same way with and without workers", async (t) => {
   const size = load(slug).mountain.terrain.canopy.size;
   for (const [name, options] of Object.entries(cases)) {
     const other = await portrait(t, slug, options);
-    assert.equal(visible(normal.pixels, other.pixels), 0, name);
+    // A page that bakes the small shapes of the ground itself takes its time.
+    let { pixels } = other;
+    for (let i = 0; i < 60 && visible(normal.pixels, pixels); i++) {
+      await other.ui.page.waitForTimeout(500);
+      pixels = PNG.sync.read(await other.ui.page.screenshot()).data;
+    }
+    assert.equal(visible(normal.pixels, pixels), 0, name);
     // The page must now read at least the entire ground mask itself.
     assert.ok(
       (await read(other.ui)) - (await read(normal.ui)) >= size ** 2,
