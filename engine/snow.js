@@ -116,9 +116,9 @@ export const woodsGLSL = (map, level, texel) => `
  * the shapes of the survey.
  */
 export const driftGLSL = (streamed = "") => `
- vec3 raking=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
+ vec3 glance=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
  vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
- float ripple=-1.5*dot(lean,downwind(raking.xz))*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
+ float ripple=-1.5*dot(lean,downwind(glance.xz))*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
  float worn=.5-.5*smoothstep(.8,2.4,pixel);
 ${streamed}
  // Almost white snow needs some shade before a slope in the sun can look brighter.

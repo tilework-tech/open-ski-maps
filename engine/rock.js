@@ -35,6 +35,11 @@ export const bumpsGLSL = `
  up.xz+=vec2(bump(cells>>4,share),bump(cells>>9,share))*(1.-smoothstep(8.,24.,pixel));
  up=normalize(vec3(up.xz,sqrt(max(.01,1.-dot(up.xz,up.xz)))).xzy);
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
+ // Finish with the cells and normals early. What waits until the end takes up
+ // registers until then, and phones have few.
+ vec3 steep=warnings(cells,share);
+ float hold=held(cells,share);
+ vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
 `;
 export const rockParsGLSL = `
  // From how many degrees beyond the usual ones rock shows, off the runs and on

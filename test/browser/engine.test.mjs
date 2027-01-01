@@ -5483,6 +5483,12 @@ test("3D water traces a narrow creek and a concave pond across the snow", async 
   }
   for (const x of [-4, 10])
     assert.deepEqual(sample(wet, x), sample(clear, x), "snow at " + x);
+  // The pond is made of triangles. No snow shows through between them.
+  for (let y = 80; y < 420; y++)
+    for (let x = 620; x < 790; x++) {
+      const at = (y * 800 + x) * 4;
+      assert.ok(wet.data[at] < 200, "open water at " + [x, y]);
+    }
   const off = await show(false);
   assert.ok(clear.data.equals(off.data));
   const frozen = await show(true);
