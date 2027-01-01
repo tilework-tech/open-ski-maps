@@ -124,6 +124,16 @@ const airGLSL = `
  tone=mix(tone,(night?vec3(.26,.32,.51):mix(haze,vec3(.848,.893,.914),.77))+patchy*.24,veil*veilAmount);
  }
 `;
+// The treeline, over ground and water.
+const contourGLSL = `
+ // A light line with a dark casing, to stand out from snow and from forest. The
+ // distance to it is in CSS pixels.
+ float apart=abs(elev-contour.x)/max(fwidth(elev)*contour.y,.001);
+ if(contour.x>0.){
+  tone=mix(tone,vec3(.06,.2,.17),.9*(1.-smoothstep(2.4,3.4,apart)));
+  tone=mix(tone,vec3(.96,1.,.8)*(night?.72:1.),1.-smoothstep(.8,1.7,apart));
+ }
+`;
 const plainMap = (pixels, size) =>
   sampled(
     new T.DataTexture(
@@ -272,6 +282,9 @@ export function landscape(scene, pack, land, gl, sun, look) {
     },
   };
   for (const name of COLORS) uniforms[name] = { value: new T.Vector3() };
+  const lampsGLSL = nightRuns
+    ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);"
+    : "";
   function material(kind, spacing) {
     const mat = new T.MeshLambertMaterial(),
       // Streamed ground is near ground with more shape.
@@ -418,16 +431,9 @@ ${airGLSL} ${tinted ? (near || tree ? zonesGLSL : beyondGLSL) : ""}
    near
      ? `
  // Lamps shine through haze and fog, so they come after both.
-${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
+${lampsGLSL}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
- // A light line with a dark casing, to stand out from snow and from forest. The
- // distance to it is in CSS pixels.
- float apart=abs(elev-contour.x)/max(fwidth(elev)*contour.y,.001);
- if(contour.x>0.){
-  tone=mix(tone,vec3(.06,.2,.17),.9*(1.-smoothstep(2.4,3.4,apart)));
-  tone=mix(tone,vec3(.96,1.,.8)*(night?.72:1.),1.-smoothstep(.8,1.7,apart));
- }
- vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
+${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));
  float stripes=smoothstep(.4,.56,fract((loc.x+loc.z)/22.));
  tone=mix(tone,heat*(.86+sun*.19-.15*stripes),smoothstep(.07,.37,max(danger.r,danger.g))*.96);
@@ -482,11 +488,14 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     uniforms,
     fine,
     sun,
-    pars: `${lookGLSL}${navigation ? "uniform sampler2D wayMap; uniform float zonesOn;" : ""}`,
+    pars: `${lookGLSL} uniform sampler2D lights; uniform float trailsOn; uniform vec2 contour;
+ ${navigation ? "uniform sampler2D wayMap; uniform float zonesOn;" : ""}`,
     air: `${placeGLSL}
  float dist=length(eyeward)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
  vec2 uv0=loc.xz/frame.x+.5;
-${airGLSL}${navigation ? zonesGLSL : ""}`,
+${airGLSL}${navigation ? zonesGLSL : ""}
+${lampsGLSL}
+${contourGLSL}`,
   });
   scene.add(rivers.group);
   return {

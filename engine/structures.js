@@ -503,6 +503,8 @@ function streetlights(scene, { roads, radius, height }) {
     bulbs.length,
   );
   bulbs.forEach((m, i) => lamp.setMatrixAt(i, m));
+  // After water, which would paint over those in front of it.
+  lamp.renderOrder = 6;
   scene.add(lamp);
   return lamp;
 }

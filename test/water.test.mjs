@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { groundColors } from "../engine/palette.js";
 import { DirectionalLight } from "three";
-import { BUNDLE, downhill, shapeWater } from "../engine/channels.js";
+import { BUNDLE, PIECE, downhill, shapeWater } from "../engine/channels.js";
 import { contains } from "../engine/geometry.js";
 import { createPack } from "../engine/pack.js";
 import { water } from "../engine/water.js";
@@ -28,13 +28,17 @@ test("flow follows the drop even when the survey line starts in the valley", () 
   );
 });
 
-/** The pieces of some blocks, as places in meters. */
-const read = ({ pieces }, blocks) =>
+/** The pieces of some blocks, with places in meters. */
+const read = ({ pieces }, blocks, kinds = Object.values(PIECE)) =>
   blocks.flatMap(({ first, bundles }) =>
     Array.from({ length: bundles * BUNDLE }, (_, k) => {
       const at = (first * BUNDLE + k) * 8;
-      return pieces[at + 6]
-        ? [Array.from(pieces.subarray(at, at + 6), (v) => v / 2)]
+      return pieces[at + 6] && kinds.includes(pieces[at + 6])
+        ? [
+            Array.from(pieces.subarray(at, at + 8), (v, i) =>
+              i < 6 ? v / 2 : v,
+            ),
+          ]
         : [];
     }).flat(),
   );
@@ -96,9 +100,35 @@ test("a stream ends where it enters a lake", () => {
       },
     ],
   });
-  const ends = read(made, made.sets.streams).map(([a, , b]) => Math.max(a, b));
-  assert.ok(Math.max(...ends) >= 0, "it reaches the shore");
-  assert.ok(Math.max(...ends) <= 30, "and not the far side");
+  const ends = (kinds) =>
+    Math.max(
+      ...read(made, made.sets.streams, kinds).map(([a, , b]) => Math.max(a, b)),
+    );
+  assert.ok(Math.abs(ends([PIECE.stream])) <= 1, "it is whole up to the shore");
+  assert.ok(ends() > 2 && ends() < 8, "and gone soon after");
+});
+
+test("a shore never reaches over the far bank of a narrow lake", () => {
+  const canal = [
+      [0, 0],
+      [300, 0],
+      [300, 6],
+      [0, 6],
+    ],
+    made = shapeWater({
+      radius: 2000,
+      height: () => 0,
+      water: [
+        { lake: true, path: canal },
+        { lake: true, path: canal.map(([x, z]) => [x, 20 * z - 900]) },
+      ],
+    });
+  const reaches = { narrow: [], wide: [] };
+  for (const [a, b, c, d, , , , reach] of read(made, made.sets.shores))
+    if (Math.abs(c - a) > Math.abs(d - b))
+      reaches[b >= 0 ? "narrow" : "wide"].push(reach);
+  assert.ok(reaches.narrow.length && reaches.narrow.every((r) => r <= 6));
+  assert.ok(reaches.wide.length && reaches.wide.every((r) => r === 10));
 });
 
 test("streams keep their course and stay small on the wettest maps", () => {

@@ -1,7 +1,7 @@
 // Streams and ponds, drawn over the snow as ribbons of their own. Only pixels of
 // water pay for the look of water, and its ripples move without the ground.
 import * as T from "three";
-import { BUNDLE, CELL, PIECE, ROW } from "./channels.js";
+import { BUNDLE, CELL, PIECE, ROW, SHALLOWS } from "./channels.js";
 import { noiseGLSL } from "./noise.js";
 import { EXAGGERATION } from "./pack.js";
 
@@ -9,9 +9,8 @@ import { EXAGGERATION } from "./pack.js";
 const RIPPLES = [210, 310];
 /** Milliseconds between two pictures of the ripples. */
 const BEAT = 110;
-/** How far a shore covers the land, and the lake, in meters. */
-const BANK = 6,
-  SHALLOWS = 10;
+/** How far a shore covers the land, in meters. */
+const BANK = 6;
 /** Banks and ice are gone where a pixel is this large, in meters. */
 const BARE = 3;
 
@@ -81,19 +80,24 @@ const vertexShader = (pack, fine) => `
  varying float side,part,slopeSun,clear;
  flat varying vec2 current;
  flat varying int kind;
+ flat varying float reach;
  uniform vec3 toSun;
  #include <fog_pars_vertex>
  ${fine ? fine.riseGLSL : ""}
  float levelAt(ivec2 node){
   return (float(texelFetch(levelMap,clamp(node,ivec2(0),ivec2(${(pack.size - 1) / 2})),0).r)*${pack.demScale.toFixed(6)}-${pack.datum.toFixed(3)})*${EXAGGERATION.toFixed(2)};
  }
+ // The size of a pixel at a place, in meters.
+ float pixelAt(vec2 at){
+  return distance(cameraPosition,vec3(at.x,levelAt(ivec2((at+${pack.radius}.)/${(2 * pack.spacing).toFixed(1)})),at.y))/focal;
+ }
  vec2 aim(float angle){return vec2(cos(angle),sin(angle));}
  void main(){
   int piece=int(first)+int(spot.z);
   ivec2 from=ivec2(piece%${ROW}*2,piece/${ROW});
   vec4 ends=vec4(texelFetch(pieceMap,from,0)),rest=vec4(texelFetch(pieceMap,from+ivec2(1,0),0));
-  kind=int(rest.z);
-  if(kind==${PIECE.nothing}){gl_Position=vec4(0.);return;}
+  kind=int(rest.z); reach=rest.w;
+  if(kind==${PIECE.nothing}){gl_Position=vec4(2.,2.,2.,1.);return;}
   vec2 a=ends.xy*.5,b=ends.zw*.5,at;
   float along=spot.y*${(1 / (ALONG - 1)).toFixed(4)};
   current=vec2(1.,0.);
@@ -106,12 +110,14 @@ const vertexShader = (pack, fine) => `
    current=normalize(b-a);
    vec2 square=vec2(-current.y,current.x),
     turn=spot.y>0.&&spot.y<${ALONG - 1}.?square:aim((spot.y==0.?rest.x:rest.y)*${(Math.PI / 32767).toExponential(6)});
+   // Every corner of a piece has to give the same answer here.
+   if(layer>0.&&pixelAt((a+b)*.5)>${BARE}.){gl_Position=vec4(2.,2.,2.,1.);return;}
    at=mix(a,b,along);
    // Streams keep a few pixels from far away.
-   float pixel=distance(cameraPosition,vec3(at.x,levelAt(ivec2((at+${pack.radius}.)/${(2 * pack.spacing).toFixed(1)})),at.y))/focal;
-   if(layer>0.&&pixel>${BARE}.){gl_Position=vec4(0.);return;}
-   side*=kind==${PIECE.shore}?(side>0.?${SHALLOWS}.:${BANK}.):8.8+min(9.,1.3*pixel);
-   at+=turn*side/max(.4,dot(turn,square));
+   float pixel=pixelAt(at);
+   side*=kind==${PIECE.shore}?(side>0.?reach:${BANK}.):8.8+min(9.,1.3*pixel);
+   float facing=dot(turn,square);
+   at+=turn*side/(facing<0.?min(-.4,facing):max(.4,facing));
    // Pieces that meet agree to the last digit, or the snow would shine through.
    at=floor(at*16.+.5)/16.;
    part=kind==${PIECE.intoA}?1.-along:kind==${PIECE.intoB}?along:0.;
@@ -181,7 +187,7 @@ const fragmentShader = (common, airGLSL) => `
   float alpha=max(mix(rim,1.,wet),stones);
   // Open water comes once more, over the ice and banks of a stream that it meets.
   if(layer>0.){alpha=smoothstep(.4,1.2,-edge);stones=0.;}
-  if(lake&&kind!=${PIECE.lake})alpha*=1.-smoothstep(${SHALLOWS - 3}.,${SHALLOWS}.,side);
+  if(lake&&kind!=${PIECE.lake})alpha*=1.-smoothstep(max(0.,reach-3.),reach,side);
   alpha*=(1.-smoothstep(.1,.8,part))*clear;
   if(alpha<.004)discard;
   vec3 at=sunSpot.xyz/sunSpot.w;
@@ -222,7 +228,7 @@ const ripplesGLSL = (common) => `
   if(near<=0.)discard;
   ${edgeGLSL}
   float within=smoothstep(.3,1.3,-edge)*near*detail*(1.-smoothstep(.1,.5,part))*clear;
-  if(lake&&kind!=${PIECE.lake})within*=1.-smoothstep(${SHALLOWS - 3}.,${SHALLOWS}.,side);
+  if(lake&&kind!=${PIECE.lake})within*=1.-smoothstep(max(0.,reach-3.),reach,side);
   if(within<=0.)discard;
   float phase=fract(flowTime*.23);
   vec2 run=lake?vec2(.24,.97)*.34:current*1.6,scale=lake?vec2(.29,1.32):vec2(1.8);
@@ -270,6 +276,7 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
  varying float side;
  flat varying vec2 current;
  flat varying int kind;
+ flat varying float reach;
 `;
   const vertex = vertexShader(pack, fine);
   // The layers share one program, because only a number differs.
