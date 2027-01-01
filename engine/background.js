@@ -1,11 +1,12 @@
-import { join, prepare, MASK_GRIDS } from "./prepare.js";
+import { join, prepare, prepareLines, MASK_GRIDS } from "./prepare.js";
 import { shapeTile } from "./survey-tile.js";
 import Preparer from "./worker.js?worker&inline";
 
 /**
  * Start two workers for one map while its files load. The returned function
  * takes a pack with compressed grids and resolves to what `prepare` makes. The
- * page does the work itself if it may not have workers.
+ * page does the work itself if it may not have workers. `land.lines` can be a
+ * promise, because the lines follow a little later.
  */
 export function preparer(signal) {
   const workers = [];
@@ -34,10 +35,11 @@ export function preparer(signal) {
   }
   /** What the workers made, or null when they could not. */
   async function away(raw, want) {
-    let leave;
+    let leave, later, drop;
     const ask = (worker, message, moved) =>
       new Promise((resolve, reject) => {
-        worker.onmessage = ({ data }) => resolve(data);
+        worker.onmessage = ({ data }) =>
+          "lines" in data ? later(data.lines) : resolve(data);
         // A damaged pack ends up here too. The page then finds the same fault
         // and reports it.
         worker.onerror = (e) => {
@@ -72,18 +74,34 @@ export function preparer(signal) {
         ])),
       );
     };
+    const lines = new Promise((resolve, reject) => {
+      later = resolve;
+      drop = () => reject(signal.reason);
+      signal.addEventListener("abort", drop);
+    });
+    // Nobody may be waiting when the map goes.
+    lines.catch(() => {});
     try {
-      return await Promise.race([
+      const made = await Promise.race([
         work().catch(() => null),
         new Promise((_, reject) => {
           leave = () => reject(signal.reason);
           signal.addEventListener("abort", leave);
         }),
       ]);
+      if (made?.land) {
+        made.land.lines = lines.then((laid) => {
+          stop();
+          // A listener that stays would keep the files of the pack in memory.
+          signal.removeEventListener("abort", drop);
+          return laid ?? prepareLines(raw, made.grids);
+        });
+        made.land.lines.catch(() => {});
+      } else stop();
+      return made;
     } finally {
-      // A listener that stays would keep the whole result in memory.
+      // This one would even keep the whole result.
       signal.removeEventListener("abort", leave);
-      stop();
     }
   }
   return async (raw, want) => {

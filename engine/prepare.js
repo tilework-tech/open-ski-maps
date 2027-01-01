@@ -278,15 +278,17 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const land = {
-    relief: reliefPixels(pack),
-    ...ground(pack),
-    lines: layLines(pack),
-  };
+  const land = { relief: reliefPixels(pack), ...ground(pack) };
   return (density) => ({
     grids,
     land: { ...land, forest: arrange(plant(pack, density)) },
   });
+}
+/** The lines on the terrain. The map needs them last, when the GPU is ready. */
+export function prepareLines(raw, grids) {
+  const { pack, fill } = outlinePack(raw);
+  fill({ dem: grids.dem });
+  return layLines(pack);
 }
 export const join = (a, b) => ({
   grids: { ...a.grids, ...b.grids },
@@ -299,8 +301,10 @@ export const join = (a, b) => ({
 export function prepare(raw, want, createCanvas) {
   if (!want) return { grids: decodeGrids(raw) };
   const finish = prepareTerrain(raw),
-    { density, made } = prepareMask(raw, want, createCanvas);
-  return join(made, finish(density));
+    { density, made } = prepareMask(raw, want, createCanvas),
+    all = join(made, finish(density));
+  all.land.lines = prepareLines(raw, all.grids);
+  return all;
 }
 /** What can move to another thread without a copy, which empties it here. */
 export function buffersOf(made) {

@@ -555,6 +555,19 @@ for (const [what, layer, path, look, lift] of [
       [60, 70, 120],
     ],
   ],
+  [
+    // Distant trees make way for lines, and buildings must not.
+    "a lodge far away",
+    "places",
+    [
+      [800, 925],
+      [1000, 925],
+    ],
+    [
+      [900, 940],
+      [250, 700, 1300],
+    ],
+  ],
 ])
   test(`${what} covers the trail line that passes behind it`, async (t) => {
     const ui = await oneRun(t, path, look, { lift }),
@@ -587,7 +600,8 @@ for (const [what, layer, path, look, lift] of [
       }
     }
     assert.ok(crossing > 30, `the line passes behind it: ${crossing} pixels`);
-    assert.ok(over < crossing * 0.05, `${over} of ${crossing} are on top`);
+    // Corners and eaves share some pixels with the snow beside them.
+    assert.ok(over < 3 + crossing * 0.05, `${over} of ${crossing} are on top`);
     // Riders and waiting skiers may stand on the rest.
     assert.ok(free > 100 && kept > free * 0.85, `${kept} of ${free} stay`);
     assert.deepEqual(ui.errors, []);

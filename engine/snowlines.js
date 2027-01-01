@@ -16,7 +16,7 @@ const LOOKS = 255;
 /** Streamed ground has more shape. Close up, lines on it bend this often. */
 const PIECE = 5;
 /** They take on that shape between these distances from the eye. */
-const SHAPE = [540, 380];
+const SHAPE = [780, 620];
 /** Room for the pieces of lines close up. Without any left, lines stay straight. */
 const PIECES = 24000,
   LAMP_PIECES = 3000;
@@ -75,10 +75,10 @@ float away(vec3 v,vec3 up,vec2 place,float over,float aside){
 const lineVertex = (fine) => `
 ${placeGLSL(fine)}
 in ${fine ? "uvec2" : "uint"} entry;
-flat out vec4 paint,look;
-flat out vec2 ends;
+flat out vec4 paint,under,look;
+flat out vec3 ends;
 out vec4 run;
-out float scale;
+out float scale,bare;
 vec4 point(int i,int k){
  int t=2*i+k;
  return texelFetch(points,ivec2(t%${2 * ROW},t/${2 * ROW}),0);
@@ -116,6 +116,7 @@ void main(){
  gl_Position=vec4(2.,2.,2.,1.);
  if(max(from.z,to.z)>-${NEAR}.&&min(from.z,to.z)>-${NEAR}.)return;
  look=texelFetch(looks,ivec2(0,row),0);
+ vec4 more=texelFetch(looks,ivec2(2,row),0);
  // Leave out what lies behind the eye.
  vec2 part=vec2(0.,1.);
  float cut=(from.z+${NEAR}.)/(from.z-to.z);
@@ -124,12 +125,13 @@ void main(){
  vec3 first=mix(from,to,part.x),last=mix(from,to,part.y);
  vec2 p=seen(first),q=seen(last);
  // Half the width, with room to fade out.
- float wide=look.x*view.z+1.;
+ float wide=max(look.x,more.y)*view.z+1.;
  vec2 edge=.5*view.xy+wide;
  if(any(lessThan(max(p,q),-edge))||any(greaterThan(min(p,q),edge)))return;
  float size=distance(p,q);
  if(size<.01)return;
  paint=texelFetch(looks,ivec2(1,row),0);
+ under=texelFetch(looks,ivec2(3,row),0);
  vec2 dir=(q-p)/size,normal=vec2(-dir.y,dir.x);
  bool start=position.x<.5;
  vec3 here=start?first:last,along=(to-from)/max(along2.y-along2.x,.01);
@@ -138,8 +140,9 @@ void main(){
  // Two segments share the corner between them, unless the line turns sharply.
  vec2 reach=normal*position.y*wide+dir*(start?-wide:wide);
  // 1 at the start of a line, 2 at its end, and 3 on one that is a point.
- bool more=${fine ? "(start?piece>0:piece<pieces-1)||" : ""}mod(floor(facts.z/(start?1.:2.)),2.)<.5;
- if(more&&(start?part.x==0.:part.y==1.)){
+ bool goesOn=${fine ? "(start?piece>0:piece<pieces-1)||" : ""}mod(floor(facts.z/(start?1.:2.)),2.)<.5;
+ bare=goesOn&&start?1.:0.;
+ if(goesOn&&(start?part.x==0.:part.y==1.)){
   float step_;
   vec3 other;
   ${
@@ -168,6 +171,7 @@ void main(){
     // 2 straight on, and 0 for a full turn.
     if(share>.6){
      middle/=share;
+     bare=0.;
      reach=normal*position.y*wide+dir*clamp(dot(middle,dir)*position.y*wide,-size,size);
      along=.5*(along+(start?here-other:other-here)/max(step_,.01));
     }
@@ -175,7 +179,7 @@ void main(){
   }
  }
  vec2 corner=place+reach;
- ends=vec2(size,wide-1.);
+ ends=vec3(size,more.y*view.z,more.z);
  float s=dot(corner-p,dir),t=s/size;
  vec2 near=1./-vec2(first.z,last.z),meters=mix(along2.xx,along2.yy,part);
  // Distance along the ground is straight on the screen only when divided by depth.
@@ -186,23 +190,22 @@ void main(){
  scale=look.w>.5?log2(max(distance(seen(here+along*ahead),place)/ahead,1e-6)):0.;
  vec3 up=mat3(viewMatrix)*vec3(facts.x,sqrt(max(0.,1.-dot(facts.xy,facts.xy))),facts.y);
  float away0=-here.z,pixel=away0/(.5*view.y*projectionMatrix[1][1]);
- float over=texelFetch(looks,ivec2(2,row),0).x;
- gl_Position=at(corner,away(here,up,corner,lift(away0,facts.w)+over*facts.w,wide*pixel));
+ gl_Position=at(corner,away(here,up,corner,lift(away0,facts.w)+more.x*facts.w,wide*pixel));
 }`;
 
 const lineFragment = `
 uniform vec3 view;
 uniform float glow;
-flat in vec4 paint,look;
-flat in vec2 ends;
+flat in vec4 paint,under,look;
+flat in vec3 ends;
 in vec4 run;
-in float scale;
+in float scale,bare;
 out vec4 color;
 float cover(float inside){return clamp(inside+.5,0.,1.);}
 void main(){
- float side=abs(run.x),beyond=max(max(-run.y,run.y-ends.x),0.),half_=ends.y,seen;
- if(look.w<.5)seen=cover(half_-length(vec2(beyond,side)));
- else{
+ float side=abs(run.x),beyond=max(max(-run.y,run.y-ends.x),0.),half_=look.x*view.z;
+ float solid=length(vec2(beyond,side)),seen=cover(half_-solid),rim=under.a*cover(ends.y-solid);
+ if(look.w>.5){
   // Marks lie at fixed places on the snow. Where a step is a power of two times
   // as long, every second mark has shrunk away, so none jumps or slides when the
   // view moves. They stay within 1.41 times the distance that the look asks for.
@@ -211,18 +214,26 @@ void main(){
   float pair=2.*step_,even=abs(s-pair*round(s/pair))/pixel,odd=abs(s-pair*floor(s/pair)-step_)/pixel;
   float reach=.5*look.y*view.z;
   if(look.w<1.5){
-   seen=cover(half_-length(vec2(max(even-reach,0.),side)));
-   if(less>.02)seen=max(seen,cover(half_*less-length(vec2(max(odd-reach*less,0.),side))));
-  }else if(look.w<2.5)seen=max(cover(reach-even),cover(reach*less-odd)*step(.02,less))*cover(half_-side);
-  else{
+   float a=length(vec2(max(even-reach,0.),side)),b=length(vec2(max(odd-reach*less,0.),side)),some=step(.02,less);
+   seen=max(cover(half_-a),some*cover(half_*less-b));
+   if(ends.z>.5)rim=under.a*max(cover(ends.y-a),some*cover(ends.y*less-b));
+  }else if(look.w<2.5){
+   float marks=max(cover(reach-even),cover(reach*less-odd)*step(.02,less));
+   seen=marks*cover(half_-side);
+   if(ends.z>.5)rim=under.a*marks*cover(ends.y-side);
+  }else{
    // Teeth point to the right of the way that the line goes.
    float out_=-run.x,tall=max(half_*less,.01);
    seen=max(cover(.89*(reach*(1.-out_/half_)-even)),cover(.89*(reach*less*(1.-out_/tall)-odd))*step(.1,less))*cover(out_);
   }
   seen*=step(beyond,half_);
  }
- color=vec4(paint.rgb,abs(paint.a)*seen*(paint.a<0.?glow:1.));
- if(color.a<.004)discard;
+ // Where a line turns sharply, the segment before this one has the round end.
+ if(bare>.001&&run.y<0.)rim=0.;
+ seen*=abs(paint.a)*(paint.a<0.?glow:1.);
+ float all=seen+rim*(1.-seen);
+ if(all<.004)discard;
+ color=vec4(mix(under.rgb,paint.rgb,seen/all),all);
 }`;
 
 const fillVertex = (fine) => `
@@ -314,10 +325,10 @@ export function snowLines(
   for (const [f, line] of lines) {
     const plain = f.type === "trail" && !f.glade && !f.area,
       strokes = plain
-        ? 5
+        ? 3
         : f.type === "offmap" || f.type === "corridor"
-          ? 2
-          : 3;
+          ? 1
+          : 2;
     for (const part of [line, line.approach]) {
       if (!part) continue;
       const segments = part.count - 1;
@@ -341,9 +352,9 @@ export function snowLines(
     return texture;
   };
   const areas = pack.trails.filter((f) => f.area),
-    styles = new Float32Array((LOOKS + 1 + areas.length) * 12),
+    styles = new Float32Array((LOOKS + 1 + areas.length) * 16),
     points = table(data, 2 * ROW, rows),
-    looks = table(styles, 3, LOOKS + 1 + areas.length);
+    looks = table(styles, 4, LOOKS + 1 + areas.length);
 
   const uniforms = {
     points: { value: points },
@@ -475,8 +486,8 @@ export function snowLines(
   function style(row, numbers) {
     numbers.forEach((value, k) => {
       // The array has fewer digits than the number.
-      if (styles[row * 12 + k] === Math.fround(value)) return;
-      styles[row * 12 + k] = value;
+      if (styles[row * 16 + k] === Math.fround(value)) return;
+      styles[row * 16 + k] = value;
       looks.needsUpdate = true;
     });
   }
@@ -484,19 +495,39 @@ export function snowLines(
     ...ink.setStyle(hex, T.LinearSRGBColorSpace).toArray(),
     alpha,
   ];
-  /** The row of a look. Lines that look the same share one. */
-  function rowOf({ width, ink, alpha = 1, dash, butt, kind }, over, share) {
-    const shape = [
-        width / 2,
-        ...(dash ? [dash[0], dash[0] + dash[1]] : [0, 1]),
-        kind ?? (!dash ? SOLID : butt ? BUTT : ROUND),
-      ],
-      paint = [ink, alpha * share],
-      key = [shape, paint, over].join();
+  /**
+   * The row of a look, and of a wider one beneath it, if any. Lines that look the
+   * same share one. A dash of the wider one is the same as that of the other.
+   */
+  function rowOf(look, under, over, share) {
+    const { width, ink, alpha = 1, dash, butt, kind } = look,
+      key = [
+        width,
+        ink,
+        alpha,
+        dash,
+        butt,
+        kind,
+        under && [under.width, under.ink, under.alpha, !!under.dash],
+        over,
+        share,
+      ].join("|");
     if (!known.has(key)) {
       if (known.size > LOOKS) throw new Error("Lines have too many looks");
       const row = known.size;
-      style(row, [...shape, ...paintOf(...paint), over, 0, 0, 0]);
+      style(row, [
+        width / 2,
+        ...(dash ? [dash[0], dash[0] + dash[1]] : [0, 1]),
+        kind ?? (!dash ? SOLID : butt ? BUTT : ROUND),
+        ...paintOf(ink, alpha * share),
+        over,
+        under ? under.width / 2 : 0,
+        under?.dash ? 1 : 0,
+        0,
+        ...(under
+          ? paintOf(under.ink, (under.alpha ?? 1) * share)
+          : [0, 0, 0, 0]),
+      ]);
       known.set(key, row);
     }
     return known.get(key);
@@ -520,8 +551,7 @@ export function snowLines(
   function update(next) {
     state = next;
     known.clear();
-    for (const f of areas)
-      style(lines.get(f).row, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    for (const f of areas) style(lines.get(f).row, Array(8).fill(0));
     const line = writer(strokes, "entry", PIECES),
       rings = lamps.map((mesh) => writer(mesh, "entry", LAMP_PIECES)),
       tree = trees && ["foot", "way"].map((name) => writer(trees, name)),
@@ -545,23 +575,33 @@ export function snowLines(
     const stroke = (on, looks) => {
       // Woods hide most of a line that leads through them, so a fainter copy of
       // it shows through the trees. Anything taller still covers both.
+      const layers = looks.filter(Boolean);
       for (const through of on.wooded ? [true, false] : [false])
-        for (const look of looks)
-          if (look)
-            trace(
-              line,
-              on,
-              rowOf(look, through ? WOODS : 0, through ? THROUGH : 1),
-            );
+        // One pass over a line paints two looks.
+        for (let i = 0; i < layers.length; i += 2) {
+          const [under, look] = layers.slice(i, i + 2);
+          trace(
+            line,
+            on,
+            rowOf(
+              look ?? under,
+              look && under,
+              through ? WOODS : 0,
+              through ? THROUGH : 1,
+            ),
+          );
+        }
     };
     paintRoutes(
       {
         stroke,
         // A negative alpha says that the light fades close up.
         lamps: (on, looks) =>
-          looks.forEach((look, k) => trace(rings[k], on, rowOf(look, 0, -1))),
+          looks.forEach((look, k) =>
+            trace(rings[k], on, rowOf(look, null, 0, -1)),
+          ),
         fill: ({ row }, hex, alpha) =>
-          style(row, [0, 0, 0, 0, ...paintOf(hex, alpha), 0, 0, 0, 0]),
+          style(row, [0, 0, 0, 0, ...paintOf(hex, alpha)]),
         teeth: (on, ink) =>
           stroke(on, [
             {

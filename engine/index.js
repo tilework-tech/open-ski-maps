@@ -1128,7 +1128,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     );
   }
   update(true);
-  if (gl) await idle(gl, signal);
+  if (gl) {
+    await idle(gl, signal);
+    land.lines = await land.lines;
+  }
   engine = (gl ? world : software)(
     canvas,
     gl ?? state,
