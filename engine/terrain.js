@@ -5,6 +5,7 @@ import { EXAGGERATION } from "./pack.js";
 import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
+import { relief } from "./relief.js";
 import { COLORS, groundColors } from "./palette.js";
 import { hazardPixels, masks } from "./prepare.js";
 import { swap } from "./shader.js";
@@ -166,9 +167,9 @@ const wayMap = ({ navigation, size }) =>
 
 /**
  * The ground and forest, from what `prepare` made. `sunDepth` is the depth
- * texture of the sun's view.
+ * texture of the sun's view, and `look` is what streamed ground needs to know.
  */
-export function landscape(scene, pack, land, gl, sunDepth) {
+export function landscape(scene, pack, land, gl, sunDepth, look) {
   const { radius, size } = pack,
     extent = 2 * radius,
     nightRuns = !!land.lights,
@@ -188,6 +189,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   hazards.needsUpdate = true;
   // The pack retains the original flags for picking and context recovery.
   hazards.onUpdate = () => (hazards.image.data = null);
+  const fine = pack.detail && relief(pack, land.near, look);
   const snow = corduroy(pack),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
@@ -227,7 +229,9 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   for (const name of COLORS) uniforms[name] = { value: new T.Vector3() };
   function material(kind, spacing) {
     const mat = new T.MeshLambertMaterial(),
-      near = kind === "near",
+      // Streamed ground is near ground with more shape.
+      streamed = kind === "fine",
+      near = kind === "near" || streamed,
       tree = kind.startsWith("tree"),
       warns = near || kind === "tree-steep";
     const tinted = !!navigation,
@@ -249,7 +253,9 @@ export function landscape(scene, pack, land, gl, sunDepth) {
           sunLoop,
         );
       if (tree) stand.shade(s);
+      else if (streamed) fine.lay(s);
       else placeGround(s, spacing);
+      if (fine && kind === "near") fine.sink(s);
       s.vertexShader =
         "varying vec3 loc;\n" +
         (rooted ? woodPars : "") +
@@ -282,6 +288,7 @@ export function landscape(scene, pack, land, gl, sunDepth) {
   return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
  ${near ? grainGLSL + ribsParsGLSL : ""}
+ ${streamed ? fine.parsGLSL : ""}
  ` +
         swap(
           s.fragmentShader,
@@ -321,6 +328,7 @@ ${warns ? " vec3 steep=texture2D(steepMap,uv0).rgb*vec3(31./30.,1.,1.);\n vec2 d
  }
  tone=mix(tone,night?vec3(.15,.34,.535):vec3(.18,.72,.94),mask.b*waterOn);
  float rock=smoothstep(.32,.76,steep.r);
+ ${streamed ? fine.toneGLSL : ""}
  tone=mix(tone,woodsDark+sun*.22,rock*.7);
  if(night){
  tone+=smoothstep(.68,1.,sun)*vec3(.08,.1,.13)*(1.-timber);
@@ -383,6 +391,12 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
  #include <opaque_fragment>
  `,
         );
+      if (streamed)
+        s.fragmentShader = swap(
+          s.fragmentShader,
+          "#include <normal_fragment_begin>",
+          fine.normalGLSL,
+        );
     };
     return mat;
   }
@@ -392,7 +406,10 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     const { tiles, spacing } = land[kind],
       mat = material(kind, spacing);
     if (kind === "near")
-      shadow.onBeforeCompile = (s) => placeGround(s, spacing);
+      shadow.onBeforeCompile = (s) => {
+        placeGround(s, spacing);
+        fine?.sink(s);
+      };
     for (const g of groundTiles(tiles)) {
       const mesh = new T.Mesh(g, mat);
       mesh.receiveShadow = mesh.castShadow = kind === "near";
@@ -400,21 +417,34 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
       scene.add(mesh);
     }
   }
+  const fineShadow = new T.MeshDepthMaterial({
+    depthPacking: T.RGBADepthPacking,
+  });
+  if (fine) {
+    const mat = material("fine");
+    fineShadow.customProgramCacheKey = () => "fine-shadow";
+    fineShadow.onBeforeCompile = fine.lay;
+    for (const mesh of fine.group.children)
+      Object.assign(mesh, { material: mat, customDepthMaterial: fineShadow });
+  }
   // Hazard patches cut trees away with `discard`, which turns off early depth
   // tests on most GPUs. Use that shader only while the patches show.
   const plain = material("tree"),
     cut = material("tree-steep");
-  const stand = forest(land.forest, gl),
+  const stand = forest(land.forest, gl, fine),
     trees = stand.group;
   const canopy = new T.Group();
   canopy.add(trees, stand.hero);
   scene.add(canopy);
   return {
+    /** Streamed ground, or null. */
+    fine,
     // Shaders to compile ahead of their first use.
     spare: trees.children[0] && new T.Mesh(trees.children[0].geometry, cut),
     /** Paint and send again what a lost GPU context forgot. */
     restore() {
       stand.restore();
+      fine?.restore();
       hazards.image.data = hazardPixels(pack.flags);
       hazards.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
@@ -436,14 +466,17 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         plain,
         cut,
         shadow,
+        fineShadow,
         snow,
         stand,
+        fine,
       ])
         item?.dispose();
     },
     detail(cam, focus, pushed) {
       snow.focus(cam.position, focus);
-      return stand.thin(cam.position, focus, pushed, cam);
+      const ground = fine?.follow(cam, focus, pushed) ?? "";
+      return stand.thin(cam.position, focus, pushed, cam) + ground;
     },
     groom: snow.update,
     /** Keep lines on the ground as wide on every screen. */

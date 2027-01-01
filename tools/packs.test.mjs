@@ -1,10 +1,11 @@
-import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { build } from 'vite'
+import { build, createServer } from 'vite'
 import { afterAll, beforeAll, expect, test } from 'vitest'
 import { loadPack } from '../engine/pack.js'
-import { readPack } from '../pipeline/lib/files.mjs'
+import { readPack, writePack } from '../pipeline/lib/files.mjs'
+import { detailed } from '../test/fixtures/resort.mjs'
 import { packs } from './packs.mjs'
 
 // Two real mountains through a real build, in both of the forms the site ships.
@@ -135,3 +136,83 @@ test('the size of each download is known before it starts', async () => {
     expect(sizes[slug]).toBe(all)
   }
 })
+
+test('streamed ground is published beside the map, and a change to it gives the map a new address', async () => {
+  const own = mkdtempSync(join(tmpdir(), 'detail-'))
+  const folder = join(own, 'mountains/testberg/pack')
+  const publish = async (name) => {
+    const outDir = join(own, name)
+    await build({
+      root: own,
+      configFile: false,
+      logLevel: 'error',
+      base: './',
+      plugins: [packs({ mountains: join(own, 'mountains') })],
+      build: { outDir, lib: { entry: join(own, 'entry.js'), formats: ['es'], fileName: 'entry' } },
+    })
+    return [outDir, await (await open(outDir)).testberg()]
+  }
+  try {
+    writeFileSync(join(own, 'entry.js'), 'export { default } from "virtual:packs"')
+    const raw = detailed(['3-3'])
+    writePack(folder, raw)
+    const [outDir, url] = await publish('first')
+    expect(readFileSync(join(outDir, url, 'detail/3-3.bin')).equals(Buffer.from(raw.tiles['3-3']))).toBe(true)
+    writeFileSync(join(folder, 'detail/3-3.bin'), raw.grids.dem)
+    expect((await publish('second'))[1]).not.toBe(url)
+  } finally {
+    rmSync(own, { recursive: true, force: true })
+  }
+}, 60000)
+test('the development server answers with streamed ground, and says when a tile is missing', async () => {
+  const own = mkdtempSync(join(tmpdir(), 'detail-'))
+  mkdirSync(join(own, 'web'))
+  writeFileSync(join(own, 'web/index.html'), '<p>The page</p>')
+  writePack(join(own, 'mountains/testberg/pack'), detailed(['3-3']))
+  const server = await createServer({
+    // Like the website, whose page lies beside the mountains and not above them.
+    root: join(own, 'web'),
+    configFile: false,
+    logLevel: 'error',
+    plugins: [packs({ mountains: join(own, 'mountains') })],
+    server: { port: 0, host: '127.0.0.1' },
+  })
+  try {
+    await server.listen()
+    const at = `http://127.0.0.1:${server.httpServer.address().port}/mountains/testberg/pack/`
+    const found = await fetch(at + 'detail/3-3.bin')
+    expect(found.headers.get('content-type')).toBe('application/octet-stream')
+    expect((await found.arrayBuffer()).byteLength).toBeGreaterThan(1000)
+    expect((await fetch(at + 'detail/9-9.bin')).status).toBe(404)
+  } finally {
+    await server.close()
+    rmSync(own, { recursive: true, force: true })
+  }
+}, 60000)
+test('a sandboxed preview leaves streamed ground out', async () => {
+  const own = mkdtempSync(join(tmpdir(), 'detail-'))
+  try {
+    writeFileSync(join(own, 'entry.js'), 'export { default } from "virtual:packs"')
+    writePack(join(own, 'mountains/testberg/pack'), detailed(['3-3']))
+    const outDir = join(own, 'out')
+    await build({
+      root: own,
+      configFile: false,
+      logLevel: 'error',
+      base: './',
+      plugins: [packs({ mountains: join(own, 'mountains'), artifact: true, store: join(own, 'store') })],
+      build: { outDir, lib: { entry: join(own, 'entry.js'), formats: ['es'], fileName: 'entry' } },
+    })
+    const items = readdirSync(join(own, 'store')).map((f) => ({
+      key: f.slice(0, -5),
+      data: JSON.parse(readFileSync(join(own, 'store', f), 'utf8')),
+    }))
+    const raw = await (await open(outDir)).testberg({
+      list: async (_, { prefix }) => ({ items: items.filter((i) => i.key.startsWith(prefix)) }),
+    })
+    expect(raw.tiles).toBeUndefined()
+    expect((await loadPack(raw)).detail).toBeNull()
+  } finally {
+    rmSync(own, { recursive: true, force: true })
+  }
+}, 60000)

@@ -35,7 +35,25 @@ export function readPack(folder) {
   }
   for (const [name, { file }] of Object.entries(mountain.terrain))
     raw.grids[name] = new Uint8Array(readFileSync(join(folder, file)));
+  const { detail } = mountain;
+  // A tile that is missing stays away, and validation names it.
+  if (detail)
+    raw.tiles = Object.fromEntries(
+      detail.tiles
+        .map((key) => [key, join(folder, detail.folder, key + ".bin")])
+        .filter(([, file]) => existsSync(file))
+        .map(([key, file]) => [key, new Uint8Array(readFileSync(file))]),
+    );
   return raw;
+}
+/** Write the streamed ground of a pack in place of what was there. */
+export function writeDetail(folder, { mountain: { detail }, tiles }) {
+  if (!detail) return;
+  const into = join(folder, detail.folder);
+  rmSync(into, { recursive: true, force: true });
+  mkdirSync(into, { recursive: true });
+  for (const key of detail.tiles)
+    writeFileSync(join(into, key + ".bin"), tiles[key]);
 }
 export function writePack(folder, raw) {
   mkdirSync(folder, { recursive: true });
@@ -49,6 +67,7 @@ export function writePack(folder, raw) {
     writeFileSync(join(folder, name + ".json"), stringify(raw[name]));
   for (const [name, { file }] of Object.entries(raw.mountain.terrain))
     writeFileSync(join(folder, file), raw.grids[name]);
+  writeDetail(folder, raw);
   writeFileSync(
     join(folder, "mountain.json"),
     JSON.stringify({ ...raw.mountain, files }, null, 2) + "\n",

@@ -1132,6 +1132,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     pack,
     ui,
     land,
+    options,
   );
   cleanups.push(() => engine.dispose());
   read(...(cameras[0].readout ?? cameras[0].target));

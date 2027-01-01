@@ -189,6 +189,11 @@
     "close lift trips pause, resume and leave no graphics objects after switching": 76,
     "an open lift shows moving passengers and ambient visitors without a reported wait": 12,
     "drawing the treeline costs no texture, buffer or shader": 8,
-    "a close look at groomed snow stays small and leaves with its map": 25
+    "a close look at groomed snow stays small and leaves with its map": 25,
+    "fine ground streams in close up, stays within its memory and leaves with the map": 60,
+    "fine ground shows the survey's bumps, and the far view stays as it was": 30,
+    "where nothing was surveyed, a close look shows the map's own ground": 25,
+    "leaving while fine ground is on its way stops the downloads": 6,
+    "fine ground comes back after the graphics context was lost": 14
   }
 }
