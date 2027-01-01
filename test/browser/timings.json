@@ -134,7 +134,12 @@
     "bare snow has soft grain and no hard-edged blocks when seen close": 3,
     "the shadow of a building falls on close snow with soft edges, not in blocks": 3,
     "a card on a desktop says what is scheduled, on hold or partly open": 9,
-    "a card on a phone says what is scheduled, on hold or partly open": 5
+    "a card on a phone says what is scheduled, on hold or partly open": 5,
+    "a few stray trees leave corduroy whole": 5,
+    "steepness flags mark the ground only while their layer shows": 4,
+    "rock breaks through snow on a cliff, and not on a slope to ski": 3,
+    "close snow shows every height of the grid, also those between the corners of the mesh": 4,
+    "a patch of thin trees puts no dark block on open snow": 4
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,

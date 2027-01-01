@@ -4,7 +4,7 @@
 // drawn ground at its rim, so there is no seam to hide.
 import * as T from "three";
 import { helper } from "./background.js";
-import { DETAIL, EXAGGERATION, clamp } from "./pack.js";
+import { DETAIL, clamp } from "./pack.js";
 import { CENTI, KNOWN, surveyJob } from "./survey-tile.js";
 import { swap } from "./shader.js";
 import { tileStream } from "./stream.js";
@@ -427,35 +427,30 @@ export function survey(
   return vec3(lean.x,sqrt(max(0.,1.-dot(lean,lean))),lean.y);
  }
 `,
-    /** Turn the normal of the drawn ground into that of the survey. */
+    /**
+     * Turn the normal of the elevation grid into that of the survey. `up` is the
+     * normal in map directions, and `even` that of the drawn ground.
+     */
     normalGLSL: `
- #include <normal_fragment_begin>
- vec3 plainNormal=normal;
  vec2 tiltAt=(loc.xz+${radius}.5)/${side}.;
- vec3 surveyNormal=leaning(texture2D(tiltMap,tiltAt).rg);
- float survey=surveyed(loc.xz);
- normal=normalize(mix(normal,mat3(viewMatrix)*surveyNormal,survey));
+ float known=texture2D(knownMap,tiltAt).r*surveyed(loc.xz);
+ // The slope of the ground over some meters. Rock depends on that one.
+ vec3 stone=normalize(mix(up,leaning(textureLod(tiltMap,tiltAt,2.).rg),known));
+ even=mix(even,leaning(textureLod(tiltMap,tiltAt,4.).rg),known);
+ up=normalize(mix(up,leaning(texture2D(tiltMap,tiltAt).rg),known));
+ normal=normalize((viewMatrix*vec4(up,0.)).xyz);
 `,
     /**
      * Sunlit snow is almost white and ground in shadow is even, so neither shows
      * small shapes by itself. Shade them by how far they turn from the slope that
-     * they lie on, as if the sun stood low in the same direction. Rock shows where
-     * the survey itself is too steep to hold snow, and elsewhere as the
-     * elevation grid has it.
+     * they lie on, as if the sun stood low in the same direction.
      */
     toneGLSL: `
- vec3 sunward=directionalLights[0].direction,skyward=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;
- vec3 raking=normalize(sunward-skyward*dot(sunward,skyward)*.9);
- float known=texture2D(knownMap,tiltAt).r*survey;
- // Bumps of a few meters stand out from the broad shape that carries them.
- vec3 broad=mix(plainNormal,mat3(viewMatrix)*leaning(textureLod(tiltMap,tiltAt,4.).rg),survey);
- float bump=dot(normal-broad,raking)*3.8+dot(broad-plainNormal,raking)*1.3;
- bump*=(1.-.6*timber)*known;
+ vec3 raking=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
+ float ripple=dot(up-even,raking)*3.6*(1.-.6*timber)*known;
  // Almost white snow needs some shade before a slope in the sun can look brighter.
- tone=mix(tone,shade*.97,clamp(.13*sun*known-bump,0.,.82));
- tone+=clamp(bump*.5,0.,.5)*(snow-shade)*(1.-.75*sun);
- float steepness=length(surveyNormal.xz)/max(.05,surveyNormal.y)/${EXAGGERATION};
- rock=mix(rock,smoothstep(1.,1.6,steepness),known);
+ tone=mix(tone,shade*.97,clamp(.08*sun*known-ripple,0.,.82));
+ tone+=clamp(ripple*.5,0.,.5)*(snow-shade)*(1.-.75*sun);
 `,
     /** For shaders of what stands on the ground: how far it rises at a place. */
     riseGLSL: `${discGLSL}${liftGLSL}

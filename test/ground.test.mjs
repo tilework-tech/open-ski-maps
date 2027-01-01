@@ -2,9 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { groundTiles } from "../engine/ground.js";
-import { prepareTerrain, buffersOf } from "../engine/prepare.js";
+import { BUMP, prepareTerrain, buffersOf } from "../engine/prepare.js";
 import { folder } from "./packs.mjs";
 import { readPack } from "../pipeline/lib/files.mjs";
+import { resort } from "./fixtures/resort.mjs";
 import { tileData } from "../engine/tiles.js";
 
 const spacing = 20,
@@ -148,4 +149,54 @@ test("a view over the central slopes can skip the outer valley without dropping 
   }
   assert.equal(total, 2 * ((raw.mountain.terrain.dem.size - 1) / 2) ** 2);
   assert.ok(drawn > 0 && drawn / total < 0.7, drawn + " triangles in view");
+});
+
+test("the relief turns the normals of the mesh into those of the whole elevation grid", () => {
+  // Waves of 50 and 71 m, one of them aslant, which a mesh of 20 m cells draws badly.
+  const height = (x, z) =>
+      600 +
+      0.2 * x +
+      4 * Math.sin((x * Math.PI) / 25) +
+      5 * Math.sin(((z + x) * Math.PI) / 50),
+    { land } = prepareTerrain(resort({}, { ground: height }))(
+      new Uint8Array(1),
+    ),
+    size = Math.sqrt(land.relief.length),
+    mesh = new Map();
+  for (const { tilt, cell, corner } of land.near.tiles)
+    for (let k = 0; k < tilt.length; k += 2)
+      mesh.set([corner[0] + cell[k], corner[1] + cell[k + 1]].join(), [
+        tilt[k] / 32767,
+        tilt[k + 1] / 32767,
+      ]);
+  const mid = (size - 1) / 4,
+    corner = (i, j) => mesh.get([i - mid, j - mid].join()),
+    exact = (x, z) => {
+      const rise = (a, b) =>
+          1.55 * (height(x - a, z - b) - height(x + a, z + b)),
+        [u, v] = [rise(10, 0) / 20, rise(0, 10) / 20],
+        long = Math.hypot(u, 1, v);
+      return [u / long, v / long];
+    };
+  let before = 0,
+    after = 0,
+    n = 0;
+  for (let j = 1; j < size - 1; j += 7)
+    for (let i = 1; i < size - 1; i += 5) {
+      // The ends of the mesh edge through this place, or one corner twice.
+      const a = corner(Math.floor(i / 2), Math.ceil(j / 2)),
+        b = corner(Math.ceil(i / 2), Math.floor(j / 2)),
+        wanted = exact(i * 10 - 2000, j * 10 - 2000),
+        bits = land.relief[j * size + i];
+      [4, 10].forEach((shift, axis) => {
+        const root = (((bits >> shift) & 63) - 32) / 31,
+          flat = (a[axis] + b[axis]) / 2;
+        before += (flat - wanted[axis]) ** 2;
+        after += (flat + BUMP * root * Math.abs(root) - wanted[axis]) ** 2;
+        n++;
+      });
+    }
+  const [left, error] = [before, after].map((sum) => Math.sqrt(sum / n));
+  assert.ok(left > 0.05, "the mesh alone is off by " + left);
+  assert.ok(error < left / 3, `${error} is left of ${left}`);
 });
