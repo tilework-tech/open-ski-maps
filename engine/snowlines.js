@@ -17,6 +17,12 @@ const LOOKS = 255;
 const PIECE = 5;
 /** They take on that shape between these distances from the eye. */
 const SHAPE = [780, 620];
+/**
+ * Numbers in an instance of lines. The GPU is slow with very many tiny things, so
+ * each instance holds several entries. A spare place holds `NONE`.
+ */
+const BUNDLE = 16,
+  NONE = 0xffffffff;
 /** Room for the pieces of lines close up. Without any left, lines stay straight. */
 const PIECES = 24000,
   LAMP_PIECES = 3000;
@@ -74,7 +80,7 @@ float away(vec3 v,vec3 up,vec2 place,float over,float aside){
 
 const lineVertex = (fine) => `
 ${placeGLSL(fine)}
-in ${fine ? "uvec2" : "uint"} entry;
+in uvec4 entry0,entry1,entry2,entry3;
 flat out vec4 paint,under,look;
 flat out vec3 ends;
 out vec4 run;
@@ -98,7 +104,16 @@ vec3 between(vec4 a,vec4 b,float t){
     : ""
 }
 void main(){
- uint what=${fine ? "entry.x" : "entry"};
+ uvec4 entries[4]=uvec4[4](entry0,entry1,entry2,entry3);
+ int place0=int(position.z);
+ ${
+   fine
+     ? `uvec4 pair=entries[place0>>1];
+ uvec2 entry=(place0&1)==0?pair.xy:pair.zw;
+ uint what=entry.x;`
+     : "uint what=entries[place0>>2][place0&3];"
+ }
+ if(what==${NONE}u){gl_Position=vec4(2.,2.,2.,1.);return;}
  int a=int(what&${(1 << SEGMENTS) - 1}u),b=a+1,row=int(what>>${SEGMENTS}u);
  vec4 A=point(a,0),B=point(b,0);
  ${
@@ -383,11 +398,45 @@ export function snowLines(
     ),
     index: new T.BufferAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 1),
   };
+  // On streamed ground, an entry also names a piece of its segment.
+  const wide = fine ? 2 : 1,
+    each = BUNDLE / wide,
+    several = {
+      // The third number says which entry of the instance a corner belongs to.
+      corners: new T.BufferAttribute(
+        Int8Array.from({ length: each * 12 }, (_, k) =>
+          k % 3 === 2 ? Math.floor(k / 12) : quad.corners.array[k % 12],
+        ),
+        3,
+      ),
+      index: new T.BufferAttribute(
+        Uint16Array.from(
+          { length: each * 6 },
+          (_, k) => quad.index.array[k % 6] + 4 * Math.floor(k / 6),
+        ),
+        1,
+      ),
+    };
+  /** Lines that are drawn from `count` entries at most. */
+  function strands(name, count, paint, order) {
+    const mesh = many(name, {}, paint, order, several),
+      buffer = new T.InstancedInterleavedBuffer(
+        new Uint32Array(Math.ceil((count * wide) / BUNDLE) * BUNDLE),
+        BUNDLE,
+      ).setUsage(T.DynamicDrawUsage);
+    for (let k = 0; k < 4; k++)
+      mesh.geometry.setAttribute(
+        "entry" + k,
+        new T.InterleavedBufferAttribute(buffer, 4, 4 * k),
+      );
+    mesh.userData.entries = buffer;
+    return mesh;
+  }
   /** Something that is drawn many times. `attributes` are [array, size] by name. */
-  function many(name, attributes, paint, order) {
+  function many(name, attributes, paint, order, shape = quad) {
     const geometry = new T.InstancedBufferGeometry();
-    geometry.setAttribute("position", quad.corners);
-    geometry.setIndex(quad.index);
+    geometry.setAttribute("position", shape.corners);
+    geometry.setIndex(shape.index);
     for (const [key, [array, size]] of Object.entries(attributes))
       geometry.setAttribute(
         key,
@@ -403,13 +452,9 @@ export function snowLines(
     scene.add(mesh);
     return mesh;
   }
-  // On streamed ground, an entry also names a piece of its segment.
-  const wide = fine ? 2 : 1,
-    room = (n, pieces = PIECES) => ({
-      entry: [new Uint32Array((fine ? n + pieces : n) * wide), wide],
-    });
-  const stroke = material(lineVertex(fine), lineFragment),
-    strokes = many("Lines", room(demand.lines), stroke, 2);
+  const room = (n, pieces = PIECES) => (fine ? n + pieces : n),
+    stroke = material(lineVertex(fine), lineFragment),
+    strokes = strands("Lines", room(demand.lines), stroke, 2);
   // Runs glow once where they meet themselves or each other, or the soft light
   // would add up to spots. The stencil remembers where each ring of it has been.
   const lamps = demand.lamps
@@ -422,7 +467,7 @@ export function snowLines(
           stencilFunc: T.NotEqualStencilFunc,
           stencilZPass: T.ReplaceStencilOp,
         });
-        return many("Lamps", room(demand.lamps, LAMP_PIECES), paint, 1);
+        return strands("Lamps", room(demand.lamps, LAMP_PIECES), paint, 1);
       })
     : [];
   const trees =
@@ -455,11 +500,15 @@ export function snowLines(
     scene.add(mesh);
   }
 
-  /** Fills the numbers of a mesh from the start, and sends them if any changed. */
+  /**
+   * Fills the numbers of a mesh from the start, and sends them if any changed.
+   * Without a `name`, those of lines.
+   */
   function writer(mesh, name, spare = 0) {
-    const { geometry } = mesh,
-      target = geometry.attributes[name],
-      { array, itemSize } = target;
+    const { geometry, userData } = mesh,
+      target = name ? geometry.attributes[name] : userData.entries,
+      { array } = target,
+      size = name ? target.itemSize : BUNDLE;
     let n = 0,
       moved = false;
     return {
@@ -472,7 +521,8 @@ export function snowLines(
         n++;
       },
       end() {
-        geometry.instanceCount = n / itemSize;
+        while (n % size) this.add(NONE);
+        geometry.instanceCount = n / size;
         mesh.visible = n > 0;
         if (!moved) return;
         target.addUpdateRange(0, n);
@@ -551,8 +601,8 @@ export function snowLines(
     state = next;
     known.clear();
     for (const f of areas) style(lines.get(f).row, Array(8).fill(0));
-    const line = writer(strokes, "entry", PIECES),
-      rings = lamps.map((mesh) => writer(mesh, "entry", LAMP_PIECES)),
+    const line = writer(strokes, null, PIECES),
+      rings = lamps.map((mesh) => writer(mesh, null, LAMP_PIECES)),
       tree = trees && ["foot", "way"].map((name) => writer(trees, name)),
       close = fine?.uniforms.disc.value.z > 0;
     const trace = (to, { first, count }, row) => {
