@@ -4,6 +4,7 @@
 //
 // ONLY=peak,floor  DEVICE=desktop,mobile  TIMES=Midday,Night
 // TEXTURES=bc7,eac,plain chooses how the device holds the ground mask.
+// SNOW=usual,8,130 reports a depth in inches, and usual none. RUNS=1 shows runs.
 // OUT=.bench/close-up. SCENES=file.json replaces the list below.
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -65,9 +66,26 @@ async function visit(engine, id, kind, slug, names) {
   await page.waitForFunction(() => window.bench?.ready);
   for (const name of names) {
     const [, target, eye] = scenes[name];
-    for (const time of list("TIMES", ["Midday"])) {
+    for (const [time, snow] of list("TIMES", ["Midday"]).flatMap((time) =>
+      list("SNOW", ["usual"]).map((snow) => [time, snow]),
+    )) {
       await page.evaluate(
-        ([target, eye, time]) => {
+        ([target, eye, time, snow, runs]) => {
+          const depth = { baseDepth_cm: snow * 2.54 };
+          map.operations(
+            snow === "usual"
+              ? null
+              : {
+                  fetchedAt: new Date().toISOString(),
+                  source: "Bench",
+                  today: {
+                    lifts: {},
+                    closedTrails: [],
+                    unreportedTrails: [],
+                    snow: depth,
+                  },
+                },
+          );
           const view = bench.pack.mountain.cameras[0];
           window.opening ??= { ...view };
           Object.assign(
@@ -82,15 +100,19 @@ async function visit(engine, id, kind, slug, names) {
               : window.opening,
           );
           map.camera(0);
-          map.set({ time, weather: "Clear", layers: { trails: !target } });
+          map.set({
+            time,
+            weather: "Clear",
+            layers: { trails: runs || !target },
+          });
         },
-        [target, eye, time],
+        [target, eye, time, snow, !!process.env.RUNS],
       );
       // Streamed ground arrives after the view does.
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(2500);
       const canvas = page.locator("#map"),
-        file = `${out}/${name}-${id}-${kind}-${time.toLowerCase().replaceAll(" ", "-")}-${engine}.png`;
+        file = `${out}/${name}-${id}-${kind}-${time.toLowerCase().replaceAll(" ", "-")}${snow === "usual" ? "" : `-${snow}in`}-${engine}.png`;
       await page.evaluate(() => {
         const root = bench.root();
         if (root.querySelector("#bare")) return;
