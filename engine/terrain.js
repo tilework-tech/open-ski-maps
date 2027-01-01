@@ -5,6 +5,7 @@ import { EXAGGERATION } from "./pack.js";
 import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
+import { water, waterGLSL, waterParsGLSL } from "./water.js";
 import { survey } from "./survey.js";
 import { COLORS, groundColors } from "./palette.js";
 import { masks, reliefPixels } from "./prepare.js";
@@ -199,7 +200,8 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   // The pack keeps the flags and heights that this was made of.
   relief.onUpdate = () => (relief.image.data = null);
   const fine = pack.detail && survey(pack, land.near, look);
-  const snow = corduroy(pack),
+  const rivers = water(pack),
+    snow = corduroy(pack),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
   let ways = null;
@@ -208,6 +210,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     zonesOn: { value: 0 },
     densityOn: { value: 0 },
     ...snow.uniforms,
+    ...rivers.uniforms,
     sunDepth: { value: sunDepth },
     lights: { value: lights },
     cloudiness: { value: 0 },
@@ -297,7 +300,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
  ${warns ? reliefParsGLSL(size) : ""}
- ${near ? grainGLSL + ribsParsGLSL + rockParsGLSL : ""}
+ ${near ? grainGLSL + ribsParsGLSL + rockParsGLSL + waterParsGLSL : ""}
  ${streamed ? fine.parsGLSL : ""}
  ` +
         swap(
@@ -351,7 +354,6 @@ ${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" :
  float line=abs(fract(elev/25.+.5)-.5)*25.;
  tone*=1.-.27*(1.-smoothstep(.02,.15+fwidth(elev),line));
  }
- tone=mix(tone,night?vec3(.15,.34,.535):vec3(.18,.72,.94),mask.b*waterOn);
  ${streamed ? fine.toneGLSL : ""}
  vec4 rock=rocks(vec3(loc.x,elev,loc.z),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun);
  rock.a*=(1.-.8*timber)*(1.-mask.b);
@@ -360,6 +362,7 @@ ${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" :
  }
 ${ribsGLSL}
  tone=mix(tone,rock.rgb,rock.a);
+${waterGLSL}
  `
      : tree
        ? `
@@ -490,6 +493,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         shadow,
         fineShadow,
         snow,
+        rivers,
         stand,
         fine,
       ])
@@ -500,6 +504,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
       stand.thin(cam.position, focus, pushed, cam);
       return fine?.follow(cam, focus, pushed);
     },
+    flow: rivers.tick,
     groom: snow.update,
     /** Keep lines on the ground as wide on every screen. */
     fit: (ratio) => (uniforms.contour.value.y = ratio),

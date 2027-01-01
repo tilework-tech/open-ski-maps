@@ -417,8 +417,14 @@ export function world(
       orbit.update();
       dirty = true;
     }
-    // Vehicles and riders rest for visitors who prefer less motion.
-    if (!ui.still()) clock += t - lastFrame;
+    // Ripples refresh the ground without resetting the wait for shadows.
+    let ripples = false;
+    if (!ui.still()) {
+      clock += t - lastFrame;
+      ripples =
+        state.layers.water &&
+        land.flow(clock, orbit.target, orbit.getDistance());
+    }
     if (fine?.tick(t - lastFrame)) dirty = true;
     lastFrame = t;
     if (flight) {
@@ -444,7 +450,7 @@ export function world(
     still = dirty ? 0 : still + 1;
     if (still === 8 && ground !== shadowGround)
       dirty = renderer.shadowMap.needsUpdate = true;
-    if (dirty) {
+    if (dirty || ripples) {
       dirty = false;
       draw();
     } else {
