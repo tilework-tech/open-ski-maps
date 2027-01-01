@@ -244,6 +244,7 @@ export function inspection({
     return occupied;
   }
   function dropMode(on) {
+    if (on) engine()?.expectStake?.();
     state.dropping = on;
     $("#dropHint").hidden = !on;
     $("#drop").setAttribute("aria-pressed", String(on));
@@ -848,10 +849,14 @@ export function inspection({
       for (const f of projections.keys())
         if (f.type === "trail" && f.area && contains(hit, f.path)) return f;
   }
-  function inspect(e, lock) {
-    if (!engine()) return;
+  /** The feature of a stake, or else the place on the map, under a pointer. */
+  function under(e) {
     const [x, y] = ui.local(e),
       stake = engine().stake?.(x, y, e.pointerType === "touch" ? 14 : 4);
+    return { stake, hit: stake ? null : engine().pick(x, y) };
+  }
+  function inspect(e, lock, { stake, hit } = under(e)) {
+    const [x, y] = ui.local(e);
     if (stake) {
       spot = null;
       mark(null);
@@ -859,7 +864,6 @@ export function inspection({
       show(stake, x, y, lock);
       return;
     }
-    const hit = engine().pick(x, y);
     const f = nearest(x, y, hit);
     spot = hit;
     mark(hit, x, y);
@@ -880,7 +884,7 @@ export function inspection({
     )
       return;
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => inspect(e, false));
+    raf = requestAnimationFrame(() => engine() && inspect(e, false));
   });
   document.addEventListener(
     "keydown",
@@ -920,8 +924,11 @@ export function inspection({
         } else
           $("#dropHint span").textContent = "Choose a point on the terrain";
       } else {
+        // A card can have moved the picture, and closing it moves the camera back
+        // before the next picture. The pointer is about this one.
+        const found = engine() && under(e);
         clear();
-        inspect(e, true);
+        if (found) inspect(e, true, found);
       }
     }
     start = null;

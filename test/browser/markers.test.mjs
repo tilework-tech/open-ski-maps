@@ -363,6 +363,67 @@ test("notes, park features, exits and hazards can be told apart", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("on a phone, one stake after the other opens without closing a card first", async (t) => {
+  const ui = await openPage(t, PHONE),
+    [near, far] = [
+      [-60, 460],
+      [50, 330],
+    ];
+  await ui.mount({
+    notes: [
+      noteAt(near),
+      noteAt(far, { id: "other", title: "Wind hold", body: "Gusts." }),
+    ],
+  });
+  await ui.tap(onStake(onScreen(near, SOUTH, PHONE)));
+  assert.match(await ui.card(), /Powder stash/);
+  // The card takes the lower part, so the picture moves up by 19%.
+  const [x, y] = onStake(onScreen(far, SOUTH, PHONE));
+  await ui.tap([x, y - 0.19 * PHONE.height]);
+  assert.match(await ui.card(), /Wind hold/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("names make room for the plank of a stake that opens", async (t) => {
+  const ui = await openPage(t),
+    view = { name: "Far", target: [0, 0], eye: [0, 2100, 2100] },
+    place = [0, 500],
+    title = "A note with quite a long name",
+    lodge = { id: "near", name: "South Lodge", point: [235, 500] },
+    shows = () =>
+      ui
+        .$("#labels > *")
+        .filter({ hasText: "South Lodge" })
+        .evaluate((el) => el.checkVisibility({ visibilityProperty: true }));
+  await ui.mount({
+    views: [view],
+    notes: [noteAt(place, { title })],
+    places: { lodges: [lodge], places: [], buildings: [] },
+    layers: { places: true },
+  });
+  assert.ok(await shows(), "there is room beside a folded plank");
+  await ui.page.mouse.move(...onStake(onScreen(place, view, DESKTOP)));
+  await ui.settle();
+  assert.match(await ui.card(), /quite a long name/);
+  assert.ok(!(await shows()), "the plank takes that room");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("more notes than one column of lettering holds all keep their names", async (t) => {
+  const ui = await openPage(t),
+    place = [0, 420],
+    far = (i) =>
+      noteAt([-1500 + 20 * i, 1900], { id: "far" + i, title: "Far " + i });
+  // Only the last one is in view.
+  const crowd = Array.from({ length: 139 }, (_, i) => far(i));
+  await ui.mount({ notes: [noteAt(place)] });
+  const alone = await ui.mountain("one note");
+  await ui.mount({ notes: [...crowd, noteAt(place)] });
+  const { n } = difference(alone, await ui.mountain("the last of many"));
+  assert.ok(n < 15, `${n} pixels differ`);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("exits stand on the mountain only while Backcountry shows them", async (t) => {
   const ui = await openPage(t),
     place = [60, 420],
@@ -562,6 +623,31 @@ for (const [device, size] of [
     assert.equal(visitorDot(await from("North", "gone")).n, 0);
     assert.deepEqual(ui.errors, []);
   });
+
+test("the snow keeps its color around a visitor who is behind the eye", async (t) => {
+  const ui = await openPage(t),
+    { page } = ui,
+    // The eye stands 130 m north of them, and looks north.
+    close = { name: "Close", target: [0, 300], eye: [0, 60, 120] };
+  await stand(ui, [0, 550], { accuracy: 400 });
+  await ui.mount({ views: [close, SOUTH] });
+  const bare = await ui.mountain("nobody behind the eye");
+  await page.getByRole("button", { name: "My location" }).click();
+  await page.evaluate(() => map.camera("South"));
+  for (let i = 0; !visitorDot(await ui.mountain("wide circle")).n; i++) {
+    assert.ok(i < 50, "the dot shows");
+    await page.waitForTimeout(100);
+  }
+  await page.evaluate(() => map.camera("Close"));
+  const inside = await ui.mountain("behind the eye");
+  // The light blue of the circle, and nothing stronger than that.
+  const middle = (350 * inside.width + 500) * 4,
+    change = [0, 1, 2].map((k) =>
+      Math.abs(inside.data[middle + k] - bare.data[middle + k]),
+    );
+  assert.ok(Math.max(...change) < 60, change.join());
+  assert.deepEqual(ui.errors, []);
+});
 
 test("the flat map keeps its own marks for notes, the visitor and the chosen place", async (t) => {
   const ui = await openPage(t, { width: 1100, height: 800 }),

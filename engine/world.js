@@ -170,7 +170,7 @@ export function world(
   /** Show the status and the chosen feature on lines, lifts and stakes. */
   function highlight() {
     lines.update(state);
-    stakes.choose(state.highlight);
+    if (stakes.choose(state.highlight)) relabel = true;
     repaint = true;
     lifts.update({
       visible: state.layers.lifts,
@@ -213,7 +213,6 @@ export function world(
   const hides = occluder(pack),
     stakes = createStakes({ surface, hides, depth: rt.depthTexture }),
     marks = createMarks({ surface, depth: rt.depthTexture, radius });
-  transport.add(stakes.group);
   const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
   // The horizontal blur consumes the bright image before the vertical
   // blur writes its result at the same resolution (UnrealBloomPass r180).
@@ -264,6 +263,7 @@ export function world(
     h,
     focal, // Device pixels per map unit, one unit from the eye.
     dirty = true,
+    relabel = false, // Whether labels have to make room for a stake.
     repaint = false, // Whether only lines or lifts look different now.
     flight = null,
     style = -1,
@@ -401,6 +401,7 @@ export function world(
       eye.copy(cam.position);
       look++;
     }
+    relabel = false;
     place(
       { project, projectLine, covered, stakes: stakes.boxes(project) },
       orbit.getAzimuthalAngle(),
@@ -476,6 +477,7 @@ export function world(
         repaint
       )
         composite();
+      if (relabel) overlay();
     }
     frame = requestAnimationFrame(render);
   }
@@ -497,6 +499,8 @@ export function world(
       stakes.plant((planted = state.stakes));
       if (started) readyStakes();
     }
+    // A layer can call for stakes before there was time to prepare them.
+    if (started && stakes.wanted && !stakes.group.parent) readyStakes();
     cats.update(land.groom(state.previous), a.grooming);
     updateProps(state);
     highlight();
@@ -772,18 +776,29 @@ export function world(
     marksReady = false,
     stakesReady = false;
   const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
-  /** Have all that stakes need on the GPU before the first of them rises. */
-  function readyStakes() {
-    if (stakesReady || !stakes.planted.length) return;
-    stakesReady = true;
-    renderer.compile(transport, cam);
-    renderer.compile(marks.scene, cam);
+  /** Compile the shader of marks, so that the first tap does not wait for it. */
+  function readyMarks() {
+    if (!marksReady) renderer.compile(marks.scene, cam);
     marksReady = true;
+  }
+  /** Compile the shaders of stakes, before one is planted or rises. */
+  function expectStake() {
+    readyMarks();
+    if (stakesReady) return;
+    stakesReady = true;
+    const [seen, found] = stakes.shells;
+    renderer.compile(seen, cam, transport);
     // The window under a pointer is a texture, which takes another program.
     renderer.setRenderTarget(rt);
-    renderer.compile(stakes.twin, cam);
+    renderer.compile(found, cam, transport);
     renderer.setRenderTarget(null);
+  }
+  /** Have all that the planted stakes need on the GPU. */
+  function readyStakes() {
+    if (!stakes.planted.length) return;
+    expectStake();
     renderer.initTexture(stakes.texture);
+    transport.add(stakes.group);
   }
   /** Get close-up lifts and the ways down from them ready in idle time. */
   function prepare() {
@@ -791,10 +806,8 @@ export function world(
     preparing = true;
     later(function next() {
       if (disposed) return;
-      // The first tap should not wait for the shader of its mark.
-      if (!marksReady) renderer.compile(marks.scene, cam);
-      marksReady = true;
-      readyStakes();
+      readyMarks();
+      if (!stakes.group.parent) readyStakes();
       const busy = flight || navigating || keys.size;
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
@@ -880,6 +893,7 @@ export function world(
     },
     /** The feature whose stake shows within `reach` pixels of a place. */
     stake: (x, y, reach) => stakes.at(x, y, reach, project, renderer),
+    expectStake,
     jump,
     lodge,
     inset,

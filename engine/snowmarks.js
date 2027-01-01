@@ -54,10 +54,13 @@ void main(){
  float far=lens[3][2]/(z*2.-1.+lens[2][2]);
  vec3 place=vec3((gl_FragCoord.xy/frame.xy*2.-1.+vec2(lens[2][0],lens[2][1]))*far/vec2(lens[0][0],lens[1][1]),-far);
  vec3 off=(place-vMiddle)*mat3(viewMatrix);
- float aside=length(off.xz),pixel=vSpot.z/focal;
+ float aside=length(off.xz),span=far/focal;
  if(vFacts.x<.5){
   if(abs(off.y)<vFacts.y*1.5)over(vec3(.09,.11,.24),.42*(1.-smoothstep(.1,1.,aside/vFacts.y)));
  }else{
+  // What one CSS pixel spans at the middle of the mark, if that is in front of the
+  // eye. The circle of a visitor can also reach there from behind it.
+  float pixel=max(vSpot.z,1.)/focal;
   // Marks of a fixed size on the screen lie as the ground there does, but never
   // so flat that they are hard to see.
   float facing=dot(vUp,normalize(-vMiddle));
@@ -66,13 +69,13 @@ void main(){
   // Ground that is much nearer or farther only looks as if it were beside it.
   // From afar, woods around the place may carry the mark as well.
   float reach=12.*pixel/clamp(facing,.1,1.)+2.+45.*smoothstep(250.,850.,vSpot.z);
-  float here=step(length(off),reach);
+  float here=step(0.,vSpot.z)*step(length(off),reach);
   if(vFacts.x<1.5){
    float edge=abs(r-${RING_SIZE - 1}.);
    over(vec3(.06,.05,.16),.55*here*(1.-smoothstep(1.,4.5,edge)));
    over(vec3(1.,.82,.4),here*cover(1.4-edge));
   }else{
-   float fine=clamp(fwidth(aside),.3*pixel,6.*pixel);
+   float fine=clamp(fwidth(aside),.3*span,6.*span);
    if(vFacts.y>0.){
     over(vec3(.184,.545,1.),.2*clamp((vFacts.y-aside)/fine+.5,0.,1.));
     over(vec3(.49,.718,1.),.85*clamp(1.25-abs(aside-vFacts.y)/fine,0.,1.));
@@ -159,7 +162,9 @@ export function createMarks({ surface, depth, radius }) {
   mesh.frustumCulled = false;
   scene.add(mesh);
   function write() {
-    const count = shades.length + !!chosen + !!visitor;
+    // What has not risen has no shade, and needs no shader either.
+    const standing = shades.filter((s) => s.grown > 0),
+      count = standing.length + !!chosen + !!visitor;
     scene.visible = count > 0;
     if (!count || !view) return;
     if (count > room) {
@@ -172,8 +177,8 @@ export function createMarks({ surface, depth, radius }) {
         Math.max(4, Math.hypot(eye.x - x, eye.y - surface(x, z), eye.z - z)) /
         focal;
     let i = 0;
-    for (const s of shades) {
-      const size = Math.max(0.01, s.size * s.grown * 0.3);
+    for (const s of standing) {
+      const size = s.size * s.grown * 0.3;
       put(i++, s, size, [SHADE, size, 0, 0]);
     }
     if (chosen) put(i++, chosen, pixel(chosen) * 16, [RING, 0, 0, 0]);

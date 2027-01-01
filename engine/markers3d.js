@@ -23,6 +23,9 @@ const SHOWN = 6;
 /** Pixels of one row of the lettering: an icon and then the name. */
 const ROW = 64,
   WIDE = 512,
+  /** Rows go into columns, because small graphics chips take 4096 pixels. */
+  COLUMN = 64,
+  COLUMNS = 8,
   /** How high a plank of two lines is, and one of a single line. */
   PLANK = 0.36,
   SINGLE = 0.27;
@@ -237,7 +240,8 @@ attribute vec3 tint,ink,face;
 attribute vec4 foot,plank;
 attribute float row;
 uniform vec4 window;
-uniform float rows;
+// How many columns and rows of lettering there are.
+uniform vec2 sheet;
 varying vec3 vTint,vInk,vNormal_,vPlace;
 varying vec2 vUv_;
 flat varying float vFace,vLit,vRow;
@@ -248,8 +252,9 @@ void main(){
   p=vec3(p.x*plank.x*plank.z,.4+p.y*plank.y,p.z);
   // The letters stay as they are while the plank folds over them.
   float part=.5+(face.x-.5)*plank.z;
-  vUv_=vec2((${ROW}.+part*plank.x*${(ROW / PLANK).toFixed(3)})/${WIDE}.,(row+.5-(face.y-.5)*plank.y/${PLANK})/rows);
- }else if(face.z>.5)vUv_=vec2(face.x*${ROW}./${WIDE}.,(row+1.-face.y)/rows);
+  vUv_=vec2((${ROW}.+part*plank.x*${(ROW / PLANK).toFixed(3)})/${WIDE}.,.5-(face.y-.5)*plank.y/${PLANK});
+ }else if(face.z>.5)vUv_=vec2(face.x*${ROW}./${WIDE}.,1.-face.y);
+ vUv_=(vUv_+vec2(floor(row/${COLUMN}.),mod(row,${COLUMN}.)))/sheet;
  // It faces the eye, turned a little so that its depth shows.
  vec3 right=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),up=vec3(0.,1.,0.);
  vec3 screenUp=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);
@@ -309,11 +314,16 @@ void main(){
  gl_FragColor=vec4(mod(vRow+1.,256.)/255.,floor((vRow+1.)/256.)/255.,0.,1.);
 }`;
 
+const sheetFor = (count) => [
+  Math.ceil(count / COLUMN),
+  Math.min(count, COLUMN),
+];
 /** Icons and names, white on nothing, with one row for each stake. */
 function lettering(stakes) {
-  const canvas = document.createElement("canvas");
-  canvas.width = WIDE;
-  canvas.height = ROW * stakes.length;
+  const canvas = document.createElement("canvas"),
+    [columns, rows] = sheetFor(stakes.length);
+  canvas.width = WIDE * columns;
+  canvas.height = ROW * rows;
   const pen = canvas.getContext("2d", { willReadFrequently: true });
   pen.fillStyle = pen.strokeStyle = "#fff";
   pen.lineCap = pen.lineJoin = "round";
@@ -322,39 +332,41 @@ function lettering(stakes) {
   const room = WIDE - ROW - 28;
   const write = (text, size, y) => {
     pen.font = `700 ${size}px "Barlow Condensed", sans-serif`;
-    let shown = text;
-    while (shown && pen.measureText(shown).width > room)
-      shown = shown.replace(/…?$/, "").slice(0, -1).trimEnd() + "…";
+    // Packs do not limit how long a name is.
+    const letters = [...text].slice(0, 90);
+    let shown = letters.join("");
+    if (shown !== text) letters.push("");
+    while (letters.length && pen.measureText(shown).width > room) {
+      letters.pop();
+      shown = letters.join("").trimEnd() + "…";
+    }
     pen.fillText(shown, ROW + 14, y);
     return pen.measureText(shown).width;
   };
   stakes.forEach((stake, i) => {
-    const { icon, words } = stake,
-      top = i * ROW;
+    const { icon, words } = stake;
     pen.save();
+    pen.translate(Math.floor(i / COLUMN) * WIDE, (i % COLUMN) * ROW);
     pen.beginPath();
-    pen.rect(0, top, WIDE, ROW);
+    pen.rect(0, 0, WIDE, ROW);
     pen.clip();
     pen.save();
-    pen.translate(6, top + 6);
+    pen.translate(6, 6);
     pen.scale((ROW - 12) / 24, (ROW - 12) / 24);
     pen.lineWidth = 2.6;
     pen.stroke(new Path2D(icons[icon]));
     pen.restore();
     const [name, below] = words,
       wide = below
-        ? Math.max(
-            write(name, 33, top + 23),
-            write(below.toUpperCase(), 19, top + 49),
-          )
-        : write(name, 34, top + 33);
+        ? Math.max(write(name, 33, 23), write(below.toUpperCase(), 19, 49))
+        : write(name, 34, 33);
     pen.restore();
     stake.plank = [((wide + 28) / ROW) * PLANK, below ? PLANK : SINGLE];
   });
   const { data } = pen.getImageData(0, 0, canvas.width, canvas.height),
     texture = new T.DataTexture(
-      new Uint8Array(WIDE * canvas.height).map((_, i) => data[i * 4]),
-      WIDE,
+      new Uint8Array(data.length / 4).map((_, i) => data[i * 4]),
+      canvas.width,
       canvas.height,
       T.RedFormat,
     );
@@ -379,7 +391,7 @@ export function createStakes({ surface, hides, depth }) {
     models = new Map(),
     uniforms = {
       window: { value: new T.Vector4() },
-      rows: { value: 1 },
+      sheet: { value: new T.Vector2(1, 1) },
       letters: { value: null },
       ground: { value: depth },
       pointer: { value: new T.Vector3() },
@@ -444,7 +456,8 @@ export function createStakes({ surface, hides, depth }) {
   }
   return {
     group,
-    twin,
+    /** Nothing, in the two paints of a stake, to compile them ahead. */
+    shells: [paint, finder].map((p) => new T.Mesh(new T.BufferGeometry(), p)),
     get visible() {
       return group.visible;
     },
@@ -466,32 +479,36 @@ export function createStakes({ surface, hides, depth }) {
     plant(features) {
       const before = new Map(stakes.map((s) => [s.f.type + s.f.id, s]));
       clear();
-      stakes = features.map(({ f, icon, words, shows }, row) => {
-        const kind = kindOf(f),
-          old = before.get(f.type + f.id),
-          [x, z] = f.path ? f.path[Math.floor(f.path.length / 2)] : [f.x, f.z];
-        return {
-          f,
-          kind,
-          row,
-          words,
-          shows,
-          icon: icon ?? kinds[kind].icon,
-          x,
-          z,
-          y: surface(x, z),
-          size: TALL,
-          grown: old?.grown ?? 0,
-          open: old?.open ?? 0,
-          lit: old?.lit ?? 0,
-          near: 0,
-          hidden: old?.hidden ?? true,
-          chosen: old?.chosen ?? false,
-        };
-      });
+      stakes = features
+        .slice(0, COLUMN * COLUMNS)
+        .map(({ f, icon, words, shows }, row) => {
+          const kind = kindOf(f),
+            old = before.get(f.type + f.id),
+            [x, z] = f.path
+              ? f.path[Math.floor(f.path.length / 2)]
+              : [f.x, f.z];
+          return {
+            f,
+            kind,
+            row,
+            words,
+            shows,
+            icon: icon ?? kinds[kind].icon,
+            x,
+            z,
+            y: surface(x, z),
+            size: TALL,
+            grown: old?.grown ?? 0,
+            open: old?.open ?? 0,
+            lit: old?.lit ?? 0,
+            near: 0,
+            hidden: old?.hidden ?? true,
+            chosen: old?.chosen ?? false,
+          };
+        });
       if (!stakes.length) return;
       uniforms.letters.value = lettering(stakes);
-      uniforms.rows.value = stakes.length;
+      uniforms.sheet.value.set(...sheetFor(stakes.length));
       for (const kind of new Set(stakes.map((s) => s.kind))) {
         if (!models.has(kind)) models.set(kind, model(kind));
         const own = stakes.filter((s) => s.kind === kind),
@@ -522,9 +539,15 @@ export function createStakes({ surface, hides, depth }) {
         }
       }
     },
+    /** Single out the stake of `f`. Returns whether that is news to one of them. */
     choose(f) {
-      for (const s of stakes)
-        s.chosen = !!f && s.f.type === f.type && s.f.id === f.id;
+      let news = false;
+      for (const s of stakes) {
+        const chosen = !!f && s.f.type === f.type && s.f.id === f.id;
+        news ||= s.chosen !== chosen;
+        s.chosen = chosen;
+      }
+      return news;
     },
     /** Take the light and the air of the scene with the lifts. */
     light(key, ambient, fog, night) {
@@ -571,7 +594,8 @@ export function createStakes({ surface, hides, depth }) {
         .filter(({ behind }) => !behind)
         .map((b) => ({
           ...b,
-          wide: b.tall * Math.max(0.62, b.s.plank[0] * b.s.open),
+          wide:
+            b.tall * Math.max(0.62, b.s.plank[0] * (b.s.chosen ? 1 : b.s.near)),
         }));
     },
     /** The feature of the stake that shows within `reach` CSS pixels, if any. */
