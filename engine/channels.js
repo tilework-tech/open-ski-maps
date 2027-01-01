@@ -25,7 +25,7 @@ export const SHALLOWS = 10;
 export const CELL = 64;
 /** The longest piece in meters. The ground can bend beneath a longer one. */
 const LONG = 30,
-  // Lakes are level, so their shores need fewer.
+  // Ponds are level, so their shores need fewer.
   LONG_SHORE = 80,
   /** How far a piece may cut a corner of its line, in meters. */
   CUT = 0.8,
@@ -169,7 +169,7 @@ function rooms(ring) {
       ],
       (key) => {
         for (const [[p, q], [r, s]] of cells.get(key) ?? []) {
-          // Where the way in crosses this other shore, if it does.
+          // Where that line crosses this other shore, if it does.
           const across = u * (s - q) - v * (r - p);
           if (!across) continue;
           const way = ((p - x) * (s - q) - (q - z) * (r - p)) / across,
