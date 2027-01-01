@@ -39,6 +39,15 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 
+Trail lines had the same cost on the snow. The table shows Killington at 390×844 with 3 device pixels, as medians of displayed frames in software rendering. At rest, only lifts and riders move.
+
+| Frame                 | Before #105 |   #106 |   #110 |    Now |
+| --------------------- | ----------: | -----: | -----: | -----: |
+| Overview, turning     |      717 ms | 833 ms | 567 ms | 467 ms |
+| Overview, at rest     |       83 ms |  83 ms | 183 ms | 100 ms |
+| Run close up, turning |      433 ms | 483 ms | 467 ms | 400 ms |
+| Run close up, at rest |       33 ms |  33 ms | 100 ms |  50 ms |
+
 Still to do: measure on real phones.
 
 ## Trail lines on the snow, 1 January 2027
