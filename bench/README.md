@@ -21,8 +21,8 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
 - `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show. It leaves out streamed ground. `SPOT=x,z` sweeps a place in map meters with its streamed ground instead.
-- `close-up.mjs` saves pictures to `.bench/close-up` for comparing by eye. `ONLY` picks scenes, `DEVICE` picks `desktop` or `mobile`, and `TIMES` picks times of day. `TEXTURES=bc7,eac,plain` takes each picture in every format of the ground mask.
-- `still.mjs` gives the median time to draw the ground and forest once, in each of a few places. Engines take turns in one browser. It then gives the length of the ground shader and the time to compile it in a fresh browser. `SPOTS` picks places.
+- `close-up.mjs` saves pictures to `.bench/close-up` for comparing by eye. `ONLY` picks scenes, `DEVICE` picks `desktop` or `mobile`, and `TIMES` picks times of day. `TEXTURES=bc7,eac,plain` takes each picture in every format of the ground mask. `SNOW=usual,8,130` takes each with these depths reported in inches, where `usual` means no report. `RUNS=1` shows the trail lines.
+- `still.mjs` gives the median time to draw the ground and forest once, in each of a few places. Engines take turns in one browser. It then gives the length of the ground shader and the time to compile it in a fresh browser. `SPOTS` picks places. `SNOW=8` reports that many inches of snow.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 

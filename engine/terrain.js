@@ -243,19 +243,28 @@ export function landscape(scene, pack, land, gl, sun, look) {
     if (!now?.some((hold, k) => hold !== holds[k])) return;
     runs.holds = now;
     markRuns(pixels, pack, now, part);
-    const [left, top, wide, high] = part,
-      patch = new T.DataTexture(
-        pixels,
-        wide,
-        high,
-        T.RedIntegerFormat,
-        T.UnsignedShortType,
-      );
-    look.renderer.copyTextureToTexture(
-      patch,
-      relief,
-      null,
-      new T.Vector2(left, top),
+    // A lost context gets all of it once it is back.
+    if (gl.isContextLost()) return;
+    const { renderer } = look,
+      { state, properties } = renderer;
+    // three.js could pick the wrong texture for a part. See `survey`.
+    renderer.initTexture(relief);
+    state.activeTexture(gl.TEXTURE0);
+    state.bindTexture(
+      gl.TEXTURE_2D,
+      properties.get(relief).__webglTexture,
+      gl.TEXTURE0,
+    );
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 2);
+    gl.texSubImage2D(
+      gl.TEXTURE_2D,
+      0,
+      ...part,
+      gl.RED_INTEGER,
+      gl.UNSIGNED_SHORT,
+      pixels,
     );
   }
   const fine = pack.detail && survey(pack, land.near, look);

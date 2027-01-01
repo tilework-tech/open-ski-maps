@@ -74,7 +74,7 @@ The function never answers 403 or 404, because the distribution replaces those w
 - **`wait_min`** is the wait in minutes that the resort reports. It is there only for an open lift, and only from 0 to 240. Only the pages of Vail Resorts give one. The map never estimates a wait.
 - **`closes`** is the time today when the resort closes the lift, such as `16:00`, in 24-hour time at the resort. It is there only for an open lift, and only when the report gives the hours of that lift. `00:00` to `02:00` are after midnight. History that was saved before this field existed does not have it. [Closing times](#closing-times) lists what counts.
 - **`openAcres` and `totalAcres`** are the resort's own numbers. Many reports give none, and the map and the [summary](#summary) then use an estimate, marked ≈ on the site. Zero open acres beside an open run count as not filled in.
-- **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported.
+- **`snow`** is in centimetres. `baseMax_cm` is the upper end of a range. A reported base of zero counts as not reported. The 3D map also uses these numbers to decide [how much bare rock shows](../engine/docs.md#core-implementation).
 - **`resortNotes`** quotes at most two short parts of the resort's own words. Always show them with the link to the report.
 - **`previousDay.snapshots`** are the oldest first. The one nearest to 8:30, 12:30, 15:30 and 19:30 at the resort has a `moment`: `opening`, `midday`, `endOfDay` or `night`.
 
