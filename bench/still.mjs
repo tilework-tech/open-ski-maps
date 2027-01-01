@@ -3,7 +3,8 @@
 //   node bench/still.mjs ../base,. [rounds] [mobile]
 //
 // Engines take turns in one browser. Every picture is drawn in full, and read
-// back to wait for it. SPOTS=name,name picks some of the places below.
+// back to wait for it. SPOTS=name,name picks some of the places below. SNOW=8
+// reports that many inches of snow.
 import { chromium } from "playwright";
 import { phoneTextures, pinDate, pinMemory } from "./probe.js";
 import { bundle, launchOptions, serve } from "./serve.mjs";
@@ -50,8 +51,19 @@ try {
       });
       await page.goto(`${site.base}${i}/?mountain=${slug}`);
       await page.waitForFunction(() => window.bench?.ready);
-      await page.evaluate(() => {
+      await page.evaluate((inches) => {
         map.set({ time: "Midday", weather: "Clear" });
+        if (inches)
+          map.operations({
+            fetchedAt: new Date().toISOString(),
+            source: "Bench",
+            today: {
+              lifts: {},
+              closedTrails: [],
+              unreportedTrails: [],
+              snow: { baseDepth_cm: inches * 2.54 },
+            },
+          });
         const renderer = window.renderers.at(-1),
           { render } = renderer;
         renderer.render = function (scene, camera) {
@@ -76,7 +88,7 @@ try {
           renderer.setRenderTarget(null);
           return took;
         };
-      });
+      }, process.env.SNOW);
       pages.push(page);
     }
     for (const spot of spots.filter((name) => places[name][0] === slug)) {

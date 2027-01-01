@@ -2,7 +2,6 @@
 // snow on steep ground. Depths come from reports. The slopes are a look and not
 // a measurement, so no panel and no card may repeat them as numbers.
 import { clamp } from "./pack.js";
-import { contains } from "./geometry.js";
 
 /** Where rock shows without a report, in degrees. */
 export const USUAL = 36.5;
@@ -78,59 +77,76 @@ const CLOSED = 1,
   GROOMED = 3;
 /** Runs without a width are about this wide, in meters. */
 const WIDTH = 32;
-/** Ground gentler than this never shows rock. It rises this much per meter. */
+/** Ground that rises less than this per meter never shows rock. */
 const GENTLE = 0.4;
 
-/** How well each run holds snow on a day, in the order of the pack. */
+/**
+ * How well each run holds snow on a day, in the order of the pack. Corduroy lies
+ * on a run also while it is closed. One that nobody reported on, or that waits to
+ * open, holds as much as an open one, because nobody said that it lacks snow.
+ */
 export const runHolds = ({ trails, ops }, previous) =>
-  Uint8Array.from(trails, (f) =>
-    f.retired
-      ? 0
-      : ops.closed(f, previous)
-        ? CLOSED
-        : ops.groomedPath(f, previous)
-          ? GROOMED
-          : OPEN,
-  );
+  Uint8Array.from(trails, (f) => {
+    if (f.retired) return 0;
+    if (ops.groomedPath(f, previous)) return GROOMED;
+    const shut =
+      ops.closed(f, previous) &&
+      ops.reported(f, previous) &&
+      !ops.state(f, previous);
+    return shut || f.outOfService ? CLOSED : OPEN;
+  });
 
 /**
- * Writes `holds` into the two high bits of `relief`. Returns whether any run
- * crosses ground so steep that it matters.
+ * Writes `holds` into the two high bits of `pixels`, which are those of the
+ * relief inside `part`: its first column and row, its width and its height.
+ * Returns the part where runs cross ground so steep that it matters, or null.
  */
-export function markRuns(relief, pack, holds) {
+export function markRuns(
+  pixels,
+  pack,
+  holds,
+  part = [0, 0, pack.size, pack.size],
+) {
   const { trails, size, spacing, dem, demScale } = pack,
+    [west, north, wide, high] = part,
     middle = (size - 1) / 2,
     rise = (a, b) => ((dem[a] - dem[b]) * demScale) / (2 * spacing);
-  for (let k = 0; k < relief.length; k++) relief[k] &= 0x3fff;
-  let steep = false;
+  let [left, top, right, bottom] = [size, size, -1, -1];
+  for (let k = 0; k < pixels.length; k++) pixels[k] &= 0x3fff;
   const mark = (i, j, hold) => {
-    const k = j * size + i;
-    if (relief[k] >> 14 < hold) relief[k] = (relief[k] & 0x3fff) | (hold << 14);
-    steep ||= Math.hypot(rise(k - 1, k + 1), rise(k - size, k + size)) > GENTLE;
+    const at = (j - north) * wide + i - west,
+      k = j * size + i;
+    if (pixels[at] >> 14 < hold)
+      pixels[at] = (pixels[at] & 0x3fff) | (hold << 14);
+    if (
+      (i >= left && i <= right && j >= top && j <= bottom) ||
+      !(Math.hypot(rise(k - 1, k + 1), rise(k - size, k + size)) > GENTLE)
+    )
+      return;
+    left = Math.min(left, i);
+    top = Math.min(top, j);
+    right = Math.max(right, i);
+    bottom = Math.max(bottom, j);
   };
-  const span = (low, high) => [
-    Math.max(0, Math.ceil(low / spacing + middle)),
-    Math.min(size - 1, Math.floor(high / spacing + middle)),
+  /** The cells of a column or a row from one place to another. */
+  const span = (from, to, first, count) => [
+    Math.max(first, Math.ceil(from / spacing + middle)),
+    Math.min(first + count - 1, Math.floor(to / spacing + middle)),
   ];
   for (const [n, { path, area, glade, width_m }] of trails.entries()) {
     const hold = holds[n];
     if (!hold) continue;
     const reach = (width_m ?? (glade ? 68 : WIDTH)) / 2;
     for (let k = 1; k < path.length; k++) {
-      const [a, b] = path[k - 1],
-        u = path[k][0] - a,
-        v = path[k][1] - b,
+      const [[a, b], [c, d]] = [path[k - 1], path[k]],
+        [u, v] = [c - a, d - b],
         long = u * u + v * v || 1,
-        [left, right] = span(
-          Math.min(a, a + u) - reach,
-          Math.max(a, a + u) + reach,
-        ),
-        [top, bottom] = span(
-          Math.min(b, b + v) - reach,
-          Math.max(b, b + v) + reach,
-        );
-      for (let j = top; j <= bottom; j++)
-        for (let i = left; i <= right; i++) {
+        columns = [Math.min(a, c) - reach, Math.max(a, c) + reach],
+        rows = [Math.min(b, d) - reach, Math.max(b, d) + reach],
+        [i0, i1] = span(...columns, west, wide),
+        [j0, j1] = span(...rows, north, high);
+      for (let j = j0; j <= j1; j++)
+        for (let i = i0; i <= i1; i++) {
           const x = (i - middle) * spacing - a,
             z = (j - middle) * spacing - b,
             t = clamp((x * u + z * v) / long);
@@ -139,14 +155,39 @@ export function markRuns(relief, pack, holds) {
         }
     }
     if (!area) continue;
-    const xs = path.map((p) => p[0]),
-      zs = path.map((p) => p[1]),
-      [left, right] = span(Math.min(...xs), Math.max(...xs)),
-      [top, bottom] = span(Math.min(...zs), Math.max(...zs));
-    for (let j = top; j <= bottom; j++)
-      for (let i = left; i <= right; i++)
-        if (contains([(i - middle) * spacing, (j - middle) * spacing], path))
-          mark(i, j, hold);
+    const zs = path.map((p) => p[1]),
+      [from, to] = span(Math.min(...zs), Math.max(...zs), north, high);
+    for (let j = from; j <= to; j++) {
+      // Where this row enters the outline and where it leaves it.
+      const z = (j - middle) * spacing,
+        cuts = path
+          .flatMap(([a, b], k) => {
+            const [c, d] = path.at(k - 1);
+            return b > z !== d > z ? [a + ((c - a) * (z - b)) / (d - b)] : [];
+          })
+          .sort((a, b) => a - b);
+      for (let k = 0; k < cuts.length; k += 2) {
+        const [i0, i1] = span(cuts[k], cuts[k + 1], west, wide);
+        for (let i = i0; i <= i1; i++) mark(i, j, hold);
+      }
+    }
   }
-  return steep;
+  return right < 0 ? null : [left, top, right - left + 1, bottom - top + 1];
+}
+
+/**
+ * What the map keeps of the relief to mark runs again when a report changes
+ * them: only the part where they cross steep ground.
+ */
+export function steepRuns(relief, pack) {
+  const holds = runHolds(pack, false),
+    part = markRuns(relief, pack, holds);
+  if (!part) return { holds, part, pixels: null };
+  const [left, top, wide, high] = part,
+    pixels = new Uint16Array(wide * high);
+  for (let j = 0; j < high; j++) {
+    const from = (top + j) * pack.size + left;
+    pixels.set(relief.subarray(from, from + wide), j * wide);
+  }
+  return { holds, part, pixels };
 }

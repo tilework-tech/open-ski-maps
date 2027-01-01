@@ -4593,6 +4593,9 @@ test("a steep run holds a strip of snow between walls of rock", async (t) => {
   const closed = await look("closed");
   assert.ok(closed.run > open.run + 0.1, JSON.stringify(closed));
   assert.equal(closed.walls, open.walls);
+  // One that the report leaves out lacks no snow.
+  await reportSnow(ui, [40], { unreportedTrails: ["chute"] });
+  assert.deepEqual(await look("not reported"), open);
 
   // In a dry spell, rock also breaks through an open run, but not where
   // machines hold the snow.

@@ -6,7 +6,7 @@ import { noisePixels } from "./noise.js";
 import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
-import { markRuns, runHolds } from "./snowpack.js";
+import { steepRuns } from "./snowpack.js";
 import { coverTexture, litTexture } from "./surface.js";
 import { surface, tileData } from "./tiles.js";
 
@@ -20,7 +20,7 @@ export const STEPS = 15;
  * What the ground shader reads for each place of the elevation grid, as 16 bits.
  * The low four are the warning flags. The next ten say how the normal there
  * differs from that of the mesh: five each for x and z, as signed square roots,
- * so that small bumps keep their shape. `markRuns` fills the last two.
+ * so that small bumps keep their shape. `steepRuns` fills the last two.
  */
 export function reliefPixels({ flags, dem, demScale, size, spacing }) {
   const out = new Uint16Array(flags.length),
@@ -287,10 +287,9 @@ export function prepareTerrain(raw) {
     );
   fill(grids);
   const relief = reliefPixels(pack),
-    holds = runHolds(pack, false),
     land = {
       relief,
-      runs: { holds, steep: markRuns(relief, pack, holds) },
+      runs: steepRuns(relief, pack),
       ...ground(pack),
       water: shapeWater(pack),
       noise: noisePixels(),

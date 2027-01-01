@@ -233,13 +233,31 @@ export function landscape(scene, pack, land, gl, sun, look) {
     T.UnsignedShortType,
   );
   relief.needsUpdate = true;
-  // The pack keeps the flags and heights that this was made of. Where runs cross
-  // steep ground, another report marks them again, and that needs the pixels.
-  let { holds } = land.runs;
-  const { steep } = land.runs;
-  relief.onUpdate = () => {
-    if (!steep) relief.image.data = null;
-  };
+  // The pack keeps the flags and heights that this was made of.
+  relief.onUpdate = () => (relief.image.data = null);
+  const { runs } = land;
+  /** Shows how well runs hold snow on a day. */
+  function markAgain() {
+    const { holds, part, pixels } = runs,
+      now = part && runHolds(pack, previous);
+    if (!now?.some((hold, k) => hold !== holds[k])) return;
+    runs.holds = now;
+    markRuns(pixels, pack, now, part);
+    const [left, top, wide, high] = part,
+      patch = new T.DataTexture(
+        pixels,
+        wide,
+        high,
+        T.RedIntegerFormat,
+        T.UnsignedShortType,
+      );
+    look.renderer.copyTextureToTexture(
+      patch,
+      relief,
+      null,
+      new T.Vector2(left, top),
+    );
+  }
   const fine = pack.detail && survey(pack, land.near, look);
   const snow = corduroy(pack),
     shapes = smallShapes(look),
@@ -512,7 +530,7 @@ ${contourGLSL}`,
       stand.restore();
       fine?.restore();
       relief.image.data = reliefPixels(pack);
-      markRuns(relief.image.data, pack, holds);
+      markRuns(relief.image.data, pack, runs.holds);
       relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
       maskFormat(gl);
@@ -570,11 +588,7 @@ ${contourGLSL}`,
       if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
         status = state.ops.version;
-        const now = steep ? runHolds(pack, previous) : holds;
-        if (now.some((hold, k) => hold !== holds[k])) {
-          markRuns(relief.image.data, pack, (holds = now));
-          relief.needsUpdate = true;
-        }
+        markAgain();
         // Lights stay off on runs that are closed that day.
         if (lights) {
           lights.dispose();
