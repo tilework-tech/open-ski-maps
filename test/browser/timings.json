@@ -56,10 +56,10 @@
     "a phone shows elevation and slope for the place that was tapped, until the map moves": 14,
     "a phone needs no zoom buttons on the 3D map, and keeps them on the flat one": 14,
     "a phone turned on its side shows the numbers, and one line when upright": 7,
-    "a sharp phone screen gets lines, snow and ground in its own pixels": 6,
+    "a sharp phone screen gets lift lines, snow and ground in its own pixels": 6,
     "the flat map is sharp on a phone, and a tap finds the place under it": 4,
-    "a phone with little memory draws the ground with fewer pixels, and lines as sharp": 2,
-    "lines keep their place and width on every screen, and only get sharper": 16,
+    "a phone with little memory draws the ground with fewer pixels, and lift lines as sharp": 2,
+    "trail lines keep their place and width on every screen, and only get sharper": 16,
     "the outline of the terrain is smooth against the sky": 5,
     "the panel starts with what is open, and never names the light": 7,
     "the numbers on a phone keep clear of the button that folds them": 5,
@@ -140,7 +140,16 @@
     "rock breaks through snow on a cliff, and not on a slope to ski": 3,
     "close snow shows every height of the grid, also those between the corners of the mesh": 4,
     "a patch of thin trees puts no dark block on open snow": 4,
-    "zooming and panning never change the shadows of the forest": 2
+    "zooming and panning never change the shadows of the forest": 2,
+    "a lift station covers the trail line that passes behind it": 7,
+    "a lift tower covers the trail line that passes behind it": 7,
+    "a lodge covers the trail line that passes behind it": 7,
+    "a lodge far away covers the trail line that passes behind it": 7,
+    "trees in front of a run cover its line, and most of it still shows": 6,
+    "trees make way for the line of a run that is far away": 6,
+    "the 3D map marks glades with trees, shades areas and dots the way up": 6,
+    "riders ski on top of the line of their run": 6,
+    "a ridge hides the part of a line behind it": 14
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -206,6 +215,7 @@
     "lifts stay in the picture when the ground lifts the eye": 15,
     "water ripples over a picture of the ground that is never drawn again": 8,
     "shaders stay small enough for the compilers and registers of phones": 14,
-    "opening a large map keeps the page busy only briefly": 16
+    "opening a large map keeps the page busy only briefly": 16,
+    "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60
   }
 }

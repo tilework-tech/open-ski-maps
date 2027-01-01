@@ -13,7 +13,10 @@ import { createLifts } from "./lifts.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
+import { drawnGround } from "./lines.js";
 import { occluder } from "./occlusion.js";
+import { remoteness } from "./ribbons.js";
+import { snowLines } from "./snowlines.js";
 
 /** Whether the device has memory for smooth edges. Safari does not say. */
 export const roomy = !(navigator.deviceMemory < 4);
@@ -139,7 +142,8 @@ export function world(
     }),
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
-  const transport = new T.Scene(),
+  const snow = drawnGround(pack),
+    transport = new T.Scene(),
     slopes = descents(pack, snow, state),
     lifts = createLifts(
       transport,
@@ -154,31 +158,18 @@ export function world(
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
-  // Use the same diagonal as the ground tiles, even across steep contours.
-  function snow(x, z) {
-    const step = pack.spacing * 2,
-      u = (x + radius) / step,
-      v = (z + radius) / step,
-      a = Math.floor(u) * step - radius,
-      b = Math.floor(v) * step - radius,
-      i = u - Math.floor(u),
-      j = v - Math.floor(v);
-    return (
-      height(a + step, b) * Math.min(i, 1 - j) +
-      height(a, b + step) * Math.min(j, 1 - i) +
-      (i + j < 1
-        ? height(a, b) * (1 - i - j)
-        : height(a + step, b + step) * (i + j - 1))
-    );
-  }
   const { fine } = land;
   transport.add(land.ripples);
   /** The surface under what moves, which follows streamed ground close up. */
   const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
   const cats = snowcats(transport, surface),
     riders = skiers(transport, pack, surface, state, { slopes, lifts }),
-    updateParks = parks(scene, pack, snow);
-  function updateLifts() {
+    updateParks = parks(scene, pack, snow),
+    lines = snowLines(pack, prepared.lines, fine);
+  /** Show the status and the chosen feature on lines and lifts. */
+  function highlight() {
+    lines.update(state);
+    repaint = true;
     lifts.update({
       visible: state.layers.lifts,
       night: state.style === 3,
@@ -239,24 +230,36 @@ export function world(
       /void main\s*\(\s*\)\s*\{/,
       "$&\n gl_FragDepth=texture2D(groundDepth,vUv).r;",
     );
+  /**
+   * Put the picture together: the ground with what stands on it, the lines on the
+   * snow, and then whatever moves over them.
+   */
   function composite() {
     output.render(renderer, null, rt);
-    if (
-      !state.layers.lifts &&
-      !cats.visible &&
-      !riders.visible &&
-      !land.ripples.visible
-    )
-      return;
+    lines.look(
+      cam.position,
+      canvas,
+      canvas.width / w,
+      remoteness(orbit.getDistance()),
+    );
     renderer.autoClear = false;
-    renderer.render(transport, cam);
+    renderer.render(lines.scene, cam);
+    if (
+      state.layers.lifts ||
+      cats.visible ||
+      riders.visible ||
+      land.ripples.visible
+    )
+      renderer.render(transport, cam);
     renderer.autoClear = true;
+    repaint = false;
   }
   let navigating = false;
   let w,
     h,
     focal, // Device pixels per map unit, one unit from the eye.
     dirty = true,
+    repaint = false, // Whether only lines or lifts look different now.
     flight = null,
     style = -1,
     shadowKey = "",
@@ -267,36 +270,21 @@ export function world(
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
     pointer = new T.Vector2();
-  // Keep projected routes behind intervening terrain. The answer for a point
-  // depends only on where the eye is, so it lasts until the eye moves. While the
-  // visitor moves the map, a point also keeps its answer for up to three frames
-  // if the view turned less than about 5 degrees. Once the map holds still, one
-  // more pass over the lines tests every point.
+  // Terrain hides what lies behind it. The answer for a point depends only on
+  // where the eye is, so it lasts until the eye moves.
   const hides = occluder(pack),
     viewProjection = new T.Matrix4(),
     sight = new T.Frustum(),
     eye = new T.Vector3(Infinity, 0, 0);
-  let look = 0,
-    traveled = 0,
-    reach = 0,
-    exact = true,
-    reused = false,
-    turn = 0;
+  let look = 0;
   const spot = { x: 0, y: 0, z: 0 };
   function blocked({ place, ground }, i) {
-    const { covers, eye: seen, from, due } = ground;
+    const { covers, eye: seen } = ground;
     if (seen[i] === look) return covers[i];
-    if (!exact && look < due[i] && traveled - from[i] < reach) {
-      reused = true;
-      return covers[i];
-    }
     spot.x = place[i * 3];
     spot.y = place[i * 3 + 1];
     spot.z = place[i * 3 + 2];
     seen[i] = look;
-    from[i] = traveled;
-    // Spread the next tests over three frames, so none of them does it all.
-    due[i] = look + (exact ? 1 + (turn = (turn + 1) % 3) : 3);
     return (covers[i] = hides(eye, spot) ? 1 : 0);
   }
   /** Find every point of a line on the screen, and whether something hides it. */
@@ -366,7 +354,6 @@ export function world(
       span,
       1 / f,
     );
-    const moving = !!(flight || navigating || keys.size);
     updateParks(
       cam.position,
       orbit.getDistance(),
@@ -382,20 +369,15 @@ export function world(
     // some frames makes night lights flicker.
     if (hdr && state.style !== 1) bloom.render(renderer, null, rt);
     composite();
-    overlay(!moving);
+    overlay();
   }
-  /** Draw the lines and labels over the scene. */
-  function overlay(settled) {
+  /** Draw the lift lines and labels over the scene. */
+  function overlay() {
     viewProjection.multiplyMatrices(
       cam.projectionMatrix,
       cam.matrixWorldInverse,
     );
-    const range = cam.position.distanceTo(orbit.target);
-    exact = settled;
-    reused = false;
     if (!eye.equals(cam.position)) {
-      traveled += look ? eye.distanceTo(cam.position) : 0;
-      reach = 0.08 * range;
       eye.copy(cam.position);
       look++;
     }
@@ -403,7 +385,7 @@ export function world(
       { project, projectLine, covered },
       orbit.getAzimuthalAngle(),
       lifts.paths,
-      range,
+      cam.position.distanceTo(orbit.target),
     );
   }
   function render(t) {
@@ -468,10 +450,10 @@ export function world(
       if (
         riders.tick(clock, cam, orbit.getDistance(), false) ||
         changed ||
-        rippled
+        rippled ||
+        repaint
       )
         composite();
-      if (reused) overlay(true);
     }
     frame = requestAnimationFrame(render);
   }
@@ -491,7 +473,7 @@ export function world(
     land.update(state);
     cats.update(land.groom(state.previous), a.grooming);
     updateProps(state);
-    updateLifts();
+    highlight();
     light.position.set(
       ...[
         [-5800, 3900, -2350],
@@ -795,6 +777,7 @@ export function world(
     if (land.spare) renderer.compile(land.spare, cam, scene);
     renderer.compile(passes, cam);
     renderer.setRenderTarget(null);
+    renderer.compile(lines.scene, cam);
     renderer.compile(transport, cam);
     const compiling = () => renderer.info.programs.some((p) => !p.isReady());
     while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
@@ -850,12 +833,12 @@ export function world(
     pick,
     resize,
     focus,
-    updateLifts,
+    highlight,
     dispose() {
       disposed = true;
       cancelAnimationFrame(frame);
       orbit.dispose();
-      for (const root of [scene, transport])
+      for (const root of [scene, lines.scene, transport])
         root.traverse((o) => {
           o.geometry?.dispose();
           o.material?.dispose();
@@ -864,7 +847,7 @@ export function world(
         });
       land.dispose();
       disposeModels();
-      for (const item of [rt, bloom, output, sky]) item.dispose();
+      for (const item of [rt, bloom, output, sky, lines]) item.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },

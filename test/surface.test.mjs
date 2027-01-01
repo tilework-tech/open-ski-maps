@@ -10,6 +10,7 @@ import { createPack, outlinePack } from "../engine/pack.js";
 import {
   prepare,
   prepareMask,
+  prepareLines,
   prepareTerrain,
   join,
 } from "../engine/prepare.js";
@@ -213,6 +214,8 @@ test("transferring forest density leaves the same trees, lights and ground as on
       );
     });
     assert.ok(terrain, "density reached the terrain worker");
-    assert.deepEqual(join(made, terrain), prepare(raw, { mask }, canvas));
+    const whole = join(made, terrain);
+    whole.land.lines = prepareLines(raw, { dem: terrain.grids.dem.slice() });
+    assert.deepEqual(whole, prepare(raw, { mask }, canvas));
   }
 });

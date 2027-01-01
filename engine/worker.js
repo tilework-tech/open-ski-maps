@@ -1,6 +1,12 @@
 // Prepares one part of a map away from the page. See prepare.js. An error here
 // makes the page do the work itself.
-import { buffersOf, prepare, prepareMask, prepareTerrain } from "./prepare.js";
+import {
+  buffersOf,
+  prepare,
+  prepareLines,
+  prepareMask,
+  prepareTerrain,
+} from "./prepare.js";
 import { shapeTile } from "./survey-tile.js";
 
 const answer = (made) => self.postMessage(made, buffersOf(made));
@@ -21,7 +27,19 @@ const parts = {
     link.onmessageerror = () => {
       throw new Error("The forest density got lost");
     };
-    link.onmessage = ({ data }) => answer(finish(data));
+    link.onmessage = ({ data }) => {
+      const made = finish(data),
+        // The answer takes the grid away. Lay the lines out while the page goes
+        // on without them.
+        dem = made.grids.dem.slice();
+      answer(made);
+      let lines = null; // Then the page tries, and can say what is wrong.
+      try {
+        lines = prepareLines(raw, { dem });
+      } finally {
+        answer({ lines });
+      }
+    };
   },
   grids: ({ raw }) => answer(prepare(raw)),
   /** One tile of streamed ground. A damaged one must not stop the next. */
