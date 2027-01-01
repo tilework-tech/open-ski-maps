@@ -4506,7 +4506,16 @@ test("a dense stand draws each tree exactly once through bough transitions", asy
     camera.up.set(0, 0, -1);
     const scene = new T.Scene();
     scene.add(grove.group, grove.hero);
-    scene.overrideMaterial = grove.hero.customDepthMaterial;
+    const material = new T.MeshLambertMaterial();
+    material.onBeforeCompile = (shader) => {
+      // The forest expects its lights written out, as the map's material has them.
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <lights_fragment_begin>",
+        T.ShaderChunk.lights_fragment_begin,
+      );
+      grove.shade(shader);
+    };
+    scene.overrideMaterial = material;
     const pixels = new Uint8Array(size * size * 4);
     function crowns(batch) {
       const visible = grove.hero.visible;
@@ -4553,4 +4562,80 @@ test("a dense stand draws each tree exactly once through bough transitions", asy
     if (v.range === 2100) assert.equal(v.detail, 0);
     else assert.ok(v.detail >= 2500 && v.detail <= 4000, JSON.stringify(v));
   }
+});
+
+test("zooming and panning never change the shadows of the forest", async (t) => {
+  const ui = await openPage(t, sizes.desktop);
+  const maps = await ui.page.evaluate(async () => {
+    const { forest } = await import("/engine/forest.js");
+    const { arrange } = await import("/engine/prepare.js");
+    const T = window.THREE;
+    const renderer = new T.WebGLRenderer();
+    renderer.setSize(64, 64);
+    renderer.shadowMap.enabled = true;
+    const trees = [];
+    for (let x = -600; x < 600; x += 21)
+      for (let z = -600; z < 600; z += 21) trees.push([x, 0, z, 15]);
+    const grove = forest(arrange(trees), renderer.getContext()),
+      light = new T.DirectionalLight(),
+      scene = new T.Scene(),
+      camera = new T.PerspectiveCamera(36, 1, 4, 34000),
+      size = 1024;
+    light.position.set(500, 700, 300);
+    light.castShadow = true;
+    light.shadow.mapSize.setScalar(size);
+    Object.assign(light.shadow.camera, {
+      left: -900,
+      right: 900,
+      bottom: -900,
+      top: 900,
+      far: 3000,
+    });
+    scene.add(grove.group, grove.hero, light);
+    const maps = [];
+    for (const [range, x = 0] of [
+      [9000],
+      [6000],
+      [4100],
+      [3900],
+      [2100],
+      [1900],
+      [900],
+      [300],
+      [300, 450],
+    ]) {
+      const focus = new T.Vector3(x, 0, 0);
+      camera.position.set(x, range, 1);
+      camera.lookAt(focus);
+      camera.updateMatrixWorld();
+      grove.thin(camera.position, focus, 0, camera);
+      renderer.render(scene, camera);
+      const pixels = new Uint8Array(size * size * 4);
+      renderer.readRenderTargetPixels(
+        light.shadow.map,
+        0,
+        0,
+        size,
+        size,
+        pixels,
+      );
+      maps.push(pixels);
+    }
+    const result = maps.map((map) => {
+      let changed = 0,
+        trees = 0;
+      for (let i = 0; i < map.length; i += 4) {
+        // An empty texel is as far as it gets.
+        if (map[i] < 255) trees++;
+        if ([0, 1, 2, 3].some((k) => map[i + k] !== maps[0][i + k])) changed++;
+      }
+      return { trees, changed };
+    });
+    grove.dispose();
+    renderer.dispose();
+    return result;
+  });
+  assert.ok(maps[0].trees > 5000, "the trees cast shadows");
+  for (const { changed } of maps) assert.equal(changed, 0);
+  assert.deepEqual(ui.errors, []);
 });

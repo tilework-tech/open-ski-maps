@@ -92,48 +92,59 @@ function bogie(g, s, x) {
   axle(truck, grey, 0, 0, -0.15 * s, 0.064, 0.19);
 }
 
-export function tower(i) {
+/** Without `detail`, small parts go and each row of wheels is one block. */
+export function tower(detail) {
   const root = new Group();
   root.name = "Line tower";
   box(root, cement, 0, -7.8, 0, 1.53, 0.4, 1.53);
-  box(root, grey, 0, -7.55, 0, 1, 0.1, 1);
-  round(root, steel, 0, -4.01, 0, 0.396, 7.0, 20, 0.323);
-  for (const y of [-7.45, -4.65, -1.9, -0.59])
-    round(root, grey, 0, y, 0, 0.412 + (y + 7.45) * -0.009, 0.065);
-  for (const s of sides)
-    for (const j of sides) {
-      round(root, steel, 0.42 * s, -7.44, 0.42 * j, 0.055, 0.125, 6);
-      beam(
-        root,
-        steel,
-        [0.42 * s, -7.5, 0.32 * j],
-        [0.23 * s, -7.05, 0.23 * j],
-        0.084,
-      );
-    }
+  round(root, steel, 0, -4.01, 0, 0.396, 7.0, detail ? 20 : 7, 0.323);
   for (const s of sides) {
     box(root, dark, 0, -1.36, s * 0.398, 0.78, 0.61, 0.11);
     box(root, amber, 0, -1.36, s * 0.46, 0.69, 0.52, 0.035);
   }
-  ladder(root, -0.535, -7.4, 1.72);
-  if (i === 0) round(root, rubber, 0, -6.59, 0, 0.565, 1.87, 20);
+  if (detail) {
+    box(root, grey, 0, -7.55, 0, 1, 0.1, 1);
+    for (const y of [-7.45, -4.65, -1.9, -0.59])
+      round(root, grey, 0, y, 0, 0.412 + (y + 7.45) * -0.009, 0.065);
+    for (const s of sides)
+      for (const j of sides) {
+        round(root, steel, 0.42 * s, -7.44, 0.42 * j, 0.055, 0.125, 6);
+        beam(
+          root,
+          steel,
+          [0.42 * s, -7.5, 0.32 * j],
+          [0.23 * s, -7.05, 0.23 * j],
+          0.084,
+        );
+      }
+    ladder(root, -0.535, -7.4, 1.72);
+  } else box(root, steel, -0.535, -2.84, 0, 0.05, 9.12, 0.3);
   box(root, steel, 0, -0.52, 0, 0.54, 0.329, 4.96);
   box(root, light, 0, 1.47, 0, 0.15, 0.137, 6.58);
   for (const s of sides) {
-    box(root, grey, s * 0.328, -0.33, 0, 0.23, 0.073, 4.59);
-    for (const z of [-2.2, -1.12, 1.12, 2.2])
-      box(root, light, s * 0.45, 0.212, z, 0.043, 1.1, 0.043);
-    for (const y of [0.21, 0.73])
-      box(root, light, s * 0.45, y, 0, 0.045, 0.04, 4.44);
+    if (detail) {
+      box(root, grey, s * 0.328, -0.33, 0, 0.23, 0.073, 4.59);
+      for (const z of [-2.2, -1.12, 1.12, 2.2])
+        box(root, light, s * 0.45, 0.212, z, 0.043, 1.1, 0.043);
+      for (const y of [0.21, 0.73])
+        box(root, light, s * 0.45, y, 0, 0.045, 0.04, 4.44);
+      box(root, dark, 0, 1.34, s * 2.98, 0.16, 0.145, 0.076);
+      box(root, amber, 0.09 * s, 1.285, 0.66, 0.035, 0.3, 0.4);
+    }
     beam(root, steel, [0, -0.41, 2.31 * s], [0, 1.48, 2.86 * s], 0.153);
     beam(root, steel, [0, -0.4, 0.08 * s], [0, 1.45, 2.64 * s], 0.093);
-    box(root, dark, 0, 1.34, s * 2.98, 0.16, 0.145, 0.076);
-    box(root, amber, 0.09 * s, 1.285, 0.66, 0.035, 0.3, 0.4);
     // Tread tangent to the 60 mm haul rope on the inclined span.
     const bank = group(root, 0, 0, s * 3);
     bank.rotation.z = Math.atan(0.24);
     const chassis = group(bank, 0, -0.28, 0);
     box(chassis, grey, 0, -0.32, -0.39 * s, 0.29, 0.36, 0.59);
+    if (!detail) {
+      box(chassis, steel, 0, -0.12, -0.212 * s, 4.4, 0.34, 0.11);
+      box(chassis, slate, 0, 0, 0, 4.15, 0.5, 0.16);
+      box(chassis, grey, 0, 0.29, -0.54 * s, 4.62, 0.06, 0.36);
+      box(chassis, steel, 0, 1.143, -0.69 * s, 4.62, 0.05, 0.05);
+      continue;
+    }
     box(chassis, slate, 0, -0.338, -0.235 * s, 2.67, 0.166, 0.116);
     for (const a of sides) {
       const x = 1.21 * a;
@@ -200,7 +211,7 @@ function strip(g, m, a, b, c, d) {
   geo.computeVertexNormals();
   return mesh(g, m, geo, 0, 0, 0);
 }
-function enclosure(g, style, sign, tint) {
+function enclosure(g, style, sign, tint, detail) {
   const competition = style === "flat",
     dome = style === "dome";
   const radius = 5.29,
@@ -211,7 +222,8 @@ function enclosure(g, style, sign, tint) {
     rear = 6,
     center = (front + rear) / 2;
   const lip = competition ? 0 : 0.7;
-  const n = 24;
+  const n = detail ? 24 : 12,
+    trim = detail ? 2 : 1;
   box(g, steel, center, 0.562, 0, 17 - 2 * lip, 0.225, 10.46);
   box(g, dark, center, 0.742, 0, 17 - 2 * lip, 0.138, 10.52);
   box(g, dark, center, 1.349, 0, 16.92 - 2 * lip, 1.08, 10.53);
@@ -252,24 +264,44 @@ function enclosure(g, style, sign, tint) {
       b[0] -= (s * rake * (b[1] - eave)) / height;
       // End glazing, trim, and curved longitudinal roof panels.
       strip(g, pane, a, b, [b[0], eave, b[2]], [a[0], eave, a[2]]);
-      beam(g, light, a, b, 0.105);
+      if (detail) beam(g, light, a, b, 0.105);
+      else {
+        // The trim of the end, as a flat band.
+        const inner = (p) => [p[0], eave + (p[1] - eave) * 0.95, p[2] * 0.98];
+        strip(
+          g,
+          light,
+          ...[a, b, inner(b), inner(a)].map(([u, v, w]) => [
+            u + 0.03 * s,
+            v,
+            w,
+          ]),
+        );
+      }
       if (s > 0) {
         const left = (p) => [2 * center - p[0], p[1], p[2]];
         strip(
           g,
-          k < 2 || k > n - 3 ? dark : roofMaterial,
+          k < trim || k >= n - trim ? dark : roofMaterial,
           a,
           left(a),
           left(b),
           b,
         );
-        for (let r = 1; r < 14; r++) {
+        for (let r = 1; detail && r < 14; r++) {
           const ribX = front + 0.5 + (16 * r) / 14;
           beam(g, grey, [ribX, a[1], a[2]], [ribX, b[1], b[2]], 0.052, 0.057);
         }
       }
     }
     box(g, steel, x, eave, 0, 0.1, 0.112, 10.6);
+    box(g, grey, center, eave, radius * s, 17, 0.089, 0.115);
+    box(g, light, center, 0.603, radius * s, 17 - 2 * lip, 0.214, 0.104);
+    const badge = group(g, center - 5.52 * s, 1.33, 5.31 * s);
+    if (s < 0) badge.rotation.y = Math.PI;
+    box(badge, white, 0, 0.04, 0, 0.66, 0.689, 0.05);
+    box(badge, dark, 0, 0.04, 0.029, 0.568, 0.593, 0.025);
+    if (!detail) continue;
     for (let z = -4.5; z <= 4.5; z += 0.9) {
       const rise = height * Math.sqrt(1 - (z / radius) ** 2);
       beam(
@@ -293,14 +325,8 @@ function enclosure(g, style, sign, tint) {
         z * 2,
       );
     }
-    box(g, grey, center, eave, radius * s, 17, 0.089, 0.115);
-    box(g, light, center, 0.603, radius * s, 17 - 2 * lip, 0.214, 0.104);
     for (let u = front + lip + 0.09; u < rear - lip; u += 0.158)
       box(g, slate, u, 1.34, 5.275 * s, 0.029, 1.047, 0.032);
-    const badge = group(g, center - 5.52 * s, 1.33, 5.31 * s);
-    if (s < 0) badge.rotation.y = Math.PI;
-    box(badge, white, 0, 0.04, 0, 0.66, 0.689, 0.05);
-    box(badge, dark, 0, 0.04, 0.029, 0.568, 0.593, 0.025);
     for (const j of sides) {
       beam(badge, white, [0, 0.015, 0.055], [j * 0.244, -0.131, 0.055], 0.059);
       beam(
@@ -324,7 +350,13 @@ export function terminalSign(sign = "", color) {
   return g;
 }
 
-function drive(g) {
+function drive(g, detail) {
+  if (!detail) {
+    round(g, grey, 0, 0.03, 0, 2.97, 0.166, 16);
+    for (const s of sides)
+      box(g, slate, -5.45, 0.33, 2.67 * s, 10.92, 0.2, 0.36);
+    return;
+  }
   const wheel = group(g, 0, 0.03, 0);
   wheel.name = "Bullwheel";
   round(wheel, grey, 0, 0.135, 0, 0.51, 0.48, 24);
@@ -352,12 +384,16 @@ function drive(g) {
 // Keep dark brand colors readable on the slate fascia.
 const brighten = (color) =>
   paint(new Color(color).lerp(new Color(0xffffff), 0.4));
-/** `style` picks the roof, `sign` is the lettering and `color` its paint. */
-export function terminal(style, sign = "", color) {
+/**
+ * `style` picks the roof, `sign` is the lettering and `color` its paint. Without
+ * `detail` only parts go that are too small to see from a distance, so that the
+ * two versions look alike there.
+ */
+export function terminal(style, sign = "", color, detail = true) {
   const station = new Group();
   station.name = style + " terminal";
-  enclosure(station, style, sign, color ? brighten(color) : blue);
-  drive(station);
+  enclosure(station, style, sign, color ? brighten(color) : blue, detail);
+  drive(station, detail);
   box(station, grey, -2.55, -4.56, 0, 16.8, 0.34, 11.14);
   box(station, light, -2.55, -4.37, 0, 16.75, 0.04, 11.08);
   for (const s of sides) {
@@ -366,6 +402,7 @@ export function terminal(style, sign = "", color) {
     box(station, steel, -2.55, -4.82, 4.26 * s, 16.37, 0.23, 0.26);
     for (const x of [-9.46, -2.55, 4.36]) {
       box(station, cement, x, -10.46, 4.26 * s, 0.59, 11.08, 0.59);
+      if (!detail) continue;
       beam(
         station,
         grey,
@@ -396,7 +433,7 @@ export function terminal(style, sign = "", color) {
     box(station, grey, x, 0.295, 0, 1.62, 0.325, 1.28);
     for (const j of sides) {
       beam(station, grey, [x, -0.65, 0], [x + j * 1.14, 0.37, 0], 0.231, 0.394);
-      for (const k of sides)
+      for (const k of detail ? sides : [])
         round(
           station,
           light,

@@ -134,7 +134,8 @@
     "bare snow has soft grain and no hard-edged blocks when seen close": 3,
     "the shadow of a building falls on close snow with soft edges, not in blocks": 3,
     "a card on a desktop says what is scheduled, on hold or partly open": 9,
-    "a card on a phone says what is scheduled, on hold or partly open": 5
+    "a card on a phone says what is scheduled, on hold or partly open": 5,
+    "zooming and panning never change the shadows of the forest": 2
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -189,6 +190,9 @@
     "close lift trips pause, resume and leave no graphics objects after switching": 76,
     "an open lift shows moving passengers and ambient visitors without a reported wait": 12,
     "drawing the treeline costs no texture, buffer or shader": 8,
-    "a close look at groomed snow stays small and leaves with its map": 25
+    "a close look at groomed snow stays small and leaves with its map": 25,
+    "zooming in on the forest never swaps its detail all at once": 90,
+    "zooming in on a lift station never swaps its detail all at once": 70,
+    "lifts stay in the picture when the ground lifts the eye": 15
   }
 }

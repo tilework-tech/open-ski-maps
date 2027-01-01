@@ -333,11 +333,22 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  tone=mix(woodsDark*.63,woodsLight,sun*.84)+patchy*.32;
  float branch=foliage.x;
  float snowCap=smoothstep(.48,.82,branch+.19*foliage.z+.06*sun);
+ // Near enough, the snow of a plain cone lies in rows like the boughs that will
+ // grow from it. Each row fades into the even cover before it gets too small.
+ float rows=foliage.w*(1.-foliage.y)*(1.-smoothstep(.02,.05,fwidth(foliage.x)));
+ float row=(branch-.17)/.152+.3*sin(loc.x*2.3+foliage.z*40.)*sin(loc.z*2.7);
+ float soft=.1+fwidth(row);
+ if(rows>0.){
+  float lip=.72-.75*branch;
+  row=fract(row);
+  float lying=smoothstep(lip-soft,lip+soft,row)*(1.-smoothstep(1.-soft,1.,row));
+  snowCap=mix(snowCap,lying*smoothstep(-.1,.5,branch),rows*.8);
+ }
  tone*=.82+.22*foliage.z;
  if(foliage.y>.5)tone=mix(tone,shade*.76+sun*.18,1.-smoothstep(.38,.47,branch));
  tone=mix(tone,mix(shade,snow,sun*.77),snowCap*(.36+.26*foliage.z));
- if(branch<0. && foliage.y<.5)tone=mix(woodsDark,vec3(.36,.19,.12),.6);
- if(branch>1.)tone=mix(tone,mix(shade,snow,sun),.65);
+ if(foliage.y<.5)tone=mix(tone,mix(woodsDark,vec3(.36,.19,.12),.6),clamp(-branch*1.3,0.,1.));
+ tone=mix(tone,mix(shade,snow,sun),.65*smoothstep(1.,1.2,branch));
  tone+=smoothstep(.7,1.02,level)*.06;
  `
        : `
@@ -443,7 +454,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     },
     detail(cam, focus, pushed) {
       snow.focus(cam.position, focus);
-      return stand.thin(cam.position, focus, pushed, cam);
+      stand.thin(cam.position, focus, pushed, cam);
     },
     groom: snow.update,
     /** Keep lines on the ground as wide on every screen. */
@@ -464,8 +475,8 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         density = !!navigation && state.shows("density");
       if (zones && !ways) uniforms.wayMap.value = ways = wayMap(pack);
       canopy.visible = wood;
-      stand.hero.material = warning ? cut : plain;
-      for (const mesh of trees.children) mesh.material = warning ? cut : plain;
+      for (const mesh of [...trees.children, ...stand.hero.children])
+        mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({
         trailsOn: trails,
         treesOn: wood,

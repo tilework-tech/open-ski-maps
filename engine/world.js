@@ -226,9 +226,6 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     flight = null,
     style = -1,
     shadowKey = "",
-    trees = 0,
-    shadowTrees = 0,
-    still = 0,
     pushed = 0; // How far the ground has moved the eye from the focus.
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
@@ -240,6 +237,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   // more pass over the lines tests every point.
   const hides = occluder(pack),
     viewProjection = new T.Matrix4(),
+    sight = new T.Frustum(),
     eye = new T.Vector3(Infinity, 0, 0);
   let look = 0,
     traveled = 0,
@@ -294,7 +292,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     v.set(l.x, l.y + (l.offset ?? 20), l.z).applyMatrix4(viewProjection);
     return [(0.5 + v.x / 2) * w, (0.5 - v.y / 2) * h, v.z > 1 || v.z < 0];
   }
-  function draw() {
+  /** Keep the eye above the ground, and note what it then sees. */
+  function settle() {
     const floor = height(cam.position.x, cam.position.z) + 20;
     if (cam.position.y < floor) {
       const range = orbit.getDistance();
@@ -303,6 +302,14 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       cam.lookAt(orbit.target);
     }
     cam.updateMatrixWorld();
+    sight.setFromProjectionMatrix(
+      viewProjection.multiplyMatrices(
+        cam.projectionMatrix,
+        cam.matrixWorldInverse,
+      ),
+    );
+  }
+  function draw() {
     riders.tick(clock, cam, orbit.getDistance(), true);
     const pitch = Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
@@ -327,8 +334,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       state.previous,
       state.parkPins,
     );
-    trees = land.detail(cam, orbit.target, pushed);
-    if (renderer.shadowMap.needsUpdate) shadowTrees = trees;
+    land.detail(cam, orbit.target, pushed);
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
     // Every frame gets its bloom, also while the map moves. Leaving it out of
@@ -396,13 +402,10 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       dirty = true;
       if (frac >= 1) flight = null;
     }
+    if (dirty) settle();
     const moved = cats.tick(clock, cam.position, dirty ? undefined : focal);
-    const changed = lifts.tick(clock, cam, dirty ? undefined : focal) || moved;
-    // Zooming thins the forest or fills it in. Once the view holds still for a
-    // few frames, light the trees that now stand there again.
-    still = dirty ? 0 : still + 1;
-    if (still === 8 && trees !== shadowTrees)
-      dirty = renderer.shadowMap.needsUpdate = true;
+    const changed =
+      lifts.tick(clock, cam, dirty ? undefined : focal, sight) || moved;
     if (dirty) {
       dirty = false;
       draw();

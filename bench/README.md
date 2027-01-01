@@ -6,6 +6,7 @@ These tools compare two checkouts of `engine/` through one [host page](host/main
 git worktree add ../old <commit> && ln -s "$PWD/node_modules" ../old/node_modules
 node bench/perf-bench.mjs --engines ../old,. --labels old,new   # speed and memory, runs alternate
 node bench/visual-diff.mjs ../old .                             # pixels, with the clock frozen
+node bench/lod-sweep.mjs ../old .                               # changes of detail while zooming
 node bench/perf-bench.mjs --compare bench/pass-4/pass2.json bench/pass-4/pass4.json
 node bench/duel.mjs ../old,. 8 mobile                           # frame time, engines take turns
 ```
@@ -16,6 +17,7 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - A full circle in 24 frames turns 15° per frame. The slow orbit turns 1.5° and shows what the engine saves between similar frames.
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
+- `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 

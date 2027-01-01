@@ -49,6 +49,9 @@ const jacketColors = [
 // Skiers shuffle back and forth this many meters, and this fast.
 const SHUFFLE = 0.47,
   PACE = 1.66;
+// Skiers shrink away between these distances, in meters.
+const NEAR = 750,
+  FAR = 1100;
 /** The most skiers that one line has room for. */
 const LONGEST = 36;
 /** The most meters that a waiting skier moves in a second. */
@@ -108,9 +111,11 @@ export function corral(group, paths, snow, fresh) {
         stopped ||
         lift.retired ||
         (minutes == null ? !open : !(minutes > 0)) ||
-        camera.distanceToSquared(points[0]) > 950 ** 2
+        camera.distanceToSquared(points[0]) > FAR ** 2
       )
         continue;
+      const shown =
+        1 - T.MathUtils.smoothstep(camera.distanceTo(points[0]), NEAR, FAR);
       const [a, b] = points,
         angle = Math.atan2(b.z - a.z, b.x - a.x),
         u = Math.cos(angle),
@@ -149,7 +154,7 @@ export function corral(group, paths, snow, fresh) {
             0.08 * Math.sin(i * 9),
           0.023 * Math.cos(phase),
         );
-        dummy.scale.setScalar(0.94 + 0.08 * Math.cos(i * 29));
+        dummy.scale.setScalar(shown * (0.94 + 0.08 * Math.cos(i * 29)));
         dummy.updateMatrix();
         equipment.setMatrixAt(count, dummy.matrix);
         jackets.setMatrixAt(count, dummy.matrix);

@@ -78,14 +78,6 @@ test("an overview saves triangles per tree without losing a stand or thinning th
   assert.ok(far.counts.every((n) => n > 0));
 });
 
-test("the shadow pass sees a tier change even when every tree is still present", () => {
-  const stand = forest(arrange([[0, 0, 0, 12]]), { getExtension: () => null });
-  const key = (distance) =>
-    stand.thin(new T.Vector3(0, distance, 0), new T.Vector3());
-  assert.notEqual(key(1900), key(2100));
-  assert.notEqual(key(3900), key(4100));
-});
-
 test("a dense forest needs less than 1.25 bytes of instance data per tree", () => {
   const attributes = new Set(
     wood.group.children.flatMap(({ geometry }) =>
@@ -118,8 +110,9 @@ test("three-tier crowns reach slopes over two kilometres from the focus", () => 
     );
   }
   assert.deepEqual(triangles(1800), [15, 10]);
-  assert.deepEqual(triangles(3500), [10, 10]);
-  assert.deepEqual(triangles(4100), [8, 8]);
+  // The tree 3.2 km from the focus counts as farther from the eye.
+  assert.deepEqual(triangles(3200), [10, 8]);
+  assert.deepEqual(triangles(4250), [8, 8]);
 });
 
 test("boughs reach the trail under a high camera and clear on zoom out", () => {
@@ -134,7 +127,7 @@ test("boughs reach the trail under a high camera and clear on zoom out", () => {
   );
   const visit = (x, height) => {
     grove.thin(new T.Vector3(x, height, 0), new T.Vector3(x, 0, 0));
-    return grove.hero.visible ? grove.hero.geometry.instanceCount : 0;
+    return sum(grove.hero.children.map((o) => o.geometry.instanceCount));
   };
   for (const range of [900, 500, 350, 200]) assert.equal(visit(0, range), 2);
   assert.equal(visit(0, 1800), 0);
@@ -142,16 +135,12 @@ test("boughs reach the trail under a high camera and clear on zoom out", () => {
   assert.equal(visit(0, 900), 2);
 });
 
-test("swapping equal numbers of boughs at constant zoom refreshes shadows", () => {
-  const grove = forest(
-    arrange([
-      [-650, 0, 0, 30],
-      [650, 0, 0, 30],
-    ]),
-    { getExtension: () => null },
-  );
-  const visit = (x) => grove.thin(new T.Vector3(x, 50, 0), new T.Vector3());
-  const left = visit(-650);
-  assert.equal(left, visit(-650));
-  assert.notEqual(left, visit(650));
+test("the forest thins a little at a time, never a tenth of it at once", () => {
+  let last = sum(drawn(0, 4000));
+  for (let d = 4100; d <= 9000; d += 100) {
+    const now = sum(drawn(0, d));
+    assert.ok(now <= last, "fewer trees at " + d);
+    assert.ok(last - now < 0.1 * last, `${last - now} clusters left at ${d}`);
+    last = now;
+  }
 });

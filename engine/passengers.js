@@ -67,7 +67,8 @@ export function passengers(group, snow, findExit) {
   const frame = new T.Matrix4(),
     size = new T.Vector3(),
     turn = new T.Matrix4();
-  function ride(line, i, s, carrier, cos, sin, cabin) {
+  /** `shown` shrinks the figures, so that they come and go without a jump. */
+  function ride(line, i, s, carrier, cos, sin, cabin, shown = 1) {
     const { path, summit, pads, at } = line;
     if (!pads || !path.open || path.closed || path.stopped) return;
     // Extend the uphill coordinate backwards around the loading turn. A skier
@@ -94,6 +95,7 @@ export function passengers(group, snow, findExit) {
         pitch = 0;
       let scale = 3.24;
       if (cabin) scale = 3.05;
+      scale *= shown;
       if (cabin && phase <= -4) {
         const cross = smooth(phase, -14, -4);
         const seat = 1 - smooth(phase, -20, -14);

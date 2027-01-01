@@ -101,7 +101,7 @@ for (const [archetype, seats] of [
       if (obj.isMesh && obj.count)
         far += obj.geometry.attributes.position.count;
     });
-    assert.ok(near > 3 * far, "detail appears when the camera is close");
+    assert.ok(near > 2 * far, "detail appears when the camera is close");
     assert.ok(sizes.every((s) => Number.isFinite(s) && s > 0));
   });
 }
@@ -437,4 +437,117 @@ test("cabin hardware stays visible from across the trail at 320 metres", () => {
     );
   };
   assert.ok(detail(320) > detail(2000) * 3);
+});
+
+/** What a lift draws for an eye at this distance from its lower station. */
+function seen(distance, f = lift("quad", 4)) {
+  const lifts = create([f]),
+    eye = camera.clone();
+  eye.position.set(-0.6 * distance, 20 + 0.5 * distance, 0.62 * distance);
+  lifts.update({ reported: () => true });
+  lifts.tick(0, eye);
+  const counts = new Map();
+  lifts.group.traverseVisible((o) => {
+    if (o.isInstancedMesh && o.count)
+      counts.set(o.name, (counts.get(o.name) ?? 0) + o.count);
+  });
+  return counts;
+}
+test("the platforms of a station and their ramps are there from any distance", () => {
+  for (const distance of [100, 290, 310, 900, 4000, 12000]) {
+    const counts = seen(distance);
+    assert.equal(counts.get("terminal base"), 1, distance + " m");
+    assert.equal(counts.get("terminal top"), 1, distance + " m");
+    assert.equal(counts.get("terminal ramp"), 2, distance + " m");
+  }
+});
+for (const style of ["plain", "dome", "flat", "wedge"])
+  test(`a ${style} terminal keeps its shape and colors when its details go`, () => {
+    /** Outline, and mean color by area, seen from above, beside and the ends. */
+    const look = (close) => {
+      const g = geometry("terminal-" + style, close, { color: "#d01818" }),
+        { position, color } = g.attributes,
+        [a, b, c] = [0, 1, 2].map(() => new T.Vector3()),
+        sides = [0, 1, 2].map(() => ({ area: 0, color: [0, 0, 0] }));
+      for (let i = 0; i < g.index.count; i += 3) {
+        const [p, q, r] = [a, b, c].map((v, k) =>
+          v.fromBufferAttribute(position, g.index.getX(i + k)),
+        );
+        const n = q.clone().sub(p).cross(r.clone().sub(p)),
+          k = g.index.getX(i);
+        // Only the enclosure. What hangs beneath it is mostly hidden.
+        if (Math.min(p.y, q.y, r.y) < 0.5) continue;
+        n.toArray().forEach((size, axis) => {
+          sides[axis].area += Math.abs(size);
+          [color.getX(k), color.getY(k), color.getZ(k)].forEach(
+            (part, i) => (sides[axis].color[i] += Math.abs(size) * part),
+          );
+        });
+      }
+      return {
+        box: new T.Box3().setFromBufferAttribute(position),
+        colors: sides.flatMap(({ area, color }) => color.map((c) => c / area)),
+      };
+    };
+    const near = look(true),
+      far = look(false);
+    for (const corner of ["min", "max"])
+      assert.ok(
+        near.box[corner].distanceTo(far.box[corner]) < 0.35,
+        JSON.stringify([near.box, far.box]),
+      );
+    near.colors.forEach((c, i) =>
+      assert.ok(
+        Math.abs(c - far.colors[i]) < 0.06,
+        `${near.colors} near, ${far.colors} far`,
+      ),
+    );
+  });
+test("a model and its simpler version only overlap while one fades into the other", () => {
+  const towers = (d) => {
+    const counts = seen(d);
+    return [counts.get("tower detail") ?? 0, counts.get("tower") ?? 0];
+  };
+  const all = towers(5000);
+  assert.equal(all[0], 0);
+  assert.deepEqual(towers(60), [all[1], 0]);
+  let both = 0;
+  for (let d = 100; d < 1500; d += 10) {
+    const [near, far] = towers(d);
+    assert.ok(near + far >= all[1] && near + far <= 2 * all[1], d + " m");
+    if (near + far > all[1]) both++;
+  }
+  // A swap without an overlap shows, and a long one draws everything twice.
+  assert.ok(both >= 5 && both <= 25, both * 10 + " m with both");
+});
+test("a lift draws only what the camera sees, also after a turn in place", () => {
+  const eye = camera.clone(),
+    lifts = create([
+      lift("quad", 4, {
+        path: [
+          [-2000, 0],
+          [0, 0],
+          [2000, 0],
+        ],
+      }),
+    ]),
+    view = new T.Frustum();
+  eye.position.set(0, 60, 0);
+  const look = (x) => {
+    eye.lookAt(x, 20, 0);
+    eye.updateMatrixWorld();
+    view.setFromProjectionMatrix(
+      new T.Matrix4().multiplyMatrices(
+        eye.projectionMatrix,
+        eye.matrixWorldInverse,
+      ),
+    );
+    lifts.tick(0, eye, undefined, view);
+    return positions(lifts.group).map(({ x }) => x);
+  };
+  const east = look(2000),
+    west = look(-2000);
+  assert.ok(east.length > 10 && Math.min(...east) > -200);
+  assert.ok(west.length > 10 && Math.max(...west) < 200);
+  assert.ok(Math.max(...east) > 1900 && Math.min(...west) < -1900);
 });

@@ -162,7 +162,10 @@ test("a close orbit swaps detailed trees even at constant range", () => {
   );
   const count = (x) => {
     grove.thin(new T.Vector3(x, 25, 0), new T.Vector3());
-    return grove.hero?.visible ? grove.hero.geometry.instanceCount : 0;
+    return grove.hero.children.reduce(
+      (n, { geometry }) => n + geometry.instanceCount,
+      0,
+    );
   };
   assert.equal(count(650), 2);
   assert.equal(count(-650), 1);
