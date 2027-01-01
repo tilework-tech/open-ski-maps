@@ -1,10 +1,26 @@
 import * as T from "three";
 import { figures } from "./astra/riders.js";
+import { GLIDE } from "./descents.js";
 
-const smooth = T.MathUtils.smoothstep;
+const smooth = T.MathUtils.smoothstep,
+  { lerp } = T.MathUtils;
 const coats = [0xff4529, 0xffad16, 0x0dbcb2, 0x245bee, 0xf72b67, 0x9ecb22].map(
   (c) => new T.Color(c),
 );
+/** The size of every skier near a lift or on a run. */
+export const PERSON = 3.24;
+/** Passengers shrink away between these distances from the eye, in meters. */
+export const PEOPLE = [250, 340];
+// The ramp ends this far from the pad, and people have slowed down by CALM.
+const FOOT = 46,
+  CALM = 34;
+// Where people wait for a chair and for a cabin, in meters from the load line.
+const STRIPE = 5,
+  DOOR = 1;
+// How far to the side people step out of a cabin, in meters.
+const ASIDE = 5.9;
+// People leave the line this far from the load line, in meters.
+const LINE = 64;
 
 // The carrier origin is on the cable. Pad heights put the hip on the cushion
 // and the foot of a walking passenger on the cabin sill.
@@ -26,12 +42,27 @@ export function platforms(line, snow) {
     const direction = top ? 1 : -1;
     // The uphill lane is on the right even when the queue approaches from the left.
     pad.shift = !top && path.lift.queue === "left" ? -22.8 : 0;
-    const foot = local(new T.Vector3(), pad, direction * 46, 0, pad.shift);
+    const foot = local(new T.Vector3(), pad, direction * FOOT, 0, pad.shift);
     foot.y = snow(foot.x, foot.z) + 0.12;
     pad.foot = foot;
     pad.level = p.y - drop(path.lift.archetype === "gondola");
     return pad;
   });
+  // People leave a cabin by its side, and glide off in that lane.
+  const { foot, cos, sin } = line.pads[1],
+    lane = path.lift.archetype === "gondola" ? ASIDE : 0,
+    middle = path.points[end];
+  line.start = {
+    x: foot.x + sin * lane,
+    y: foot.y,
+    z: foot.z + cos * lane,
+    dx: cos,
+    dz: -sin,
+    lane,
+    // Where the foot is from the middle of the terminal.
+    back: FOOT,
+    aside: (foot.x - middle.x) * sin + (foot.z - middle.z) * cos + lane,
+  };
 }
 
 // Ramp and passenger sample the same plane. Each end is level through the
@@ -62,112 +93,243 @@ export function rampPose(pad, matrix) {
   );
 }
 
-export function passengers(group, snow, findExit) {
+/**
+ * A number from 0 to 1 that stays with one passenger of one carrier. Neighbors
+ * never have similar ones, so friends soon take different lines.
+ */
+function whim(i, j) {
+  let n = Math.imul(i + 1, 0x9e3779b1);
+  n = Math.imul(n ^ (n >>> 15), 0x85ebca6b);
+  return (((n ^ (n >>> 13)) >>> 0) / 2 ** 32 + j * 0.38) % 1;
+}
+/** Everyone unloads alike, then settles into a pace of their own. */
+const pace = (seconds, whim) =>
+  seconds + ((whim - 0.5) * 0.24 * seconds * seconds) / (seconds + 8);
+/** How people slow down from the speed of the cable to that of a glide. */
+function unloading(speed) {
+  const calm = Math.min(speed, GLIDE),
+    brake = (speed * speed - calm * calm) / (2 * CALM),
+    until = (2 * CALM) / (speed + calm);
+  return {
+    seconds: until + (FOOT - CALM) / calm,
+    reach: (t) =>
+      t < until ? speed * t - (brake * t * t) / 2 : CALM + calm * (t - until),
+  };
+}
+/** Meters from the waiting spot, `seconds` before the carrier comes. */
+const queued = (seconds, walk) =>
+  walk * (seconds < 1 ? (seconds * seconds) / 2 : seconds - 0.5);
+
+/** `near` gives the size of a passenger at a place, from 0 to 1. */
+export function passengers(group, snow, near) {
   const people = figures(group, "Passenger", 112);
   const frame = new T.Matrix4(),
     size = new T.Vector3(),
     turn = new T.Matrix4();
-  /** `shown` shrinks the figures, so that they come and go without a jump. */
-  function ride(line, i, s, carrier, cos, sin, cabin, shown = 1) {
-    const { path, summit, pads, at } = line;
-    if (!pads || !path.open || path.closed || path.stopped) return;
-    // Extend the uphill coordinate backwards around the loading turn. A skier
-    // can walk onto the pad while the empty seat is still behind the wheel.
-    const d = s > at.cycle - 49 ? s - at.cycle : s;
-    if (d > summit + 80) return;
-    const top = d > summit / 2,
-      pad = pads[+top],
-      along = top ? d - summit : d;
-    const seats = Math.max(1, Math.min(8, path.lift.seats ?? 2));
-    const n = cabin ? 2 : Math.min(seats, 2 + (i % 3));
-    const offset = top ? 1 : -1;
-    if (top && along > 44 && pad.exit === undefined)
-      pad.exit = findExit?.(pad.foot) ?? null;
+  const load = (line, i) =>
+    line.cabin(i)
+      ? 2
+      : Math.min(
+          Math.max(1, Math.min(8, line.path.lift.seats ?? 2)),
+          2 + (i % 3),
+        );
+  const seat = (n, j) => (j - (n - 1) * 0.5) * 1.95;
+  const onBoard = (i, j) => (i + j) % 3 === 0;
+  const coat = (i, j) => coats[(i * 3 + j * 5) % coats.length];
+  /** How far to the side of the lane someone stands on the pad. */
+  const across = (cabin, slot) => (cabin ? ASIDE + slot * 0.72 : slot);
+  function draw(i, j, yaw, pitch, scale, sit, kit) {
+    scale *= near(point);
+    if (scale <= 0) return;
+    frame.makeRotationY(yaw);
+    if (pitch) frame.multiply(turn.makeRotationZ(pitch));
+    frame.scale(size.setScalar(scale)).setPosition(point);
+    people.draw(frame, onBoard(i, j), coat(i, j), 0, sit, kit);
+  }
+  /** The people in one carrier, from the moment they sit down or step in. */
+  function ride(line, i, s, carrier, cos, sin) {
+    const { summit, at } = line,
+      cabin = line.cabin(i);
+    // The cabin opens its doors before the load line.
+    const d = s > at.cycle - 20 ? s - at.cycle : s;
+    if (d > summit) return;
+    const offset = d > summit / 2 ? 1 : -1,
+      approach = offset > 0 ? d - summit : -d;
+    const n = load(line, i);
     for (let j = 0; j < n; j++) {
-      const slot = (j - (n - 1) * 0.5) * 1.95;
-      const board = (i + j) % 3 === 0;
-      const side = cabin ? (j ? 1 : -1) : 0;
-      // Walk in through the outside door, one passenger after another.
-      const approach = along * offset;
-      const phase = approach + (cabin ? j * 4 : 0);
-      const sit = 1 - smooth(phase, cabin ? -20 : -11, cabin ? -13 : -6);
-      let yaw = Math.atan2(sin, cos),
-        pitch = 0;
-      let scale = 3.24;
-      if (cabin) scale = 3.05;
-      scale *= shown;
-      if (cabin && phase <= -4) {
-        const cross = smooth(phase, -14, -4);
-        const seat = 1 - smooth(phase, -20, -14);
-        const x = side * 2.4 * seat;
-        const z = slot * 0.72 + cross * 5.9;
-        point.set(
-          carrier.x + cos * x + sin * z,
-          carrier.y - drop(true) - 0.2 * seat,
-          carrier.z - sin * x + cos * z,
-        );
-        yaw += T.MathUtils.lerp(
-          side > 0 ? -offset * Math.PI : 0,
-          (-offset * Math.PI) / 2,
-          1 - seat,
-        );
-      } else if (!cabin && approach <= -10) {
+      const slot = seat(n, j);
+      let yaw = Math.atan2(sin, cos);
+      if (!cabin) {
+        if (approach > (offset > 0 ? 0 : -10)) return;
         point.set(
           carrier.x + sin * slot,
           carrier.y - drop(false),
           carrier.z + cos * slot,
         );
-      } else {
-        // Wait on the stripe as the seat catches up. At the summit the
-        // same curve in reverse leaves the seat behind on its return arc.
-        const lead = cabin
-          ? 0
-          : 6 * smooth(approach, -10, 0) * (1 - smooth(approach, 0, 20));
-        const x = along - offset * lead;
-        const over = Math.max(0, x * offset - 20);
-        const ramp = Math.min(over / 26, 1);
-        const across = (cabin ? 5.9 + slot * 0.72 : slot) + pad.shift * ramp;
-        local(point, pad, x, 0, across);
-        point.y = T.MathUtils.lerp(pad.level, pad.foot.y, ramp);
-        yaw = Math.atan2(pad.sin, pad.cos);
-        if (cabin) yaw -= ((offset * Math.PI) / 2) * (1 - smooth(phase, -4, 2));
-        const slope = smooth(over, 0, 3) * (1 - smooth(over, 23, 26));
-        pitch =
-          Math.atan2(
-            offset * (pad.foot.y - pad.level),
-            Math.hypot(26, pad.shift),
-          ) * slope;
-        yaw += Math.atan2(pad.shift, 26) * slope;
-        if (approach > 46) {
-          if (top && pad.exit) {
-            const u = smooth(approach, 46, 80);
-            point.x += (pad.exit.x - point.x) * u;
-            point.z += (pad.exit.z - point.z) * u;
-            yaw +=
-              Math.atan2(
-                Math.sin(pad.exit.yaw - yaw),
-                Math.cos(pad.exit.yaw - yaw),
-              ) * u;
-          }
-          point.y = snow(point.x, point.z) + 0.12;
-        }
-        scale *= top
-          ? 1 - smooth(approach, 68, 80)
-          : 1 - smooth(approach, 42, 49);
+        draw(i, j, yaw, 0, PERSON, 1 - smooth(approach, -11, -6), 1);
+        continue;
       }
-      if (scale <= 0) continue;
-      frame.makeRotationY(yaw);
-      if (pitch) frame.multiply(turn.makeRotationZ(pitch));
-      frame.scale(size.setScalar(scale)).setPosition(point);
-      people.draw(
-        frame,
-        board,
-        coats[(i * 3 + j * 5) % coats.length],
-        0,
-        sit,
-        cabin && approach < 12,
+      // Walk through the outside door, one passenger after another.
+      const phase = approach + j * 4;
+      if (phase > -4) continue;
+      const side = j ? 1 : -1,
+        cross = smooth(phase, -14, -4),
+        seated = 1 - smooth(phase, -20, -14);
+      const x = side * 2.4 * seated,
+        z = slot * 0.72 + cross * ASIDE;
+      point.set(
+        carrier.x + cos * x + sin * z,
+        carrier.y - drop(true) - 0.2 * seated,
+        carrier.z - sin * x + cos * z,
       );
+      yaw += lerp(
+        side > 0 ? -offset * Math.PI : 0,
+        (-offset * Math.PI) / 2,
+        1 - seated,
+      );
+      // The cushion of a cabin is a little lower than that of a chair.
+      draw(i, j, yaw, 0, lerp(PERSON, 3.05, seated), seated, 0);
     }
   }
-  return { ...people, ride };
+  /** Someone on a pad, `x` meters uphill of its end of the cable. */
+  function stand(pad, i, j, x, side, phase, cabin, scale = 1) {
+    const offset = pad.top ? 1 : -1,
+      out = x * offset,
+      over = Math.max(0, out - 20),
+      ramp = Math.min(over / 26, 1);
+    local(point, pad, x, 0, side + pad.shift * ramp);
+    point.y =
+      out > FOOT
+        ? snow(point.x, point.z) + 0.12
+        : lerp(pad.level, pad.foot.y, ramp);
+    const slope = smooth(over, 0, 3) * (1 - smooth(over, 23, 26));
+    let yaw = Math.atan2(pad.sin, pad.cos) + Math.atan2(pad.shift, 26) * slope;
+    if (cabin) yaw -= ((offset * Math.PI) / 2) * (1 - smooth(phase, -4, 2));
+    const pitch =
+      Math.atan2(offset * (pad.foot.y - pad.level), Math.hypot(26, pad.shift)) *
+      slope;
+    draw(
+      i,
+      j,
+      yaw,
+      pitch,
+      PERSON * scale,
+      cabin ? 0 : 1 - smooth(phase, -11, -6),
+      cabin ? smooth(out, 10, 20) : 1,
+    );
+  }
+  /** Everyone who walks up to a carrier at the base, in order of the line. */
+  function arrive(line) {
+    const { at, offset, speed, path, n: carriers } = line,
+      pad = line.pads[0],
+      lane = path.lift.queue === "left" ? -1 : 1;
+    // A short line turns its chairs around before the slowest walk is over.
+    const longest = Math.min(18, (at.cycle - 12) / speed);
+    for (let i = 0; i < carriers; i++) {
+      const s = at(offset, i),
+        cabin = line.cabin(i),
+        d = s > 10 ? s - at.cycle : s;
+      if (d < -longest * speed) continue;
+      const n = load(line, i);
+      for (let j = 0; j < n; j++) {
+        const phase = (cabin ? j * 4 : 0) - d;
+        if (phase <= (cabin ? -4 : -10)) continue;
+        // Friends leave the line one after the other and wait together.
+        const walk = 4.2 + 1.3 * whim(i, j),
+          wait = Math.max(0, (phase - (cabin ? 6 : 0)) / speed - 0.35 * j),
+          caught = cabin ? smooth(-phase, -6, 4) : smooth(-phase, 2.5, 10),
+          x = lerp(cabin ? DOOR : STRIPE, d, caught) - queued(wait, walk),
+          out = -x;
+        if (out >= LINE) continue;
+        stand(
+          pad,
+          i,
+          j,
+          x,
+          // They file out between the fences of the line, then spread out.
+          across(cabin, seat(n, j) * (1 - 0.7 * smooth(out, FOOT - 12, FOOT))) +
+            lane * 6 * smooth(out, FOOT, LINE),
+          phase,
+          cabin,
+          (1 - smooth(out, LINE - 12, LINE)) *
+            smooth(longest + d / speed, 0, 2.5),
+        );
+      }
+    }
+  }
+  /** Everyone between the end of the cable and the foot of the ramp. */
+  function leave(line) {
+    const { at, offset, speed, summit, n: carriers } = line,
+      { seconds, reach } = (line.unloading ??= unloading(speed));
+    for (let i = 0; i < carriers; i++) {
+      const d = at(offset, i) - summit,
+        cabin = line.cabin(i);
+      // The pace changes the time on the ramp by less than a tenth.
+      if (d < -10 || d > 1.2 * seconds * speed) continue;
+      const n = load(line, i);
+      for (let j = 0; j < n; j++) {
+        const phase = d + (cabin ? j * 4 : 0);
+        if (phase <= (cabin ? -4 : 0)) continue;
+        const t = d > 0 ? pace(d / speed, whim(i, j)) : 0;
+        if (t >= seconds) continue;
+        stand(
+          line.pads[1],
+          i,
+          j,
+          d > 0 ? reach(t) : d,
+          across(cabin, seat(n, j)),
+          phase,
+          cabin,
+        );
+      }
+    }
+  }
+  /** Everyone who rides a line, by carrier, with what never changes of them. */
+  function crowd(line) {
+    return Array.from({ length: line.n }, (_, i) => {
+      const n = load(line, i);
+      return Array.from({ length: n }, (_, j) => ({
+        whim: whim(i, j),
+        side: across(line.cabin(i), seat(n, j)) - line.start.lane,
+        board: onBoard(i, j),
+        color: coat(i, j),
+      }));
+    });
+  }
+  /**
+   * Calls `visit(way, seconds, person)` for everyone who left the ramp, `seconds`
+   * after that, on the parts of their way down that show. `way.shown` has the
+   * seconds at the start and end of each such part, all between `from` and `until`.
+   * `ahead` is how long ago the line was last moved.
+   */
+  function departed(line, ways, ahead, from, until, visit) {
+    const { at, offset, speed, summit } = line,
+      { seconds } = (line.unloading ??= unloading(speed)),
+      riders = (line.crowd ??= crowd(line)),
+      { cycle } = at,
+      now = (offset + ahead * speed) % cycle,
+      // Nobody's pace is more than an eighth off.
+      nearest = ((seconds + from) / 1.14) * speed,
+      farthest = 1.14 * (seconds + until) * speed;
+    for (let i = 0; i < riders.length; i++)
+      // Whoever rode this carrier on its earlier trips is farther down.
+      for (
+        let d = (at(now, i) - summit + cycle) % cycle;
+        d < farthest;
+        d += cycle
+      )
+        if (d >= nearest)
+          for (const person of riders[i]) {
+            const since = pace(d / speed, person.whim) - seconds;
+            if (since < 0) continue;
+            const way = ways[Math.floor(person.whim * 997) % ways.length],
+              { shown } = way;
+            for (let k = 0; k < shown.length; k += 2)
+              if (since >= shown[k] && since < shown[k + 1]) {
+                visit(way, since, person);
+                break;
+              }
+          }
+  }
+  return { ...people, ride, arrive, leave, departed };
 }

@@ -1,4 +1,4 @@
-import { passengers, platforms, rampPose } from "./passengers.js";
+import { PEOPLE, passengers, platforms, rampPose } from "./passengers.js";
 import { SWAY, corral } from "./corral.js";
 import * as T from "three";
 import {
@@ -32,11 +32,11 @@ const STATION = [
   HARDWARE = [
     [310, 430],
     [850, 1100],
-  ],
-  // Passengers shrink away.
-  PEOPLE = [250, 340];
+  ];
 // No part of a model is farther than this from its place.
 const MARGIN = 120;
+// Passengers can show while their carrier or pad is within this distance.
+const BESIDE = PEOPLE[1] + 80;
 /** From 1 when `squared` is a distance within `near` to 0 beyond `far`. */
 const closeness = (squared, [near, far]) =>
   squared >= far * far
@@ -240,7 +240,7 @@ export function createLifts(
   features,
   height,
   look = {},
-  { snow = height, findExit } = {},
+  { snow = height, exits } = {},
 ) {
   const group = new T.Group();
   group.name = "Lifts";
@@ -369,7 +369,11 @@ export function createLifts(
       rampPose(pad, (pad.ramp = new T.Matrix4()));
     }
   }
-  const people = served.length ? passengers(group, snow, findExit) : null;
+  const people = served.length
+    ? passengers(group, snow, (p) =>
+        closeness(p.distanceToSquared(viewer), PEOPLE),
+      )
+    : null;
   const { mesh: lines, style } = ropes(cables);
   if (cables.length) group.add(lines);
   const material = liftMaterial();
@@ -501,6 +505,7 @@ export function createLifts(
     ...moving.map((line) => line.speed * line.rush),
   );
   let nearest = 0,
+    dark = false,
     last,
     dirty = true;
   const viewer = new T.Vector3(Infinity, Infinity, Infinity);
@@ -542,7 +547,11 @@ export function createLifts(
               : 0x241c36,
       );
     }
-    for (const line of served) line.pads[1].exit = undefined;
+    dark = night;
+    for (const line of served) {
+      line.path.empty = undefined;
+      line.found = false;
+    }
     for (const path of paths)
       style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
   }
@@ -711,6 +720,16 @@ export function createLifts(
     last = t;
     dirty = false;
     viewer.copy(camera.position);
+    // Only a lift whose line or passengers can show has to know about its runs.
+    if (dark)
+      for (const line of served)
+        if (
+          line.path.open &&
+          line.pads.some(
+            ({ foot }) => foot.distanceToSquared(viewer) < 1400 ** 2,
+          )
+        )
+          empty(line);
     let closest = queue.update(viewer, dt);
 
     people?.clear();
@@ -741,9 +760,17 @@ export function createLifts(
         const drawn = place(models[i], pos, cos, sin, scale, path, i + 1, size);
         if (!line.pads && line.size === 1) continue;
         articulate(drawn, line, s, cos, sin, segments[k]);
-        const figure = closeness(range, PEOPLE);
-        if (line.pads && figure > 0)
-          people.ride(line, i, s, pos, cos, sin, line.cabin(i), figure);
+        if (line.pads && path.open && !path.empty && range < BESIDE ** 2)
+          people.ride(line, i, s, pos, cos, sin);
+      }
+      if (!line.pads || !path.open || path.empty) continue;
+      for (const { top, foot } of line.pads) {
+        const range = foot.distanceToSquared(viewer);
+        if (range > BESIDE ** 2) continue;
+        closest = Math.min(closest, range);
+        if (hidden(foot)) continue;
+        if (top) people.leave(line);
+        else people.arrive(line);
       }
     }
     for (const { pool, p, cos, sin, path } of terminals) {
@@ -782,11 +809,59 @@ export function createLifts(
     if (part) {
       detail(part);
       dirty = true;
+      return true;
     }
-    return !!part;
+    // Find the ways down one lift at a time, before the first close view.
+    const line = exits && served.find(({ path, found }) => path.open && !found);
+    if (line) {
+      line.found = true;
+      exits(line.start);
+    }
+    return !!line;
+  }
+  /**
+   * Nobody takes a chair at night without a lit run to ski down. Cabins and
+   * two-way links also take people who do not ski.
+   */
+  const empty = ({ path, start }) =>
+    (path.empty ??=
+      !!exits &&
+      dark &&
+      !path.lift.transfer &&
+      !/^(gondola|chondola)$/.test(path.lift.archetype) &&
+      exits(start)[0].resting === true);
+  for (const line of served) {
+    const { foot } = line.pads[1];
+    line.feed = {
+      near: (eye, within) =>
+        within === Infinity || foot.distanceToSquared(eye) < within ** 2,
+      ways: () => exits(line.start),
+      each: (time, since, until, visit) =>
+        people.departed(
+          line,
+          exits(line.start),
+          last === undefined ? 0 : Math.max(0, time - last) * 0.001,
+          since,
+          until,
+          visit,
+        ),
+    };
+  }
+  /**
+   * The open lifts with a top `within` some meters of the eye. `ways` finds the
+   * ways down from there, and `each` visits the people on them by a time in the
+   * milliseconds of `tick`, as `departed` in passengers.js explains.
+   */
+  function departures(eye = viewer, within = Infinity) {
+    const out = [];
+    if (group.visible && exits)
+      for (const line of served)
+        if (line.path.open && line.feed.near(eye, within) && !empty(line))
+          out.push(line.feed);
+    return out;
   }
   update();
   tick(0, { position: viewer });
   last = undefined;
-  return { group, paths, update, tick, prepare };
+  return { group, paths, update, tick, prepare, departures };
 }
