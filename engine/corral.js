@@ -1,47 +1,83 @@
 import * as T from "three";
-import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import { prop } from "./astra/prop.js";
 import { show } from "./instances.js";
 
-// One skier in local +X travel coordinates. The jacket is tinted per instance.
+// Local +X is uphill. Match the riders' taper, helmet and visor, with
+// bent elbows and upright poles for a standing, shuffling stance.
+const ink = 0x131d34,
+  seam = 0x334363,
+  ivory = 0xe2f3ff,
+  gold = 0xff9834;
 function shape(jacket) {
-  const parts = [];
-  function add(g, x, y, z, c, tilt = 0) {
-    g.rotateZ(tilt);
-    g.translate(x, y, z);
-    const rgb = new T.Color(c),
-      colors = [];
-    for (let i = 0; i < g.attributes.position.count; i++)
-      colors.push(...rgb.toArray());
-    g.setAttribute("color", new T.Float32BufferAttribute(colors, 3));
-    parts.push(g);
-  }
-  const box = (w, h, d, ...args) => add(new T.BoxGeometry(w, h, d), ...args);
-  const ink = 0x162442;
-  if (jacket)
-    add(
-      new T.CylinderGeometry(0.78, 0.68, 1.93, 7),
-      0.08,
-      2.98,
+  const { part, finish } = prop();
+  const taper = (c, x, y, z, r, h, angle = 0, top = 1) =>
+    part(c, x, y, z, r, h, r, angle, new T.CylinderGeometry(top, 1, 1, 8));
+  if (jacket) {
+    taper(0xffffff, 0.04, 2.98, 0, 0.61, 1.56, -0.09, 1.19);
+    taper(0xffffff, 0.05, 3.77, 0, 0.74, 0.35, 0.05, 0.8);
+  } else {
+    taper(ink, 0, 2.23, 0, 0.64, 0.21);
+    taper(ivory, 0.075, 3.36, 0, 0.71, 0.16, -0.09, 1.02);
+    taper(ink, 0.15, 3.97, 0, 0.45, 0.4);
+    part(ink, 0.24, 4.45, 0, 0.51, 0.5, 0.48, 0, new T.SphereGeometry(1, 9, 6));
+    part(
+      seam,
+      0.22,
+      4.48,
       0,
-      0xffffff,
-      -0.1,
+      0.56,
+      0.55,
+      0.53,
+      -0.07,
+      new T.SphereGeometry(1, 10, 5, 0, 2 * Math.PI, 0, 1.52),
     );
-  else {
-    add(new T.SphereGeometry(0.66, 8, 6), 0.21, 4.45, 0, ink);
-    box(0.44, 0.36, 1.1, 0.68, 4.42, 0, 0xffb74f);
-    add(new T.CylinderGeometry(0.55, 0.54, 0.2, 7), 0.21, 3.94, 0, 0xf5fafc);
+    part(ink, 0.54, 4.66, 0, 0.65, 0.07, 0.91, -0.04);
+    part(gold, 0.66, 4.43, 0, 0.29, 0.32, 0.89, -0.15);
+    part(0xffedaa, 0.81, 4.51, -0.07, 0.045, 0.064, 0.64, -0.15);
   }
   for (const side of [-1, 1]) {
-    if (jacket) box(0.49, 1.43, 0.48, 0.28, 3.02, side * 0.8, 0xffffff, 0.39);
-    else {
-      box(4.7, 0.17, 0.32, 0.08, 0.1, side * 0.43, ink);
-      box(0.58, 1.96, 0.56, 0, 1.18, side * 0.37, 0x202440, 0.08);
-      box(0.8, 0.34, 0.55, 0.14, 0.4, side * 0.39, 0x080f23);
-      box(0.5, 0.48, 0.47, 0.61, 2.32, side * 0.82, ink);
-      box(0.094, 3.08, 0.094, 0.35, 1.47, side * 1.04, 0x333853, -0.19);
+    const boot = side * 0.41;
+    if (jacket) {
+      taper(0xffffff, 0.26, 3.16, side * 0.77, 0.23, 0.98, 0.42, 1.21);
+      taper(0xffffff, 0.76, 2.75, side * 0.82, 0.2, 0.85, 1.26, 1.1);
+    } else {
+      part(ivory, 0.24, 4.44, side * 0.46, 0.62, 0.13, 0.07);
+      taper(seam, 0.15, 1.83, boot, 0.24, 1.09, 0.44, 1.13);
+      taper(seam, 0.21, 0.94, boot, 0.22, 1.05, -0.25, 1.09);
+      part(ink, 0.1, 0.42, boot, 0.91, 0.49, 0.37);
+      part(seam, 0.02, 0.52, boot, 0.63, 0.12, 0.4);
+      part(ink, 0, 0.11, boot, 4.44, 0.13, 0.31);
+      part(ivory, 0, 0.19, boot, 4.38, 0.05, 0.29);
+      for (const end of [-1, 1])
+        part(
+          end > 0 ? gold : ink,
+          2.39 * end,
+          0.21,
+          boot,
+          0.46,
+          0.14,
+          0.31,
+          end * 0.39,
+        );
+      part(ink, 1.17, 2.65, side * 0.86, 0.4, 0.42, 0.39);
+      taper(seam, 1.1, 1.51, side * 1.03, 0.039, 3, -0.11);
+      taper(ink, 0.96, 0.27, side * 1.03, 0.132, 0.06, -0.11);
     }
   }
-  return mergeGeometries(parts);
+  return finish();
+}
+
+// Six-metre sections with a painted ferrule and two tensioned tapes.
+function barrier() {
+  const { part, finish } = prop();
+  for (const x of [0.065, 5.935]) {
+    part(seam, x, 0.96, 0, 0.105, 2.48, 0.17);
+    part(0xf75c37, x, 2.04, 0, 0.118, 0.47, 0.22);
+    part(ivory, x, 2.32, 0, 0.13, 0.13, 0.24);
+  }
+  part(0xe95336, 3, 1.76, 0, 6, 0.21, 0.08);
+  part(0xeeb45a, 3, 0.92, 0, 6, 0.09, 0.07);
+  return finish();
 }
 const jacketColors = [
   0xff533c, 0xffb51b, 0x18cebc, 0x337aff, 0xf34179, 0x9de53c, 0xff7929,
@@ -59,15 +95,18 @@ export const SWAY = SHUFFLE * PACE;
 /** Returns an update that gives the squared distance to the closest skier. */
 export function corral(group, paths, snow, fresh) {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
-  const create = (g) => {
-    const m = new T.InstancedMesh(g, material, paths.length * LONGEST);
+  const create = (g, capacity = LONGEST) => {
+    const m = new T.InstancedMesh(g, material, paths.length * capacity);
     m.frustumCulled = false;
     m.count = 0;
     group.add(m);
     return m;
   };
   const jackets = create(shape(true)),
-    equipment = create(shape(false));
+    equipment = create(shape(false)),
+    fence = create(barrier(), 16);
+  equipment.instanceMatrix = jackets.instanceMatrix;
+  fence.name = "Corral fence";
   jackets.name = "Corral jackets";
   equipment.name = "Corral equipment";
   // Add the color buffer now. Adding it later compiles the shader again.
@@ -96,6 +135,7 @@ export function corral(group, paths, snow, fresh) {
   function update(camera, dt) {
     time += dt;
     let count = 0,
+      fences = 0,
       closest = Infinity;
     for (const {
       lift,
@@ -111,7 +151,7 @@ export function corral(group, paths, snow, fresh) {
         stopped ||
         lift.retired ||
         (minutes == null ? !open : !(minutes > 0)) ||
-        camera.distanceToSquared(points[0]) > FAR ** 2
+        camera.distanceToSquared(points[0]) >= FAR ** 2
       )
         continue;
       const shown =
@@ -125,14 +165,39 @@ export function corral(group, paths, snow, fresh) {
       const n = ambient
         ? visitors(lift, a, hour)
         : Math.min(LONGEST, 4 + Math.round(2 * minutes));
+      const lead =
+        open && lift.archetype !== "surface" && lift.archetype !== "carpet"
+          ? 49
+          : 13;
+      if (!ambient) {
+        const lanes = Math.ceil(n / 8),
+          sections = Math.min(8, n);
+        for (const edge of [0, lanes]) {
+          const across = side * (9.8 + edge * 4.4);
+          let x = a.x - u * (lead - 2.85) - v * across,
+            z = a.z - v * (lead - 2.85) + u * across;
+          let y = snow(x, z);
+          for (let i = 0; i < sections; i++) {
+            const nextX = x - 5.7 * u,
+              nextZ = z - 5.7 * v,
+              nextY = snow(nextX, nextZ);
+            dummy.position.set(x, y, z);
+            dummy.rotation.set(0, -angle + Math.PI, 0);
+            dummy.scale.set(0.95, shown, shown);
+            dummy.updateMatrix();
+            // Shear the tape to the next foot while keeping posts vertical.
+            dummy.matrix.elements[1] = (nextY - y) / 6;
+            fence.setMatrixAt(fences++, dummy.matrix);
+            x = nextX;
+            z = nextZ;
+            y = nextY;
+          }
+        }
+      }
       for (let i = 0; i < n; i++) {
         const lane = Math.floor(i / 8),
           back = lane % 2,
           phase = i * 8.31 + time * PACE;
-        const lead =
-          open && lift.archetype !== "surface" && lift.archetype !== "carpet"
-            ? 49
-            : 13;
         const along = ambient
           ? -lead -
             (i % 4) * 5.1 +
@@ -156,18 +221,26 @@ export function corral(group, paths, snow, fresh) {
         );
         dummy.scale.setScalar(shown * (0.94 + 0.08 * Math.cos(i * 29)));
         dummy.updateMatrix();
-        equipment.setMatrixAt(count, dummy.matrix);
+
+        // Shear along the ski line, so the skier stays upright on a ramp.
+        const alongX = 2 * Math.cos(dummy.rotation.y),
+          alongZ = -2 * Math.sin(dummy.rotation.y);
+        dummy.matrix.elements[1] +=
+          (dummy.scale.x *
+            (snow(x + alongX, z + alongZ) - snow(x - alongX, z - alongZ))) /
+          4;
         jackets.setMatrixAt(count, dummy.matrix);
         jackets.setColorAt(count, jacketColors[(i * 5 + lane) % 7]);
         closest = Math.min(closest, camera.distanceToSquared(dummy.position));
         count++;
       }
     }
-    for (const m of [jackets, equipment]) {
-      m.count = count;
-      show(m, fresh);
-    }
+    fence.count = fences;
+    show(fence, fresh);
+    jackets.count = equipment.count = count;
+    show(jackets, fresh);
+    equipment.visible = fresh.delete(equipment) || count > 0;
     return closest;
   }
-  return { update, meshes: [jackets, equipment] };
+  return { update, meshes: [jackets, equipment, fence] };
 }
