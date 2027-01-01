@@ -99,12 +99,13 @@ const vertexShader = (pack, fine) => `
   kind=int(rest.z); reach=rest.w;
   if(kind==${PIECE.nothing}){gl_Position=vec4(2.,2.,2.,1.);return;}
   vec2 a=ends.xy*.5,b=ends.zw*.5,at;
-  float along=spot.y*${(1 / (ALONG - 1)).toFixed(4)};
+  float along=spot.y/${ALONG - 1}.;
   current=vec2(1.,0.);
   side=spot.x; part=0.;
   if(kind==${PIECE.lake}){
-   // A triangle. One side of the patch closes to its third corner.
-   at=mix(mix(a,b,along),rest.xy*.5,spot.x*.5+.5);
+   // A triangle. One side of the patch closes to its third corner. Each of its own
+   // sides has one point halfway, as that of its neighbor has.
+   at=mix(mix(a,b,floor(along+.25)*.5+floor(along+.75)*.5),rest.xy*.5,spot.x*.5+.5);
    side=${SHALLOWS}.;
   }else{
    current=normalize(b-a);

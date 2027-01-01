@@ -176,7 +176,7 @@ test("a rider crosses the load line, travels with one chair, then glides beyond 
   const { step, see } = line();
   let last,
     along = 0;
-  for (let t = 0; t < 42000; t += 100) {
+  for (let t = 0; t < 60000; t += 100) {
     step(t);
     const people = see(/^Passenger torso/);
     if (!last) {
@@ -198,7 +198,7 @@ test("a rider crosses the load line, travels with one chair, then glides beyond 
 });
 
 test("the exit leads to a reported open descent and respects night lighting", async () => {
-  const { trailExit } = await import("../engine/skiers.js");
+  const { descents } = await import("../engine/descents.js");
   const trails = [0, 5, 9].map((z, i) => ({
     type: "trail",
     path: [
@@ -209,13 +209,16 @@ test("the exit leads to a reported open descent and respects night lighting", as
     lit: i === 2,
   }));
   const ops = operations({ today: { lifts: {}, closedTrails: ["0"] } });
-  const exit = (style) =>
-    trailExit(new T.Vector3(10, -1, 0), { trails, ops }, (x) => -x * 0.1, {
-      style,
-    });
-  assert.equal(exit(1).z, 5);
-  assert.equal(exit(3).z, 9);
-  assert.ok(exit(1).x > 10);
+  const ends = (style) =>
+    descents({ trails, ops }, (x) => -x * 0.1, { style })
+      .exits({ x: 10, y: -1, z: 0, dx: 1, dz: 0 })
+      .ways.map((way) => way.place(way.reach(way.seconds), {}))
+      .map(({ x, z }) => [x > 90, Math.round(z)]);
+  assert.deepEqual(ends(1), [
+    [true, 5],
+    [true, 9],
+  ]);
+  assert.deepEqual(ends(3), [[true, 9]]);
 });
 
 test("the gondola entrance keeps both riders at the door as it advances", () => {

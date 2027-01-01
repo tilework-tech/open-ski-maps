@@ -132,16 +132,55 @@ const inside = ([x, z], { ring, west, east, north, south }) =>
   x >= west && x <= east && z >= north && z <= south && contains([x, z], ring);
 
 /**
- * How far a shore may reach over its water from the middle of `a` and `b`, in
- * meters, before it would come to the other side of a narrow lake.
+ * Answers how far the shore from `a` to `b` may reach over its water, in meters,
+ * before it would come to the other side of a narrow lake.
  */
-function room(a, b, lake) {
-  const d = Math.hypot(b[0] - a[0], b[1] - a[1]),
-    [x, z] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2],
-    [u, v] = [(a[1] - b[1]) / d, (b[0] - a[0]) / d];
-  for (let reach = 2; reach < SHALLOWS; reach += 2)
-    if (!inside([x + u * (reach + 2), z + v * (reach + 2)], lake)) return reach;
-  return SHALLOWS;
+function rooms(ring) {
+  const side = 32,
+    cells = new Map(),
+    edges = ring.map((a, i) => [a, ring[(i + 1) % ring.length]]),
+    each = ([[x, z], [u, v]], visit) => {
+      for (
+        let j = Math.floor(Math.min(z, v) / side);
+        j <= Math.floor(Math.max(z, v) / side);
+        j++
+      )
+        for (
+          let i = Math.floor(Math.min(x, u) / side);
+          i <= Math.floor(Math.max(x, u) / side);
+          i++
+        )
+          visit(j * 65536 + i);
+    };
+  for (const edge of edges)
+    each(edge, (key) => {
+      if (!cells.has(key)) cells.set(key, []);
+      cells.get(key).push(edge);
+    });
+  return ([a, b], [c, d]) => {
+    const long = Math.hypot(c - a, d - b),
+      [x, z] = [(a + c) / 2, (b + d) / 2],
+      [u, v] = [(b - d) / long, (c - a) / long];
+    let reach = SHALLOWS;
+    each(
+      [
+        [x, z],
+        [x + u * reach, z + v * reach],
+      ],
+      (key) => {
+        for (const [[p, q], [r, s]] of cells.get(key) ?? []) {
+          // Where the way in crosses this other shore, if it does.
+          const across = u * (s - q) - v * (r - p);
+          if (!across) continue;
+          const way = ((p - x) * (s - q) - (q - z) * (r - p)) / across,
+            part = ((p - x) * v - (q - z) * u) / across;
+          if (way > 0.5 && part >= 0 && part <= 1)
+            reach = Math.min(reach, Math.max(2, Math.floor(way)));
+        }
+      },
+    );
+    return reach;
+  };
 }
 /** Where a line between a dry and a wet point comes to the shore. */
 function landing(dry, wet, ponds) {
@@ -203,12 +242,12 @@ export function shapeWater({ water, height, radius }) {
     if (ends[0] === ends[2] && ends[1] === ends[3]) return;
     set.push([...ends, angle(turnA) / 2, angle(turnB) / 2, kind, reach]);
   };
-  for (const lake of ponds) {
-    const { ring } = lake,
-      turns = across(ring, true);
+  for (const { ring } of ponds) {
+    const turns = across(ring, true),
+      room = rooms(ring);
     for (let i = 0; i < ring.length; i++) {
       const j = (i + 1) % ring.length,
-        reach = room(ring[i], ring[j], lake);
+        reach = room(ring[i], ring[j]);
       stretch(
         sets.shores,
         ...[ring[i], ring[j], turns[i], turns[j], PIECE.shore, reach],

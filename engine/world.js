@@ -5,7 +5,8 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
 import { createSky } from "./sky.js";
-import { skiers, trailExit } from "./skiers.js";
+import { skiers } from "./skiers.js";
+import { descents } from "./descents.js";
 import { snowcats } from "./snowcats.js";
 import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
@@ -139,6 +140,7 @@ export function world(
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   const transport = new T.Scene(),
+    slopes = descents(pack, snow, state),
     lifts = createLifts(
       transport,
       pack.lifts,
@@ -147,7 +149,7 @@ export function world(
         brand: name,
         accent: brand?.accent,
       },
-      { snow, findExit: (p) => trailExit(p, pack, snow, state) },
+      { snow, exits: slopes.exits },
     );
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
@@ -174,7 +176,7 @@ export function world(
   /** The surface under what moves, which follows streamed ground close up. */
   const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
   const cats = snowcats(transport, surface),
-    riders = skiers(transport, pack, surface, state),
+    riders = skiers(transport, pack, surface, state, { slopes, lifts }),
     updateParks = parks(scene, pack, snow);
   function updateLifts() {
     lifts.update({
@@ -544,6 +546,7 @@ export function world(
       style = appearance;
     }
     dirty = true;
+    prepare();
   }
   function move(target, pos, instant = false) {
     if (instant || ui.still()) {
@@ -755,10 +758,24 @@ export function world(
       return [v.x, v.z];
     }
   }
+  let disposed = false,
+    started = false,
+    preparing = false;
+  const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+  /** Get close-up lifts and the ways down from them ready in idle time. */
+  function prepare() {
+    if (!started || preparing) return;
+    preparing = true;
+    later(function next() {
+      if (disposed) return;
+      const busy = flight || navigating || keys.size;
+      preparing = busy || lifts.prepare();
+      if (preparing) later(next);
+    });
+  }
   resize();
   update();
   camera(0, true);
-  let disposed = false;
   /**
    * Compile every shader and finish the first frame, so the map appears
    * complete when the loading cover goes. Close-up lifts follow in idle time.
@@ -791,13 +808,8 @@ export function world(
     // Draw now. Browsers hold animation frames back in a background tab, and
     // in another site's frame that is scrolled out of view.
     render(performance.now());
-    const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
-    const prepare = () => {
-      if (disposed) return;
-      const busy = flight || navigating || keys.size;
-      if (busy || lifts.prepare()) later(prepare);
-    };
-    later(prepare);
+    started = true;
+    prepare();
   }
   // The GPU forgets shadows and global settings when it drops the page.
   canvas.addEventListener(
