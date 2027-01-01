@@ -77,8 +77,8 @@ export const rockParsGLSL = `
   tone*=(.3+1.3*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),swell.a);
   float close=1.-smoothstep(.6,1.8,pixel);
   // Wind leaves snow where the rock looks up, and rock is darker beside it.
-  float dust=smoothstep(.1,.3,face.y-up.y+.3*(.5-cut.b))*(1.-smoothstep(46.,62.,steep))*close;
+  float settled=smoothstep(.1,.3,face.y-up.y+.3*(.5-cut.b))*(1.-smoothstep(46.,62.,steep))*close;
   tone*=1.-.22*close*(1.-smoothstep(0.,4.,free));
-  return vec4(mix(tone,mix(shade,snow,sun),.66*dust),bare);
+  return vec4(mix(tone,mix(shade,snow,sun),.66*settled),bare);
  }
 `;
