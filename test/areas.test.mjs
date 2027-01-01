@@ -6,6 +6,7 @@ import { createCanvas } from "@napi-rs/canvas";
 import { paintCover, paintLit } from "../engine/cover.js";
 import { createPack } from "../engine/pack.js";
 import { mapLine } from "../engine/lines.js";
+import { patch } from "../engine/linework.js";
 import { drawRoutes } from "../engine/routes.js";
 import { validatePack } from "../pipeline/lib/validate.mjs";
 import { resort } from "./fixtures/resort.mjs";
@@ -144,4 +145,48 @@ test("an area must be a closed outline without a length, drop or pitch", () => {
       validatePack(withRun(zone(extra))).join(),
       /zone.*length, drop or pitch/,
     );
+});
+
+test("the shade of an area covers its inside exactly once, and lies on the ground", () => {
+  // An outline with a bay, so that some squares hold two separate pieces.
+  const outline = [
+      [-95, -90],
+      [110, -70],
+      [90, 15],
+      [-20, -8],
+      [75, 42],
+      [60, 118],
+      [-105, 77],
+      [-95, -90],
+    ],
+    // Straight within each half of a square of 20 m, as the drawn ground is.
+    ground = (x, z) => 3 * Math.abs(x) + 2 * z,
+    { position, index } = patch(outline, ground, 20, -200);
+  const corner = (i) => position.slice(i * 3, i * 3 + 3),
+    crossings = ([x, z]) =>
+      outline.slice(1).reduce((n, [a, b], k) => {
+        const [c, d] = outline[k];
+        return b > z !== d > z && x < a + ((c - a) * (z - b)) / (d - b)
+          ? n + 1
+          : n;
+      }, 0) % 2;
+  const covers = ([x, z]) => {
+    let n = 0;
+    for (let i = 0; i < index.length; i += 3) {
+      const at = index.slice(i, i + 3).map(corner),
+        side = at.map(([a, , b], k) => {
+          const [c, , d] = at[(k + 1) % 3];
+          return (c - a) * (z - b) - (d - b) * (x - a);
+        });
+      if (side.every((v) => v > 0) || side.every((v) => v < 0)) n++;
+    }
+    return n;
+  };
+  for (let x = -118.3; x < 120; x += 7.1)
+    for (let z = -98.7; z < 125; z += 6.3)
+      assert.equal(covers([x, z]), crossings([x, z]), `${x}, ${z}`);
+  for (let i = 0; i < position.length / 3; i++) {
+    const [x, y, z] = corner(i);
+    assert.ok(Math.abs(y - ground(x, z)) < 1e-6);
+  }
 });
