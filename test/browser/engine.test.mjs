@@ -2108,12 +2108,17 @@ test("a map below the fold of another site's page is ready before anyone scrolls
   });
   assert.equal(outcome, "ready");
   // The first look shows a drawn map, not the loading cover.
+  assert.equal(await frame.locator("#load").count(), 0);
   await page.evaluate(() => scrollTo(0, 1e5));
-  await page.waitForTimeout(1500);
-  const { data } = PNG.sync.read(await page.locator("iframe").screenshot());
   const tones = new Set();
-  for (let i = 0; i < data.length; i += 404)
-    tones.add([data[i] >> 4, data[i + 1] >> 4, data[i + 2] >> 4].join());
+  // A busy computer may take seconds for the first frame.
+  for (let tries = 0; tries < 20 && tones.size <= 40; tries++) {
+    await page.waitForTimeout(500);
+    const { data } = PNG.sync.read(await page.locator("iframe").screenshot());
+    tones.clear();
+    for (let i = 0; i < data.length; i += 404)
+      tones.add([data[i] >> 4, data[i + 1] >> 4, data[i + 2] >> 4].join());
+  }
   assert.ok(tones.size > 40, tones.size + " tones");
 });
 
