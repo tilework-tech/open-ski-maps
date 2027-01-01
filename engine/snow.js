@@ -7,14 +7,18 @@ import { GRAIN } from "./grain.js";
 
 /** Closer than this to what it looks at, a view can show small shapes. */
 const CLOSE = 2600;
+/** How long they take to show once they are made, in ms. */
+const RISING = 700;
 
 /**
  * The texture of small shapes. It is made away from the page, once somebody
  * first comes closer. Until then, and from far away, the ground is smooth.
+ * `still` tells whether the visitor prefers that nothing moves.
  */
-export function smallShapes(signal, wake) {
+export function smallShapes({ signal, wake, still }) {
   const plain = new Uint8Array([128, 128, 128, 128, 128, 128, 128, 128]),
-    uniform = { value: layers(plain, 1) };
+    uniform = { value: layers(plain, 1) },
+    shaped = { value: 0 };
   let asked = false;
   function layers(data, size) {
     const texture = new T.DataArrayTexture(data, size, size, 2);
@@ -24,13 +28,14 @@ export function smallShapes(signal, wake) {
       magFilter: T.LinearFilter,
       wrapS: T.RepeatWrapping,
       wrapT: T.RepeatWrapping,
-      anisotropy: 4,
+      // More would make rock a fifth slower to draw.
+      anisotropy: 1,
       needsUpdate: true,
     });
     return texture;
   }
   return {
-    uniforms: { grainMap: uniform },
+    uniforms: { grainMap: uniform, shaped },
     follow(range) {
       if (asked || range > CLOSE) return;
       asked = true;
@@ -38,7 +43,15 @@ export function smallShapes(signal, wake) {
         .then((data) => {
           uniform.value.dispose();
           uniform.value = layers(data, GRAIN);
-          wake();
+          const start = performance.now();
+          // They grow out of smooth ground, or the picture would change at once.
+          (function rise() {
+            if (signal.aborted) return;
+            const part = Math.min(1, (performance.now() - start) / RISING);
+            shaped.value = still() ? 1 : part;
+            wake();
+            if (shaped.value < 1) requestAnimationFrame(rise);
+          })();
         })
         // The map left first.
         .catch(() => {});
@@ -50,14 +63,15 @@ export function smallShapes(signal, wake) {
 // Two sizes of the texture hide that it repeats. The first axis lies along the
 // wind, which comes from one side everywhere, as on a map.
 export const grainParsGLSL = `
- uniform mediump sampler2DArray grainMap;
+ uniform mediump sampler2DArray grainMap; uniform float shaped;
+ const vec4 EVEN=vec4(.50196);
  const vec2 wind=vec2(.83,.56);
  vec2 downwind(vec2 v){return vec2(dot(v,wind),dot(v,vec2(-wind.y,wind.x)));}
 `;
 /** Reads both sizes. Small shapes fade by themselves before a pixel holds them. */
 export const grainGLSL = `
  vec2 blown=downwind(loc.xz);
- vec4 grain=texture(grainMap,vec3(blown/14.3,0.)),swell=texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.));
+ vec4 grain=mix(EVEN,texture(grainMap,vec3(blown/14.3,0.)),shaped),swell=mix(EVEN,texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.)),shaped);
 `;
 
 /**

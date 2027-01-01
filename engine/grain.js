@@ -39,25 +39,33 @@ function noise(seed, across, down = across) {
 }
 /** Leaning planes around scattered points, of which the highest one shows. */
 function faces(seed, across, down) {
+  const planes = new Float32Array(5 * across * down);
+  for (let k = 0; k < planes.length; k++) {
+    const place = Math.floor(k / 5);
+    planes[k] = pick(
+      place % across,
+      Math.floor(place / across),
+      seed + (k % 5),
+    );
+  }
   return (x, y) => {
     const i = Math.floor(x * across),
       j = Math.floor(y * down);
     let top = -Infinity;
-    for (let b = j - 2; b <= j + 2; b++)
+    for (let b = j - 2; b <= j + 2; b++) {
+      const row = ((b % down) + down) % down;
       for (let a = i - 2; a <= i + 2; a++) {
-        const column = (a + across) % across,
-          row = (b + down) % down,
-          of = (k) => pick(column, row, seed + k),
-          u = x - (a + of(0)) / across,
-          v = y - (b + of(1)) / down;
-        top = Math.max(
-          top,
-          2.2 * (of(2) - 0.5) * u +
-            1.9 * (of(3) - 0.5) * v -
+        const k = 5 * (row * across + (((a % across) + across) % across)),
+          u = x - (a + planes[k]) / across,
+          v = y - (b + planes[k + 1]) / down,
+          high =
+            2.2 * (planes[k + 2] - 0.5) * u +
+            1.9 * (planes[k + 3] - 0.5) * v -
             0.3 * (u * u * across + v * v * down) +
-            (0.22 * of(4)) / across,
-        );
+            (0.22 * planes[k + 4]) / across;
+        if (high > top) top = high;
       }
+    }
     return top;
   };
 }
@@ -109,13 +117,16 @@ export function grain() {
       return 128 / 255 + much * (at(x, y + 1) - at(x, y - 1));
     });
   };
+  /** Replaces each value by the share of all values that are below it. */
   const even = (layer, channel, values) => {
-    const order = Uint32Array.from(values, (_, k) => k).sort(
-        (a, b) => values[a] - values[b],
-      ),
-      rank = new Float32Array(order.length);
-    order.forEach((k, n) => (rank[k] = n / order.length));
-    write(layer, channel, (k) => rank[k]);
+    const BINS = 4096,
+      count = new Uint32Array(BINS + 1),
+      low = values.reduce((a, b) => Math.min(a, b)),
+      high = values.reduce((a, b) => Math.max(a, b)),
+      bin = (v) => Math.round(((v - low) / (high - low)) * (BINS - 1));
+    for (const v of values) count[bin(v) + 1]++;
+    for (let k = 1; k <= BINS; k++) count[k] += count[k - 1];
+    write(layer, channel, (k) => count[bin(values[k])] / values.length);
   };
 
   // Long drifts, the sharp ridges that wind cuts into them, and a crust.

@@ -36,7 +36,7 @@ export const bumpsGLSL = `
 export const rockParsGLSL = `
  // Broken stone on an upright plane, in two sizes.
  vec4 broken(vec2 q,vec2 right,vec2 down){
-  return .6*textureGrad(grainMap,vec3(q/43.,1.),right/43.,down/43.)+.4*textureGrad(grainMap,vec3(q/9.7+.37,1.),right/9.7,down/9.7);
+  return mix(EVEN,.6*textureGrad(grainMap,vec3(q/43.,1.),right/43.,down/43.)+.4*textureGrad(grainMap,vec3(q/9.7+.37,1.),right/9.7,down/9.7),shaped);
  }
  /**
   * The color of rock, and in alpha how much of it is free of snow. Where it

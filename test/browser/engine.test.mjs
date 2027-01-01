@@ -148,6 +148,14 @@ async function openPage(
             requestAnimationFrame(() => requestAnimationFrame(() => r())),
           ),
       ),
+    /** Wait for the small shapes of the ground. Their worker ends with them. */
+    async shaped() {
+      await this.frames();
+      for (let i = 0; i < 200 && page.workers().length; i++)
+        await page.waitForTimeout(50);
+      assert.equal(page.workers().length, 0, "the workers are done");
+      await this.frames();
+    },
     async shot(name) {
       const data = await page.screenshot(
         proof ? { path: proof + "/" + name.replaceAll(" ", "-") + ".png" } : {},
@@ -3742,6 +3750,7 @@ test("a corrected grooming report changes near snow and working machines, never 
     window.stamp = new Date().toISOString();
   });
   await groundOnly(ui.page);
+  await ui.shaped();
   async function compare(time, far = false) {
     await ui.page.evaluate(
       ([time, far]) => {
@@ -3830,6 +3839,7 @@ async function mountRun(
     [distances, woods, track, low, stray],
   );
   await groundOnly(ui.page);
+  await ui.shaped();
   /** A picture from one of the distances, with or without a groomed run. */
   return async (camera, groomed) => {
     await ui.page.evaluate(
@@ -3934,6 +3944,7 @@ test("corduroy keeps to the ground along a flight and after a lost graphics cont
     groom(true);
   }, stops);
   await groundOnly(page);
+  await ui.shaped();
   const look = async (name) => {
     await ui.frames();
     await ui.frames();
@@ -4060,8 +4071,7 @@ async function mountGround(ui, { ground, flags, trees, eye = [0, 420, 60] }) {
     ),
   );
   await groundOnly(ui.page);
-  await ui.frames();
-  await ui.frames();
+  await ui.shaped();
 }
 /** The share of a picture that is much darker than snow. */
 const darkness = ({ data }, limit = 150) => {
@@ -4308,6 +4318,7 @@ test("the shadow of a building falls on close snow with soft edges, not in block
     });
   });
   await groundOnly(ui.page);
+  await ui.shaped();
   await ui.frames();
   const { data, width } = await ui.shot("building shadow");
   let steps = 0,
@@ -4956,6 +4967,7 @@ test("3D water traces a narrow creek and a concave pond across the snow", async 
     await map.ready;
   });
   await groundOnly(ui.page);
+  await ui.shaped();
   const show = async (water) => {
     await ui.set({
       time: "Midday",

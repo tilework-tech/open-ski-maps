@@ -192,7 +192,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   const fine = pack.detail && survey(pack, land.near, look);
   const rivers = water(pack),
     snow = corduroy(pack),
-    shapes = smallShapes(look.signal, look.wake),
+    shapes = smallShapes(look),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
   let ways = null;
