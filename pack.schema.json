@@ -532,6 +532,41 @@
             }
           }
         },
+        "detail": {
+          "type": "object",
+          "description": "Streamed ground. A map reads these tiles of 1 m heights only while somebody looks closely. Tile \"i-j\" is the file <folder>/<i>-<j>.bin. It covers 512 m, counted in columns and rows from the north-west corner of the terrain, and lies fully inside it. Each file is one uint16 grid of 514 x 514 nodes that are 1 m apart, stored like the other grids. It starts one node before the corner of its tile, so that slopes are known up to every edge",
+          "additionalProperties": false,
+          "required": [
+            "folder",
+            "scale",
+            "offset_m",
+            "tiles"
+          ],
+          "properties": {
+            "folder": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[\\w-]+$"
+            },
+            "scale": {
+              "type": "number",
+              "description": "Stored integer × scale + offset_m = meters above sea level",
+              "exclusiveMinimum": 0
+            },
+            "offset_m": {
+              "type": "number"
+            },
+            "tiles": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^\\d{1,2}-\\d{1,2}$"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          }
+        },
         "areas": {
           "type": "array",
           "description": "Buttons that jump to a sector",

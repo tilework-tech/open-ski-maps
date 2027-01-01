@@ -4,18 +4,66 @@
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
 import { coverTexture, litTexture } from "./surface.js";
-import { tileData } from "./tiles.js";
+import { surface, tileData } from "./tiles.js";
 
-/** Warning flags as 5-bit red, green and blue. The shader rescales red. */
-export function hazardPixels(flags) {
-  const out = new Uint16Array(flags.length);
-  for (let i = 0; i < out.length; i++) {
-    const v = flags[i];
-    out[i] =
-      ((v & 2 ? 30 : v & 1 ? 15 : 0) << 11) |
-      ((v & 4 ? 31 : 0) << 6) |
-      ((v & 8 ? 31 : 0) << 1) |
-      1;
+// The mesh of the ground uses every second height of the grid.
+const STRIDE = 2;
+/** The largest change to one part of a normal that `reliefPixels` can hold. */
+export const BUMP = 0.6;
+/**
+ * What the ground shader reads for each place of the elevation grid, as 16 bits.
+ * The low four are the warning flags. The rest say how the normal there differs
+ * from that of the mesh: six bits each for x and z, as signed square roots, so
+ * that small bumps keep their shape.
+ */
+export function reliefPixels({ flags, dem, demScale, size, spacing }) {
+  const out = new Uint16Array(flags.length),
+    up = demScale * EXAGGERATION,
+    { side, nx, ny, nz } = surface({
+      n: (size - 1) / STRIDE,
+      spacing: STRIDE * spacing,
+      elevation: (i, j) => dem[(j * size + i) * STRIDE] * up,
+    });
+  for (let k = 0; k < nx.length; k++) {
+    const long = Math.hypot(nx[k], ny[k], nz[k]);
+    nx[k] /= long;
+    ny[k] /= long;
+    nz[k] /= long;
+  }
+  const bits = (change) =>
+    32 +
+    Math.round(
+      31 * Math.sign(change) * Math.sqrt(Math.min(1, Math.abs(change) / BUMP)),
+    );
+  for (let j = 0, k = 0; j < size; j++) {
+    const north = j ? -size : 0,
+      south = j < size - 1 ? size : 0;
+    for (let i = 0; i < size; i++, k++) {
+      const west = i ? -1 : 0,
+        east = i < size - 1 ? 1 : 0,
+        nw = dem[k + north + west],
+        ne = dem[k + north + east],
+        sw = dem[k + south + west],
+        se = dem[k + south + east],
+        x =
+          ((nw + 2 * dem[k + west] + sw - ne - 2 * dem[k + east] - se) * up) /
+          (4 * (east - west) * spacing),
+        z =
+          ((nw + 2 * dem[k + north] + ne - sw - 2 * dem[k + south] - se) * up) /
+          ((4 * (south - north) * spacing) / size),
+        long = Math.sqrt(x * x + 1 + z * z);
+      // The mesh at this place lies between two of its corners. Inside a cell
+      // they are the ends of the edge that divides it.
+      const a = ((j + (j % 2)) / 2) * side + (i - (i % 2)) / 2,
+        b = ((j - (j % 2)) / 2) * side + (i + (i % 2)) / 2,
+        u = nx[a] + nx[b],
+        v = nz[a] + nz[b],
+        mesh = Math.hypot(u, ny[a] + ny[b], v);
+      out[k] =
+        (flags[k] & 15) |
+        (bits(x / long - u / mesh) << 4) |
+        (bits(z / long - v / mesh) << 10);
+    }
   }
   return out;
 }
@@ -161,7 +209,7 @@ function ground(pack) {
     n = side - 1,
     hole = radius - d,
     farSpan = Math.min(254, Math.ceil(n / 4)),
-    cells = (size - 1) / 2;
+    cells = (size - 1) / STRIDE;
   // Equal tiles reuse one index and cell buffer, including at the map edges.
   let span = Math.min(cells, 110);
   while (span > 80 && cells % span) span--;
@@ -186,9 +234,9 @@ function ground(pack) {
     }),
     near: shape({
       n: cells,
-      spacing: 2 * spacing,
+      spacing: STRIDE * spacing,
       tile: [span, span],
-      elevation: (i, j) => shown(dem[(j * size + i) * 2] * demScale),
+      elevation: (i, j) => shown(dem[(j * size + i) * STRIDE] * demScale),
     }),
   };
 }
@@ -229,7 +277,7 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const land = { hazards: hazardPixels(pack.flags), ...ground(pack) };
+  const land = { relief: reliefPixels(pack), ...ground(pack) };
   return (density) => ({
     grids,
     land: { ...land, forest: arrange(plant(pack, density)) },

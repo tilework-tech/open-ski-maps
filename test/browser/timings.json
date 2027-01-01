@@ -135,6 +135,11 @@
     "the shadow of a building falls on close snow with soft edges, not in blocks": 3,
     "a card on a desktop says what is scheduled, on hold or partly open": 9,
     "a card on a phone says what is scheduled, on hold or partly open": 5,
+    "a few stray trees leave corduroy whole": 5,
+    "steepness flags mark the ground only while their layer shows": 4,
+    "rock breaks through snow on a cliff, and not on a slope to ski": 3,
+    "close snow shows every height of the grid, also those between the corners of the mesh": 4,
+    "a patch of thin trees puts no dark block on open snow": 4,
     "zooming and panning never change the shadows of the forest": 2
   },
   "group.test.mjs": {
@@ -191,6 +196,11 @@
     "an open lift shows moving passengers and ambient visitors without a reported wait": 12,
     "drawing the treeline costs no texture, buffer or shader": 8,
     "a close look at groomed snow stays small and leaves with its map": 25,
+    "fine ground streams in close up, stays within its memory and leaves with the map": 60,
+    "fine ground shows the survey's bumps, and the far view stays as it was": 30,
+    "where nothing was surveyed, a close look shows the map's own ground": 25,
+    "leaving while fine ground is on its way stops the downloads": 6,
+    "fine ground comes back after the graphics context was lost": 14,
     "zooming in on the forest never swaps its detail all at once": 90,
     "zooming in on a lift station never swaps its detail all at once": 70,
     "lifts stay in the picture when the ground lifts the eye": 15

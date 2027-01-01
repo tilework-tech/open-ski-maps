@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, statSync } from "node:fs";
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { createCanvas } from "@napi-rs/canvas";
 import { paintCover } from "../engine/cover.js";
 import { readPack } from "../pipeline/lib/files.mjs";
@@ -18,6 +18,16 @@ for (const slug of slugs) {
     );
     assert.ok(bytes < 4e6, String(bytes));
   });
+  const tiles = folder(slug) + "/detail";
+  if (existsSync(tiles))
+    test(slug + " streams small tiles and takes little room", () => {
+      const sizes = readdirSync(tiles).map(
+        (f) => statSync(tiles + "/" + f).size,
+      );
+      assert.ok(Math.max(...sizes) < 120e3, Math.max(...sizes) + " B");
+      const all = sizes.reduce((sum, size) => sum + size, 0);
+      assert.ok(all < 8e6, all + " B");
+    });
   test(slug + " has lifts that climb and terrain that matches them", () => {
     const pack = load(slug);
     assert.ok(pack.lifts.length && pack.trails.length);

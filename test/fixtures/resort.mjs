@@ -1,6 +1,6 @@
 // An invented resort. It exercises every archetype and optional field without
 // real data, so tests that use it cannot pass because of one mountain's shape.
-import { encodeGrid } from "../../engine/pack.js";
+import { DETAIL, encodeGrid } from "../../engine/pack.js";
 
 const RADIUS = 2000,
   SPACING = 10,
@@ -468,6 +468,37 @@ export function computed() {
       },
     ],
   };
+  return raw;
+}
+
+/** Bumps too small for the elevation grid, in meters above the hill. */
+export const bumps = (x, z) =>
+  1.5 * Math.sin(x / 2.5) * Math.sin(z / 2.5) + 3 * Math.sin((x + z) / 15);
+/**
+ * The invented resort with streamed 1 m tiles around its summit. The ground
+ * there is the same hill with `bumps` on it.
+ */
+export function detailed(keys = ["2-2", "3-2", "4-2", "2-3", "3-3", "4-3"]) {
+  const raw = resort(),
+    { tile, side } = DETAIL,
+    scale = 0.1,
+    offset_m = 400;
+  raw.mountain.detail = { folder: "detail", scale, offset_m, tiles: keys };
+  raw.tiles = Object.fromEntries(
+    keys.map((key) => {
+      const [i, j] = key.split("-").map(Number),
+        cells = new Uint16Array(side * side);
+      for (let b = 0; b < side; b++)
+        for (let a = 0; a < side; a++) {
+          const x = i * tile + a - 1 - RADIUS,
+            z = j * tile + b - 1 - RADIUS;
+          cells[b * side + a] = Math.round(
+            (hill(x, z) + bumps(x, z) - offset_m) / scale,
+          );
+        }
+      return [key, encodeGrid(cells, side)];
+    }),
+  );
   return raw;
 }
 

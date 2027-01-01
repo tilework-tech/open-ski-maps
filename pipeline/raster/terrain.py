@@ -95,7 +95,8 @@ def utm(lon, lat):
 class Frame:
     """The square map in degrees, and the UTM grid the analysis runs on."""
 
-    def __init__(self, job):
+    def __init__(self, job, cell=CELL):
+        self.cell = cell
         self.lat, self.lon = job["origin"]
         self.per_lat, self.per_lon = job["metersPerDegree"]
         self.radius, self.spacing = job["radius"], job["spacing"]
@@ -103,8 +104,8 @@ class Frame:
         left, bottom, right, top = transform_bounds(4326, self.crs, *self.bounds(self.radius + 60))
         self.left, self.bottom = 10 * math.floor(left / 10), 10 * math.floor(bottom / 10)
         self.right, self.top = 10 * math.ceil(right / 10), 10 * math.ceil(top / 10)
-        self.grid = from_origin(self.left, self.top, CELL, CELL)
-        self.shape = (self.top - self.bottom) // CELL, (self.right - self.left) // CELL
+        self.grid = from_origin(self.left, self.top, cell, cell)
+        self.shape = (self.top - self.bottom) // cell, (self.right - self.left) // cell
 
     def bounds(self, r):
         return (self.lon - r / self.per_lon, self.lat - r / self.per_lat,
@@ -148,10 +149,11 @@ def within(z, outline, transform, crs):
 
 
 def read_lidar(frame, url, out, outline=None, heights=None):
-    """Fill the gaps in `out` with 2 m averages of one 1 m raster."""
+    """Fill the gaps in `out` with one 1 m raster, averaged over the cells of the frame."""
+    cell = frame.cell
     with rasterio.open("/vsicurl/" + url) as src:
         b = transform_bounds(src.crs, frame.crs, *src.bounds) if src.crs != frame.crs else src.bounds
-        even = [round(v / CELL) * CELL for v in b]
+        even = [round(v / cell) * cell for v in b]
         x0, y0 = max(frame.left, even[0]), max(frame.bottom, even[1])
         x1, y1 = min(frame.right, even[2]), min(frame.top, even[3])
         if x0 >= x1 or y0 >= y1:
@@ -161,8 +163,8 @@ def read_lidar(frame, url, out, outline=None, heights=None):
     def one(block):
         x, y = block
         right, low = min(x1, x + 1024), max(y0, y - 1024)
-        target = out[(frame.top - y) // CELL:(frame.top - low) // CELL,
-                     (x - frame.left) // CELL:(right - frame.left) // CELL]
+        target = out[(frame.top - y) // cell:(frame.top - low) // cell,
+                     (x - frame.left) // cell:(right - frame.left) // cell]
         if np.isfinite(target).all():
             return
         w, h = right - x, y - low
@@ -172,7 +174,7 @@ def read_lidar(frame, url, out, outline=None, heights=None):
             fine = clean(vrt.read(1, masked=True), heights)
         if outline:
             fine = within(fine, outline, from_origin(x, y, 1, 1), frame.crs)
-        mean = fine.reshape(h // CELL, CELL, w // CELL, CELL).mean((1, 3))
+        mean = fine.reshape(h // cell, cell, w // cell, cell).mean((1, 3))
         np.copyto(target, mean, where=np.isnan(target))
 
     with ThreadPoolExecutor(WORKERS) as pool:

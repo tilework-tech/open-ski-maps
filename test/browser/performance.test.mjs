@@ -20,7 +20,7 @@ import { lodRig } from "../../bench/lod-rig.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
-import { alpine, computed, resort } from "../fixtures/resort.mjs";
+import { alpine, computed, detailed, resort } from "../fixtures/resort.mjs";
 
 // SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
@@ -143,6 +143,8 @@ async function openPage(
         same = now === last ? same + 1 : 0;
         last = now;
         await page.waitForTimeout(500);
+        // A busy computer may draw nothing for seconds, which is no rest.
+        await this.frames(2);
       }
     },
     /** How many workers are left. Chrome tells about a stopped one a while later, more so when it is busy. */
@@ -409,7 +411,12 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
 
 test("a close look at groomed snow stays small and leaves with its map", async (t) => {
   const ui = await openPage(t, { width: 1440, height: 900 });
-  for (const slug of [pick("killington"), pick("whistler-blackcomb")]) {
+  // Streamed ground brings textures of its own.
+  const plain = (pack) => !pack.mountain.detail;
+  for (const slug of [
+    pick("stowe", plain),
+    pick("whistler-blackcomb", plain),
+  ]) {
     await ui.open(slug);
     await ui.set({ time: "Midday", weather: "Clear" });
     await ui.quiet();
@@ -422,7 +429,7 @@ test("a close look at groomed snow stays small and leaves with its map", async (
       map.select(run.id);
       return true;
     });
-    assert.ok(found || slug !== "killington", "a groomed run");
+    assert.ok(found || slug !== "stowe", "a groomed run");
     await ui.frames(3);
     for (let i = 0; i < 6; i++) {
       await ui.page.evaluate(() =>
@@ -1399,5 +1406,179 @@ test("lifts stay in the picture when the ground lifts the eye", async (t) => {
   });
   assert.ok(drawn.some(([first]) => first > 20));
   for (const [first, again] of drawn) assert.equal(first, again);
+  assert.deepEqual(ui.errors, []);
+});
+
+/** Opens the invented resort with streamed ground. `asked` holds the tiles that the map wants. */
+async function streamedPage(t, size, { answer, init, raw = detailed() } = {}) {
+  const ui = await openPage(t, size, { init }),
+    folder = mkdtempSync(tmpdir() + "/detailed-") + "/",
+    asked = [];
+  t.after(() => rmSync(folder, { recursive: true }));
+  writePack(folder, raw);
+  await ui.page.route("**/mountains/testberg/pack/**", (route) => {
+    const path = new URL(route.request().url()).pathname.split("/pack/")[1];
+    if (!path.startsWith("detail/"))
+      return route.fulfill({ path: folder + path });
+    asked.push(path);
+    return answer ? answer(route) : route.fulfill({ path: folder + path });
+  });
+  await ui.open("testberg");
+  await ui.set({ time: "Midday", weather: "Clear" });
+  const look = (target, eye) =>
+    ui.page.evaluate(
+      ([target, eye]) => {
+        Object.assign(bench.pack.mountain.cameras[0], {
+          target,
+          eye,
+          elevation_m: undefined,
+          narrow: { scale: 1 },
+        });
+        map.camera(0);
+      },
+      [target, eye],
+    );
+  /** The page once it holds still. A busy processor draws the last frame late. */
+  const picture = async () => {
+    for (let last; ;) {
+      const now = await ui.page.locator("#host").screenshot();
+      if (last?.equals(now)) return PNG.sync.read(now);
+      last = now;
+      await ui.page.waitForTimeout(500);
+    }
+  };
+  return { ...ui, asked, look, picture };
+}
+/** The share of pixels that differ clearly. */
+function changed(a, b) {
+  let n = 0;
+  for (let i = 0; i < a.data.length; i += 4)
+    if (Math.abs(a.data[i] - b.data[i]) > 12) n++;
+  return n / (a.data.length / 4);
+}
+
+test("fine ground streams in close up, stays within its memory and leaves with the map", async (t) => {
+  for (const [size, init, most] of [
+    [undefined, undefined, 27e6],
+    [
+      { width: 390, height: 844, dpr: 2 },
+      () =>
+        Object.defineProperty(Navigator.prototype, "deviceMemory", {
+          get: () => 2,
+        }),
+      15e6,
+    ],
+  ]) {
+    const ui = await streamedPage(t, size, { init });
+    await ui.quiet();
+    assert.deepEqual(ui.asked, [], "the overview asks for nothing");
+    const far = await ui.memory();
+    await ui.look([100, -100], [160, 110, 200]);
+    await ui.quiet();
+    assert.ok(ui.asked.length > 0 && ui.asked.length <= 6, ui.asked.join());
+    assert.equal(new Set(ui.asked).size, ui.asked.length, "each only once");
+    const close = await ui.memory(),
+      added = close.textureBytes - far.textureBytes;
+    assert.ok(added > 5e6 && added < most, added + " B of textures");
+    assert.ok(close.bufferBytes < 16e6);
+    // Looking around and coming back costs no further memory.
+    await ui.look([-300, 200], [160, 110, 200]);
+    await ui.quiet();
+    await ui.look([100, -100], [1500, 900, 1900]);
+    await ui.quiet();
+    await ui.look([100, -100], [160, 110, 200]);
+    await ui.quiet();
+    assert.equal(new Set(ui.asked).size, ui.asked.length, "kept tiles");
+    assert.equal((await ui.memory()).textureBytes, close.textureBytes);
+    const left = await ui.page.evaluate(() => {
+      const renderer = renderers.at(-1).deref();
+      window.bench.close();
+      return { ...renderer.info.memory };
+    });
+    assert.deepEqual(left, { geometries: 0, textures: 0 });
+    assert.equal((await ui.memory()).buffers, 0);
+    assert.equal(await ui.working(), 0);
+    assert.deepEqual(ui.errors, []);
+    await ui.page.close();
+  }
+});
+
+test("fine ground shows the survey's bumps, and the far view stays as it was", async (t) => {
+  const fine = await streamedPage(t),
+    plain = await streamedPage(t, undefined, {
+      // A connection that brings nothing useful, such as a sign-in page.
+      answer: (route) =>
+        route.fulfill({ contentType: "text/html", body: "<p>Hello</p>" }),
+    });
+  const both = async (target, eye) => {
+    const pictures = [];
+    for (const ui of [fine, plain]) {
+      await ui.set({ layers: { trees: false, trails: false, lifts: false } });
+      await ui.look(target, eye);
+      await ui.quiet();
+      pictures.push(await ui.picture());
+    }
+    return changed(...pictures);
+  };
+  const near = await both([-200, -450], [120, 90, 150]),
+    // Back where the visit began, the fine ground has to be gone.
+    far = await both([0, 0], [1500, 900, 1900]);
+  assert.ok(far < 0.001, far + " of the far view changed");
+  assert.ok(near > 0.1, near + " of the close view changed");
+  assert.deepEqual(fine.errors, []);
+  assert.deepEqual(plain.errors, []);
+});
+
+test("where nothing was surveyed, a close look shows the map's own ground", async (t) => {
+  const pictures = [];
+  // The only tile is in the far corner, so the disc opens over bare ground.
+  for (const raw of [detailed(["0-0"]), resort()]) {
+    const ui = await streamedPage(t, undefined, { raw });
+    await ui.look([1300, -900], [160, 110, 200]);
+    await ui.quiet();
+    assert.deepEqual(ui.asked, []);
+    // Steep ground is rock there, which has to stay.
+    await ui.look([1850, 1000], [-160, 110, 200]);
+    await ui.quiet();
+    pictures.push(await ui.picture());
+    assert.deepEqual(ui.errors, []);
+  }
+  const share = changed(...pictures);
+  assert.ok(share < 0.001, share + " of the picture changed");
+});
+
+test("leaving while fine ground is on its way stops the downloads", async (t) => {
+  const held = [];
+  const ui = await streamedPage(t, undefined, {
+    answer: (route) => void held.push(route),
+  });
+  const ended = [];
+  ui.page.on("requestfailed", (r) => ended.push(r.url()));
+  await ui.look([100, -100], [160, 110, 200]);
+  for (let i = 0; i < 100 && !held.length; i++)
+    await ui.page.waitForTimeout(100);
+  assert.ok(held.length > 0);
+  await ui.close();
+  await ui.page.waitForTimeout(500);
+  assert.equal(ended.length, held.length);
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("fine ground comes back after the graphics context was lost", async (t) => {
+  const ui = await streamedPage(t);
+  await ui.look([100, -100], [160, 110, 200]);
+  await ui.quiet();
+  const before = await ui.picture();
+  await ui.page.evaluate(async () => {
+    const gl = renderers.at(-1).deref().getContext(),
+      lose = gl.getExtension("WEBGL_lose_context");
+    lose.loseContext();
+    await new Promise((r) => setTimeout(r, 300));
+    lose.restoreContext();
+    await new Promise((r) => setTimeout(r, 300));
+  });
+  await ui.quiet();
+  assert.ok(changed(before, await ui.picture()) < 0.01);
   assert.deepEqual(ui.errors, []);
 });

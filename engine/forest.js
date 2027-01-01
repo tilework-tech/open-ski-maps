@@ -88,8 +88,8 @@ function cones(firstVertex) {
   return g;
 }
 
-/** Draw the forest that `prepare` planted. */
-export function forest({ places, rows, blocks }, gl) {
+/** Draw the forest that `prepare` planted. `fine` is the streamed ground, if any. */
+export function forest({ places, rows, blocks }, gl, fine) {
   // Drivers built on Direct3D shade flat inputs faster from the first vertex.
   function convention() {
     const provoking = gl.getExtension("WEBGL_provoking_vertex");
@@ -257,6 +257,7 @@ export function forest({ places, rows, blocks }, gl) {
   function place(shader) {
     shader.uniforms.treePlaces = { value: texture };
     shader.uniforms.treeView = view;
+    if (fine) Object.assign(shader.uniforms, fine.uniforms);
     let code = swap(
       shader.vertexShader,
       "void main() {",
@@ -268,6 +269,7 @@ export function forest({ places, rows, blocks }, gl) {
  void main() {
  int id=int(first.x+member.x);
  vec4 spot=texelFetch(treePlaces,ivec2(id%${ROW},id/${ROW}),0);
+ ${fine ? "spot.y+=rise(spot.xz);" : ""}
  bool detailed=stand.w<0.,birch=(id%${ELEVENTH})==0;
  // Turn the cluster's heading by this tree's share of it.
  vec2 turn=detailed?first.zw:vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
@@ -324,6 +326,7 @@ export function forest({ places, rows, blocks }, gl) {
     );
     shader.vertexShader =
       "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec4 bend;\nattribute vec3 member,lean;\n" +
+      (fine?.riseGLSL ?? "") +
       code;
   }
   // Vertices shared between sides also break the shadow offset, which three.js

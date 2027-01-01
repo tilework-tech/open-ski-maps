@@ -29,6 +29,7 @@ Both are caches in the browser's Cache Storage.
 - **The browser is asked to protect the storage** with `navigator.storage.persist()` after a save. It may refuse, and can then clear the maps when space runs low.
 - **Avalanche forecasts are never kept.** An old rating could mislead. See [Avalanche forecasts](avalanche-forecasts.md).
 - **Analytics and the finer relief are not kept,** because both need a connection anyway.
+- **Streamed ground is not kept.** A few mountains load finer ground close up, in tiles that would add about 5 MB. Without a connection, a saved map shows its plain ground there. The size before the download leaves the tiles out.
 
 ## Without a connection
 

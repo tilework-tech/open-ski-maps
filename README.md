@@ -64,6 +64,7 @@ npm run dev
 | `npm run build` | Builds the self-contained site in `dist/` |
 | `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
 | `npm run backcountry [-- <slug>...]` | Rechecks existing packs for Backcountry and computes navigation for eligible mountains unless `config.json` sets `"navigation": false` |
+| `npm run detail -- <slug>...` | Adds 1 m ground to built mountains with lidar. The map loads it only close up |
 | `npm run live:weather` | Writes the live weather of every mountain into `.cache/live/weather`. See [live weather](docs/live-weather.md) |
 | `npm run live:ops` | Reads lift and trail status from approved resort pages into `.cache/live/ops`. See [the guide](docs/live-feeds.md) |
 | `npm run lint` | Formatting of the engine, pipeline and their tests |

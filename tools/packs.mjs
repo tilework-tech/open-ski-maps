@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { join, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { zlibSync } from 'fflate'
 import { packFiles } from '../engine/pack.js'
@@ -39,7 +39,12 @@ export function packs({ mountains = fileURLToPath(new URL('../mountains', import
   let config
 
   function publish(plugin, slug) {
-    const files = readdirSync(folder(slug)).map((file) => [file, readFileSync(join(folder(slug), file))])
+    // With streamed ground in its own folder, which no map downloads as a whole.
+    const files = readdirSync(folder(slug), { recursive: true, withFileTypes: true })
+      .filter((entry) => entry.isFile())
+      .map((entry) => relative(folder(slug), join(entry.parentPath, entry.name)).replaceAll('\\', '/'))
+      .sort()
+      .map((file) => [file, readFileSync(join(folder(slug), file))])
     const hash = createHash('sha256')
     for (const [file, bytes] of files) hash.update(file).update(bytes)
     // Browsers may keep these files for a year, so a change needs a new address.
@@ -64,7 +69,8 @@ export function packs({ mountains = fileURLToPath(new URL('../mountains', import
     return { prefix, count }
   }
   function bundled(slug) {
-    const { grids, ...layers } = readPack(folder(slug)),
+    // Streamed ground needs an address, and an artifact has none.
+    const { grids, tiles: _, ...layers } = readPack(folder(slug)),
       stored = {},
       inline = {}
     for (const [grid, bytes] of Object.entries(grids))
@@ -99,8 +105,12 @@ export function packs({ mountains = fileURLToPath(new URL('../mountains', import
     },
     configureServer(server) {
       server.middlewares.use((request, response, next) => {
-        const [, slug, file] = request.url.match(/^\/mountains\/([a-z0-9-]+)\/pack\/([\w.-]+)(?:\?|$)/) ?? []
-        if (!slug || !existsSync(join(folder(slug), file))) return next()
+        const [, slug, file] = request.url.match(/^\/mountains\/([a-z0-9-]+)\/pack\/((?:[\w-]+\/)?[\w.-]+)(?:\?|$)/) ?? []
+        if (!slug) return next()
+        if (!existsSync(join(folder(slug), file))) {
+          response.statusCode = 404
+          return response.end()
+        }
         response.setHeader('Content-Type', file.endsWith('.json') ? 'application/json' : 'application/octet-stream')
         response.end(readFileSync(join(folder(slug), file)))
       })

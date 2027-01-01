@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import Ajv from "ajv/dist/2020.js";
 import formats from "ajv-formats";
-import { decodeGrid, TREES, ZONES } from "../../engine/pack.js";
+import { DETAIL, decodeGrid, tileAt, TREES, ZONES } from "../../engine/pack.js";
 import { ring } from "./geometry.mjs";
 
 const METRICS = ["length_m", "drop_m", "maxSlope_deg"];
@@ -32,7 +32,7 @@ export function compile(file) {
 const schema = compile(new URL("../../pack.schema.json", import.meta.url));
 
 /** Returns a list of problems. An empty list means the pack is valid. */
-export function validatePack({ grids, ...raw }) {
+export function validatePack({ grids, tiles, ...raw }) {
   const problems = schema(raw);
   // Cross-references are only meaningful once the shapes are right.
   if (problems.length) return problems;
@@ -166,5 +166,21 @@ export function validatePack({ grids, ...raw }) {
     problems.push("terrain dem does not span the radius");
   if (terrain.hazards.size !== terrain.dem.size || terrain.hazards.planes !== 2)
     problems.push("terrain hazards must have two planes on the dem grid");
+  const { detail } = mountain;
+  if (detail && terrain.dem.spacing_m !== 10)
+    problems.push("streamed ground needs a dem with a node every 10 m");
+  for (const key of detail?.tiles ?? []) {
+    if (tileAt(key).some((at) => (at + 1) * DETAIL.tile > 2 * radius_m))
+      problems.push("detail tile " + key + " leaves the terrain");
+    if (!tiles?.[key]) {
+      problems.push("detail tile " + key + " is missing");
+      continue;
+    }
+    try {
+      decodeGrid(tiles[key], { size: DETAIL.side, type: "uint16" });
+    } catch (error) {
+      problems.push("detail tile " + key + ": " + error.message);
+    }
+  }
   return problems;
 }
