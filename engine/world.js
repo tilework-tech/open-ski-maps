@@ -800,6 +800,13 @@ export function world(
     renderer.compile(found, cam, transport);
     renderer.setRenderTarget(null);
   }
+  /** Ask for the inputs of every program. Each answer is kept. */
+  function readInputs() {
+    for (const program of renderer.info.programs) {
+      program.getUniforms();
+      program.getAttributes();
+    }
+  }
   const compiling = () => renderer.info.programs.some((p) => !p.isReady());
   /**
    * Plant the stakes that the map has now. They rise once their shaders are on
@@ -817,8 +824,21 @@ export function world(
     if (raised || !stakes.planted.length) return;
     raised = true;
     expectStake();
-    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    const pause = () => new Promise((r) => setTimeout(r, 8)),
+      gl = context;
+    while (!disposed && compiling()) await pause();
+    // Reading a program's inputs would hold up the page until the GPU has caught
+    // up, so let it catch up first.
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (
+      !disposed &&
+      gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED
+    )
+      await pause();
     if (disposed) return;
+    gl.deleteSync(fence);
+    readInputs();
     transport.add(stakes.group);
     repaint = true;
   }
@@ -861,12 +881,9 @@ export function world(
     renderer.compile(transport, cam);
     while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
     if (disposed) return;
-    // Reading a program's inputs waits for the GPU, so do it behind the cover
-    // and not when the weather or a layer first needs the program.
-    for (const program of renderer.info.programs) {
-      program.getUniforms();
-      program.getAttributes();
-    }
+    // That waits for the GPU, so do it behind the cover and not when the weather
+    // or a layer first needs a program.
+    readInputs();
     // Draw now. Browsers hold animation frames back in a background tab, and
     // in another site's frame that is scrolled out of view.
     render(performance.now());
