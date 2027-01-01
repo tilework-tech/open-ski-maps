@@ -447,11 +447,11 @@ export const ribsParsGLSL = `
   return side*sqrt((1.+crisp*crisp)/(side*side+crisp*crisp))*(1.-smoothstep(.22,.46,fine));
  }
 `;
-// How much of the snow at a place machines hold. It comes before the small shapes
+// How much of the snow at a place machines hold, and the `pattern` they leave. It comes before the small shapes
 // of snow, which machines flatten. `timber` keeps corduroy off trees and `mask`
 // off water. Snow that machines hold covers `rock`.
 export const groomedGLSL = `
- float groomed=0.,across=0.,footprint=0.; vec2 slope=vec2(0.);
+ float groomed=0.,pattern=0.;
  vec2 perX=dFdx(loc.xz),perY=dFdy(loc.xz);
  if(ribbed && dist<${SEEN}.){
   vec2 spot=loc.xz/${step}.,part=fract(spot);
@@ -463,9 +463,9 @@ export const groomedGLSL = `
   vec2 range=vec2(min(min(meters.x,meters.y),min(meters.z,meters.w)),max(max(meters.x,meters.y),max(meters.z,meters.w)));
   if(range.y-range.x>${(2.9 * step).toFixed(1)})meters=abs(meters);
   vec4 share=vec4((1.-part.x)*(1.-part.y),part.x*(1.-part.y),(1.-part.x)*part.y,part.x*part.y);
-  across=dot(meters,share);
-  slope=vec2(mix(meters.y-meters.x,meters.w-meters.z,part.y),mix(meters.z-meters.x,meters.w-meters.y,part.x))/${step}.;
-  footprint=length(vec2(dot(slope,perX),dot(slope,perY)));
+  float across=dot(meters,share);
+  vec2 slope=vec2(mix(meters.y-meters.x,meters.w-meters.z,part.y),mix(meters.z-meters.x,meters.w-meters.y,part.x))/${step}.;
+  float footprint=length(vec2(dot(slope,perX),dot(slope,perY)));
   vec2 inside=smoothstep(vec2(0.),vec2(80.),${half}.-abs(loc.xz-ribCenter));
   // The cover clears 8 m on each side of a run. Beyond that the woods end it,
   // seen over some meters, so one tree alone does not. Rock stays off the lane.
@@ -474,18 +474,20 @@ export const groomedGLSL = `
    *(1.-timber)*(1.-mask.b)*(1.-aside*smoothstep(.35,.7,woodsNear(16.)))*(1.-rock.a*smoothstep(${LANE}.,${LANE + MARGIN}.,abs(across)))
    *inside.x*inside.y*(1.-smoothstep(${SEEN - 500}.,${SEEN}.,dist));
   rock.a*=1.-groomed;
- }
-`;
-// Runs before the haze, which covers corduroy like the snow around it.
-export const ribsGLSL = `
   if(groomed>0.){
    float light=dot(slope,toSun.xz);
    // Ridges join into wider ones, and those into the lanes of the machines, as
    // they grow small.
    float near=1.-smoothstep(.2,.42,footprint/2.),middle=1.-smoothstep(.2,.42,footprint/4.);
-   float pattern=.24*ridges(across,2.,light,footprint)
+   pattern=.24*ridges(across,2.,light,footprint)
     +mix(.32,.07,near)*ridges(across,4.,light,footprint)
     +mix(.44,.12,middle)*ridges(across,12.,light,footprint);
+  }
+ }
+`;
+// Runs before the haze, which covers corduroy like the snow around it.
+export const ribsGLSL = `
+  if(groomed>0.){
    // Sunlit snow is almost white, so there the shaded sides carry the relief.
    pattern-=.12+.2*smoothstep(.95,1.2,tone.g);
    tone+=groomed*pattern*(night?.72:1.)*(.35+.65*sun)*(snow-shade+vec3(.12,.05,0.));
