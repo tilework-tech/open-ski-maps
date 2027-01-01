@@ -1129,8 +1129,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   }
   update(true);
   if (gl) {
-    land.lines = await land.lines;
-    await idle(gl, signal);
+    [land.lines] = await Promise.all([land.lines, idle(gl, signal)]);
+    // The context can have gone while the lines were on their way.
+    if (gl.isContextLost()) await idle(gl, signal);
   }
   engine = (gl ? world : software)(
     canvas,

@@ -25,9 +25,17 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 
 Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines are still on that canvas.
 
-| Measure      | Before | After |
-| ------------ | -----: | ----: |
-| RESULTS_HERE |        |       |
+| Killington in software rendering, medians                   |  Before |   After |
+| ----------------------------------------------------------- | ------: | ------: |
+| Orbit frame, 390×844 at 3 device pixels, duel.mjs, 5 rounds |  951 ms |  750 ms |
+| Orbit frame, 1440×900, duel.mjs, 3 rounds                   | 1155 ms |  941 ms |
+| Script per orbit frame, phone slowed 4×, 2 runs             |   22 ms |   14 ms |
+| Frame at rest with moving lifts, phone, overview            |  381 ms |  393 ms |
+| Frame at rest with moving lifts, phone, 820 m away          |  286 ms |  253 ms |
+| First frame drawn, phone slowed 4×, 16 visits               | 2236 ms | 2276 ms |
+| Download of the engine, gzipped                             |  375 kB |  385 kB |
+
+The worker needs 20 to 80 ms for the lines of a map, and the page under 8 ms. They arrive about 0.8 s before the page can use them. The shader of the lines is ready in 1 ms, and that of the terrain in about 290 ms. Lines take at most 1.3 MB of buffers and 1.1 MB of textures on the maps measured. No real phone was available.
 
 - Pixel comparisons with older engines now differ on purpose along these lines.
 - `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map.
