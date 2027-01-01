@@ -1686,15 +1686,24 @@ test("fine ground that arrives late grows out of the map's own ground", async (t
     });
     await ui.page.waitForTimeout(1500);
   }
-  await ui.page.waitForTimeout(3000);
+  // A slow processor draws few frames, and every one of them opens it a little.
+  for (let last = -1, same = 0; same < 6;) {
+    const overall = await ui.page.evaluate(() => window.overall());
+    same = overall > 10 && Math.abs(overall - last) < 0.5 ? same + 1 : 0;
+    last = overall;
+    await ui.page.waitForTimeout(500);
+  }
   const { steps, overall } = await ui.page.evaluate(() => ({
     steps: window.steps,
     overall: window.overall(),
   }));
-  // Lifts move in every frame too, and a slow processor draws few frames.
-  const most = Math.max(...steps);
   assert.ok(overall > 15, overall + "% in the end: the survey does come in");
-  assert.ok(most < overall / 3, `${most}% of ${overall}% in one frame`);
+  // Change may be fast, but it has to begin and end gradually. Ground that swaps
+  // takes 18% of the picture from one frame to the next.
+  const sudden = Math.max(
+    ...steps.slice(1).map((now, k) => Math.abs(now - steps[k])),
+  );
+  assert.ok(sudden < 7, sudden + "% more than in the frame before");
   assert.deepEqual(ui.errors, []);
 });
 

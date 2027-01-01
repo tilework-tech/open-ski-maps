@@ -91,16 +91,20 @@ const step = (a, b, v) => {
  *
  * Rock, whose second axis points up: its slope, how far it stands out, and its
  * own shade.
+ *
+ * It stops after every few rows, so that a page without workers can go on.
  */
-export function grain() {
+export function* bake() {
   const out = new Uint8Array(GRAIN * GRAIN * 8);
-  const field = (height) => {
+  function* field(height) {
     const values = new Float32Array(GRAIN * GRAIN);
-    for (let y = 0, k = 0; y < GRAIN; y++)
+    for (let y = 0, k = 0; y < GRAIN; y++) {
       for (let x = 0; x < GRAIN; x++, k++)
         values[k] = height(x / GRAIN, y / GRAIN);
+      if (y % 8 === 7) yield;
+    }
     return values;
-  };
+  }
   const write = (layer, channel, value) => {
     const from = layer * GRAIN * GRAIN * 4 + channel;
     for (let k = 0; k < GRAIN * GRAIN; k++)
@@ -141,7 +145,7 @@ export function grain() {
     worked = noise(7, 3);
   slope(
     0,
-    field((x, y) => {
+    yield* field((x, y) => {
       const bent = y + 0.05 * sway(x, y),
         cut = step(-0.3, 0.3, worked(x, y));
       let high = 0.06 * drift(x, bent) + 0.0011 * crust(x, y);
@@ -153,17 +157,17 @@ export function grain() {
     }),
     7,
   );
-  const mixed = (seed, sizes) => {
+  function* mixed(seed, sizes) {
     const parts = sizes.map(([cells, much], k) => [
       noise(seed + k, cells),
       much,
     ]);
-    return field((x, y) =>
+    return yield* field((x, y) =>
       parts.reduce((sum, [part, much]) => sum + much * part(x, y), 0),
     );
-  };
-  even(0, 2, mixed(20, [[4, 1], [10, 0.8], [23, 0.7], [49, 0.6], [85, 0.45]])); // prettier-ignore
-  even(0, 3, mixed(30, [[3, 1], [7, 0.6], [17, 0.35]])); // prettier-ignore
+  }
+  even(0, 2, yield* mixed(20, [[4, 1], [10, 0.8], [23, 0.7], [49, 0.6], [85, 0.45]])); // prettier-ignore
+  even(0, 3, yield* mixed(30, [[3, 1], [7, 0.6], [17, 0.35]])); // prettier-ignore
 
   // Broken stone: flat faces that lean their own way and meet in creases, of
   // three sizes. Steps between beds break them, where snow comes to lie.
@@ -178,7 +182,7 @@ export function grain() {
     shelf = noise(44, 4, 5),
     shade = new Float32Array(GRAIN * GRAIN),
     high = new Float32Array(GRAIN * GRAIN);
-  const rock = field((x, y) => {
+  const rock = yield* field((x, y) => {
     const u = x + 0.008 * tear(x, y),
       v = y + 0.008 * tear(y, x),
       rough = big(u, v) + 0.75 * small(u, v) + 0.35 * tiny(x, y),
@@ -203,4 +207,12 @@ export function grain() {
   const middle = shade.reduce((a, b) => a + b) / shade.length;
   write(1, 3, (k) => 0.5 + shade[k] - middle);
   return out;
+}
+/** All of it at once, for a worker. */
+export function grain() {
+  const baking = bake();
+  for (;;) {
+    const { done, value } = baking.next();
+    if (done) return value;
+  }
 }

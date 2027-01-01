@@ -551,7 +551,7 @@ export function survey(
       const goal = stream.safe(),
         opening = disc.z < goal,
         rising = goal > FADE[1] && risen < 1,
-        passed = still() ? Infinity : Math.min(ms, 50) / 1000;
+        passed = still() ? Infinity : Math.min(ms, 80) / 1000;
       if (opening) disc.z = Math.min(goal, disc.z + passed * OPENING);
       if (rising) risen = Math.min(1, risen + passed / RISING);
       return opening || rising;

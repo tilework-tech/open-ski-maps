@@ -59,7 +59,7 @@ export function smallShapes({ signal, wake, still }) {
               if (shaped.value < 1) requestAnimationFrame(rise);
             })();
           })
-          // The map left first, or the page may not have workers.
+          // The map left first.
           .catch(() => {});
       });
     },
