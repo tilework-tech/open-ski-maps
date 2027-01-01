@@ -101,7 +101,7 @@ for (const [archetype, seats] of [
       if (obj.isMesh && obj.count)
         far += obj.geometry.attributes.position.count;
     });
-    assert.ok(near > 3 * far, "detail appears when the camera is close");
+    assert.ok(near > 2 * far, "detail appears when the camera is close");
     assert.ok(sizes.every((s) => Number.isFinite(s) && s > 0));
   });
 }
@@ -437,6 +437,80 @@ test("cabin hardware stays visible from across the trail at 320 metres", () => {
     );
   };
   assert.ok(detail(320) > detail(2000) * 3);
+});
+
+/** What a lift draws for an eye at this distance from its lower station. */
+function seen(distance, f = lift("quad", 4)) {
+  const lifts = create([f]),
+    eye = camera.clone();
+  eye.position.set(-0.6 * distance, 20 + 0.5 * distance, 0.62 * distance);
+  lifts.update({ reported: () => true });
+  lifts.tick(0, eye);
+  const counts = new Map();
+  lifts.group.traverseVisible((o) => {
+    if (o.isInstancedMesh && o.count)
+      counts.set(o.name, (counts.get(o.name) ?? 0) + o.count);
+  });
+  return counts;
+}
+test("the platforms of a station and their ramps are there from any distance", () => {
+  for (const distance of [100, 290, 310, 900, 4000, 12000]) {
+    const counts = seen(distance);
+    assert.ok(counts.get("terminal base") >= 1, distance + " m");
+    assert.ok(counts.get("terminal top") >= 1, distance + " m");
+    assert.equal(counts.get("terminal ramp"), 2, distance + " m");
+  }
+});
+test("two models of a part only overlap while one fades into the other", () => {
+  const towers = (d) => {
+    const counts = seen(d);
+    return ["tower detail", "tower mid", "tower"].map(
+      (name) => counts.get(name) ?? 0,
+    );
+  };
+  const [near, middle, every] = towers(5000);
+  assert.deepEqual([near, middle], [0, 0]);
+  assert.deepEqual(towers(60), [every, 0, 0]);
+  let both = 0;
+  for (let d = 100; d < 2000; d += 10) {
+    const drawn = towers(d),
+      total = drawn.reduce((a, b) => a + b, 0);
+    assert.ok(total >= every && total <= 2 * every, d + " m");
+    if (total > every) both++;
+  }
+  // A swap without an overlap shows, and a long one draws everything twice.
+  assert.ok(both >= 10 && both <= 60, both * 10 + " m with both");
+});
+test("a lift draws only what the camera sees, also after a turn in place", () => {
+  const eye = camera.clone(),
+    lifts = create([
+      lift("quad", 4, {
+        path: [
+          [-2000, 0],
+          [0, 0],
+          [2000, 0],
+        ],
+      }),
+    ]),
+    view = new T.Frustum();
+  eye.position.set(0, 60, 0);
+  const look = (x) => {
+    eye.lookAt(x, 20, 0);
+    eye.updateMatrixWorld();
+    view.setFromProjectionMatrix(
+      new T.Matrix4().multiplyMatrices(
+        eye.projectionMatrix,
+        eye.matrixWorldInverse,
+      ),
+    );
+    lifts.tick(0, eye, undefined, view);
+    return positions(lifts.group).map(({ x }) => x);
+  };
+  const east = look(2000),
+    west = look(-2000);
+  assert.ok(east.length > 10 && Math.min(...east) > -200);
+  assert.ok(west.length > 10 && Math.max(...west) < 200);
+  assert.ok(Math.max(...east) > 1900 && Math.min(...west) < -1900);
 });
 
 // Cast through the finished meshes in model space, with the joints at rest.

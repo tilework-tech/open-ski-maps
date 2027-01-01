@@ -371,7 +371,9 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  if(foliage.y>.5)tone=mix(tone,shade*.76+sun*.18,1.-smoothstep(.38,.47,branch));
  tone=mix(tone,mix(shade,snow,sun*.77),snowCap*(.36+.26*foliage.z));
  if(branch<0. && foliage.y<.5)tone=mix(woodsDark,vec3(.36,.19,.12),.6);
- if(branch>1.)tone=mix(tone,mix(shade,snow,sun),.65);
+ // Boughs say how much of their cap has come. Plain skirts have it at the top.
+ float cap=foliage.w<0.?step(1.,branch):foliage.w;
+ tone=mix(tone,mix(shade,snow,sun),.65*cap);
  tone+=smoothstep(.7,1.02,level)*.06;
  `
        : `
@@ -495,8 +497,8 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     },
     detail(cam, focus, pushed) {
       snow.focus(cam.position, focus);
-      const ground = fine?.follow(cam, focus, pushed) ?? "";
-      return stand.thin(cam.position, focus, pushed, cam) + ground;
+      stand.thin(cam.position, focus, pushed, cam);
+      return fine?.follow(cam, focus, pushed);
     },
     groom: snow.update,
     /** Keep lines on the ground as wide on every screen. */
@@ -517,8 +519,8 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         density = !!navigation && state.shows("density");
       if (zones && !ways) uniforms.wayMap.value = ways = wayMap(pack);
       canopy.visible = wood;
-      stand.hero.material = warning ? cut : plain;
-      for (const mesh of trees.children) mesh.material = warning ? cut : plain;
+      for (const mesh of [...trees.children, ...stand.hero.children])
+        mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({
         trailsOn: trails,
         treesOn: wood,

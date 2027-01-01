@@ -40,6 +40,41 @@ function flatten(model) {
   return compact(mergeGeometries(parts));
 }
 
+/**
+ * Lets an instance dissolve into another model of the same thing. The first
+ * number of the unused last row of its matrix is 0 for a whole instance. The one
+ * that leaves has 1 less its share of the pixels there, and the one that takes
+ * over has the same share below zero, so that together they fill every pixel once.
+ */
+export function dissolve(s) {
+  s.vertexShader =
+    "flat varying float gone;\n" +
+    swap(
+      s.vertexShader,
+      "#include <project_vertex>",
+      `
+ gone=0.;
+ vec4 mvPosition=vec4(transformed,1.);
+ #ifdef USE_INSTANCING
+ gone=instanceMatrix[0].w;
+ mvPosition=vec4((instanceMatrix*mvPosition).xyz,1.);
+ #endif
+ mvPosition=modelViewMatrix*mvPosition;
+ gl_Position=projectionMatrix*mvPosition;`,
+    );
+  s.fragmentShader =
+    "flat varying float gone;\n" +
+    swap(
+      s.fragmentShader,
+      "void main() {",
+      `void main() {
+ if(gone!=0.){
+  float grain=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715))));
+  if(gone>0.?grain>=1.-gone:grain<-gone)discard;
+ }`,
+    );
+}
+
 // Curved panels reflect a sky band, dark horizon and snow without a cube map.
 export function liftMaterial() {
   const mat = new T.MeshLambertMaterial({
@@ -47,6 +82,7 @@ export function liftMaterial() {
     side: T.DoubleSide,
   });
   mat.onBeforeCompile = (s) => {
+    dissolve(s);
     s.fragmentShader = swap(
       s.fragmentShader,
       "#include <opaque_fragment>",
@@ -223,6 +259,7 @@ export function numberPlates(kind) {
   });
   const material = new T.MeshBasicMaterial();
   material.onBeforeCompile = (s) => {
+    dissolve(s);
     const varying = "varying vec2 panelUV;\n";
     s.vertexShader =
       varying +

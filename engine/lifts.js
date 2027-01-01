@@ -18,6 +18,41 @@ const scale = 3.6;
 const lane = 3 * scale;
 const blue = 0x102449;
 const white = new T.Color(0xffffff);
+// Between these distances, in meters, the close model of a part dissolves into
+// the middle one, and that into the distant one. Large parts keep their detail
+// longest.
+const STATION = [
+    [760, 1000],
+    [1400, 1800],
+  ],
+  LANDING = [
+    [420, 560],
+    [850, 1100],
+  ],
+  HARDWARE = [
+    [310, 430],
+    [850, 1100],
+  ],
+  // Passengers shrink away.
+  PEOPLE = [250, 340];
+// No part of a model is farther than this from its place.
+const MARGIN = 120;
+/** From 1 when `squared` is a distance within `near` to 0 beyond `far`. */
+const closeness = (squared, [near, far]) =>
+  squared >= far * far
+    ? 0
+    : 1 - T.MathUtils.smoothstep(Math.sqrt(squared), near, far);
+/**
+ * Calls `draw(tier, gone)` for each model of a part at this distance, closest
+ * first. There are two while one dissolves. `gone` is for `dissolve` in models.js.
+ */
+function tiers(squared, bands, draw) {
+  const near = closeness(squared, bands[0]),
+    middle = near > 0 ? 1 : closeness(squared, bands[1]);
+  if (near > 0) draw(0, 1 - near);
+  if (near < 1 && middle > 0) draw(1, near > 0 ? -near : 1 - middle);
+  if (middle < 1) draw(2, -middle);
+}
 const pos = new T.Vector3();
 
 function heading(a, b) {
@@ -327,7 +362,13 @@ export function createLifts(
     ({ path: { lift } }) =>
       lift.archetype !== "surface" && lift.archetype !== "tram",
   );
-  for (const line of served) platforms(line, snow);
+  for (const line of served) {
+    platforms(line, snow);
+    for (const pad of line.pads) {
+      pad.floor = pad.p.clone().setY(pad.level);
+      rampPose(pad, (pad.ramp = new T.Matrix4()));
+    }
+  }
   const people = served.length ? passengers(group, snow, findExit) : null;
   const { mesh: lines, style } = ropes(cables);
   if (cables.length) group.add(lines);
@@ -507,13 +548,15 @@ export function createLifts(
   }
 
   // Write a heading, a scale and a position straight into the instance matrix.
-  function put(mesh, p, cos, sin, wide, tall, tint) {
+  // `gone` is for `dissolve` in models.js.
+  function put(mesh, p, cos, sin, wide, tall, tint, gone = 0) {
     const m = mesh.instanceMatrix.array,
       at = mesh.count * 16;
     m[at] = m[at + 10] = cos * wide;
     m[at + 2] = -sin * wide;
     m[at + 8] = sin * wide;
-    m[at + 1] = m[at + 3] = m[at + 4] = m[at + 6] = 0;
+    m[at + 1] = m[at + 4] = m[at + 6] = 0;
+    m[at + 3] = gone;
     m[at + 7] = m[at + 9] = m[at + 11] = 0;
     m[at + 5] = tall;
     m[at + 12] = p.x;
@@ -526,7 +569,16 @@ export function createLifts(
   const jointFrame = new T.Matrix4(),
     localFrame = new T.Matrix4(),
     scaleVector = new T.Vector3();
-  function joint({ name, origin, mesh }, base, tint, bar, door, slope, spin) {
+  function joint(
+    { name, origin, mesh },
+    base,
+    gone,
+    tint,
+    bar,
+    door,
+    slope,
+    spin,
+  ) {
     localFrame.identity();
     if (name === "Bullwheel") localFrame.makeRotationY(spin);
     if (name === "Grip assembly") localFrame.makeRotationZ(slope);
@@ -538,34 +590,38 @@ export function createLifts(
       localFrame.elements[14] = door * 0.09;
     }
     jointFrame.multiplyMatrices(base, localFrame);
+    jointFrame.elements[3] = gone;
     mesh.setMatrixAt(mesh.count, jointFrame);
     mesh.setColorAt(mesh.count++, tint);
   }
   const base = new T.Matrix4(),
-    rampMatrix = new T.Matrix4();
-  function station(line) {
-    const { path, pads: ends } = line;
-    for (const pad of ends) {
-      const { p, top, cos, sin } = pad;
-      const range = p.distanceToSquared(viewer);
-      const pos = p.clone();
-      pos.y = pad.level;
-      put(
-        pads[+top + (range < 300 ** 2 ? 0 : range < 580 ** 2 ? 2 : 4)],
-        pos,
-        cos,
-        sin,
-        scale,
-        scale,
-        path.tint,
+    around = new T.Sphere(new T.Vector3(), MARGIN);
+  let view; // What the camera sees, if the caller says so.
+  const hidden = (p) => {
+    around.center.copy(p);
+    return !!view && !view.intersectsSphere(around);
+  };
+  function station({ path, pads: ends }) {
+    for (const { top, floor, cos, sin, ramp: slope } of ends) {
+      if (hidden(floor)) continue;
+      tiers(floor.distanceToSquared(viewer), LANDING, (tier, gone) =>
+        put(
+          pads[+top + 2 * tier],
+          floor,
+          cos,
+          sin,
+          scale,
+          scale,
+          path.tint,
+          gone,
+        ),
       );
-      rampPose(pad, rampMatrix);
-      ramp.setMatrixAt(ramp.count++, rampMatrix);
+      ramp.setMatrixAt(ramp.count++, slope);
     }
   }
 
-  function articulate(part, line, s, cos, sin, segment) {
-    if (!part?.joints?.length) return;
+  /** Move the joints of each part that `place` drew. */
+  function articulate(drawn, line, s, cos, sin, segment) {
     const { path, summit = 0, at } = line;
     const distance = Math.min(s, at.cycle - s, Math.abs(s - summit));
     const raised =
@@ -584,27 +640,20 @@ export function createLifts(
       .makeRotationY(Math.atan2(sin, cos))
       .scale(scaleVector.setScalar(scale * line.size))
       .setPosition(pos);
-    for (const j of part.joints)
-      joint(j, base, path.tint, raised, door, slope, 0);
+    for (const [part, gone] of drawn)
+      for (const j of part.joints ?? [])
+        joint(j, base, gone, path.tint, raised, door, slope, 0);
   }
-  /** Return the part whose pivots follow this carrier. */
+  /** Draw a model. Returns its parts, each with what is gone of it. */
   function place(model, p, cos, sin, sy, path, number, size = 1) {
-    const { near, distant } = model;
-    const terminal = distant.kind.startsWith("terminal");
-    const range = p.distanceToSquared(viewer),
+    const { near, distant } = model,
+      terminal = distant.kind.startsWith("terminal"),
       wide = scale * size,
-      tall = sy * size;
-    if (!near.length || range >= (terminal ? 580 : 365) ** 2) {
-      const part =
-        distant.middle && range < (terminal ? 1500 : 950) ** 2
-          ? distant.middle
-          : distant;
-      put(part.mesh, p, cos, sin, wide, tall, path.tint);
-      return part;
-    }
-    for (const part of near) {
+      tall = sy * size,
+      drawn = [];
+    function show(part, gone) {
       const mesh = part.mesh === undefined ? detail(part) : part.mesh;
-      if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint);
+      if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint, gone);
       if (part.plates)
         put(
           part.plates,
@@ -614,9 +663,21 @@ export function createLifts(
           wide,
           tall,
           digits.setRGB(Math.floor(number / 10) % 10, number % 10, 0),
+          gone,
         );
+      drawn.push([part, gone]);
     }
-    return near[0];
+    if (near.length)
+      tiers(
+        p.distanceToSquared(viewer),
+        terminal ? STATION : HARDWARE,
+        (tier, gone) => {
+          if (tier) show(tier === 1 ? distant.middle : distant, gone);
+          else for (const part of near) show(part, gone);
+        },
+      );
+    else show(distant, 0);
+    return drawn;
   }
   function begin(meshes) {
     for (const mesh of meshes) mesh.count = 0;
@@ -626,14 +687,17 @@ export function createLifts(
   }
 
   // Pass the focal length in pixels to skip frames in a still view until the
-  // closest carrier could have moved a quarter of a pixel.
-  function tick(t, camera, focal) {
+  // closest carrier could have moved a quarter of a pixel. Without it, `sight`
+  // may have turned. That is the frustum of the camera, to leave out the rest.
+  function tick(t, camera, focal, sight) {
     const dt = last === undefined ? 0 : Math.max(0, (t - last) * 0.001);
     if (!group.visible) {
       last = t;
       return false;
     }
-    const still = !dirty && viewer.equals(camera.position);
+    const still =
+      !dirty && viewer.equals(camera.position) && !(sight && !focal);
+    view = sight;
     if (still) {
       // Without a carrier or a skier that moves, none is the nearest.
       if (!dt || nearest === Infinity) {
@@ -654,7 +718,7 @@ export function createLifts(
     if (!still) {
       begin(fixed);
       for (const { pool, p, cos, sin, sy, path, number } of support)
-        place(pool, p, cos, sin, sy, path, number);
+        if (!hidden(p)) place(pool, p, cos, sin, sy, path, number);
       for (const line of served) station(line);
       finish(fixed);
     }
@@ -672,24 +736,26 @@ export function createLifts(
         const { a, b, cos, sin, start, distance } = segments[k];
         pos.lerpVectors(a, b, (s - start) / distance);
         const range = pos.distanceToSquared(viewer);
-        const part = place(models[i], pos, cos, sin, scale, path, i + 1, size);
-        if (line.pads || line.size !== 1) {
-          articulate(part, line, s, cos, sin, segments[k]);
-          if (line.pads && range < 300 ** 2)
-            people.ride(line, i, s, pos, cos, sin, line.cabin(i));
-        }
         if (range < closest && !path.stopped) closest = range;
+        if (hidden(pos)) continue;
+        const drawn = place(models[i], pos, cos, sin, scale, path, i + 1, size);
+        if (!line.pads && line.size === 1) continue;
+        articulate(drawn, line, s, cos, sin, segments[k]);
+        const figure = closeness(range, PEOPLE);
+        if (line.pads && figure > 0)
+          people.ride(line, i, s, pos, cos, sin, line.cabin(i), figure);
       }
     }
     for (const { pool, p, cos, sin, path } of terminals) {
-      if (p.distanceToSquared(viewer) >= 580 ** 2) continue;
+      const shown = closeness(p.distanceToSquared(viewer), STATION[0]);
+      if (shown <= 0 || hidden(p)) continue;
       base
         .makeRotationY(Math.atan2(sin, cos))
         .scale(scaleVector.setScalar(scale))
         .setPosition(p);
       for (const part of pool.near)
         for (const j of part.joints ?? [])
-          joint(j, base, path.tint, 0, 0, 0, path.spin ?? 0);
+          joint(j, base, 1 - shown, path.tint, 0, 0, 0, path.spin ?? 0);
     }
     people?.finish();
     if (people)

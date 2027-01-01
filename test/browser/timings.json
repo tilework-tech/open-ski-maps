@@ -139,7 +139,8 @@
     "steepness flags mark the ground only while their layer shows": 4,
     "rock breaks through snow on a cliff, and not on a slope to ski": 3,
     "close snow shows every height of the grid, also those between the corners of the mesh": 4,
-    "a patch of thin trees puts no dark block on open snow": 4
+    "a patch of thin trees puts no dark block on open snow": 4,
+    "zooming and panning never change the shadows of the forest": 2
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -199,6 +200,9 @@
     "fine ground shows the survey's bumps, and the far view stays as it was": 30,
     "where nothing was surveyed, a close look shows the map's own ground": 25,
     "leaving while fine ground is on its way stops the downloads": 6,
-    "fine ground comes back after the graphics context was lost": 14
+    "fine ground comes back after the graphics context was lost": 14,
+    "zooming in on the forest never swaps its detail all at once": 90,
+    "zooming in on a lift station never swaps its detail all at once": 70,
+    "lifts stay in the picture when the ground lifts the eye": 15
   }
 }

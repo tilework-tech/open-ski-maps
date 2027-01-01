@@ -251,8 +251,8 @@ export function world(
     flight = null,
     style = -1,
     shadowKey = "",
-    trees = 0,
-    shadowTrees = 0,
+    ground, // The streamed ground in view, and that in the shadow map.
+    shadowGround,
     still = 0,
     pushed = 0; // How far the ground has moved the eye from the focus.
   const ray = new T.Raycaster(),
@@ -265,6 +265,7 @@ export function world(
   // more pass over the lines tests every point.
   const hides = occluder(pack),
     viewProjection = new T.Matrix4(),
+    sight = new T.Frustum(),
     eye = new T.Vector3(Infinity, 0, 0);
   let look = 0,
     traveled = 0,
@@ -320,7 +321,8 @@ export function world(
     v.set(l.x, l.y + (l.offset ?? 20), l.z).applyMatrix4(viewProjection);
     return [(0.5 + v.x / 2) * w, (0.5 - v.y / 2) * h, v.z > 1 || v.z < 0];
   }
-  function draw() {
+  /** Keep the eye above the ground, and note what it then sees. */
+  function settle() {
     const { x, z } = cam.position,
       floor = height(x, z) + (fine?.rise(x, z) ?? 0) + 20;
     if (cam.position.y < floor) {
@@ -330,6 +332,14 @@ export function world(
       cam.lookAt(orbit.target);
     }
     cam.updateMatrixWorld();
+    sight.setFromProjectionMatrix(
+      viewProjection.multiplyMatrices(
+        cam.projectionMatrix,
+        cam.matrixWorldInverse,
+      ),
+    );
+  }
+  function draw() {
     riders.tick(clock, cam, orbit.getDistance(), true);
     const pitch = Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
@@ -354,9 +364,9 @@ export function world(
       state.previous,
       state.parkPins,
     );
-    trees = land.detail(cam, orbit.target, pushed);
+    ground = land.detail(cam, orbit.target, pushed);
     if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
-    if (renderer.shadowMap.needsUpdate) shadowTrees = trees;
+    if (renderer.shadowMap.needsUpdate) shadowGround = ground;
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
     // Every frame gets its bloom, also while the map moves. Leaving it out of
@@ -425,12 +435,14 @@ export function world(
       dirty = true;
       if (frac >= 1) flight = null;
     }
+    if (dirty) settle();
     const moved = cats.tick(clock, cam.position, dirty ? undefined : focal);
-    const changed = lifts.tick(clock, cam, dirty ? undefined : focal) || moved;
-    // Zooming thins the forest or fills it in. Once the view holds still for a
-    // few frames, light the trees that now stand there again.
+    const changed =
+      lifts.tick(clock, cam, dirty ? undefined : focal, sight) || moved;
+    // Once the view holds still for a few frames, light the streamed ground that
+    // now lies there. Shadows of the forest never depend on the view.
     still = dirty ? 0 : still + 1;
-    if (still === 8 && trees !== shadowTrees)
+    if (still === 8 && ground !== shadowGround)
       dirty = renderer.shadowMap.needsUpdate = true;
     if (dirty) {
       dirty = false;

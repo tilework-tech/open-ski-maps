@@ -1,14 +1,26 @@
 import * as T from "three";
+import { TIERS, depth, side } from "../cones.js";
 
-// Folded fans of needles with a second, irregular lip of snow. The third
-// member component carries the shade for the existing forest palette.
-export function boughs(slots) {
+// Folded fans of needles with a second, irregular lip of snow, or the bare forks
+// of a birch. Each corner also has a `bend`, where it is before the boughs grow.
+// They wait inside the plain tree, which is the core of the batch and draws back
+// as they come out. The third member component carries the shade for the existing
+// forest palette, and the second tells the trunk, needles, forks and core apart.
+export function boughs(slots, birch) {
   const g = new T.InstancedBufferGeometry(),
     vertices = [],
+    bends = [],
     members = [];
   function face(a, b, c, shade, kind = 0) {
     vertices.push(...a, ...b, ...c);
-    for (let k = 0; k < 3; k++) members.push(0, kind, shade);
+    for (const [x, y, z] of [a, b, c]) {
+      const fit = Math.min(
+        1,
+        (0.9 * depth(y, birch)) / (Math.hypot(x, z) || 1),
+      );
+      bends.push(x * fit, Math.min(y, 1), z * fit, 0);
+      members.push(0, kind, shade);
+    }
   }
   const rim = (angle, r, y) => [r * Math.cos(angle), y, r * Math.sin(angle)];
   for (let i = 0; i < 6; i++) {
@@ -23,7 +35,7 @@ export function boughs(slots) {
   }
   // A bent shoulder softens each cap. Pinching the lower rim more than
   // its upper fold makes the weight of the snow visible between the tips.
-  for (let j = 0; j < 5; j++) {
+  for (let j = 0; !birch && j < 5; j++) {
     const y = 0.202 + j * 0.142,
       radius = 0.276 - 0.044 * j,
       n = 12 - 2 * j;
@@ -54,7 +66,7 @@ export function boughs(slots) {
     }
   }
   // Short, forked leaders carry individual clumps, leaving air around the trunk.
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; birch && i < 8; i++) {
     const a = i * 2.4,
       y = 0.28 + 0.06 * i,
       r = 0.204 - 0.009 * i;
@@ -72,10 +84,29 @@ export function boughs(slots) {
     }
   }
   g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
-  g.setAttribute("member", new T.Float32BufferAttribute(members, 3));
   g.computeVertexNormals();
+  const normals = [...g.attributes.normal.array];
+  TIERS.forEach((tier, t) => {
+    for (let i = 0; i < tier.sides; i++) {
+      const { a, b, top, normal } = side(tier, i);
+      for (const p of [top, b, a]) {
+        vertices.push(0, p.y, 0);
+        bends.push(...p, +!t);
+        normals.push(...normal);
+        members.push(0, 3, 0);
+      }
+    }
+  });
+  for (const [name, values, size] of [
+    ["position", vertices, 3],
+    ["bend", bends, 4],
+    ["normal", normals, 3],
+    ["member", members, 3],
+  ])
+    g.setAttribute(name, new T.Float32BufferAttribute(values, size));
+  g.setAttribute("lean", g.attributes.normal);
   const ids = new T.InstancedBufferAttribute(
-    new Float32Array(4 * slots),
+    new Float32Array(4 * slots).fill(-1),
     4,
   ).setUsage(T.DynamicDrawUsage);
   g.setAttribute("first", ids);

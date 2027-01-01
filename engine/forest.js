@@ -1,5 +1,6 @@
 import * as T from "three";
 import { boughs } from "./astra/boughs.js";
+import { BIRCH, TIERS, side } from "./cones.js";
 import { CLUSTER, ROW, TURN } from "./prepare.js";
 import { swap } from "./shader.js";
 
@@ -7,58 +8,82 @@ import { swap } from "./shader.js";
 // instance is a cluster of trees. Placement comes from a texture with one texel
 // per tree: x, y, z and size. The heading follows from its number in the block.
 
-// A tapered trunk costs three faces. Two staggered skirts take 7,
-// with five more near the focus. The overview uses one wider skirt. The
-// base vertex that starts a side carries that side's normal and the shader
-// reads it with `flat` interpolation. The apex is shared.
+// No tree ever swaps its model in view. Each loses its detail over a stretch of
+// the way, until nothing is left to see of it, and only then does a block stop
+// drawing it. These distances, in meters, combine how far a tree is from the
+// focus and how far the eye is, which is their average over a full turn. Turning
+// the map therefore leaves every tree as it is.
+const THIRD = [2300, 2950], // The last skirt shrinks into the one below.
+  SECOND = [2700, 4200], // Two skirts turn into one.
+  THIN = [4600, 7700], // Distant stands lose most of their trees.
+  LEAST = 0.39,
+  // The share of a stand that is shrinking or growing at any time.
+  FADE = 0.15;
+// The skirts that go come first and last, so that each detail is one range of
+// the index: 15, 10 and 7 triangles a tree.
+const SIDE = CLUSTER * 3,
+  RANGES = {
+    near: [0, 15 * SIDE],
+    middle: [5 * SIDE, 10 * SIDE],
+    far: [5 * SIDE, 7 * SIDE],
+  };
+// Boughs cover the trees this close to the eye, and those this close to the
+// focus. They grow out of the cones as a tree comes within reach and while the
+// eye comes down between the two heights, as much with each step of a zoom.
+const FRONT = { reach: 800, from: 2000, to: 800 },
+  MIDDLE = { reach: 600, from: 1800, to: 650 };
+// The most trees with boughs at once, far from and close to the focus.
+const SLOTS = [400, 4000];
+const ELEVENTH = 11; // So often a tree is a birch.
+const growth = ({ from, to }, range) =>
+  T.MathUtils.clamp(Math.log(from / range) / Math.log(from / to), 0, 1);
+
+// Each side needs its own flat normal, so the base vertex that starts a side
+// carries that side's normal and the shader reads it with `flat` interpolation.
+// The apex is shared. `bend` and `lean` are the place and the normal of a vertex
+// once its detail is gone.
 function cones(firstVertex) {
   const position = [],
     normal = [],
+    bend = [],
+    lean = [],
     member = [],
     index = [];
-  for (const [base, radius, tip, sides] of [
-    [0, 0.044, 0.76, 3],
-    [0.21, 0.298, 0.76, 4],
-    [0.466, 0.231, 1.02, 3],
-    [0.625, 0.156, 1.02, 5],
-    [0, 0.044, 0.76, 3],
-    [0.212, 0.29, 1.02, 5],
-  ])
+  TIERS.forEach((tier, t) => {
+    const { sides, tip, far } = tier,
+      plain = { ...tier, ...far };
     for (let n = 0; n < CLUSTER; n++) {
       const start = position.length / 3,
         apex = start + sides;
-      const rim = (i) => {
-        i %= sides;
-        const a = (i * 2 * Math.PI) / sides + base * 7.4;
-        return new T.Vector3(
-          radius * Math.cos(a),
-          base ? base + 0.029 * Math.sin(i * 5) : 0,
-          radius * Math.sin(a),
-        );
-      };
-      const top = new T.Vector3(0, tip, 0);
       for (let i = 0; i < sides; i++) {
-        const p = rim(i),
-          side = top
-            .clone()
-            .sub(p)
-            .cross(rim(i + 1).sub(p))
-            .normalize(),
+        const now = side(tier, i),
+          then = side(plain, i),
           next = start + ((i + 1) % sides);
-        position.push(...p);
-        normal.push(...side);
-        member.push(n, Math.cos(n * TURN), Math.sin(n * TURN));
+        position.push(...now.a);
+        normal.push(...now.normal);
+        // The last number marks the skirt that goes first.
+        bend.push(...then.a, +!t);
+        lean.push(...then.normal);
         if (firstVertex) index.push(start + i, apex, next);
         else index.push(apex, next, start + i);
       }
-      position.push(...top);
+      position.push(0, tip, 0);
+      bend.push(0, plain.tip, 0, +!t);
       normal.push(0, 1, 0);
-      member.push(n, Math.cos(n * TURN), Math.sin(n * TURN));
+      lean.push(0, 1, 0);
+      for (let i = 0; i <= sides; i++)
+        member.push(n, Math.cos(n * TURN), Math.sin(n * TURN));
     }
+  });
   const g = new T.BufferGeometry();
-  g.setAttribute("position", new T.Float32BufferAttribute(position, 3));
-  g.setAttribute("normal", new T.Float32BufferAttribute(normal, 3));
-  g.setAttribute("member", new T.Float32BufferAttribute(member, 3));
+  for (const [name, values, size] of [
+    ["position", position, 3],
+    ["normal", normal, 3],
+    ["bend", bend, 4],
+    ["lean", lean, 3],
+    ["member", member, 3],
+  ])
+    g.setAttribute(name, new T.Float32BufferAttribute(values, size));
   g.setIndex(index);
   return g;
 }
@@ -76,41 +101,45 @@ export function forest({ places, rows, blocks }, gl, fine) {
   texture.needsUpdate = true;
 
   // Distant blocks draw a share of their trees. They are in random order, so any
-  // leading share is an even thinning. The shader hides the trees past the
-  // share, because an instance can only stop at a whole cluster.
-  // Distance combines how far the block is from the focus and how far the eye
-  // is, which is their average over a full turn. Turning the map therefore
-  // leaves every tree in place.
-  const view = { value: new T.Vector4() },
+  // leading share is an even thinning. The last trees of the share shrink away.
+  // The shader hides those past it, because an instance can only stop at a whole
+  // cluster.
+  const view = { value: new T.Vector4() }, // Focus, and its distance to the eye.
     share = (block, { x, y, z, w }) =>
-      1 -
-      0.61 *
+      T.MathUtils.mapLinear(
         T.MathUtils.clamp(
-          (Math.hypot(block.x - x, block.y - y, block.z - z, w) - 4800) / 2600,
-          0,
-          1,
-        );
-  const slots = 4000,
-    detail = boughs(slots),
-    ids = detail.attributes.first;
-  const hero = new T.Mesh(detail);
-  hero.name = "Snow boughs";
-  hero.visible = false;
-  hero.frustumCulled = false;
-  hero.castShadow = hero.receiveShadow = true;
+          Math.hypot(block.x - x, block.y - y, block.z - z, w),
+          ...THIN,
+        ),
+        ...THIN,
+        1 + FADE,
+        LEAST,
+      );
+  const hero = new T.Group(),
+    species = [false, true].map((birch) => {
+      const mesh = new T.Mesh(boughs(SLOTS[1], birch));
+      mesh.name = "Snow boughs";
+      mesh.visible = false;
+      mesh.frustumCulled = false;
+      mesh.receiveShadow = true;
+      hero.add(mesh);
+      return mesh;
+    });
 
   const frustum = new T.Frustum(),
     projection = new T.Matrix4(),
     crown = new T.Sphere();
-  const candidates = [],
-    masked = new Set();
-  let revision = 0;
+  const masked = new Set(),
+    picks = [], // Block and number of each tree that could have boughs.
+    levels = new Uint32Array(512);
+  /**
+   * Choose the trees with boughs, for an eye at some distance from `focus`, and
+   * grow them.
+   */
   function select(eye, focus, range, camera) {
-    if (range >= 2000 && !detail.instanceCount) return;
-    // Keep the foreground as well as the inspected slope. Shrink the focus
-    // patch gradually as we back away, even when the eye is high above it.
-    const near = 750 * T.MathUtils.clamp((2000 - range) / 700, 0, 1),
-      patch = 500 * T.MathUtils.clamp((1400 - range) / 500, 0, 1);
+    const front = growth(FRONT, range),
+      middle = growth(MIDDLE, range);
+    if (!front && !masked.size) return;
     if (camera)
       frustum.setFromProjectionMatrix(
         projection.multiplyMatrices(
@@ -118,79 +147,113 @@ export function forest({ places, rows, blocks }, gl, fine) {
           camera.matrixWorldInverse,
         ),
       );
+    /** How far the boughs of the tree at `crown` have grown, from 0 to 1. */
+    const grown = (from, { reach }, vary, most) =>
+      most &&
+      most *
+        (1 -
+          T.MathUtils.smoothstep(
+            crown.center.distanceToSquared(from) / (reach * reach * vary),
+            0.1,
+            1,
+          ));
     let n = 0;
+    levels.fill(0);
     for (const { geometry, userData } of group.children) {
       const bounds = geometry.boundingSphere;
       if (
-        (!near || bounds.distanceToPoint(eye) > near) &&
-        (!patch || bounds.distanceToPoint(focus) > patch)
+        (!front || bounds.distanceToPoint(eye) > FRONT.reach) &&
+        (!middle || bounds.distanceToPoint(focus) > MIDDLE.reach)
       )
         continue;
-      const first = geometry.attributes.first;
+      const { first } = geometry.attributes,
+        start = first.getX(0);
       for (let j = 0; j < userData.trees; j++) {
-        const id = first.getX(0) + j,
-          i = id * 4;
-        crown.center.fromArray(places, i);
-        const score = Math.min(
-          near ? crown.center.distanceToSquared(eye) / (near * near) : Infinity,
-          patch
-            ? crown.center.distanceToSquared(focus) / (patch * patch)
-            : Infinity,
+        const id = start + j,
+          // Vary the reach by tree to avoid a visible ring.
+          vary = 1 - ((id * 73) % 256) / 1024;
+        crown.center.fromArray(places, id * 4);
+        const amount = Math.max(
+          grown(eye, FRONT, vary, front),
+          grown(focus, MIDDLE, vary, middle),
         );
-        // Vary the cutoff by tree ID to avoid a visible ring.
-        if (score > 1 - ((id * 73) % 256) / 1024) continue;
-        const size = places[i + 3];
+        if (amount <= 0) continue;
+        const size = places[id * 4 + 3];
         crown.center.y += size * 0.5;
         crown.radius = size * 0.65 + 5;
         if (camera && !frustum.intersectsSphere(crown)) continue;
-        const pick = (candidates[n++] ??= {});
+        const pick = (picks[n++] ??= {});
         pick.first = first;
         pick.j = j;
-        pick.score = score;
+        pick.amount = amount;
+        levels[Math.min(511, Math.floor(amount * 512))]++;
       }
     }
+    // With more trees than slots, hold all boughs back by as much as the first
+    // tree without a slot has grown. None then shows a boundary.
+    const slots = T.MathUtils.lerp(...SLOTS, middle ** 1.2);
+    let held = 0;
     if (n > slots) {
-      candidates.length = n;
-      candidates.sort((a, b) => a.score - b.score);
-      n = slots;
+      let level = 511,
+        kept = 0;
+      while (kept + levels[level] <= slots) kept += levels[level--];
+      held = Math.min(0.99, (level + 1 - (slots - kept) / levels[level]) / 512);
     }
+    const counts = [0, 0];
+    let count = 0,
+      moved = false,
+      swapped = false;
+    for (let k = 0; k < n && count < SLOTS[1]; k++) {
+      const pick = picks[k],
+        { first, j, amount } = pick;
+      if (amount <= held) continue;
+      // Keep the list in order, with the chosen trees in front.
+      picks[k] = picks[count];
+      picks[count++] = pick;
+      const id = first.getX(0) + j,
+        kind = +(id % ELEVENTH === 0),
+        now = (amount - held) / (1 - held),
+        ids = species[kind].geometry.attributes.first,
+        at = counts[kind]++;
+      if (ids.getX(at) !== id) swapped = true;
+      else if (Math.abs(ids.getY(at) - now) < 0.001) continue;
+      moved = true;
+      ids.setXYZW(at, id, now, Math.cos(j * TURN), Math.sin(j * TURN));
+    }
+    species.forEach((mesh, i) => {
+      const { geometry } = mesh,
+        { first } = geometry.attributes;
+      if (geometry.instanceCount !== counts[i]) swapped = true;
+      geometry.instanceCount = counts[i];
+      mesh.visible = counts[i] > 0;
+      if (!moved || !counts[i]) return;
+      first.clearUpdateRanges();
+      first.addUpdateRange(0, 4 * counts[i]);
+      first.needsUpdate = true;
+    });
+    if (!swapped) return;
     // One bit per cone in its 16-tree cluster. Only blocks that gained
     // or lost boughs need to send their small instance buffers again.
-    let changed = n !== detail.instanceCount;
-    for (let k = 0; k < n && !changed; k++) {
-      const { first, j } = candidates[k];
-      changed = ids.getX(k) !== first.getX(0) + j;
-    }
-    if (!changed) return;
-    revision++;
     for (const first of masked) {
       for (let k = 0; k < first.count; k++) first.setY(k, 0);
       first.needsUpdate = true;
     }
     masked.clear();
-    for (let k = 0; k < n; k++) {
-      const { first, j } = candidates[k],
+    for (let k = 0; k < count; k++) {
+      const { first, j } = picks[k],
         cluster = Math.floor(j / CLUSTER);
       first.setY(cluster, first.getY(cluster) | (1 << (j % CLUSTER)));
+      first.needsUpdate = true;
       masked.add(first);
-      ids.setXYZW(
-        k,
-        first.getX(0) + j,
-        j,
-        Math.cos(j * TURN),
-        Math.sin(j * TURN),
-      );
-    }
-    for (const first of masked) first.needsUpdate = true;
-    detail.instanceCount = n;
-    hero.visible = n > 0;
-    if (n) {
-      ids.clearUpdateRanges();
-      ids.addUpdateRange(0, 4 * n);
-      ids.needsUpdate = true;
     }
   }
-  // Replace the standard placement with the lookup above.
+  const shrink = TIERS[0].far.radius / TIERS[0].radius,
+    [third, , lower, upper] = TIERS.map(({ base }) => base);
+  const ramp = ([from, to], at) =>
+    `clamp((${at}-${from.toFixed(1)})/${(to - from).toFixed(1)},0.,1.)`;
+  // Replace the standard placement with the lookup above. Shadows have no detail
+  // that follows the view: they show every tree in its plainest shape, so they
+  // stay as they are while the map moves.
   function place(shader) {
     shader.uniforms.treePlaces = { value: texture };
     shader.uniforms.treeView = view;
@@ -198,49 +261,71 @@ export function forest({ places, rows, blocks }, gl, fine) {
     let code = swap(
       shader.vertexShader,
       "void main() {",
-      `void main() {
+      `
+ // The crown of a birch starts higher and is narrower.
+ vec3 slender(vec3 p,vec3 n){
+   return p.y>.1&&p.y<.7?vec3(p.x*${BIRCH.width},p.y+${BIRCH.raise}+${BIRCH.vary}*n.z,p.z*${BIRCH.width}):p;
+ }
+ void main() {
  int id=int(first.x+member.x);
  vec4 spot=texelFetch(treePlaces,ivec2(id%${ROW},id/${ROW}),0);
  ${fine ? "spot.y+=rise(spot.xz);" : ""}
+ bool detailed=stand.w<0.,birch=(id%${ELEVENTH})==0;
  // Turn the cluster's heading by this tree's share of it.
- vec2 turn=vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
- float shown=floor(stand.w*(1.-.61*clamp((length(vec4(stand.xyz-treeView.xyz,treeView.w))-4800.)/2600.,0.,1.)));
- bool detailed=stand.w<0.;
- if(detailed)turn=first.zw;
- else if(float(gl_InstanceID*${CLUSTER})+member.x>=shown || (int(first.y) & (1 << int(member.x))) != 0)spot.w=0.;
+ vec2 turn=detailed?first.zw:vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
+ // How much of the detail is gone.
+ float plain=1.,at=length(vec4(spot.xyz-treeView.xyz,treeView.w));
+ vec3 shape=position,rough=bend.xyz;
+ #ifdef TREE_SHADE
+ if(detailed){
+   plain=1.-first.y;
+   // The core starts as the plain tree that it replaces.
+   if(member.y>2.5){
+     if(bend.w>.5)rough.xz*=mix(1.,${shrink.toFixed(4)},${ramp(THIRD, "at")});
+     if(birch)rough=slender(rough,normal);
+   }
+ }else{
+   plain=bend.w>.5?${ramp(THIRD, "at")}:${ramp(SECOND, "at")};
+   float shown=stand.w*mix(${(1 + FADE).toFixed(3)},${LEAST.toFixed(3)},clamp((length(vec4(stand.xyz-treeView.xyz,treeView.w))-${THIN[0].toFixed(1)})/${(THIN[1] - THIN[0]).toFixed(1)},0.,1.));
+   spot.w*=clamp((shown-float(gl_InstanceID*${CLUSTER})-member.x)/(${FADE.toFixed(3)}*stand.w),0.,1.);
+   if((int(first.y) & (1 << int(member.x))) != 0)spot.w=0.;
+ }
+ #endif
+ if(birch&&!detailed){shape=slender(shape,normal);rough=slender(rough,lean);}
+ vec3 branch=mix(shape,rough,plain);
+ if(!birch&&id%3==0)branch.xz*=.74;
  `,
     );
     code = swap(
       code,
       "#include <beginnormal_vertex>",
       `
- vec3 objectNormal=vec3(turn.x*normal.x+turn.y*normal.z,normal.y,turn.x*normal.z-turn.y*normal.x);
+ vec3 tilt=mix(normal,lean,plain);
+ vec3 objectNormal=vec3(turn.x*tilt.x+turn.y*tilt.z,tilt.y,turn.x*tilt.z-turn.y*tilt.x);
  `,
     );
     code = swap(
       code,
       "#include <begin_vertex>",
       `
- // Slender birches have a pale trunk and narrower, higher crown.
- bool birch=(id%11)==0;
- vec3 branch=position;
- if(detailed){
-   if((birch&&member.y==1.)||(!birch&&member.y==2.)) branch=vec3(0.);
- }else if(birch&&position.y>.1&&position.y<.7){
-   branch.y+=.19+.116*normal.z;
-   branch.xz*=.76;
- }
- if(!birch&&id%3==0)branch.xz*=.74;
  #ifdef TREE_SHADE
- // Map every skirt from dark needles to a snow cap independently of height.
+ // Every skirt goes from dark needles to a snow cap, independently of height.
  float shade=position.y==0.?-1.:(position.y>.72?1.17:.28);
- foliage=vec3(detailed?member.z:shade, float(birch),float(id%7)/7.);
+ // The boughs start in the colors of the skirt at their height, and without a
+ // cap of their own.
+ if(detailed&&member.y<2.5){
+   float low=branch.y<${upper.toFixed(3)}?${lower.toFixed(3)}:branch.y<${third.toFixed(3)}?${upper.toFixed(3)}:${third.toFixed(3)};
+   float skirt=mix(.28,1.,clamp((branch.y-low)/.45,0.,1.));
+   foliage=vec4(member.z<0.?member.z:mix(member.z,skirt,plain),0.,0.,member.z>1.?1.-plain:0.);
+ }
+ else foliage=vec4(shade,0.,0.,-1.);
+ foliage.yz=vec2(float(birch),float(id%7)/7.);
  #endif
  vec3 transformed=vec3(turn.x*branch.x+turn.y*branch.z,branch.y,turn.x*branch.z-turn.y*branch.x)*spot.w+spot.xyz;
  `,
     );
     shader.vertexShader =
-      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec3 member;\n" +
+      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec4 bend;\nattribute vec3 member,lean;\n" +
       (fine?.riseGLSL ?? "") +
       code;
   }
@@ -252,7 +337,7 @@ export function forest({ places, rows, blocks }, gl, fine) {
     place(shader);
     shader.vertexShader = "#define TREE_SHADE\n" + shader.vertexShader;
     const flat =
-      "varying vec3 foliage;\nflat varying vec3 vNormal;\nflat varying vec4 shadowLift;\n";
+      "varying vec4 foliage;\nflat varying vec3 vNormal;\nflat varying vec4 shadowLift;\n";
     shader.vertexShader = swap(
       swap(shader.vertexShader, "#include <normal_pars_vertex>", flat),
       "#include <shadowmap_vertex>",
@@ -271,7 +356,6 @@ export function forest({ places, rows, blocks }, gl, fine) {
   }
 
   const shadow = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
-  hero.customDepthMaterial = shadow;
   shadow.onBeforeCompile = place;
   shadow.customProgramCacheKey = () => "tree-shadow";
   const group = new T.Group();
@@ -280,7 +364,7 @@ export function forest({ places, rows, blocks }, gl, fine) {
       count = first.length / 4,
       stands = new Float32Array([...stand, trees]);
     g.setIndex(tree.index);
-    for (const name of ["position", "normal", "member"])
+    for (const name of ["position", "normal", "bend", "lean", "member"])
       g.setAttribute(name, tree.attributes[name]);
     g.setAttribute(
       "first",
@@ -296,39 +380,48 @@ export function forest({ places, rows, blocks }, gl, fine) {
     mesh.customDepthMaterial = shadow;
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.trees = trees;
+    let drawn;
+    mesh.onBeforeShadow = () => {
+      drawn = [g.instanceCount, g.drawRange.start, g.drawRange.count];
+      g.instanceCount = count;
+      g.setDrawRange(...RANGES.far);
+    };
+    mesh.onAfterShadow = () => {
+      g.instanceCount = drawn[0];
+      g.setDrawRange(drawn[1], drawn[2]);
+    };
     group.add(mesh);
   }
-  let drawn = 0;
+  let started = false;
   /**
-   * Thin the forest for an eye that turns around `focus`. Leaves out what the
-   * ground pushed the eye away. The shadow key tracks cone
-   * density and tiers as well as changes in which trees carry boughs.
+   * Give the forest the detail for an eye that turns around `focus`. Leaves out
+   * what the ground pushed the eye away.
    */
   function thin(eye, focus, pushed = 0, camera) {
     // Turning changes both in their last digits. Ignore moves under a meter.
     const { value: last } = view,
       range = Math.max(0, eye.distanceTo(focus) - pushed);
-    select(eye, focus, range, camera);
-    if (drawn && focus.distanceTo(last) + Math.abs(range - last.w) < 1)
-      return `${drawn}/${revision}`;
-    last.set(...focus, range);
-    drawn = 0;
-    for (const { geometry, userData } of group.children) {
-      const close =
-        range < 2000 && focus.distanceTo(geometry.boundingSphere.center) < 2500;
-      // The eight-face overview has its own trunk and crown.
-      const far = range > 4000;
-      geometry.setDrawRange(
-        far ? CLUSTER * 15 * 3 : 0,
-        CLUSTER * (far ? 8 : close ? 15 : 10) * 3,
-      );
-      geometry.instanceCount = Math.ceil(
-        (userData.trees * share(geometry.boundingSphere.center, last)) /
-          CLUSTER,
-      );
-      drawn += (geometry.instanceCount * geometry.drawRange.count) / 3;
+    if (!started || focus.distanceTo(last) + Math.abs(range - last.w) >= 1) {
+      started = true;
+      last.set(...focus, range);
+      for (const { geometry, userData } of group.children) {
+        const { center, radius } = geometry.boundingSphere,
+          // No tree of the block counts as closer than this.
+          least = Math.hypot(
+            Math.max(0, focus.distanceTo(center) - radius),
+            range,
+          );
+        geometry.setDrawRange(
+          ...RANGES[
+            least >= SECOND[1] ? "far" : least >= THIRD[1] ? "middle" : "near"
+          ],
+        );
+        geometry.instanceCount = Math.ceil(
+          (userData.trees * Math.min(1, share(center, last))) / CLUSTER,
+        );
+      }
     }
-    return `${drawn}/${revision}`;
+    select(eye, focus, range, camera);
   }
   return {
     group,

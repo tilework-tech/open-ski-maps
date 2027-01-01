@@ -16,6 +16,7 @@ import {
   hideUnsteadyText,
   phoneTextures,
 } from "../../bench/probe.js";
+import { lodRig } from "../../bench/lod-rig.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
@@ -1311,6 +1312,104 @@ test("an open lift shows moving passengers and ambient visitors without a report
     boarding: 0,
     exit: 0,
   });
+  assert.deepEqual(ui.errors, []);
+});
+
+// Zoom from far to near, but keep drawing each step through the camera of the
+// one before. What changes on the screen is then a change of detail.
+for (const [subject, name, most] of [
+  ["trees", "the forest", { over: 8 }],
+  ["lift", "a lift station", { middle: 0.9 }],
+])
+  test(`zooming in on ${name} never swaps its detail all at once`, async (t) => {
+    const ui = await openPage(t, { width: 720, height: 450 });
+    // Streamed ground changes the picture too. Without it, only models do.
+    await ui.page.route("**/pack/detail/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "" }),
+    );
+    await ui.open(pick("killington"));
+    await ui.set({
+      time: "Midday",
+      weather: "Clear",
+      layers: { trails: false },
+    });
+    await ui.quiet();
+    await ui.page.evaluate(() => {
+      window.nextFrames = async (n) => {
+        while (n--) await new Promise(window.__probe.native);
+      };
+    });
+    await ui.page.evaluate(lodRig, subject);
+    const steps = await ui.page.evaluate(async () => {
+      const steps = [];
+      for (let d = 4700; d > 160; d *= 0.95)
+        steps.push({ d, ...(await window.sweep(d, d * 0.95)) });
+      return steps;
+    });
+    assert.ok(
+      steps.some(({ over }) => over > 0),
+      "detail does change with distance",
+    );
+    for (const { d, ...step } of steps)
+      for (const [key, limit] of Object.entries(most))
+        assert.ok(
+          step[key] < limit,
+          `${step[key].toFixed(2)}% changed at once at ${Math.round(d)} m`,
+        );
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("lifts stay in the picture when the ground lifts the eye", async (t) => {
+  const ui = await openPage(t, { width: 720, height: 450 });
+  await ui.open(pick("killington"));
+  await ui.set({
+    time: "Midday",
+    weather: "Clear",
+    layers: { trails: false, trees: false },
+  });
+  await ui.quiet();
+  // How many lift models are drawn for an eye that starts inside the mountain,
+  // right after the move and once it is drawn again from where it ended up.
+  const drawn = await ui.page.evaluate(async () => {
+    const { pack } = window.bench,
+      [view] = pack.mountain.cameras,
+      renderer = window.renderers.at(-1).deref(),
+      { render } = renderer;
+    let count = 0;
+    renderer.render = function (scene, camera) {
+      if (scene.getObjectByName("Lifts")) {
+        count = 0;
+        scene.traverseVisible(
+          (o) => (count += o.isInstancedMesh ? o.count : 0),
+        );
+      }
+      return render.call(this, scene, camera);
+    };
+    const frames = async (n) => {
+      while (n--) await new Promise(window.__probe.native);
+    };
+    const results = [];
+    for (const lift of pack.lifts.slice(0, 8)) {
+      Object.assign(view, {
+        target: lift.path[0],
+        elevation_m: undefined,
+        eye: [0, -260, 220],
+        narrow: { scale: 1 },
+      });
+      window.map.camera(0);
+      await frames(4);
+      const first = count;
+      // A change of the lifts places them all once more.
+      window.map.set({ layers: { lifts: false } });
+      await frames(2);
+      window.map.set({ layers: { lifts: true } });
+      await frames(4);
+      results.push([first, count]);
+    }
+    return results;
+  });
+  assert.ok(drawn.some(([first]) => first > 20));
+  for (const [first, again] of drawn) assert.equal(first, again);
   assert.deepEqual(ui.errors, []);
 });
 
