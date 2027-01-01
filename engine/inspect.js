@@ -125,19 +125,32 @@ export function inspection({
       if (f.type === "lodge") panel.scrollTop = panel.scrollHeight;
     },
   });
+  const exits = offmap.filter((f) => f.approximate || f.featured);
   let markers = [];
+  /** What a marker says, and a line below that if there is one. */
+  const words = (f) => [
+    f.feature || title(f),
+    f.feature ? f.freshness : f.accessLabel,
+  ];
   function rebuildMarkers() {
-    $("#markers").replaceChildren();
     const pins = book.pins();
     state.parkPins = pins.filter((p) => p.feature);
-    markers = [
-      ...pins,
-      ...offmap.filter((f) => f.approximate || f.featured),
-    ].map((f) => {
-      const btn = node("button", "");
-      btn.append(node("span", f.feature || title(f)));
-      if (f.feature) btn.append(node("small", f.freshness));
-      if (f.accessLabel) btn.append(node("small", f.accessLabel));
+    // The 3D map has them as stakes in its snow.
+    if (gl) {
+      state.stakes = [...pins, ...exits].map((f) => ({
+        f,
+        icon: f.featureId,
+        words: words(f),
+        shows: () => f.type === "pin" || visible(f),
+      }));
+      return;
+    }
+    $("#markers").replaceChildren();
+    markers = [...pins, ...exits].map((f) => {
+      const btn = node("button", ""),
+        [name, below] = words(f);
+      btn.append(node("span", name));
+      if (below) btn.append(node("small", below));
       btn.hidden = true;
       btn.className = f.type === "pin" ? "userPin" : "historicPin";
       if (f.feature) {
@@ -162,14 +175,19 @@ export function inspection({
     });
   }
   rebuildMarkers();
+  /** Put the ring on a place of the map that is at (u, v) on the screen. */
+  function mark(place, u, v) {
+    if (gl) return engine()?.spot(place);
+    pin.style.display = place ? "block" : "none";
+    pin.style.left = u + "px";
+    pin.style.top = v + "px";
+  }
   /** The ring and its hint stay on their place while the map moves. */
   function followSpot(project) {
     if (!spot) return;
     const [x, z] = spot,
       [u, v, behind] = project({ x, y: height(x, z), z, offset: 0 });
-    pin.style.display = behind ? "none" : "block";
-    pin.style.left = u + "px";
-    pin.style.top = v + "px";
+    if (!gl) mark(behind ? null : spot, u, v);
     if (!pinned && card.firstChild) position(u, v);
   }
   function placeMarkers(project, sizeOf, width, tall, controls) {
@@ -391,12 +409,12 @@ export function inspection({
     if (pinned) engine()?.inset?.(false);
     pinned = false;
     spot = null;
+    mark(null);
     reading(false);
     panel.hidden = true;
     panel.replaceChildren();
     select(null);
     card.replaceChildren();
-    pin.style.display = "none";
     canvas.style.cursor = "";
   }
   function focus(f) {
@@ -833,12 +851,18 @@ export function inspection({
   function inspect(e, lock) {
     if (!engine()) return;
     const [x, y] = ui.local(e),
-      hit = engine().pick(x, y);
+      stake = engine().stake?.(x, y, e.pointerType === "touch" ? 14 : 4);
+    if (stake) {
+      spot = null;
+      mark(null);
+      canvas.style.cursor = "pointer";
+      show(stake, x, y, lock);
+      return;
+    }
+    const hit = engine().pick(x, y);
     const f = nearest(x, y, hit);
     spot = hit;
-    pin.style.display = hit ? "block" : "none";
-    pin.style.left = x + "px";
-    pin.style.top = y + "px";
+    mark(hit, x, y);
     canvas.style.cursor = f ? "pointer" : "";
     show(f, x, y, lock && !!f && typeof f !== "string");
     if (hit) {

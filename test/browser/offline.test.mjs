@@ -14,9 +14,10 @@ import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
+import { PNG } from "pngjs";
 import { build } from "vite";
 import { after, before } from "./hooks.mjs";
-import { installProbe, isError } from "../../bench/probe.js";
+import { installProbe, isError, visitorDot } from "../../bench/probe.js";
 import { launchOptions } from "../../bench/serve.mjs";
 import { nws } from "../fixtures/weather.mjs";
 
@@ -290,16 +291,24 @@ for (const [name, device] of [
     await page.locator("#terrain").waitFor();
     assert.ok(await inThreeDimensions(page));
     await button(page, "My location").click();
-    await page.locator("#me .dot").waitFor();
-    assert.equal(await page.locator("#me .reach").getAttribute("hidden"), null);
-    const dot = page.locator("#me .me"),
-      place = await dot.getAttribute("transform");
-    await move({ latitude: latitude + 0.002, longitude, accuracy: 9 });
-    const until = Date.now() + 10000;
-    while ((await dot.getAttribute("transform")) === place) {
-      assert.ok(Date.now() < until, "the dot follows the skier");
-      await page.waitForTimeout(50);
-    }
+    // The dot is paint on the snow of the 3D map, where a phone has its report.
+    await page.locator("#fold").click();
+    const dot = async (meets, what) => {
+      for (const until = Date.now() + 20000; ;) {
+        const seen = visitorDot(
+          PNG.sync.read(await page.screenshot({ scale: "css" })),
+        );
+        if (seen.n > 10 && meets(seen)) return seen;
+        assert.ok(Date.now() < until, what);
+        await page.waitForTimeout(50);
+      }
+    };
+    const place = await dot(() => true, "the dot shows");
+    await move({ latitude: latitude + 0.0004, longitude, accuracy: 9 });
+    await dot(
+      ({ x, y }) => Math.hypot(x - place.x, y - place.y) > 8,
+      "the dot follows the skier",
+    );
     await shot(page, name + "-offline-backcountry");
 
     await button(page, "Share group").click();

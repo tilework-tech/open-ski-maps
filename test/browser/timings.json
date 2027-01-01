@@ -162,6 +162,24 @@
     "leaving takes the pin off the other map, and closing the map frees everything": 55,
     "a map without group sharing offers none": 6
   },
+  "markers.test.mjs": {
+    "a note stands on the mountain and opens from there on a computer": 9,
+    "a note stands on the mountain and opens from there on a phone": 10,
+    "the mountain hides a note behind it, and nobody can open that through it": 9,
+    "a lodge hides a note right behind it": 9,
+    "a stake answers a mouse that rests on it": 4,
+    "notes, park features, exits and hazards can be told apart": 30,
+    "exits stand on the mountain only while Backcountry shows them": 4,
+    "a stake keeps a readable size from afar and is no giant close up": 22,
+    "a dropped note is planted at once on a computer": 7,
+    "a dropped note is planted at once on a phone": 8,
+    "no name shows for a place that the mountain hides": 8,
+    "the visitor stands on the snow, and the mountain can hide them, on a computer": 8,
+    "the visitor stands on the snow, and the mountain can hide them, on a phone": 10,
+    "the flat map keeps its own marks for notes, the visitor and the chosen place": 4,
+    "a tap marks its place on the snow, where the mark stays when the map turns": 7,
+    "marks change without drawing the ground again, and then the map rests": 10
+  },
   "offline.test.mjs": {
     "on a computer, a saved mountain opens cold without a connection": 46,
     "on a phone, a saved mountain opens cold without a connection": 27,

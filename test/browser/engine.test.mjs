@@ -7,7 +7,12 @@ import { PNG } from "pngjs";
 import { createServer } from "vite";
 import { after, before } from "./hooks.mjs";
 import { compile } from "../../pipeline/lib/validate.mjs";
-import { claimCard, pinMemory, watchLines } from "../../bench/probe.js";
+import {
+  claimCard,
+  pinMemory,
+  visitorDot,
+  watchLines,
+} from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
 import { createPack } from "../../engine/pack.js";
 import { avalancheOrg } from "../fixtures/avalanche.mjs";
@@ -1434,6 +1439,7 @@ for (const size of ["desktop", "phone", "relief"])
       [latitude, longitude] = pack.locate(peak.x, peak.z),
       context = page.context(),
       me = page.getByRole("button", { name: "My location" }),
+      flat = size === "relief",
       dot = $("#me .dot"),
       say = (change) =>
         context.setGeolocation({
@@ -1445,14 +1451,24 @@ for (const size of ["desktop", "phone", "relief"])
     await context.grantPermissions(["geolocation"]);
     await say();
     await ui.mount("/mountains/killington/pack/", sizes[size].options);
-    assert.ok(await dot.isHidden(), "nothing asks before a tap");
+    // The 3D map paints the dot on its snow, and the flat one has it on top.
+    const painted = async () => visitorDot(await ui.shot(`location ${size}`)),
+      shows = async () => (flat ? dot.isVisible() : (await painted()).n > 20);
+    assert.equal(await shows(), false, "nothing asks before a tap");
     await me.click();
-    await dot.waitFor({ state: "visible" });
+    for (let i = 0; !(await shows()); i++) {
+      assert.ok(i < 50, "the dot shows");
+      await page.waitForTimeout(100);
+    }
     assert.equal(await me.getAttribute("aria-pressed"), "true");
     await ui.frames();
     await ui.frames();
     // The camera went there, so the dot is about in the middle.
     const middle = async (part) => {
+      if (!flat) {
+        const { x, y } = await painted();
+        return [x, y];
+      }
       const b = await $("#me " + part).boundingBox();
       return [b.x + b.width / 2, b.y + b.height / 2, b.width];
     };
@@ -1461,30 +1477,33 @@ for (const size of ["desktop", "phone", "relief"])
     assert.ok(Math.abs(x - width / 2) < width * 0.12, `x ${x}`);
     assert.ok(Math.abs(y - height / 2) < height * 0.14, `y ${y}`);
     // The circle is as wide as the device is unsure, and around the dot.
-    const [ringX, , wide] = await middle(".reach");
-    assert.ok(Math.abs(ringX - x) < 8 && wide > 16, `${ringX} ${wide}`);
-    await ui.shot(`location ${size}`);
-    // Walking 200 m east moves the dot and leaves the camera alone.
+    if (flat) {
+      const [ringX, , wide] = await middle(".reach");
+      assert.ok(Math.abs(ringX - x) < 8 && wide > 16, `${ringX} ${wide}`);
+    }
+    // Walking 60 m east moves the dot and leaves the camera alone.
     const before = await middle(".dot");
-    await say({ longitude: longitude + 200 / 80729.8 });
-    await page.waitForFunction(
-      ([x, y]) => {
-        const { shadowRoot } =
-            document.querySelector("#host").firstElementChild,
-          b = shadowRoot.querySelector("#me .dot").getBoundingClientRect();
-        return Math.hypot(b.x + b.width / 2 - x, b.y + b.height / 2 - y) > 12;
-      },
-      before.slice(0, 2),
-    );
+    await say({ longitude: longitude + 60 / 80729.8 });
+    let walked;
+    for (let i = 0; ; i++) {
+      walked = await middle(".dot");
+      if (Math.hypot(walked[0] - before[0], walked[1] - before[1]) > 12) break;
+      assert.ok(i < 50, "the dot walks");
+      await page.waitForTimeout(100);
+    }
     // It stays on the ground while the map moves.
-    const walked = await middle(".dot");
     await ui.click("Reset view");
     await ui.frames();
     await ui.frames();
     const [u, v] = await middle(".dot");
-    assert.ok(Math.hypot(u - walked[0], v - walked[1]) > 5, "follows the map");
+    // From there, a summit or a lift may stand in front of it.
+    assert.ok(
+      !(Math.hypot(u - walked[0], v - walked[1]) <= 5),
+      "follows the map",
+    );
     await me.click();
-    assert.ok(await dot.isHidden());
+    await ui.frames();
+    assert.equal(await shows(), false);
     assert.equal(await me.getAttribute("aria-pressed"), "false");
     assert.deepEqual(ui.errors, []);
   });
@@ -1500,7 +1519,7 @@ test("a visitor at home is told how far away the mountain is", async (t) => {
     /^Outside this mountain's map — 12\d mi away$/,
   );
   await note.waitFor();
-  assert.ok(await ui.$("#me .dot").isHidden());
+  assert.equal(visitorDot(await ui.shot("location far away")).n, 0);
   assert.equal(await me.getAttribute("aria-pressed"), "false");
   assert.deepEqual(ui.errors, []);
 });
@@ -2400,13 +2419,9 @@ test("a phone shows elevation and slope for the place that was tapped, until the
   assert.match(await readout.innerText(), /elevation\s*[\d,]+ ft/i);
   assert.match(await readout.innerText(), /slope\s*\d+°/i);
   assert.deepEqual((await layout(page)).problems, []);
-  // The ring stays on its place on the mountain when the map turns.
-  const ring = () => $("#cursor").boundingBox(),
-    before = await ring();
+  // The place stays in mind when the map turns.
   await ui.click("Face north");
   await ui.frames();
-  const after = await ring();
-  assert.ok(Math.hypot(after.x - before.x, after.y - before.y) > 20);
   assert.ok(await readout.isVisible());
   // A drag puts the place out of mind.
   const cdp = await page.context().newCDPSession(page);
@@ -2901,7 +2916,6 @@ test("a hill without backcountry offers no trace of it", async (t) => {
   assert.ok(await $("#backcountry").isHidden());
   assert.ok(await $("#terrain").isHidden());
   assert.equal((await ui.trace())[amber] ?? 0, 0);
-  assert.equal(await $("#markers .historicPin:visible").count(), 0);
   await click("Layers");
   assert.doesNotMatch(await $("#options").innerText(), /Backcountry|Logging/);
   await click("Find");
