@@ -491,7 +491,7 @@ test("on real mountains no way down bends faster than people can ski", () => {
     assert.ok(place.lifts.departures().length > 4, "lifts run on " + slug);
     for (const { ways } of place.lifts
       .departures()
-      .map((feed) => ({ ways: feed.ways() }))) {
+      .map((feed) => ({ ways: feed.exits().ways }))) {
       assert.ok(!ways[0].resting, "every summit has a run on " + slug);
       for (const way of ways) {
         // Two people side by side, to see who swings wide in a bend.
@@ -546,4 +546,35 @@ test("riders cost nothing from an overview and little up close", () => {
   // A new report with the same open runs changes nothing.
   place.report();
   assert.ok(during(() => place.people(416, 200)) < 2500);
+});
+
+test("nobody appears beside a real summit, whichever of its runs they ski", () => {
+  const { trails, lifts, height } = load("killington");
+  const place = resort({ lifts, trails, height });
+  for (const name of [
+    "Superstar Express Six",
+    "Bear Mountain Quad",
+    "Canyon Quad",
+    "Snowdon Six",
+  ]) {
+    const [[x, z], [u, v]] = lifts
+        .find((l) => l.name === name)
+        .path.slice(-2)
+        .toReversed(),
+      length = Math.hypot(x - u, z - v),
+      // The foot of the ramp.
+      foot = { x: x + (46 * (x - u)) / length, z: z + (46 * (z - v)) / length };
+    place.look(
+      new T.Vector3(foot.x, height(foot.x, foot.z), foot.z),
+      [1, 190, 0],
+    );
+    let seen = 0;
+    for (let t = 60000; t < 66000; t += 250)
+      for (const { at, size, close } of place.people(t, 200)) {
+        if (!close || flat(at, foot) > 50) continue;
+        seen++;
+        assert.ok(size > 3.1, `${name}: ${size} at ${at.x}, ${at.z}`);
+      }
+    assert.ok(seen > 50, name);
+  }
 });
