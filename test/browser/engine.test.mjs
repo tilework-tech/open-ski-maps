@@ -89,6 +89,8 @@ async function openPage(
   });
   page.setDefaultTimeout(60000);
   const errors = [];
+  let workers = 0;
+  page.on("worker", () => workers++);
   page.on("pageerror", (e) => errors.push(e.stack));
   page.on("console", (m) => {
     if (m.type() === "error") errors.push(m.text());
@@ -148,12 +150,17 @@ async function openPage(
             requestAnimationFrame(() => requestAnimationFrame(() => r())),
           ),
       ),
-    /** Wait for the small shapes of the ground. Their worker ends with them. */
+    /**
+     * Wait for the small shapes of the ground. Two workers prepare the map, and
+     * a third one makes them and ends.
+     */
     async shaped() {
-      await this.frames();
-      for (let i = 0; i < 200 && page.workers().length; i++)
+      for (let i = 0; i < 400; i++) {
+        if (workers > 2 && !page.workers().length) break;
         await page.waitForTimeout(50);
-      assert.equal(page.workers().length, 0, "the workers are done");
+      }
+      assert.ok(workers > 2 && !page.workers().length, "the shapes are made");
+      await this.frames();
       await this.frames();
     },
     async shot(name) {
@@ -4014,6 +4021,7 @@ test("bare snow has texture and no hard-edged blocks when seen close", async (t)
   for (const [i, distance] of distances.entries()) {
     const { data, width } = await shot(i, false);
     let steps = 0,
+      blocky = 0,
       low = 255,
       high = 0;
     // The middle of the picture, on open snow.
@@ -4022,10 +4030,17 @@ test("bare snow has texture and no hard-edged blocks when seen close", async (t)
         const at = 4 * (y * width + x) + 1;
         low = Math.min(low, data[at]);
         high = Math.max(high, data[at]);
+        // Texels of the small shapes would be flat, with a step at their edge.
+        if (
+          data[at] === data[at + 4] &&
+          Math.abs(data[at + 8] - data[at + 4]) > 3
+        )
+          blocky++;
         for (const next of [at + 4, at + 4 * width])
           if (Math.abs(data[next] - data[at]) > 20) steps++;
       }
     assert.ok(high - low >= 12, `texture at ${distance} m: ${high - low}`);
+    assert.ok(blocky < 900, `${blocky} flat blocks at ${distance} m`);
     // Ridges have sharp crests, but nothing is as sharp as an edge of a block.
     assert.ok(steps < 60, `${steps} hard steps at ${distance} m`);
   }
@@ -4241,7 +4256,8 @@ test("woods end in a natural edge on the snow in every texture format", async (t
     assert.ok(Math.max(...edge) < 146, "woods in every row");
     const sorted = edge.toSorted((a, b) => a - b),
       spread = sorted[504] - sorted[56];
-    assert.ok(spread > 1.5, `${name}: the edge varies by ${spread} m`);
+    // One that follows the texels of the mask varies by less than 4 m.
+    assert.ok(spread > 5, `${name}: the edge varies by ${spread} m`);
     assert.ok(spread < 16, `${name}: the edge varies by ${spread} m`);
     let straight = 0;
     for (let from = 0, k = 1; k < edge.length; k++) {

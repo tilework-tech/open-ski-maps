@@ -12,21 +12,24 @@ import { tileStream } from "./stream.js";
 
 const { tile } = DETAIL;
 /** Fine ground belongs to views from closer than this, in meters. */
-const CLOSE = 1900;
+const CLOSE = 1200;
 /** It comes in over this much of an approach. */
-const APPROACH = 400;
+const APPROACH = 250;
 /** From here inwards, the survey shows in full. */
-const FULL = 800;
+const FULL = 550;
 /** How fast the disc opens, in meters per second. */
 const OPENING = 240;
 /** How long the survey takes to rise out of the drawn ground, in seconds. */
 const RISING = 1.6;
 /** Shadows follow the ground in steps this large, of 1. */
-const RELIGHT = 0.07;
+const RELIGHT = 0.25;
 /** The survey fades out between these distances from the rim. */
 const FADE = [260, 70];
-/** The drawn ground sinks away from here inwards. */
-const SINK = 50;
+/**
+ * The drawn ground sinks away from here inwards. Fine ground shows from a disc
+ * of this size on, so that it always covers the hole.
+ */
+const SINK = FADE[1];
 /** Side of a block of fine ground, and how far apart its nodes are by range. */
 const BLOCK = 80;
 const LEVELS = [
@@ -323,7 +326,7 @@ export function survey(
     middle = bounds.center;
   /** Choose the blocks inside the disc, and how finely each is drawn. */
   function arrange(cam) {
-    group.visible = disc.z > FADE[1];
+    group.visible = disc.z > SINK;
     if (!group.visible) return;
     frustum.setFromProjectionMatrix(
       matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
@@ -507,13 +510,9 @@ export function survey(
         range = Math.max(0, eye.distanceTo(focus) - pushed);
       wanted = stream.most * clamp((CLOSE - range) / APPROACH);
       // Nearer, the same step of a zoom brings a larger part of the approach.
-      due =
-        1 -
-        T.MathUtils.smoothstep(
-          Math.log(Math.max(range, 1)),
-          Math.log(FULL),
-          Math.log(CLOSE),
-        );
+      due = clamp(
+        Math.log(CLOSE / Math.max(range, 1)) / Math.log(CLOSE / FULL),
+      );
       if (wanted && !opened) {
         opened = true;
         open();

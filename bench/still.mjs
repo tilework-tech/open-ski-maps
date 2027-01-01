@@ -14,6 +14,7 @@ const places = {
   snow: ["killington", [-420, -20], [150, 120, -230]],
   corduroy: ["killington", [-361, -1200], [110, 90, -120]],
   rock: ["snowbird", [-340, 1240], [-150, 140, -280]],
+  approach: ["snowbird", [-340, 1240], [-640, 560, -1200]],
 };
 const [dirs, rounds = 12, device] = process.argv.slice(2),
   engines = dirs.split(","),

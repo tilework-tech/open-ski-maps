@@ -15,7 +15,8 @@ const RISING = 700;
 
 /**
  * The texture of small shapes. It is made away from the page, once somebody
- * first comes closer. Until then, and from far away, the ground is smooth.
+ * first comes closer, and never before the first picture. Until then, and from
+ * far away, the ground is smooth.
  * `still` tells whether the visitor prefers that nothing moves.
  */
 export function smallShapes({ signal, wake, still }) {
@@ -42,22 +43,25 @@ export function smallShapes({ signal, wake, still }) {
     follow(range) {
       if (asked || range > CLOSE) return;
       asked = true;
-      maker(signal)
-        .then((data) => {
-          uniform.value.dispose();
-          uniform.value = layers(data, GRAIN);
-          const start = performance.now();
-          // They grow out of smooth ground, or the picture would change at once.
-          (function rise() {
-            if (signal.aborted) return;
-            const part = Math.min(1, (performance.now() - start) / RISING);
-            shaped.value = still() ? 1 : part;
-            wake();
-            if (shaped.value < 1) requestAnimationFrame(rise);
-          })();
-        })
-        // The map left first.
-        .catch(() => {});
+      const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+      later(() => {
+        maker(signal)
+          .then((data) => {
+            uniform.value.dispose();
+            uniform.value = layers(data, GRAIN);
+            const start = performance.now();
+            // They grow out of smooth ground, or the picture would change at once.
+            (function rise() {
+              if (signal.aborted) return;
+              const part = Math.min(1, (performance.now() - start) / RISING);
+              shaped.value = still() ? 1 : part;
+              wake();
+              if (shaped.value < 1) requestAnimationFrame(rise);
+            })();
+          })
+          // The map left first, or the page may not have workers.
+          .catch(() => {});
+      });
     },
     dispose: () => uniform.value.dispose(),
   };

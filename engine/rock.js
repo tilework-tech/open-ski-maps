@@ -54,7 +54,11 @@ export const rockParsGLSL = `
   if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);
   // Read it from the side that the slope faces, and from both in between.
   float side=abs(up.x)-abs(up.z),much=smoothstep(-.06,.06,side);
-  float high=at.y+dot(at.xz,vec2(.16,-.11));
+  const vec2 dip=vec2(.16,-.11);
+  float high=at.y+dot(at.xz,dip);
+  // The place has no exaggeration, and its changes still do.
+  right.y=right.y/${EXAGGERATION.toFixed(2)}+dot(right.xz,dip);
+  down.y=down.y/${EXAGGERATION.toFixed(2)}+dot(down.xz,dip);
   vec4 cut=vec4(0.),other=cut;
   if(much<1.)cut=broken(vec2(at.x,high),right.xy,down.xy);
   if(much>0.)other=broken(vec2(at.z,high),right.zy,down.zy);

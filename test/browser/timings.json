@@ -131,7 +131,6 @@
     "corduroy covers a cleared run from close up to mid distance, and stays out of the woods": 14,
     "corduroy keeps to the ground along a flight and after a lost graphics context": 10,
     "corduroy fades with distance and sinks into fog": 6,
-    "bare snow has soft grain and no hard-edged blocks when seen close": 3,
     "the shadow of a building falls on close snow with soft edges, not in blocks": 3,
     "a card on a desktop says what is scheduled, on hold or partly open": 9,
     "a card on a phone says what is scheduled, on hold or partly open": 5,
@@ -140,7 +139,12 @@
     "rock breaks through snow on a cliff, and not on a slope to ski": 3,
     "close snow shows every height of the grid, also those between the corners of the mesh": 4,
     "a patch of thin trees puts no dark block on open snow": 4,
-    "zooming and panning never change the shadows of the forest": 2
+    "zooming and panning never change the shadows of the forest": 2,
+    "bare snow has texture and no hard-edged blocks when seen close": 4,
+    "close snow has wind-blown relief of its own, and distant snow is calm": 5,
+    "snow is about as sharp as the rock that it lies between": 4,
+    "woods end in a natural edge on the snow in every texture format": 10,
+    "contour lines shape the overview and leave a close slope alone": 7
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -203,6 +207,8 @@
     "fine ground comes back after the graphics context was lost": 14,
     "zooming in on the forest never swaps its detail all at once": 90,
     "zooming in on a lift station never swaps its detail all at once": 70,
-    "lifts stay in the picture when the ground lifts the eye": 15
+    "lifts stay in the picture when the ground lifts the eye": 15,
+    "fine ground comes in bit by bit on the way closer": 40,
+    "fine ground that arrives late grows out of the map's own ground": 25
   }
 }

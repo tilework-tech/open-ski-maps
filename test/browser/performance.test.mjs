@@ -1523,6 +1523,12 @@ test("fine ground shows the survey's bumps, and the far view stays as it was", a
   const near = await both([-200, -450], [120, 90, 150]),
     // Back where the visit began, the fine ground has to be gone.
     far = await both([0, 0], [1500, 900, 1900]);
+  // Just close enough for a first bit of fine ground. It has to cover the place
+  // that the map's own ground leaves to it.
+  for (const range of [1184, 1182, 1180, 1178]) {
+    const first = await both([-200, -450], [0, range / 1.015, 1]);
+    assert.ok(first < 0.0001, `${first} changed at ${range} m`);
+  }
   assert.ok(far < 0.001, far + " of the far view changed");
   assert.ok(near > 0.1, near + " of the close view changed");
   assert.deepEqual(fine.errors, []);
