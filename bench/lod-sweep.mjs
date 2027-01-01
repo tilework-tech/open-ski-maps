@@ -8,6 +8,8 @@
 // that fades spreads over many steps. Results go to .bench/lod.
 //
 // MOUNTAINS=a,b  DEVICE=desktop  SUBJECT=trees,lift  FROM=4700  TO=150
+// SPOT=-850,560 looks at this place instead, with its streamed ground, which
+// changes with the distance too.
 // SHOTS=4000,2000 saves the pictures of the steps across these distances.
 import fs from "node:fs";
 import { chromium } from "playwright";
@@ -23,6 +25,7 @@ const from = Number(process.env.FROM ?? 4700),
   to = Number(process.env.TO ?? 150),
   step = 0.98,
   shots = (process.env.SHOTS ?? "").split(",").filter(Boolean).map(Number);
+const spot = process.env.SPOT?.split(",").map(Number);
 const ranges = [];
 for (let d = from; d > to; d *= step) ranges.push(d);
 const devices = {
@@ -67,9 +70,10 @@ async function run(engine, id, slug, subject) {
       });
   });
   // Streamed ground changes the picture too. Without it, only models do.
-  await page.route("**/pack/detail/**", (route) =>
-    route.fulfill({ contentType: "text/html", body: "" }),
-  );
+  if (!spot)
+    await page.route("**/pack/detail/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "" }),
+    );
   await page.goto(`${site.base}${engine}/?mountain=${slug}`);
   await page.waitForFunction(() => window.bench?.ready);
   await page.evaluate(() =>
@@ -81,7 +85,13 @@ async function run(engine, id, slug, subject) {
   );
   // Let the close-up models build in idle time.
   await page.waitForTimeout(4000);
-  await page.evaluate(lodRig, subject);
+  await page.evaluate(lodRig, spot ?? subject);
+  if (spot) {
+    // Have the tiles ready, so that only the distance matters.
+    await page.evaluate(() => window.sweep(300, 295));
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(3000);
+  }
   const series = [];
   for (const d of ranges) {
     const keep = shots.some((s) => d > s && d * step <= s);
@@ -118,7 +128,9 @@ try {
     for (const slug of built(
       process.env.MOUNTAINS ?? "killington,whistler-blackcomb",
     ))
-      for (const subject of list("SUBJECT", ["trees", "lift"])) {
+      for (const subject of spot
+        ? ["spot"]
+        : list("SUBJECT", ["trees", "lift"])) {
         const runs = [];
         for (const i of engines.keys()) {
           const series = await run(i, id, slug, subject),

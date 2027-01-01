@@ -5,7 +5,7 @@
  * collect its renderers in `window.renderers` and offer `window.nextFrames(n)`.
  *
  * `subject` is the middle of the view: "trees" for the woods beside the longest
- * lift, or "lift" for its lower station, which hides the trees.
+ * lift, "lift" for its lower station, which hides the trees, or a place [x, z].
  */
 export function lodRig(subject) {
   const { pack } = window.bench,
@@ -17,8 +17,9 @@ export function lodRig(subject) {
       .sort((a, b) => long(b) - long(a))[0],
     [a, b] = [lift.path[0], lift.path.at(-1)],
     side = [(a[1] - b[1]) / long(lift), (b[0] - a[0]) / long(lift)],
-    target =
-      subject === "lift"
+    target = Array.isArray(subject)
+      ? subject
+      : subject === "lift"
         ? a
         : [0, 1].map((i) => (a[i] + b[i]) / 2 + 130 * side[i]),
     [x, , z] = cameras[0].eye,
