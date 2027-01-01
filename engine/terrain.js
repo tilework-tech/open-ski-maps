@@ -5,8 +5,9 @@ import { EXAGGERATION } from "./pack.js";
 import { corduroy, ribsGLSL, ribsParsGLSL } from "./grooming.js";
 import { forest } from "./forest.js";
 import { groundTiles, placeGround } from "./ground.js";
-import { water, waterGLSL, waterParsGLSL } from "./water.js";
+import { NOISE, noiseGLSL } from "./noise.js";
 import { survey } from "./survey.js";
+import { water } from "./water.js";
 import { COLORS, groundColors } from "./palette.js";
 import { masks, reliefPixels } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
@@ -90,17 +91,51 @@ const ANISOTROPY = 4;
 // pixel in meters, so it has no edges close up and does not shimmer far away.
 // Two sizes, each twice the other, blend into each other as the view moves.
 const grainGLSL = `
- float hash(vec2 q){vec3 p=fract(vec3(q.xyx)*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
- float bumps(vec2 q){
-  vec2 i=floor(q),f=q-i;
-  f*=f*(3.-2.*f);
-  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y)-.5;
- }
  float grain(vec2 at,float pixel){
   float size=log2(clamp(pixel*6.,.6,48.)),next=fract(size),scale=exp2(-floor(size));
   // Turn the grid away from the edges of the terrain.
   at=mat2(.8,.6,-.6,.8)*at*scale;
   return clamp(.5+1.2*mix(bumps(at),bumps(at*.5),next)/length(vec2(next,1.-next)),0.,1.);
+ }
+`;
+// How far the ground turns from the sun, as a slope and as a small dent in it.
+const turnedGLSL = `
+ float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
+`;
+// Names for the light and air over the ground and its water.
+const lookGLSL = `
+ uniform vec4 frame;
+ uniform float cloudiness,styleId,deck,hazeAmount,veilAmount,grey;
+ uniform vec3 ${COLORS};
+`;
+const placeGLSL = `
+ // 0 at the resort base and 1 at its summit.
+ float level=(elev-frame.z)/frame.w;
+ float patchy=.05*sin(loc.x*.017+sin(loc.z*.027))+.035*cos(loc.z*.051+sin(loc.x*.04));
+`;
+// Haze, clouds and fog between the eye and `tone`.
+const airGLSL = `
+ float low=1.-smoothstep(.29,.93,level);
+ tone=mix(tone,mid,hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*(.36+.41*low));
+ float fog=smoothstep(3300.,15600.,dist+low*650.);
+ tone=mix(tone,haze,hazeAmount*fog*.77);
+ float cloud=deck*mix(1.,.38,smoothstep(2600.,5000.,cameraPosition.y))*(1.-smoothstep(0.,.13,abs(level-.6+.028*sin(loc.x*.007+loc.z*.004))))*smoothstep(500.,4200.,dist);
+ tone=mix(tone,night?mid:grey>0.?haze:vec3(.77,.61,.87),cloud*.69);
+ tone=mix(tone,haze,cloudiness*smoothstep(650.,8000.,dist)*.68);
+ if(veilAmount>0.){
+ float bank=smoothstep(.29,.85,level+.057*sin(.004*loc.x+loc.z*.009)+patchy*.363);
+ float veil=(.23+.72*bank)*(.53+.47*smoothstep(40.,2300.,dist));
+ tone=mix(tone,(night?vec3(.26,.32,.51):mix(haze,vec3(.848,.893,.914),.77))+patchy*.24,veil*veilAmount);
+ }
+`;
+// The treeline, over ground and water.
+const contourGLSL = `
+ // A light line with a dark casing, to stand out from snow and from forest. The
+ // distance to it is in CSS pixels.
+ float apart=abs(elev-contour.x)/max(fwidth(elev)*contour.y,.001);
+ if(contour.x>0.){
+  tone=mix(tone,vec3(.06,.2,.17),.9*(1.-smoothstep(2.4,3.4,apart)));
+  tone=mix(tone,vec3(.96,1.,.8)*(night?.72:1.),1.-smoothstep(.8,1.7,apart));
  }
 `;
 const plainMap = (pixels, size) =>
@@ -164,6 +199,17 @@ function sampled(texture, mipmaps) {
   return texture;
 }
 
+function noiseMap(pixels) {
+  const texture = new T.DataTexture(pixels, NOISE, NOISE);
+  return Object.assign(texture, {
+    wrapS: T.RepeatWrapping,
+    wrapT: T.RepeatWrapping,
+    generateMipmaps: true,
+    minFilter: T.LinearMipmapLinearFilter,
+    magFilter: T.LinearFilter,
+    needsUpdate: true,
+  });
+}
 const wayMap = ({ navigation, size }) =>
   sampled(
     new T.DataTexture(
@@ -180,7 +226,8 @@ const wayMap = ({ navigation, size }) =>
  * The ground and forest, from what `prepare` made. `sunDepth` is the depth
  * texture of the sun's view, and `look` is what streamed ground needs to know.
  */
-export function landscape(scene, pack, land, gl, sunDepth, look) {
+export function landscape(scene, pack, land, gl, sun, look) {
+  const sunDepth = sun.shadow.map.depthTexture;
   const { radius, size } = pack,
     extent = 2 * radius,
     nightRuns = !!land.lights,
@@ -188,7 +235,9 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   let covers = coverMaps(land.cover),
     lights = nightRuns ? litMap(land.lights) : null,
     previous = false,
-    status = null; // When live status was read. The lit runs follow it.
+    // When live status was read. The lit runs follow it. `prepare` painted them
+    // without any.
+    status = 0;
   const relief = new T.DataTexture(
     land.relief,
     size,
@@ -200,8 +249,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   // The pack keeps the flags and heights that this was made of.
   relief.onUpdate = () => (relief.image.data = null);
   const fine = pack.detail && survey(pack, land.near, look);
-  const rivers = water(pack),
-    snow = corduroy(pack),
+  const snow = corduroy(pack),
     { navigation } = pack;
   // Most visits never open Backcountry, so its texture waits for the first one.
   let ways = null;
@@ -210,7 +258,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     zonesOn: { value: 0 },
     densityOn: { value: 0 },
     ...snow.uniforms,
-    ...rivers.uniforms,
+    noiseMap: { value: noiseMap(land.noise) },
     sunDepth: { value: sunDepth },
     lights: { value: lights },
     cloudiness: { value: 0 },
@@ -222,7 +270,6 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     styleId: { value: 0 },
     treesOn: { value: 1 },
     trailsOn: { value: 1 },
-    waterOn: { value: 1 },
     steepOn: { value: 0 },
     // Height of the treeline in meters, or 0 while it does not show, and the
     // pixels of the canvas in one CSS pixel.
@@ -239,6 +286,9 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
     },
   };
   for (const name of COLORS) uniforms[name] = { value: new T.Vector3() };
+  const lampsGLSL = nightRuns
+    ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);"
+    : "";
   function material(kind, spacing) {
     const mat = new T.MeshLambertMaterial(),
       // Streamed ground is near ground with more shape.
@@ -286,9 +336,9 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
  ${rooted ? "flat varying float wood;" : ""}
  uniform sampler2D coverMap,coverHalf,lights;
  ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
- uniform vec4 frame; uniform vec2 contour;
- uniform float cloudiness,styleId,treesOn,trailsOn,waterOn,steepOn,deck,hazeAmount,veilAmount,rainAmount,grey;
- uniform vec3 ${COLORS};
+ ${lookGLSL}
+ uniform vec2 contour;
+ uniform float treesOn,trailsOn,steepOn,rainAmount;
  // Red refines the forest in alpha.
  vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
  // Red is the forest. Green is water above its middle and a lit road below, and
@@ -300,7 +350,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
   return vec3((v.r+v.g*(1.-line)*${LEAN}.)/${31 * FOREST}.,vec2(max(-v.g,0.),max(v.g,0.))*line/${31 * LINE}.);
  }
  ${warns ? reliefParsGLSL(size) : ""}
- ${near ? grainGLSL + ribsParsGLSL + rockParsGLSL + waterParsGLSL : ""}
+ ${near ? noiseGLSL + grainGLSL + ribsParsGLSL + rockParsGLSL : ""}
  ${streamed ? fine.parsGLSL : ""}
  ` +
         swap(
@@ -309,7 +359,7 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
                 s.fragmentShader,
                 "#include <normal_fragment_maps>",
                 // The survey goes over the bumps of the grid where there is one.
-                bumpsGLSL + (streamed ? fine.normalGLSL : ""),
+                bumpsGLSL + (streamed ? fine.normalGLSL : "") + turnedGLSL,
               )
             : s.fragmentShader,
           "#include <opaque_fragment>",
@@ -318,14 +368,12 @@ export function landscape(scene, pack, land, gl, sunDepth, look) {
  vec2 uv0=loc.xz/frame.x+.5;
 ${near ? readMask(maskKind, maskSize) + soften(maskKind, extent / maskSize) : ""}
 ${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
-${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" : ""}
+${kind === "tree-steep" ? " vec3 steep=warnings(cells,share);" : ""}
+${warns ? " vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
- // 0 at the resort base and 1 at its summit.
- float level=(elev-frame.z)/frame.w;
- float patchy=.05*sin(loc.x*.017+sin(loc.z*.027))+.035*cos(loc.z*.051+sin(loc.x*.04));
- bool night=styleId==3.;
+${placeGLSL} bool night=styleId==3.;
  vec3 tone=mix(shade,snow,sun);
  
  ${
@@ -333,8 +381,6 @@ ${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" :
      ? `
  // Full sun makes all snow white. Let slopes and bumps that turn from it keep
  // some shade, or the shape of open ground would not show.
- vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
- float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
  tone=mix(tone,shade,sun*min(.5,.9*turned+3.4*dent));
  // Snow shows between the trees of a glade. Dense woods hide it. A few trees on
  // open ground leave it white, because their texels would show as blocks.
@@ -362,7 +408,6 @@ ${warns ? " vec3 steep=warnings(cells,share);\n vec2 danger=steep.rg*steepOn;" :
  }
 ${ribsGLSL}
  tone=mix(tone,rock.rgb,rock.a);
-${waterGLSL}
  `
      : tree
        ? `
@@ -384,33 +429,14 @@ ${warns ? " if(max(danger.r,danger.g)>.09)discard;" : ""}
  `
  }
  ${tinted && (near || tree) ? densityGLSL : ""}
- float low=1.-smoothstep(.29,.93,level);
- tone=mix(tone,mid,hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*(.36+.41*low));
- float fog=smoothstep(3300.,15600.,dist+low*650.);
- tone=mix(tone,haze,hazeAmount*fog*.77);
- float cloud=deck*mix(1.,.38,smoothstep(2600.,5000.,cameraPosition.y))*(1.-smoothstep(0.,.13,abs(level-.6+.028*sin(loc.x*.007+loc.z*.004))))*smoothstep(500.,4200.,dist);
- tone=mix(tone,night?mid:grey>0.?haze:vec3(.77,.61,.87),cloud*.69);
- tone=mix(tone,haze,cloudiness*smoothstep(650.,8000.,dist)*.68);
- if(veilAmount>0.){
- float bank=smoothstep(.29,.85,level+.057*sin(.004*loc.x+loc.z*.009)+patchy*.363);
- float veil=(.23+.72*bank)*(.53+.47*smoothstep(40.,2300.,dist));
- tone=mix(tone,(night?vec3(.26,.32,.51):mix(haze,vec3(.848,.893,.914),.77))+patchy*.24,veil*veilAmount);
- }
- ${tinted ? (near || tree ? zonesGLSL : beyondGLSL) : ""}
+${airGLSL} ${tinted ? (near || tree ? zonesGLSL : beyondGLSL) : ""}
  ${
    near
      ? `
  // Lamps shine through haze and fog, so they come after both.
-${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);" : ""}
+${lampsGLSL}
  if(night)tone=mix(tone,vec3(1.65,.84,.33),mask.g);
- // A light line with a dark casing, to stand out from snow and from forest. The
- // distance to it is in CSS pixels.
- float apart=abs(elev-contour.x)/max(fwidth(elev)*contour.y,.001);
- if(contour.x>0.){
-  tone=mix(tone,vec3(.06,.2,.17),.9*(1.-smoothstep(2.4,3.4,apart)));
-  tone=mix(tone,vec3(.96,1.,.8)*(night?.72:1.),1.-smoothstep(.8,1.7,apart));
- }
- vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
+${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
  heat=mix(heat,vec3(1.28,1.02,.23),smoothstep(.1,.65,danger.g));
  float stripes=smoothstep(.4,.56,fract((loc.x+loc.z)/22.));
  tone=mix(tone,heat*(.86+sun*.19-.15*stripes),smoothstep(.07,.37,max(danger.r,danger.g))*.96);
@@ -461,6 +487,20 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
   const canopy = new T.Group();
   canopy.add(trees, stand.hero);
   scene.add(canopy);
+  const rivers = water(pack, land.water, {
+    uniforms,
+    fine,
+    sun,
+    pars: `${lookGLSL} uniform sampler2D lights; uniform float trailsOn; uniform vec2 contour;
+ ${navigation ? "uniform sampler2D wayMap; uniform float zonesOn;" : ""}`,
+    air: `${placeGLSL}
+ float dist=length(eyeward)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
+ vec2 uv0=loc.xz/frame.x+.5;
+${airGLSL}${navigation ? zonesGLSL : ""}
+${lampsGLSL}
+${contourGLSL}`,
+  });
+  scene.add(rivers.group);
   return {
     /** Streamed ground, or null. */
     fine,
@@ -488,6 +528,7 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         lights,
         ways,
         relief,
+        uniforms.noiseMap.value,
         plain,
         cut,
         shadow,
@@ -502,14 +543,26 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
     detail(cam, focus, pushed) {
       snow.focus(cam.position, focus);
       stand.thin(cam.position, focus, pushed, cam);
+      rivers.thin(cam.position);
       return fine?.follow(cam, focus, pushed);
     },
     flow: rivers.tick,
+    ripples: rivers.ripples,
     groom: snow.update,
     /** Keep lines on the ground as wide on every screen. */
-    fit: (ratio) => (uniforms.contour.value.y = ratio),
+    fit(ratio, focal) {
+      uniforms.contour.value.y = ratio;
+      rivers.fit(focal);
+    },
+    /** Light what three.js does not light itself. Goes after the sun has moved. */
+    light: rivers.light,
     update(state) {
-      const { trails, trees: wood, steepness: warning, water } = state.layers;
+      const {
+        trails,
+        trees: wood,
+        steepness: warning,
+        water: wet,
+      } = state.layers;
       if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
         status = state.ops.version;
@@ -524,12 +577,12 @@ ${nightRuns ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).
         density = !!navigation && state.shows("density");
       if (zones && !ways) uniforms.wayMap.value = ways = wayMap(pack);
       canopy.visible = wood;
+      rivers.group.visible = wet;
       for (const mesh of [...trees.children, ...stand.hero.children])
         mesh.material = warning ? cut : plain;
       for (const [name, value] of Object.entries({
         trailsOn: trails,
         treesOn: wood,
-        waterOn: water,
         steepOn: warning,
         zonesOn: zones,
         densityOn: density,

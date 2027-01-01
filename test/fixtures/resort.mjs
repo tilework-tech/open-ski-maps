@@ -478,9 +478,11 @@ export const bumps = (x, z) =>
  * The invented resort with streamed 1 m tiles around its summit. The ground
  * there is the same hill with `bumps` on it.
  */
-export function detailed(keys = ["2-2", "3-2", "4-2", "2-3", "3-3", "4-3"]) {
-  const raw = resort(),
-    { tile, side } = DETAIL,
+export function detailed(
+  keys = ["2-2", "3-2", "4-2", "2-3", "3-3", "4-3"],
+  raw = resort(),
+) {
+  const { tile, side } = DETAIL,
     scale = 0.1,
     offset_m = 400;
   raw.mountain.detail = { folder: "detail", scale, offset_m, tiles: keys };
@@ -503,6 +505,31 @@ export function detailed(keys = ["2-2", "3-2", "4-2", "2-3", "3-3", "4-3"]) {
 }
 
 /** A park and dedicated pipe on separate measured lines. */
+/** As many buildings, and lines of water, as the largest resorts have. */
+export function village() {
+  const raw = resort();
+  raw.streams.features = Array.from({ length: 700 }, (_, k) => ({
+    path: Array.from({ length: 12 }, (_, i) => [
+      ((k * 389) % 3400) - 1700 + 9 * i,
+      ((k * 1553) % 3400) - 1700 + 13 * i + 6 * (i % 2),
+    ]),
+  }));
+  raw.lodges.buildings = Array.from({ length: 3000 }, (_, k) => {
+    const [x, z] = [((k * 617) % 3600) - 1800, ((k * 1361) % 3600) - 1800],
+      [u, v] = [Math.cos(k), Math.sin(k)],
+      corner = (a, b) => [x + a * u - b * v, z + a * v + b * u];
+    const corners = [
+      corner(0, 0),
+      corner(22, 0),
+      corner(22, 11),
+      corner(13, 11),
+      corner(13, 19),
+      corner(0, 19),
+    ].map((p) => p.map(Math.round));
+    return { path: [...corners, corners[0]] };
+  });
+  return raw;
+}
 export function parkResort() {
   const raw = resort();
   raw.trails.features[0].park = true;

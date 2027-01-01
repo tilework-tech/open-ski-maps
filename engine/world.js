@@ -128,7 +128,7 @@ export function world(
   light.shadow.normalBias = 2.3;
   light.shadow.bias = -0.00023;
   scene.add(light, new T.AmbientLight(0xffdfec, 1.45));
-  const land = landscape(scene, pack, prepared, context, sunDepth, {
+  const land = landscape(scene, pack, prepared, context, light, {
       renderer,
       roomy,
       signal,
@@ -161,6 +161,7 @@ export function world(
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
   const { fine } = land;
+  transport.add(land.ripples);
   /** The surface under what moves, which follows streamed ground close up. */
   const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
   const cats = snowcats(transport, surface),
@@ -252,7 +253,13 @@ export function world(
     renderer.autoClear = false;
     renderer.render(lines.scene, cam);
     if (marks.visible) renderer.render(marks.scene, cam);
-    if (state.layers.lifts || cats.visible || riders.visible || stakes.visible)
+    if (
+      state.layers.lifts ||
+      cats.visible ||
+      riders.visible ||
+      stakes.visible ||
+      land.ripples.visible
+    )
       renderer.render(transport, cam);
     renderer.autoClear = true;
     repaint = false;
@@ -429,16 +436,16 @@ export function world(
       orbit.update();
       dirty = true;
     }
-    // Ripples refresh the ground without resetting the wait for shadows.
-    let ripples = false;
-    if (!ui.still()) {
-      clock += t - lastFrame;
-      ripples =
-        state.layers.water &&
-        land.flow(clock, orbit.target, orbit.getDistance());
-    }
+    // Vehicles, riders and ripples rest for visitors who prefer less motion.
+    const rest = ui.still();
+    if (!rest) clock += t - lastFrame;
+    const rippled = land.flow(
+      clock,
+      orbit.target,
+      rest || !state.layers.water ? Infinity : orbit.getDistance(),
+    );
     if (fine?.tick(t - lastFrame)) dirty = true;
-    const pause = ui.still() ? Infinity : t - lastFrame,
+    const pause = rest ? Infinity : t - lastFrame,
       grown = stakes.tick(pause),
       marked = marks.tick(pause) || grown;
     if (grown) marks.shade();
@@ -466,14 +473,17 @@ export function world(
     still = dirty ? 0 : still + 1;
     if (still === 8 && ground !== shadowGround)
       dirty = renderer.shadowMap.needsUpdate = true;
-    if (dirty || ripples) {
+    if (dirty) {
       dirty = false;
       draw();
     } else {
+      // None of these may draw the ground again. That picture takes many times
+      // longer than all that moves over it.
       if (
         riders.tick(clock, cam, orbit.getDistance(), false) ||
         changed ||
         marked ||
+        rippled ||
         repaint
       )
         composite();
@@ -495,12 +505,7 @@ export function world(
     scene.fog.color.setHex(fogColor);
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
-    if (planted !== state.stakes) {
-      stakes.plant((planted = state.stakes));
-      if (started) readyStakes();
-    }
-    // A layer can call for stakes before there was time to prepare them.
-    if (started && stakes.wanted && !stakes.group.parent) readyStakes();
+    if (started) plant();
     cats.update(land.groom(state.previous), a.grooming);
     updateProps(state);
     highlight();
@@ -541,6 +546,7 @@ export function world(
     light.color.setHex(
       night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
     );
+    land.light();
     const key = [
       state.auto,
       light.position.x,
@@ -608,12 +614,12 @@ export function world(
       Math.sqrt(2150000 / (w * h)),
     );
     renderer.setPixelRatio(ratio);
-    land.fit(ratio);
     renderer.setSize(w, h, false);
     rt.setSize(canvas.width, canvas.height);
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
     sky.fit(canvas.height);
     focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
+    land.fit(ratio, focal);
     dirty = true;
   }
   let frame,
@@ -774,7 +780,8 @@ export function world(
     started = false,
     preparing = false,
     marksReady = false,
-    stakesReady = false;
+    stakesReady = false,
+    raised = false;
   const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
   /** Compile the shader of marks, so that the first tap does not wait for it. */
   function readyMarks() {
@@ -793,12 +800,27 @@ export function world(
     renderer.compile(found, cam, transport);
     renderer.setRenderTarget(null);
   }
-  /** Have all that the planted stakes need on the GPU. */
-  function readyStakes() {
-    if (!stakes.planted.length) return;
+  const compiling = () => renderer.info.programs.some((p) => !p.isReady());
+  /**
+   * Plant the stakes that the map has now. They rise once their shaders are on
+   * the GPU, so that neither the start of a map nor any picture waits for them.
+   */
+  async function plant() {
+    if (disposed) return;
+    if (planted !== state.stakes) {
+      stakes.plant((planted = state.stakes));
+      if (!stakes.planted.length) return;
+      renderer.initTexture(stakes.texture);
+      mark();
+      repaint = relabel = true;
+    }
+    if (raised || !stakes.planted.length) return;
+    raised = true;
     expectStake();
-    renderer.initTexture(stakes.texture);
+    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    if (disposed) return;
     transport.add(stakes.group);
+    repaint = true;
   }
   /** Get close-up lifts and the ways down from them ready in idle time. */
   function prepare() {
@@ -807,7 +829,7 @@ export function world(
     later(function next() {
       if (disposed) return;
       readyMarks();
-      if (!stakes.group.parent) readyStakes();
+      plant();
       const busy = flight || navigating || keys.size;
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
@@ -837,9 +859,6 @@ export function world(
     renderer.setRenderTarget(null);
     renderer.compile(lines.scene, cam);
     renderer.compile(transport, cam);
-    // Those of a layer that is off can wait.
-    if (stakes.wanted) readyStakes();
-    const compiling = () => renderer.info.programs.some((p) => !p.isReady());
     while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
     if (disposed) return;
     // Reading a program's inputs waits for the GPU, so do it behind the cover
@@ -852,6 +871,7 @@ export function world(
     // in another site's frame that is scrolled out of view.
     render(performance.now());
     started = true;
+    if (state.stakes.some((s) => s.shows())) setTimeout(plant);
     prepare();
   }
   // The GPU forgets shadows and global settings when it drops the page.

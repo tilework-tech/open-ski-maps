@@ -439,6 +439,8 @@ export function createStakes({ surface, hides, depth }) {
   }
   /** Move toward what the view asks for. Returns whether anything changed. */
   function tick(ms) {
+    // Until their shaders are ready, they wait in the snow.
+    if (!group.parent) return false;
     let moved = false;
     const step = ms / RISE;
     for (const s of stakes)
@@ -463,10 +465,6 @@ export function createStakes({ surface, hides, depth }) {
     },
     get planted() {
       return stakes;
-    },
-    /** Whether any stake belongs on the map that is set up now. */
-    get wanted() {
-      return stakes.some((s) => s.shows());
     },
     get texture() {
       return uniforms.letters.value;

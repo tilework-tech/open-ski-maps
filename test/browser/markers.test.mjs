@@ -147,6 +147,18 @@ async function openPage(t, size = DESKTOP) {
       page.evaluate(async () => {
         for (let i = 0; i < 6; i++) await new Promise(requestAnimationFrame);
       }),
+    /** Wait until the map has drawn nothing for a while. Stakes rise after it opens. */
+    async rest() {
+      const draws = () => page.evaluate(() => window.__probe.draws);
+      for (let tries = 60, last; tries; tries--) {
+        const now = await draws();
+        if (now === last) return;
+        last = now;
+        await page.waitForTimeout(250);
+        await ui.settle();
+      }
+      assert.fail("the map never rests");
+    },
     /**
      * Mount the invented resort without trees, riders and lifts, so that only
      * what a test adds can change the picture. `views` are its cameras.
@@ -180,7 +192,7 @@ async function openPage(t, size = DESKTOP) {
         },
         [views, parts, layers, renderer],
       );
-      await ui.settle();
+      await ui.rest();
     },
     /** The picture of the mountain alone, without what lies over its canvas. */
     async mountain(name) {
@@ -707,25 +719,13 @@ test("marks change without drawing the ground again, and then the map rests", as
   await page.getByRole("button", { name: "My location" }).click();
   await page.waitForTimeout(600);
   await page.evaluate(() => map.camera(0));
-  /** Wait until the map has drawn nothing for a while. */
-  const rest = async () => {
-    const draws = () => page.evaluate(() => window.__probe.draws);
-    for (let tries = 40, last; tries; tries--) {
-      const now = await draws();
-      if (now === last) return;
-      last = now;
-      await page.waitForTimeout(400);
-      await ui.settle();
-    }
-    assert.fail("the map never rests");
-  };
-  await rest();
+  await ui.rest();
   const during = async (act) => {
     const count = () =>
       page.evaluate(() => [window.__probe.draws, window.__probe.triangles]);
     const [draws, triangles] = await count();
     await act();
-    await rest();
+    await ui.rest();
     const [d, n] = await count();
     return { draws: d - draws, triangles: n - triangles };
   };
