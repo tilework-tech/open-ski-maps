@@ -404,6 +404,8 @@ export function watchLines() {
     found = null;
     wanted = true;
     await redraw();
+    // A busy computer can take longer than that for its next picture.
+    for (let i = 0; wanted && i < 60; i++) await frames(1);
     wanted = false;
     // Put back the picture that the capture painted over.
     if (found) await redraw();
