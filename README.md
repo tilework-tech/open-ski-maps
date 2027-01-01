@@ -57,7 +57,7 @@ npm run dev
 | `npm test` | Site, infrastructure, engine and pack tests, including the scan for mountain names in the engine |
 | `npm run check:mountains` | Validates every pack and contributed layer |
 | `npm run test:e2e` | The site in desktop and mobile Chromium. Set `CHROME` to a local Chrome, and `SITE_URL` to test a running build |
-| `npm run test:browser` | The engine in Chrome on every mountain and four screen types, group sharing, and the built site without a connection. `ONLY=stowe,burke` picks the mountains for the engine and performance tests, which still open a few others |
+| `npm run test:browser` | The engine in Chrome on every mountain and four screen types, notes and the visitor on the mountain, group sharing, and the built site without a connection. `ONLY=stowe,burke` picks the mountains for the engine and performance tests, which still open a few others |
 | `npm run test:browser:part -- --shard=2/10` | One of the parts that CI runs side by side. When a run prints tests without a time, add them to [timings.json](test/browser/timings.json) to keep the parts equal. `--smoke` runs the few tests that CI uses for changes to maps and reports, as [ci-matrix.mjs](tools/ci-matrix.mjs) decides |
 | `node bench/perf-bench.mjs --engines ../old,.` | Compares the speed and memory of two checkouts. See [bench](bench/README.md) |
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |

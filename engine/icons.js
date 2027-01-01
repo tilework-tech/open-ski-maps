@@ -1,5 +1,5 @@
 // Stroke paths on a 24 unit grid.
-const icons = {
+export const icons = {
   smallJump: "M2 18h2q8 0 11-5l3 5h4",
   mediumJump: "M2 18h2q8 0 11-9l3 9h4",
   largeJump: "M2 18h2q8 0 11-13l3 13h4",
@@ -8,6 +8,10 @@ const icons = {
   tube: "M3 11l13-5a4 4 0 0 1 4 7l-13 5M9 14.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0",
   halfpipe: "M2 6v2a10 10 0 0 0 20 0V6M5 6v2a7 7 0 0 0 14 0V6",
   wallride: "M3 4h18v12H3zM5 20l6-9 8 9",
+
+  note: "M5 4h14v11l-5 5H5zM14 20v-5h5M9 9h6",
+  exit: "M4 12h15m-6-6 6 6-6 6",
+  hazard: "M12 4v10m0 5v.5",
 
   corduroy: "M4 20 8 4M9.3 20l1.4-16M14.7 20 13.3 4M20 20 16 4",
   locate: "M12 2v4m0 12v4M2 12h4m12 0h4 M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0",

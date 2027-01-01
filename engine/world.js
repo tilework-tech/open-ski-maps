@@ -15,8 +15,10 @@ import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
 import { drawnGround } from "./lines.js";
 import { occluder } from "./occlusion.js";
+import { createStakes } from "./markers3d.js";
 import { remoteness } from "./ribbons.js";
 import { snowLines } from "./snowlines.js";
+import { createMarks } from "./snowmarks.js";
 
 /** Whether the device has memory for smooth edges. Safari does not say. */
 export const roomy = !(navigator.deviceMemory < 4);
@@ -166,9 +168,10 @@ export function world(
     riders = skiers(transport, pack, surface, state, { slopes, lifts }),
     updateParks = parks(scene, pack, snow),
     lines = snowLines(pack, prepared.lines, fine);
-  /** Show the status and the chosen feature on lines and lifts. */
+  /** Show the status and the chosen feature on lines, lifts and stakes. */
   function highlight() {
     lines.update(state);
+    if (stakes.choose(state.highlight)) relabel = true;
     repaint = true;
     lifts.update({
       visible: state.layers.lifts,
@@ -206,6 +209,11 @@ export function world(
     type: hdr ? T.HalfFloatType : T.UnsignedByteType,
     samples: samples(),
   });
+  // Terrain hides what lies behind it. The answer for a point depends only on
+  // where the eye is, so it lasts until the eye moves.
+  const hides = occluder(pack),
+    stakes = createStakes({ surface, hides, depth: rt.depthTexture }),
+    marks = createMarks({ surface, depth: rt.depthTexture, radius });
   const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
   // The horizontal blur consumes the bright image before the vertical
   // blur writes its result at the same resolution (UnrealBloomPass r180).
@@ -231,8 +239,8 @@ export function world(
       "$&\n gl_FragDepth=texture2D(groundDepth,vUv).r;",
     );
   /**
-   * Put the picture together: the ground with what stands on it, the lines on the
-   * snow, and then whatever moves over them.
+   * Put the picture together: the ground with what stands on it, the lines and
+   * marks on the snow, and then the stakes and whatever moves over them.
    */
   function composite() {
     output.render(renderer, null, rt);
@@ -244,21 +252,25 @@ export function world(
     );
     renderer.autoClear = false;
     renderer.render(lines.scene, cam);
+    if (marks.visible) renderer.render(marks.scene, cam);
     if (
       state.layers.lifts ||
       cats.visible ||
       riders.visible ||
+      stakes.visible ||
       land.ripples.visible
     )
       renderer.render(transport, cam);
     renderer.autoClear = true;
     repaint = false;
   }
-  let navigating = false;
+  let navigating = false,
+    planted; // What the stakes that stand now are about.
   let w,
     h,
     focal, // Device pixels per map unit, one unit from the eye.
     dirty = true,
+    relabel = false, // Whether labels have to make room for a stake.
     repaint = false, // Whether only lines or lifts look different now.
     flight = null,
     style = -1,
@@ -270,10 +282,7 @@ export function world(
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
     pointer = new T.Vector2();
-  // Terrain hides what lies behind it. The answer for a point depends only on
-  // where the eye is, so it lasts until the eye moves.
-  const hides = occluder(pack),
-    viewProjection = new T.Matrix4(),
+  const viewProjection = new T.Matrix4(),
     sight = new T.Frustum(),
     eye = new T.Vector3(Infinity, 0, 0);
   let look = 0;
@@ -311,8 +320,11 @@ export function world(
             : 0;
     }
   }
-  /** Whether terrain stands between the eye and a map point. */
-  const covered = ({ x, y, z }) => hides(eye, { x, y: y + 10, z });
+  /**
+   * Whether terrain stands between the eye and a map point, or rather a place
+   * `over` it, because nobody looks at the soles of somebody's boots.
+   */
+  const covered = ({ x, y, z }, over = 10) => hides(eye, { x, y: y + over, z });
   /** Screen position of one map point, and whether it is out of the picture. */
   function project(l) {
     v.set(l.x, l.y + (l.offset ?? 20), l.z).applyMatrix4(viewProjection);
@@ -334,6 +346,20 @@ export function world(
         cam.projectionMatrix,
         cam.matrixWorldInverse,
       ),
+    );
+  }
+  /** Fit the stakes and the marks on the snow to the view. */
+  function mark() {
+    const size = { width: w, height: h },
+      ratio = canvas.width / w;
+    stakes.look(cam, size, focal / ratio, ratio);
+    marks.look(
+      cam,
+      size,
+      focal / ratio,
+      ratio,
+      cam.position.distanceTo(orbit.target),
+      stakes.planted,
     );
   }
   function draw() {
@@ -361,6 +387,7 @@ export function world(
       state.parkPins,
     );
     ground = land.detail(cam, orbit.target, pushed);
+    mark();
     if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
     if (renderer.shadowMap.needsUpdate) shadowGround = ground;
     renderer.setRenderTarget(rt);
@@ -381,8 +408,9 @@ export function world(
       eye.copy(cam.position);
       look++;
     }
+    relabel = false;
     place(
-      { project, projectLine, covered },
+      { project, projectLine, covered, stakes: stakes.boxes(project) },
       orbit.getAzimuthalAngle(),
       lifts.paths,
       cam.position.distanceTo(orbit.target),
@@ -417,6 +445,10 @@ export function world(
       rest || !state.layers.water ? Infinity : orbit.getDistance(),
     );
     if (fine?.tick(t - lastFrame)) dirty = true;
+    const pause = rest ? Infinity : t - lastFrame,
+      grown = stakes.tick(pause),
+      marked = marks.tick(pause) || grown;
+    if (grown) marks.shade();
     lastFrame = t;
     if (flight) {
       const frac = clamp((t - flight.t) / 750),
@@ -450,10 +482,12 @@ export function world(
       if (
         riders.tick(clock, cam, orbit.getDistance(), false) ||
         changed ||
+        marked ||
         rippled ||
         repaint
       )
         composite();
+      if (relabel) overlay();
     }
     frame = requestAnimationFrame(render);
   }
@@ -471,6 +505,7 @@ export function world(
     scene.fog.color.setHex(fogColor);
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
+    if (started) plant();
     cats.update(land.groom(state.previous), a.grooming);
     updateProps(state);
     highlight();
@@ -500,6 +535,7 @@ export function world(
     ambient.color.setHex(night ? 0x93afff : 0xffeed9);
     keyLight.color.setHex(night ? 0xaccaff : 0xffffff);
     keyLight.intensity = (night ? 1.45 : 2.1) * (1 - a.cloudiness * 0.39);
+    stakes.light(keyLight, ambient, transport.fog, night);
     light.intensity =
       Math.PI *
       (1 - a.cloudiness * 0.49) *
@@ -742,14 +778,78 @@ export function world(
   }
   let disposed = false,
     started = false,
-    preparing = false;
+    preparing = false,
+    marksReady = false,
+    stakesReady = false,
+    raised = false;
   const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+  /** Compile the shader of marks, so that the first tap does not wait for it. */
+  function readyMarks() {
+    if (!marksReady) renderer.compile(marks.scene, cam);
+    marksReady = true;
+  }
+  /** Compile the shaders of stakes, before one is planted or rises. */
+  function expectStake() {
+    readyMarks();
+    if (stakesReady) return;
+    stakesReady = true;
+    const [seen, found] = stakes.shells;
+    renderer.compile(seen, cam, transport);
+    // The window under a pointer is a texture, which takes another program.
+    renderer.setRenderTarget(rt);
+    renderer.compile(found, cam, transport);
+    renderer.setRenderTarget(null);
+  }
+  /** Ask for the inputs of every program. Each answer is kept. */
+  function readInputs() {
+    for (const program of renderer.info.programs) {
+      program.getUniforms();
+      program.getAttributes();
+    }
+  }
+  const compiling = () => renderer.info.programs.some((p) => !p.isReady());
+  /**
+   * Plant the stakes that the map has now. They rise once their shaders are on
+   * the GPU, so that neither the start of a map nor any picture waits for them.
+   */
+  async function plant() {
+    if (disposed) return;
+    if (planted !== state.stakes) {
+      stakes.plant((planted = state.stakes));
+      if (!stakes.planted.length) return;
+      renderer.initTexture(stakes.texture);
+      mark();
+      repaint = relabel = true;
+    }
+    if (raised || !stakes.planted.length) return;
+    raised = true;
+    expectStake();
+    const pause = () => new Promise((r) => setTimeout(r, 8)),
+      gl = context;
+    while (!disposed && compiling()) await pause();
+    // Reading a program's inputs would hold up the page until the GPU has caught
+    // up, so let it catch up first.
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (
+      !disposed &&
+      gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED
+    )
+      await pause();
+    if (disposed) return;
+    gl.deleteSync(fence);
+    readInputs();
+    transport.add(stakes.group);
+    repaint = true;
+  }
   /** Get close-up lifts and the ways down from them ready in idle time. */
   function prepare() {
     if (!started || preparing) return;
     preparing = true;
     later(function next() {
       if (disposed) return;
+      readyMarks();
+      plant();
       const busy = flight || navigating || keys.size;
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
@@ -779,19 +879,16 @@ export function world(
     renderer.setRenderTarget(null);
     renderer.compile(lines.scene, cam);
     renderer.compile(transport, cam);
-    const compiling = () => renderer.info.programs.some((p) => !p.isReady());
     while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
     if (disposed) return;
-    // Reading a program's inputs waits for the GPU, so do it behind the cover
-    // and not when the weather or a layer first needs the program.
-    for (const program of renderer.info.programs) {
-      program.getUniforms();
-      program.getAttributes();
-    }
+    // That waits for the GPU, so do it behind the cover and not when the weather
+    // or a layer first needs a program.
+    readInputs();
     // Draw now. Browsers hold animation frames back in a background tab, and
     // in another site's frame that is scrolled out of view.
     render(performance.now());
     started = true;
+    if (state.stakes.some((s) => s.shows())) setTimeout(plant);
     prepare();
   }
   // The GPU forgets shadows and global settings when it drops the page.
@@ -822,6 +919,18 @@ export function world(
   return {
     start,
     redraw: () => (dirty = true),
+    /** Put the ring at a place, as [x, z], or take it away. */
+    spot(place) {
+      if (marks.choose(place)) repaint = true;
+    },
+    /** Show where the visitor is, or null. */
+    visit(at) {
+      marks.visit(at);
+      repaint = true;
+    },
+    /** The feature whose stake shows within `reach` pixels of a place. */
+    stake: (x, y, reach) => stakes.at(x, y, reach, project, renderer),
+    expectStake,
     jump,
     lodge,
     inset,
@@ -847,7 +956,8 @@ export function world(
         });
       land.dispose();
       disposeModels();
-      for (const item of [rt, bloom, output, sky, lines]) item.dispose();
+      for (const item of [rt, bloom, output, sky, lines, stakes, marks])
+        item.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
     },
