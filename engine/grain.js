@@ -52,9 +52,9 @@ function faces(seed, across, down) {
           v = y - (b + of(1)) / down;
         top = Math.max(
           top,
-          1.7 * (of(2) - 0.5) * u +
-            1.2 * (of(3) - 0.5) * v -
-            0.42 * (u * u * across + v * v * down) +
+          2.2 * (of(2) - 0.5) * u +
+            1.9 * (of(3) - 0.5) * v -
+            0.3 * (u * u * across + v * v * down) +
             (0.22 * of(4)) / across,
         );
       }
@@ -154,39 +154,42 @@ export function grain() {
   even(0, 2, mixed(20, [[4, 1], [10, 0.8], [23, 0.7], [49, 0.6], [85, 0.45]])); // prettier-ignore
   even(0, 3, mixed(30, [[3, 1], [7, 0.6], [17, 0.35]])); // prettier-ignore
 
-  // Broken stone: flat faces that lean their own way and meet in creases, of two
-  // sizes, in beds that are easiest to see by the snow on top of them.
-  const BEDS = 4,
-    big = faces(50, 5, 4),
-    small = faces(60, 15, 11),
+  // Broken stone: flat faces that lean their own way and meet in creases, of
+  // three sizes. Steps between beds break them, where snow comes to lie.
+  const BEDS = 5,
+    big = faces(50, 4, 3),
+    small = faces(60, 11, 8),
+    tiny = faces(70, 27, 21),
     fold = noise(40, 2),
-    bend = noise(41, 7),
+    bend = noise(41, 9),
     tear = noise(42, 30),
     grit = noise(43, 64),
     shelf = noise(44, 4, 5),
-    shade = new Float32Array(GRAIN * GRAIN);
+    shade = new Float32Array(GRAIN * GRAIN),
+    high = new Float32Array(GRAIN * GRAIN);
   const rock = field((x, y) => {
-    const u = x + 0.05 * bend(x, y) + 0.01 * tear(x, y),
-      v = y + 0.06 * bend(y, x),
-      rough = big(u, v) + 0.45 * small(u, v) - 0.03,
-      up = (y + 0.07 * fold(x, y) + 0.035 * bend(x, y) + 0.1 * rough) * BEDS,
+    const u = x + 0.008 * tear(x, y),
+      v = y + 0.008 * tear(y, x),
+      rough = big(u, v) + 0.75 * small(u, v) + 0.35 * tiny(x, y),
+      up = (y + 0.06 * fold(x, y) + 0.02 * bend(x, y) + 0.35 * rough) * BEDS,
       bed = Math.floor(up),
       rise = up - bed,
-      deep = 0.12 + 0.4 * bend(x, y) + 0.35 * tear(x, y),
-      there = step(-0.1, 0.25, shelf(x, y)),
-      ledge = there * (1 - step(deep - 0.05, deep + 0.12, rise));
-    shade[Math.round(y * GRAIN) * GRAIN + Math.round(x * GRAIN)] =
-      0.56 +
-      0.14 * (pick(((bed % BEDS) + BEDS) % BEDS, 7, 7) - 0.5) +
-      2 * rough -
+      deep = 0.2 + 0.5 * bend(x, y) + 0.35 * tear(x, y),
+      there = step(-0.15, 0.15, shelf(x, y)),
+      ledge = there * (1 - step(deep - 0.04, deep + 0.06, rise));
+    const k = Math.round(y * GRAIN) * GRAIN + Math.round(x * GRAIN);
+    shade[k] =
+      0.2 * (pick(((bed % BEDS) + BEDS) % BEDS, 7, 7) - 0.5) +
+      1.3 * rough -
       // It is dark below the next bed.
-      0.3 * (0.35 + 0.65 * there) * step(0.86, 1, rise) +
-      0.16 * grit(x, y) +
-      0.14 * bend(x, y);
-    return rough + 0.007 * tear(x, y) + 0.0022 * grit(x, y) - 0.06 * ledge;
+      0.4 * there * step(0.84, 1, rise) +
+      0.14 * grit(x, y);
+    high[k] = rough - 0.07 * ledge;
+    return rough + 0.0009 * grit(x, y) - 0.006 * ledge;
   });
-  slope(1, rock, 9);
-  write(1, 2, (k) => 0.5 + 6 * rock[k]);
-  write(1, 3, (k) => shade[k]);
+  slope(1, rock, 24);
+  even(1, 2, high);
+  const middle = shade.reduce((a, b) => a + b) / shade.length;
+  write(1, 3, (k) => 0.5 + shade[k] - middle);
   return out;
 }

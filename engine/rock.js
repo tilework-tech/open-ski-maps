@@ -36,7 +36,7 @@ export const bumpsGLSL = `
 export const rockParsGLSL = `
  // Broken stone on an upright plane, in two sizes.
  vec4 broken(vec2 q,vec2 right,vec2 down){
-  return .62*textureGrad(grainMap,vec3(q/31.,1.),right/31.,down/31.)+.38*textureGrad(grainMap,vec3(q/6.7+.37,1.),right/6.7,down/6.7);
+  return .6*textureGrad(grainMap,vec3(q/43.,1.),right/43.,down/43.)+.4*textureGrad(grainMap,vec3(q/9.7+.37,1.),right/9.7,down/9.7);
  }
  /**
   * The color of rock, and in alpha how much of it is free of snow. Where it
@@ -54,23 +54,23 @@ export const rockParsGLSL = `
   if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);
   // Read it from the side that the slope faces, and from both in between.
   float side=abs(up.x)-abs(up.z),much=smoothstep(-.06,.06,side);
-  float high=at.y+dot(at.xz,vec2(.16,-.11))+7.*(swell.a-.5);
+  float high=at.y+dot(at.xz,vec2(.16,-.11));
   vec4 cut=vec4(0.),other=cut;
   if(much<1.)cut=broken(vec2(at.x,high),right.xy,down.xy);
   if(much>0.)other=broken(vec2(at.z,high),right.zy,down.zy);
   vec3 lean=mix(vec3(cut.rg-.50196,0.),vec3(0.,other.gr-.50196),much);
   cut=mix(cut,other,much);
-  float free=steep-36.5+(fray+34.*(cut.b-.5))*start,bare=smoothstep(-edge,edge,free);
+  float free=steep-36.5+(fray+24.*(cut.b-.5)+.5)*start,bare=smoothstep(-edge,edge,free);
   if(bare<=0.)return vec4(0.);
   // Only what turns a face to the side tilts it.
   lean-=up*dot(lean,up);
-  vec3 face=normalize(up-3.2*lean);
+  vec3 face=normalize(up-7.*lean);
   // The light of the sun is already shaded. Turn it to each face.
   float lit=clamp(sun*max(dot(face,toSun),0.)/max(dot(up,toSun),.25),0.,1.);
   vec3 tone=mix(shade*vec3(.44,.41,.42),snow*vec3(.35,.375,.43),lit);
   // Faces keep their form in the shade too, where the sky lights what looks up.
   tone*=1.+.6*dot(face-up,normalize(vec3(toSun.x,.9,toSun.z)));
-  tone*=(.45+1.1*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),swell.a);
+  tone*=(.3+1.3*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),swell.a);
   float close=1.-smoothstep(.6,1.8,pixel);
   // Wind leaves snow where the rock looks up, and rock is darker beside it.
   float dust=smoothstep(.1,.3,face.y-up.y+.3*(.5-cut.b))*(1.-smoothstep(46.,62.,steep))*close;
