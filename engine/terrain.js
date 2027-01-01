@@ -277,6 +277,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
   const lampsGLSL = nightRuns
     ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);"
     : "";
+  // The half size is a texture of its own, or the second size of one.
+  const halfMask = maskKind === "plain" ? ["coverMap", 1] : ["coverHalf", 0];
   function material(kind, spacing) {
     const mat = new T.MeshLambertMaterial(),
       // Streamed ground is near ground with more shape.
@@ -354,13 +356,20 @@ export function landscape(scene, pack, land, gl, sun, look) {
           `
  float dist=length(vViewPosition)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
  vec2 uv0=loc.xz/frame.x+.5;
-${near ? readMask(maskKind, maskSize) + grainGLSL : ""}
-${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
-${kind === "tree-steep" ? " vec3 steep=warnings(cells,share);" : ""}
-${warns ? " vec2 danger=steep.rg*steepOn;" : ""}
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
+${
+  near
+    ? `${grainGLSL(...halfMask)}
+ // Rock needs the most registers, so it comes before there is much to keep.
+ vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun,swell);
+${readMask(maskKind, maskSize)}`
+    : ""
+}
+${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
+${kind === "tree-steep" ? " vec3 steep=warnings(cells,share);" : ""}
+${warns ? " vec2 danger=steep.rg*steepOn;" : ""}
 ${placeGLSL} bool night=styleId==3.;
  vec3 tone=mix(shade,snow,sun);
  
@@ -370,25 +379,18 @@ ${placeGLSL} bool night=styleId==3.;
  // Full sun makes all snow white. Let slopes and bumps that turn from it keep
  // some shade, or the shape of open ground would not show.
  tone=mix(tone,shade,sun*min(.5,.9*turned+3.4*dent));
-${
-  // The half size is a texture of its own, or the second size of one.
-  maskKind === "plain"
-    ? woodsGLSL("coverMap", 1, extent / maskSize)
-    : woodsGLSL("coverHalf", 0, extent / maskSize)
-}
- vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,pixel,sun,toSun,swell);
+${woodsGLSL(...halfMask, extent / maskSize)}
  rock.a*=(1.-.8*timber)*(1.-mask.b);
 ${groomedGLSL}
 ${driftGLSL(streamed ? fine.rippleGLSL : "")}
  if(rainAmount>0.){
   float wet=clamp(.57+patchy*3.+ripple*.3,0.,1.);
-  float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
   tone=mix(tone,night?vec3(.09,.15,.32):vec3(.24,.34,.44),wet*.85)+vec3(.45,.58,.67)*gloss*(.34+wet)*(night?.48:1.);
  }
  
  vec3 forest=(mix(woodsDark,woodsLight,sun*.76)+patchy*.52)*vec3(.61,.81,.74);
  // Close up, needles and twigs are browner and lie in light and dark flecks.
- forest*=mix(vec3(1.),mix(night?vec3(1.15,1.,.9):vec3(1.5,.86,.62),vec3(.8,.94,.92),smoothstep(.2,.7,grain.a))*(.66+.74*scrap),1.-coarse);
+ forest*=mix(vec3(1.),mix(night?vec3(1.15,1.,.9):vec3(1.5,.86,.62),vec3(.8,.94,.92),fleck)*(.66+.74*scrap),1.-coarse);
  tone=mix(tone,forest,timber);
  tone+=patchy*.36;
  if(styleId==1.){

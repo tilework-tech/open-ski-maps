@@ -75,10 +75,25 @@ export const grainParsGLSL = `
  const vec2 wind=vec2(.83,.56);
  vec2 downwind(vec2 v){return vec2(dot(v,wind),dot(v,vec2(-wind.y,wind.x)));}
 `;
-/** Reads both sizes. Small shapes fade by themselves before a pixel holds them. */
-export const grainGLSL = `
+/**
+ * Reads both sizes. Small shapes fade by themselves before a pixel holds them.
+ *
+ * Everything that the ground needs of them later is worked out here, as single
+ * numbers. What the shader keeps for later takes up registers until then, and
+ * with too many, phones move them to memory and back at every pixel. `map` has
+ * the half size of the mask at `level`, see `woodsGLSL`.
+ */
+export const grainGLSL = (map, level) => `
  vec2 blown=downwind(loc.xz);
  vec4 grain=mix(EVEN,texture(grainMap,vec3(blown/14.3,0.)),shaped),swell=mix(EVEN,texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.)),shaped);
+ // Where needles are darker, how much of a blotch lies here, and woods beside it.
+ float fleck=smoothstep(.2,.7,grain.a),scrap=smoothstep(0.,1.,.5*(grain.b+swell.b));
+ float beside=textureLod(${map},uv0+(swell.ab-.5)*11./frame.x,${level}.).r;
+ // How far drifts turn from a sun that stands low in its own direction.
+ vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
+ float drift=-1.5*dot(lean,downwind(normalize(vec3(toSun.x,.1*toSun.y,toSun.z)).xz));
+ // How much wet snow shines toward the eye.
+ float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
 `;
 
 /**
@@ -93,13 +108,10 @@ export const woodsGLSL = (map, level, texel) => `
 #define woodsNear(meters) textureLod(${map},uv0,log2(meters/${(texel * 2 ** (1 - level)).toFixed(4)})).r
  // Snow shows between the trees of a glade. Dense woods hide it. A few trees on
  // open ground leave it white.
- float wood=mask.r,stand=woodsNear(32.),timber=0.,coarse=1.,scrap=.5;
+ float wood=mask.r,stand=woodsNear(32.),timber=0.,coarse=1.;
  if(stand>.1&&treesOn>0.){
   coarse=smoothstep(.7,1.7,pixel);
-  if(coarse<1.){
-   wood=mix(textureLod(${map},uv0+(swell.ab-.5)*11./frame.x,${level}.).r,wood,coarse);
-   scrap=smoothstep(0.,1.,.5*(grain.b+swell.b));
-  }
+  wood=mix(beside,wood,coarse);
   timber=max(smoothstep(mix(.55,.72,coarse),1.,wood)*smoothstep(.12,.4,stand),.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood));
   float soft=.08+.42*smoothstep(.15,1.6,pixel),share=.87*timber,duff=smoothstep(scrap-soft,scrap+soft,share*(1.+2.*soft)-soft);
   // A thin cover of snow lies around each patch, and trees shade the rest.
@@ -116,9 +128,7 @@ export const woodsGLSL = (map, level, texel) => `
  * the shapes of the survey.
  */
 export const driftGLSL = (streamed = "") => `
- vec3 glance=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
- vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
- float ripple=-1.5*dot(lean,downwind(glance.xz))*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
+ float ripple=drift*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
  float worn=.5-.5*smoothstep(.8,2.4,pixel);
 ${streamed}
  // Almost white snow needs some shade before a slope in the sun can look brighter.
