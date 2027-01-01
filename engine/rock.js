@@ -33,7 +33,7 @@ export const bumpsGLSL = `
  up=normalize(vec3(up.xz,sqrt(max(.01,1.-dot(up.xz,up.xz)))).xzy);
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
  // Finish with the cells and normals early. What waits until the end takes up
- // registers all the way, and phones have few.
+ // registers until then, and phones have few.
  vec3 steep=warnings(cells,share);
  vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
 `;
