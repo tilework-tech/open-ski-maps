@@ -1,26 +1,26 @@
 import * as T from "three";
-import { SIDES, TIERS, depth, nearSide } from "../cones.js";
+import { TIERS, depth, side } from "../cones.js";
 
-// Folded fans of needles with a second, irregular lip of snow around a plain
-// cone, or the bare forks of a birch. Each corner also has a `bend`, where it is
-// before the boughs grow: those of the cone draw the plain tree, and all others
-// wait inside it. The third member component carries the shade for the existing
-// forest palette.
+// Folded fans of needles with a second, irregular lip of snow, or the bare forks
+// of a birch. Each corner also has a `bend`, where it is before the boughs grow.
+// They wait inside the plain tree, which is the core of the batch and draws back
+// as they come out. The third member component carries the shade for the existing
+// forest palette, and the second tells the trunk, needles, forks and core apart.
 export function boughs(slots, birch) {
   const g = new T.InstancedBufferGeometry(),
     vertices = [],
     bends = [],
     members = [];
-  const inside = ([x, y, z]) => {
-    const r = Math.hypot(x, z),
-      fit = Math.min(1, (0.9 * depth(y, birch)) / (r || 1));
-    return [x * fit, Math.min(y, 1), z * fit];
-  };
-  // The second member component tells the core from what grows out of it.
-  function face(a, b, c, shade) {
+  function face(a, b, c, shade, kind = 0) {
     vertices.push(...a, ...b, ...c);
-    for (const p of [a, b, c]) bends.push(...inside(p));
-    for (let k = 0; k < 3; k++) members.push(0, 0, shade);
+    for (const [x, y, z] of [a, b, c]) {
+      const fit = Math.min(
+        1,
+        (0.9 * depth(y, birch)) / (Math.hypot(x, z) || 1),
+      );
+      bends.push(x * fit, Math.min(y, 1), z * fit, 0);
+      members.push(0, kind, shade);
+    }
   }
   const rim = (angle, r, y) => [r * Math.cos(angle), y, r * Math.sin(angle)];
   for (let i = 0; i < 6; i++) {
@@ -28,80 +28,82 @@ export function boughs(slots, birch) {
       b = ((i + 1) * Math.PI * 2) / 6;
     const p = rim(a, 0.035, 0),
       q = rim(b, 0.035, 0),
-      r = rim(a, 0.012, 0.85),
-      s = rim(b, 0.012, 0.85);
+      r = rim(a, 0.01, 0.89),
+      s = rim(b, 0.01, 0.89);
     face(p, r, q, -1);
     face(q, r, s, -1);
   }
+  // A bent shoulder softens each cap. Pinching the lower rim more than
+  // its upper fold makes the weight of the snow visible between the tips.
   for (let j = 0; !birch && j < 5; j++) {
-    const y = 0.17 + j * 0.152,
-      r = 0.296 - 0.046 * j,
-      n = 14 - j * 2;
-    const edge = (i) =>
-      rim(
-        j * 1.37 + (i * Math.PI * 2) / n,
-        r * (i % 2 ? 0.68 : 1 + 0.065 * Math.sin(i * 7 + j)),
-        y + (i % 2 ? 0.076 : 0.015 * Math.sin(i + j)),
-      );
-    const cap = (i) => edge(i).map((v, k) => (k === 1 ? v + 0.04 : v * 0.94));
-    // Lower boughs hold less snow, like the plain trees farther away.
-    const snow = 0.62 + 0.145 * j;
+    const y = 0.202 + j * 0.142,
+      radius = 0.276 - 0.044 * j,
+      n = 12 - 2 * j;
+    function fold(index) {
+      const i = index % n,
+        a = j * 1.87 + (i * 2 * Math.PI) / n + 0.14 * Math.sin(11 * i + j),
+        length = i % 2 ? 0.72 : 1 + 0.119 * Math.sin(7 * i + j),
+        low = y + (i % 2 ? 0.086 : 0.029 * Math.sin(i + j));
+      return [
+        rim(a, radius * length, low),
+        rim(
+          a + 0.054,
+          radius * length * 0.935,
+          low + 0.043 + 0.021 * Math.sin(i * 3 + j),
+        ),
+        rim(a + 0.108, radius * (0.52 + 0.48 * length) * 0.73, low + 0.125),
+      ];
+    }
     for (let i = 0; i < n; i++) {
-      const p = edge(i),
-        q = edge(i + 1),
-        a = cap(i),
-        b = cap(i + 1);
-      face(p, [0, y + 0.212, 0], q, 0.16);
-      face(p, a, q, 0.27);
-      face(q, a, b, 0.32);
-      face(
-        a,
-        [0, Math.min(1.03, y + 0.31), 0],
-        b,
-        i % 3 === 0 ? snow - 0.2 : snow,
-      );
+      const [p, a, c] = fold(i),
+        [q, b, d] = fold(i + 1);
+      face(p, [0, y + 0.21, 0], q, 0.16, 1);
+      face(p, a, q, 0.23, 1);
+      face(q, a, b, 0.32, 1);
+      face(a, c, b, (i + j) % 4 ? 0.88 : 0.57, 1);
+      face(b, c, d, 0.97, 1);
+      face(c, [0, Math.min(1.03, y + 0.29), 0], d, 1.12, 1);
     }
   }
-  // Bare forks and narrow clumps of snow on the pale hardwoods.
-  for (let i = 0; birch && i < 9; i++) {
+  // Short, forked leaders carry individual clumps, leaving air around the trunk.
+  for (let i = 0; birch && i < 8; i++) {
     const a = i * 2.4,
-      y = 0.28 + i * 0.062,
-      r = 0.19 - i * 0.01;
-    const p = rim(a, 0.01, y),
-      q = rim(a, r, y + 0.22),
-      b = rim(a + 0.19, r * 0.88, y + 0.15);
-    face(p, q, b, 0.12);
-    face(p, b, q, 0.12);
-    const top = rim(a, r * 0.89, y + 0.289);
-    for (let k = 0; k < 6; k++) {
-      const pt = (j) =>
-        rim((j * Math.PI) / 3, 0.072, 0).map((v, m) => v + q[m]);
-      face(pt(k), top, pt(k + 1), 1);
-      face(pt(k + 1), p, pt(k), 0.38);
+      y = 0.28 + 0.06 * i,
+      r = 0.204 - 0.009 * i;
+    const q = rim(a, r, y + 0.22),
+      b = rim(a + 0.103, r * 0.74, y + 0.149);
+    // A triangular taper supports the clump even in profile.
+    const base = (k) => rim(a + (k * 2 * Math.PI) / 3, 0.018, y);
+    for (let k = 0; k < 3; k++) face(base(k), q, base(k + 1), 0.12, 2);
+    const top = rim(a, r * 0.89, y + 0.29);
+    const pt = (k) =>
+      rim((k * Math.PI) / 2 + a, 0.091, 0).map((v, m) => v + q[m]);
+    for (let k = 0; k < 4; k++) {
+      face(pt(k), top, pt(k + 1), 1, 2);
+      face(pt(k + 1), b, pt(k), 0.38, 2);
     }
   }
   g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
   g.computeVertexNormals();
-  // The cone draws back between the boughs and bares the foot of the trunk.
   const normals = [...g.attributes.normal.array];
-  for (const tier of TIERS)
-    for (let i = 0; i < SIDES; i++) {
-      const { a, b, top, normal } = nearSide(tier, i);
+  TIERS.forEach((tier, t) => {
+    for (let i = 0; i < tier.sides; i++) {
+      const { a, b, top, normal } = side(tier, i);
       for (const p of [top, b, a]) {
-        bends.push(...p);
-        const left = birch ? 0 : 0.62;
-        vertices.push(p.x * left, Math.max(0.16, p.y), p.z * left);
+        vertices.push(0, p.y, 0);
+        bends.push(...p, +!t);
         normals.push(...normal);
-        members.push(0, 1, 0);
+        members.push(0, 3, 0);
       }
     }
-  for (const [name, values] of Object.entries({
-    position: vertices,
-    bend: bends,
-    normal: normals,
-    member: members,
-  }))
-    g.setAttribute(name, new T.Float32BufferAttribute(values, 3));
+  });
+  for (const [name, values, size] of [
+    ["position", vertices, 3],
+    ["bend", bends, 4],
+    ["normal", normals, 3],
+    ["member", members, 3],
+  ])
+    g.setAttribute(name, new T.Float32BufferAttribute(values, size));
   g.setAttribute("lean", g.attributes.normal);
   const ids = new T.InstancedBufferAttribute(
     new Float32Array(4 * slots).fill(-1),

@@ -1312,7 +1312,7 @@ test("an open lift shows moving passengers and ambient visitors without a report
 // one before. What changes on the screen is then a change of detail.
 for (const [subject, name, most] of [
   ["trees", "the forest", { over: 8 }],
-  ["lift", "a lift station", { middle: 2 }],
+  ["lift", "a lift station", { middle: 0.9 }],
 ])
   test(`zooming in on ${name} never swaps its detail all at once`, async (t) => {
     const ui = await openPage(t, { width: 720, height: 450 });

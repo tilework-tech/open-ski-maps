@@ -5,12 +5,14 @@ import {
   Vector3,
   CylinderGeometry,
   TubeGeometry,
+  PlaneGeometry,
   BoxGeometry,
   CatmullRomCurve3,
   BufferGeometry,
   Float32BufferAttribute,
   DoubleSide,
 } from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 const vec = (a) => new Vector3(...a);
@@ -50,6 +52,19 @@ function box(parent, material, pos, size, radius = 0, angle = 0) {
   mesh.rotation.z = angle;
   return mesh;
 }
+// Crossed metal strips read from above and beside the cable for four triangles per rail.
+function rail(parent, material, pos, [w, h, d], angle = 0) {
+  const faces = [
+    new PlaneGeometry(w, h),
+    new PlaneGeometry(w, d).rotateX(Math.PI / 2),
+    new PlaneGeometry(d, h).rotateY(Math.PI / 2),
+  ];
+  const longest = Math.max(w, h, d);
+  faces.splice(longest === w ? 2 : longest === h ? 1 : 0, 1);
+  const mesh = add(parent, new Mesh(mergeGeometries(faces), material), pos);
+  mesh.rotation.z = angle;
+  return mesh;
+}
 function rod(parent, material, start, end, radius, sides = 10) {
   const delta = vec(end).sub(vec(start));
   const geometry = new CylinderGeometry(radius, radius, delta.length(), sides);
@@ -63,7 +78,7 @@ function rod(parent, material, start, end, radius, sides = 10) {
 }
 function pipe(parent, material, points, radius, segments) {
   const path = new CatmullRomCurve3(points.map(vec));
-  const geometry = new TubeGeometry(path, segments, radius, 10, false);
+  const geometry = new TubeGeometry(path, segments, radius, 8, false);
   return add(parent, new Mesh(geometry, material), [0, 0, 0]);
 }
 
@@ -169,7 +184,7 @@ function hanger(root, width) {
   );
 }
 
-function canopy(root, width, color) {
+function canopy(root, width, color, tier) {
   const glass = tinted.clone();
   if (color) glass.color.set(color);
   const hood = group(root, "Hood", [-0.26, -2.12, 0]);
@@ -184,14 +199,24 @@ function canopy(root, width, color) {
     [0.995, width - 0.174],
     [1, width - 0.31],
   ];
-  const rows = [
-    ...side.map(([r, z]) => [r, -z]),
-    [1.017, -0.81],
-    [1.023, 0],
-    [1.017, 0.81],
-    ...side.reverse(),
-  ];
-  const steps = 24,
+  const rows =
+    tier !== "near"
+      ? [
+          [0.02, -width],
+          [0.9, -width],
+          [1, -width + 0.18],
+          [1, width - 0.18],
+          [0.9, width],
+          [0.02, width],
+        ]
+      : [
+          ...side.map(([r, z]) => [r, -z]),
+          [1.017, -0.81],
+          [1.023, 0],
+          [1.017, 0.81],
+          ...side.reverse(),
+        ];
+  const steps = tier === "near" ? 20 : tier !== "far" ? 8 : 4,
     vertices = [],
     indices = [];
   const point = ([r, z], i) => {
@@ -212,6 +237,12 @@ function canopy(root, width, color) {
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   add(hood, new Mesh(geometry, glass), [0, 0, 0]);
+  if (tier !== "near") {
+    if (tier !== "far")
+      for (const edge of [0, steps])
+        rod(hood, rubber, point(rows[2], edge), point(rows[3], edge), 0.029, 4);
+    return;
+  }
   for (const edge of [0, steps])
     pipe(
       hood,
@@ -401,7 +432,7 @@ function restraint(root, count, pitch) {
 }
 
 /** `color` paints the bubble, or the seat trim when there is none. */
-export function chair(n, bubble, color) {
+export function chair(n, bubble, color, tier = "near") {
   const six = n === 6,
     pitch = six ? 0.54 : 0.545,
     half = (n * pitch) / 2,
@@ -413,6 +444,71 @@ export function chair(n, bubble, color) {
     0.13,
     0.33,
   );
+  if (tier !== "near") {
+    // Open yoke, canted backs and paired footrests follow the same pivots.
+    box(root, steel, [0, -0.055, 0.13], [0.64, 0.16, 0.32]);
+    rail(root, zinc, [0, -0.56, 0.2], [0.105, 1.14, 0.12]).rotation.x = -0.31;
+    if (tier !== "far")
+      for (const s of [-1, 1])
+        rail(
+          root,
+          zinc,
+          [0, -1.03, s * 0.31 * width],
+          [0.092, 0.095, 0.68 * width],
+        ).rotation.x = s * 0.24;
+    rail(root, zinc, [0, -1.14, 0], [0.117, 0.105, width * 2]);
+    for (const s of [-1, 1]) {
+      rail(
+        root,
+        zinc,
+        [-0.15, -1.98, s * (width - 0.044)],
+        [0.095, 1.78, 0.092],
+        -0.19,
+      );
+    }
+    if (tier !== "far") {
+      for (const s of [-1, 1]) {
+        box(
+          root,
+          zinc,
+          [-0.22, -2.84, s * (width - 0.099)],
+          [0.36, 0.076, 0.18],
+        );
+        box(root, steel, [s * 0.25, -0.06, 0.11], [0.105, 0.22, 0.34]);
+      }
+      for (const y of [-2.51, -2.195])
+        box(
+          root,
+          steel,
+          [-0.399 - (y + 2.51) * 0.18, y, 0],
+          [0.049, 0.05, 2 * half + 0.12],
+        );
+    }
+    box(root, vinyl, [0, -2.75, 0], [0.65, 0.23, half * 2 + 0.16]);
+    box(root, vinyl, [-0.29, -2.34, 0], [0.18, 0.77, half * 2], 0, 0.18);
+    box(root, accent, [-0.342, -2.05, 0], [0.235, 0.074, half * 2], 0, 0.18);
+    if (tier !== "far")
+      for (let i = 1; i < n; i++)
+        box(
+          root,
+          trim,
+          [-0.292, -2.35, i * pitch - half],
+          [0.206, 0.69, 0.035],
+          0,
+          0.18,
+        );
+    const bar = group(root, "Bar", [-0.26, -2.12, 0]);
+    rail(bar, steel, [0.68, -0.23, 0], [0.069, 0.07, half * 2]);
+    for (const s of [-1, 1])
+      rail(bar, steel, [0.34, -0.115, s * half], [0.725, 0.069, 0.055], -0.326);
+    for (let i = 0; i < n / 2; i++) {
+      const z = Math.min(2 * i + 1 - n / 2, n / 2 - 1) * pitch;
+      rail(bar, zinc, [0.765, -0.68, z], [0.052, 0.94, 0.05], 0.187);
+      rail(bar, rubber, [0.85, -1.13, z], [0.15, 0.065, 0.61]);
+    }
+    if (bubble) canopy(root, width - 0.092, color, tier);
+    return root;
+  }
   hanger(root, width);
   rod(
     root,
@@ -484,6 +580,7 @@ export function chair(n, bubble, color) {
   bench(root, n, pitch, accent);
   for (let k = 0; k < n; k++) {
     const z = (k + 0.5 - n / 2) * pitch;
+    box(root, accent, [-0.42, -2.03, z], [0.046, 0.046, pitch - 0.16]);
     box(root, trim, [0.033, -2.654, z], [0.49, 0.057, pitch - 0.047], 0.023);
     box(root, accent, [0.279, -2.661, z], [0.014, 0.032, pitch - 0.083]);
     for (const y of [-2.28, -2.39, -2.5])
@@ -497,16 +594,20 @@ export function chair(n, bubble, color) {
       );
   }
   restraint(root, n, pitch);
-  if (bubble) canopy(root, width - 0.092, color);
+  if (bubble) canopy(root, width - 0.092, color, tier);
   return root;
 }
 
 // A fixed-grip single. The offset hanger leaves the loading side open.
 // The wire back, swing bar and bent footrest share the seat's outside rail.
-export function singleChair(detail) {
+export function singleChair(tier) {
+  const detail = tier === "near";
   const g = new Group();
   const teal = mat(0x167d75, 0.37, 0.34);
   box(g, steel, [0, 0, 0], [0.35, 0.11, 0.14]);
+  if (tier !== "far")
+    for (const x of [-0.21, -0.07, 0.07, 0.21])
+      box(g, vinyl, [x, -2.65, 0], [0.11, 0.035, 0.56]);
   if (detail) {
     for (const x of [-0.105, 0.105]) {
       rod(g, trim, [x, -0.067, -0.074], [x, -0.067, 0.074], 0.037, 6);
@@ -584,11 +685,15 @@ export function singleChair(detail) {
     );
     rod(g, rubber, [0.685, -3.18, -0.26], [0.685, -3.18, 0.31], 0.032);
   } else {
-    box(g, teal, [0, -0.43, 0], [0.125, 0.87, 0.12]);
-    box(g, teal, [0, -0.86, -0.19], [0.125, 0.115, 0.5]);
-    box(g, teal, [0, -1.8, -0.38], [0.13, 1.95, 0.13]);
-    box(g, teal, [-0.31, -2.41, 0], [0.1, 0.72, 0.67], 0, 0.15);
-    box(g, teal, [0.315, -2.78, -0.38], [0.084, 1.06, 0.085], 0, 0.66);
+    box(g, teal, [0, -0.4, 0], [0.08, 0.8, 0.08]);
+    box(g, teal, [0, -0.9, -0.19], [0.083, 0.47, 0.08]).rotation.x = 1.04;
+    box(g, teal, [0, -1.89, -0.38], [0.08, 1.82, 0.08]);
+    for (const z of [-0.31, 0, 0.31])
+      box(g, teal, [-0.35, -2.41, z], [0.054, 0.72, 0.045], 0, 0.15);
+    box(g, teal, [-0.4, -2.07, 0], [0.06, 0.055, 0.67]);
+    box(g, teal, [0.37, -2.4, 0], [0.065, 0.06, 0.72]);
+    box(g, teal, [0.18, -2.4, -0.38], [0.4, 0.06, 0.06]);
+    box(g, teal, [0.315, -2.78, -0.38], [0.068, 1.06, 0.068], 0, 0.66);
     box(g, teal, [0.63, -3.18, 0], [0.08, 0.08, 0.8]);
   }
   box(g, rubber, [0, -2.72, 0], [0.579, 0.13, 0.592], detail ? 0.043 : 0);
