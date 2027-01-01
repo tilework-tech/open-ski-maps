@@ -1323,6 +1323,10 @@ for (const [subject, name, most] of [
 ])
   test(`zooming in on ${name} never swaps its detail all at once`, async (t) => {
     const ui = await openPage(t, { width: 720, height: 450 });
+    // Streamed ground changes the picture too. Without it, only models do.
+    await ui.page.route("**/pack/detail/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "" }),
+    );
     await ui.open(pick("killington"));
     await ui.set({
       time: "Midday",

@@ -66,6 +66,10 @@ async function run(engine, id, slug, subject) {
         next();
       });
   });
+  // Streamed ground changes the picture too. Without it, only models do.
+  await page.route("**/pack/detail/**", (route) =>
+    route.fulfill({ contentType: "text/html", body: "" }),
+  );
   await page.goto(`${site.base}${engine}/?mountain=${slug}`);
   await page.waitForFunction(() => window.bench?.ready);
   await page.evaluate(() =>
