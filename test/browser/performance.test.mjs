@@ -477,8 +477,26 @@ test("time, weather and layers change without compiling another shader", async (
 });
 
 test("another day or another report changes the snow on rock without a shader, a texture or a redraw at rest", async (t) => {
-  const ui = await openPage(t);
-  await ui.open(pick("snowbird"));
+  const ui = await openPage(t),
+    folder = mkdtempSync(tmpdir() + "/steep-") + "/";
+  t.after(() => rmSync(folder, { recursive: true }));
+  // A pyramid whose sides rise by 42 degrees.
+  writePack(
+    folder,
+    resort(
+      { operations: undefined },
+      {
+        ground: (x, z) => 2300 - 0.9 * Math.max(Math.abs(x), Math.abs(z)),
+        trees: () => 0,
+      },
+    ),
+  );
+  await ui.page.route("**/mountains/testberg/pack/*", (route) =>
+    route.fulfill({
+      path: folder + new URL(route.request().url()).pathname.split("/").at(-1),
+    }),
+  );
+  await ui.open("testberg");
   await ui.set({ time: "Midday", weather: "Clear" });
   await ui.quiet();
   const before = await ui.memory(),
