@@ -1341,8 +1341,15 @@ async function streamedPage(t, size, { answer, init, raw = detailed() } = {}) {
       },
       [target, eye],
     );
-  const picture = async () =>
-    PNG.sync.read(await ui.page.locator("#host").screenshot());
+  /** The page once it holds still. A busy processor draws the last frame late. */
+  const picture = async () => {
+    for (let last; ;) {
+      const now = await ui.page.locator("#host").screenshot();
+      if (last?.equals(now)) return PNG.sync.read(now);
+      last = now;
+      await ui.page.waitForTimeout(500);
+    }
+  };
   return { ...ui, asked, look, picture };
 }
 /** The share of pixels that differ clearly. */
