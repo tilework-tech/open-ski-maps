@@ -27,6 +27,20 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Lift lines on the lifts, 1 January 2027
+
+The status of each lift moved from a 2D canvas over the picture onto its cable in the 3D scene, where the mountain can hide it. Nothing is drawn on that canvas over the 3D map any more.
+
+| Killington in software rendering                |  Before |   After |
+| ----------------------------------------------- | ------: | ------: |
+| Median orbit frame, phone, duel.mjs, 6 rounds   |  390 ms |  344 ms |
+| Median orbit frame, desktop, duel.mjs, 6 rounds |  530 ms |  488 ms |
+| At rest with moving lifts, phone, 3 visits      |  100 ms |   84 ms |
+| Load to interactive, phone slowed 4×, 3 visits  | 9426 ms | 9393 ms |
+| Draw calls at rest, desktop                     |      22 |      24 |
+
+The last three rows come from an earlier commit of the same change. Its lines added 0.07 MB of buffers on the largest map. No real phone was available.
+
 ## Marks on the mountain, 1 January 2027
 
 Notes, park pins, exits, hazards, the visitor and the chosen place moved from page elements over the map into the 3D scene. The busy map has 12 notes, the 2 markers of Backcountry and a visitor with a 60 m circle.
