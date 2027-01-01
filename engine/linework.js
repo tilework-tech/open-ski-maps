@@ -186,12 +186,20 @@ export const lined = ({ trails, offmap, navigation }) => [
   ...(navigation?.cutback ?? []),
 ];
 
+/** Where the groomed part of a run begins and ends, if only a part is groomed. */
+function groomedEnds(f, ops) {
+  const part = ops.groomedPath(f);
+  if (!part || part === f.path) return [];
+  const from = f.path.indexOf(part[0]);
+  return [from, from + part.length - 1];
+}
+
 /**
  * Lay out the lines of a pack. Returns their points for a texture, a record for
  * each feature of `lined`, and the triangles inside areas.
  */
 export function layLines(pack) {
-  const { spacing, radius } = pack,
+  const { spacing, radius, ops } = pack,
     ground = drawnGround(pack),
     woods = clearings(pack);
   // Two texels for a point: where it is, with its meters along the line, and then
@@ -199,8 +207,8 @@ export function layLines(pack) {
   // far lines there shine through woods.
   let data = new Float32Array(8 * ROW * 32),
     count = 0;
-  function lay(path, wooded) {
-    const { points, stops } = drape(path, ground, { within: WITHIN }),
+  function lay(path, wooded, keep) {
+    const { points, stops } = drape(path, ground, { within: WITHIN, keep }),
       last = points.length - 1,
       line = { first: count, count: last + 1, stops, wooded };
     while ((count + last + 1) * 8 > data.length) {
@@ -259,7 +267,11 @@ export function layLines(pack) {
     rings = [], // How many corners each area has.
     lines = lined(pack).map((f) => {
       // Routes lead through woods, and so do glades.
-      const line = lay(f.path, f.type !== "trail" || !!f.glade);
+      const line = lay(
+        f.path,
+        f.type !== "trail" || !!f.glade,
+        groomedEnds(f, ops),
+      );
       if (f.type === "trail" && f.glade) line.signs = signs(line);
       if (f.approach) line.approach = lay(f.approach, true);
       if (f.type === "trail" && f.area) {

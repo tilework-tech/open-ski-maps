@@ -398,14 +398,8 @@ export function watchLines() {
     wanted = false;
     // Put back the picture that the capture painted over.
     if (found) await redraw();
-    const { width, height } = canvas;
-    return (
-      found ?? {
-        width,
-        height,
-        data: new Uint8ClampedArray(width * height * 4),
-      }
-    );
+    if (!found) throw new Error("The map did not draw its lines again");
+    return found;
   };
 }
 

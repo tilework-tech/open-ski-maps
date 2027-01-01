@@ -38,9 +38,10 @@ export function drawnGround(pack) {
  *
  * `apart` is the most meters between two looks at the ground. With `within`, only
  * the points stay that a straight line would miss by more than so many meters,
- * and a stop that went is the one before it.
+ * and a stop that went is the one before it. The points of the path that `keep`
+ * counts always stay.
  */
-export function drape(path, ground, { apart = 10, within } = {}) {
+export function drape(path, ground, { apart = 10, within, keep = [] } = {}) {
   const looks = [],
     ends = [];
   const add = (x, z) => looks.push(x, ground(x, z), z);
@@ -54,7 +55,14 @@ export function drape(path, ground, { apart = 10, within } = {}) {
     add(x, z);
     ends.push(looks.length / 3 - 1);
   });
-  const kept = within === undefined ? null : bends(looks, within),
+  const kept =
+      within === undefined
+        ? null
+        : bends(
+            looks,
+            within,
+            keep.map((i) => ends[i]),
+          ),
     points = [],
     stops = [];
   for (let i = 0, next = 0; i < looks.length / 3; i++) {
@@ -64,12 +72,18 @@ export function drape(path, ground, { apart = 10, within } = {}) {
   }
   return { points, stops };
 }
-/** Which points a line needs, so that none is farther from it than `within`. */
-function bends(at, within) {
+/**
+ * Which points a line needs, so that none is farther from it than `within`. Those
+ * in `fixed`, from first to last, are among them.
+ */
+function bends(at, within, fixed) {
   const last = at.length / 3 - 1,
     kept = new Uint8Array(last + 1),
-    open = [0, last];
-  kept[0] = kept[last] = 1;
+    open = [];
+  [0, ...fixed, last].forEach((i, k, all) => {
+    kept[i] = 1;
+    if (k) open.push(all[k - 1], i);
+  });
   while (open.length) {
     const to = open.pop(),
       from = open.pop(),

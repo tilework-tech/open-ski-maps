@@ -185,7 +185,7 @@ export const drawn = (f, { ops, previous, layers, spotlight }) =>
   (!!spotlight && ops.grooming(f, previous) === "reported");
 /**
  * Draw the trails and routes in `lines`, from the bottom up. This alone decides
- * how each of them looks. A `pen` knows where the lines are and how to paint:
+ * how each of them looks. `glow` says whether lit runs shine, as they do from far. A `pen` knows where the lines are and how to paint:
  *
  * - `stroke(line, looks)` paints one line in several looks, one over the other.
  *   A look has a `width` in CSS pixels, an `ink` and an `alpha`, and may have a
@@ -195,7 +195,7 @@ export const drawn = (f, { ops, previous, layers, spotlight }) =>
  * - `trees(line, shut)` and `teeth(line, ink)` put signs along a line.
  * - `part(line, from, to)` is the line between two points of its path.
  */
-export function paintRoutes(pen, lines, current, state) {
+export function paintRoutes(pen, lines, current, state, glow = 0) {
   const { ops } = state;
   // Draw closures first so a junction never washes out an open line.
   const faded = [],
@@ -224,7 +224,7 @@ export function paintRoutes(pen, lines, current, state) {
     }
   }
   const shines = (f) =>
-    state.style === 3 && f.lit && ops.running(f, state.previous);
+    !!glow && state.style === 3 && f.lit && ops.running(f, state.previous);
   const casingOf = (f) => (shines(f) ? "#ffd27a" : CASING);
   for (const [f, line] of [...open, ...picked])
     if (shines(f)) pen.lamps(line, LAMPS);

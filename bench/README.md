@@ -21,6 +21,17 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Trail lines on the snow, 1 January 2027
+
+Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines are still on that canvas.
+
+| Measure      | Before | After |
+| ------------ | -----: | ----: |
+| RESULTS_HERE |        |       |
+
+- Pixel comparisons with older engines now differ on purpose along these lines.
+- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map.
+
 ## Pass 6, 30 December 2026
 
 [Pass 6](pass-6/README.md) compares Killington, Vail and Whistler Blackcomb with the sharper HUD. Mean scripting per frame fell 14.6% on mobile and 10.1% on desktop. First frames arrived about 7% earlier. Frame intervals changed little.
@@ -101,7 +112,7 @@ Findings:
 
 Still to do:
 
-1. **Trail and lift lines in WebGL.** They take about 40% of an orbit frame. It will change their edges a little, so the pixel limit needs a decision first.
+1. **Trail and lift lines in WebGL.** Done for trails and routes on 1 January 2027. Lift lines are still on the canvas. In this pass, all lines together took about 40% of an orbit frame.
 2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.
 3. **Slope readout precision.** Still a product decision.
 

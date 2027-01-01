@@ -45,8 +45,12 @@ export function preparer(signal) {
         worker.onerror = (e) => {
           e.preventDefault();
           reject(e);
+          later(null);
         };
-        worker.onmessageerror = reject;
+        worker.onmessageerror = (e) => {
+          reject(e);
+          later(null);
+        };
         // This copies the compressed grids. The host may still need its own. It
         // throws when the host's object holds something that cannot be copied.
         worker.postMessage({ raw, want, ...message }, moved);
@@ -81,6 +85,11 @@ export function preparer(signal) {
     });
     // Nobody may be waiting when the map goes.
     lines.catch(() => {});
+    const leaveOff = () => {
+      stop();
+      // A listener that stays would keep the files of the pack in memory.
+      signal.removeEventListener("abort", drop);
+    };
     try {
       const made = await Promise.race([
         work().catch(() => null),
@@ -91,13 +100,11 @@ export function preparer(signal) {
       ]);
       if (made?.land) {
         made.land.lines = lines.then((laid) => {
-          stop();
-          // A listener that stays would keep the files of the pack in memory.
-          signal.removeEventListener("abort", drop);
+          leaveOff();
           return laid ?? prepareLines(raw, made.grids);
         });
         made.land.lines.catch(() => {});
-      } else stop();
+      } else leaveOff();
       return made;
     } finally {
       // This one would even keep the whole result.

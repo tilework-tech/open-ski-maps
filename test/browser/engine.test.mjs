@@ -635,6 +635,80 @@ test("trees in front of a run cover its line, and most of it still shows", async
   assert.deepEqual(ui.errors, []);
 });
 
+test("trees make way for the line of a run that is far away", async (t) => {
+  const path = [
+      [-700, 700],
+      [700, 700],
+    ],
+    ui = await oneRun(t, path, [
+      [0, 700],
+      [0, 1100, 2100],
+    ]),
+    look = (trees) => ui.shot("far trees " + trees, { trees, places: false });
+  const open = await look(false),
+    wooded = await look(true);
+  let line = 0,
+    kept = 0;
+  for (let i = 0; i < open.data.length; i += 4)
+    if (green(open, i)) {
+      line++;
+      if (green(wooded, i)) kept++;
+    }
+  assert.ok(line > 500, line + " pixels without trees");
+  assert.ok(kept > line * 0.97, `${kept} of ${line} pixels stay`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the 3D map marks glades with trees, shades areas and dots the way up", async (t) => {
+  const ui = await openPage(t, { width: 1000, height: 700 }),
+    raw = computed();
+  raw.mountain.cameras = [{ name: "Above", target: [0, 0], eye: [0, 5200, 1] }];
+  raw.operations.today.closedTrails = [];
+  raw.trails.features = [
+    raw.trails.features.find((f) => f.glade),
+    {
+      id: "bowl",
+      name: "Bowl",
+      difficulty: "intermediate",
+      area: true,
+      path: [
+        [300, 300],
+        [1000, 300],
+        [1000, 1000],
+        [300, 1000],
+        [300, 300],
+      ],
+    },
+  ];
+  await ui.mount(raw);
+  const count = async (layers) => {
+    await ui.set({ layers: { lifts: false, places: false, ...layers } });
+    await ui.frames();
+    return ui.page.evaluate(async () => {
+      const { data } = await window.trailLines(),
+        found = { tree: 0, shade: 0, purple: 0 };
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b, a] = data.subarray(i, i + 4);
+        const near = (x, y, z) =>
+          Math.abs(r - x) + Math.abs(g - y) + Math.abs(b - z) < 24;
+        if (a > 230 && near(23, 115, 76)) found.tree++;
+        // The ground stays visible under the shade.
+        if (a > 20 && a < 80 && near(0, 101, 230)) found.shade++;
+        if (a > 230 && near(220, 174, 255)) found.purple++;
+      }
+      return found;
+    });
+  };
+  const trails = await count({});
+  assert.ok(trails.tree > 30, trails.tree + " pixels of trees");
+  assert.ok(trails.shade > 2000, trails.shade + " pixels of shade");
+  assert.equal(trails.purple, 0);
+  const routes = await count({ trails: false, backcountry: true });
+  assert.deepEqual([routes.tree, routes.shade], [0, 0]);
+  assert.ok(routes.purple > 100, routes.purple + " pixels of ski lines");
+  assert.deepEqual(ui.errors, []);
+});
+
 test("riders ski on top of the line of their run", async (t) => {
   const ui = await oneRun(
     t,

@@ -982,7 +982,9 @@ for (const [device, init] of [["a computer"], ["a phone", phoneTextures]])
       layers: { steepness: true },
     });
     await ui.quiet();
-    const before = PNG.sync.read(await ui.page.screenshot()).data;
+    const before = PNG.sync.read(await ui.page.screenshot()).data,
+      lines = await ui.lines();
+    await ui.quiet();
     const draws = await ui.page.evaluate(async () => {
       const canvas = window.bench.root().querySelector("#map"),
         lose = canvas.getContext("webgl2").getExtension("WEBGL_lose_context");
@@ -1008,6 +1010,7 @@ for (const [device, init] of [["a computer"], ["a phone", phoneTextures]])
     for (let j = 0; j < now.length; j += 4)
       if (Math.abs(before[j + 1] - now[j + 1]) > 12) changed++;
     assert.ok(changed < (now.length / 4) * 0.005, changed + " pixels changed");
+    assert.equal(await ui.lines(), lines, "the same trail lines");
     assert.deepEqual(ui.errors, []);
   });
 

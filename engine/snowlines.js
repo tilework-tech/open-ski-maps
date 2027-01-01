@@ -114,7 +114,7 @@ void main(){
  vec2 along2=vec2(A.w,B.w);`
  }
  gl_Position=vec4(2.,2.,2.,1.);
- if(max(from.z,to.z)>-${NEAR}.&&min(from.z,to.z)>-${NEAR}.)return;
+ if(min(from.z,to.z)>-${NEAR}.)return;
  look=texelFetch(looks,ivec2(0,row),0);
  vec4 more=texelFetch(looks,ivec2(2,row),0);
  // Leave out what lies behind the eye.
@@ -319,21 +319,21 @@ export function snowLines(
 ) {
   const scene = new T.Scene(),
     lines = new Map(lined(pack).map((f, i) => [f, laid[i]])),
-    // The most segments that could ever be drawn, so that nothing grows later.
-    demand = { lines: 0, longest: 0, lamps: 0, signs: 0 };
+    // The most that could ever be drawn, so that nothing grows later.
+    demand = { lines: 0, lamps: 0, signs: 0 };
   scene.name = "Snow lines";
   for (const [f, line] of lines) {
-    const plain = f.type === "trail" && !f.glade && !f.area,
-      strokes = plain
+    // Ribs, a casing with its ink, and a stripe. A chosen line has a halo more, and
+    // still fits, because one stroke paints two looks.
+    const strokes =
+      f.type === "trail" && !f.area
         ? 3
-        : f.type === "offmap" || f.type === "corridor"
-          ? 1
-          : 2;
+        : f.type === "trail" || f.type === "cutback"
+          ? 2
+          : 1;
     for (const part of [line, line.approach]) {
       if (!part) continue;
-      const segments = part.count - 1;
-      demand.lines += segments * strokes * (part.wooded ? 2 : 1);
-      demand.longest = Math.max(demand.longest, segments * 2);
+      demand.lines += (part.count - 1) * strokes * (part.wooded ? 2 : 1);
     }
     if (f.lit) demand.lamps += line.count - 1;
     demand.signs += line.signs?.length ?? 0;
@@ -409,7 +409,7 @@ export function snowLines(
       entry: [new Uint32Array((fine ? n + pieces : n) * wide), wide],
     });
   const stroke = material(lineVertex(fine), lineFragment),
-    strokes = many("Lines", room(demand.lines + 2 * demand.longest), stroke, 2);
+    strokes = many("Lines", room(demand.lines), stroke, 2);
   // Runs glow once where they meet themselves or each other, or the soft light
   // would add up to spots. The stencil remembers where each ring of it has been.
   const lamps = demand.lamps
@@ -475,7 +475,6 @@ export function snowLines(
         geometry.instanceCount = n / itemSize;
         mesh.visible = n > 0;
         if (!moved) return;
-        target.clearUpdateRanges();
         target.addUpdateRange(0, n);
         target.needsUpdate = true;
       },
@@ -626,6 +625,7 @@ export function snowLines(
       new Map(shown(pack, state).map((f) => [f, lines.get(f)])),
       state.highlight,
       state,
+      uniforms.glow.value,
     );
     for (const one of [line, ...rings, ...(tree || [])]) one.end();
   }
@@ -634,8 +634,11 @@ export function snowLines(
     update,
     /** `glow` from 0 to 1 is how much of the lamps' light the lines must draw. */
     look(eye, { width, height }, ratio, glow) {
+      const { glow: shown } = uniforms,
+        dark = !shown.value;
       uniforms.view.value.set(width, height, ratio);
-      uniforms.glow.value = glow;
+      shown.value = glow;
+      if (dark !== !glow) update(state);
       if (!(fine?.uniforms.disc.value.z > 0)) cutFrom.x = Infinity;
       else if (cutFrom.distanceTo(eye) > SPAN) {
         cutFrom.copy(eye);
