@@ -339,13 +339,15 @@ export function createLifts(
     pools = new Map(),
     shared = new Map();
   const pads = served.length
-    ? ["base", "top"].map((end) =>
-        instanced(
-          group,
-          geometry("landing-" + end, true),
-          material,
-          served.length,
-          "terminal " + end,
+    ? ["near", "mid", "far"].flatMap((tier) =>
+        ["base", "top"].map((end) =>
+          instanced(
+            group,
+            geometry("landing-" + end, tier),
+            material,
+            served.length,
+            "terminal " + end,
+          ),
         ),
       )
     : [];
@@ -374,9 +376,10 @@ export function createLifts(
       return all;
     };
     const n = counts.get(key);
-    made.distant = share(kind + "|" + color, n, () => ({
+    const paint = kind.startsWith("terminal") ? undefined : color;
+    made.distant = share(kind + "|" + paint, n, () => ({
       kind,
-      color,
+      look: { color: paint },
       meshes,
     }));
     if (!constant(kind))
@@ -398,24 +401,21 @@ export function createLifts(
   for (const made of pools.values()) {
     const { distant } = made;
     if (!distant.mesh) {
-      distant.mesh = instanced(
-        group,
-        geometry(distant.kind, false, distant),
-        material,
-        distant.n,
-        distant.kind,
-        true,
-      );
-      distant.meshes.push(distant.mesh);
+      detail(distant, "far");
+      if (!constant(distant.kind)) {
+        const { kind, look, n, meshes } = distant;
+        distant.middle = { kind, look, n, meshes };
+        detail(distant.middle, "mid");
+      }
     }
-    made.far = distant.mesh;
   }
-  /** Build a close-up model. It is null when there is nothing to draw. */
-  function detail(part) {
-    const shape = geometry(part.kind, true, part.look);
+  /** Build an instance pool. A sign with no lettering has no mesh. */
+  function detail(part, tier = "near") {
+    const shape = geometry(part.kind, tier, part.look);
+    const suffix = tier === "near" ? " detail" : tier === "mid" ? " mid" : "";
     part.mesh =
       shape &&
-      instanced(group, shape, material, part.n, part.kind + " detail", true);
+      instanced(group, shape, material, part.n, part.kind + suffix, true);
     if (shape) {
       // Add the color buffer now. Adding it later compiles the shader again.
       part.mesh.setColorAt(0, white);
@@ -435,7 +435,7 @@ export function createLifts(
         fresh.add(mesh);
         return { name, origin, mesh };
       });
-      if (["tower", "gondola", "tram"].includes(part.kind)) {
+      if (tier === "near" && ["tower", "gondola", "tram"].includes(part.kind)) {
         const panel = numberPlates(part.kind);
         part.plates = instanced(
           group,
@@ -453,7 +453,7 @@ export function createLifts(
     return part.mesh;
   }
   const terminals = support.filter((item) =>
-    item.pool.far.name.startsWith("terminal"),
+    item.pool.distant.kind.startsWith("terminal"),
   );
   const fastest = Math.max(
     SWAY,
@@ -547,16 +547,25 @@ export function createLifts(
     const { path, pads: ends } = line;
     for (const pad of ends) {
       const { p, top, cos, sin } = pad;
-      if (p.distanceToSquared(viewer) > 300 ** 2) continue;
+      const range = p.distanceToSquared(viewer);
       const pos = p.clone();
       pos.y = pad.level;
-      put(pads[+top], pos, cos, sin, scale, scale, path.tint);
+      put(
+        pads[+top + (range < 300 ** 2 ? 0 : range < 580 ** 2 ? 2 : 4)],
+        pos,
+        cos,
+        sin,
+        scale,
+        scale,
+        path.tint,
+      );
       rampPose(pad, rampMatrix);
       ramp.setMatrixAt(ramp.count++, rampMatrix);
     }
   }
 
-  function articulate(model, line, s, cos, sin, segment) {
+  function articulate(part, line, s, cos, sin, segment) {
+    if (!part?.joints?.length) return;
     const { path, summit = 0, at } = line;
     const distance = Math.min(s, at.cycle - s, Math.abs(s - summit));
     const raised =
@@ -575,35 +584,39 @@ export function createLifts(
       .makeRotationY(Math.atan2(sin, cos))
       .scale(scaleVector.setScalar(scale * line.size))
       .setPosition(pos);
-    for (const part of model.near)
-      for (const j of part.joints ?? [])
-        joint(j, base, path.tint, raised, door, slope, 0);
+    for (const j of part.joints)
+      joint(j, base, path.tint, raised, door, slope, 0);
   }
-  /** Draw one model and return its squared distance from the viewer. */
-  function place({ far, near }, p, cos, sin, sy, path, number, size = 1) {
+  /** Return the part whose pivots follow this carrier. */
+  function place(model, p, cos, sin, sy, path, number, size = 1) {
+    const { near, distant } = model;
+    const terminal = distant.kind.startsWith("terminal");
     const range = p.distanceToSquared(viewer),
       wide = scale * size,
       tall = sy * size;
-    if (
-      near.length &&
-      range < (far.name.startsWith("terminal") ? 580 : 365) ** 2
-    )
-      for (const part of near) {
-        const mesh = part.mesh === undefined ? detail(part) : part.mesh;
-        if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint);
-        if (part.plates)
-          put(
-            part.plates,
-            p,
-            cos,
-            sin,
-            wide,
-            tall,
-            digits.setRGB(Math.floor(number / 10) % 10, number % 10, 0),
-          );
-      }
-    else put(far, p, cos, sin, wide, tall, path.tint);
-    return range;
+    if (!near.length || range >= (terminal ? 580 : 365) ** 2) {
+      const part =
+        distant.middle && range < (terminal ? 1500 : 950) ** 2
+          ? distant.middle
+          : distant;
+      put(part.mesh, p, cos, sin, wide, tall, path.tint);
+      return part;
+    }
+    for (const part of near) {
+      const mesh = part.mesh === undefined ? detail(part) : part.mesh;
+      if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint);
+      if (part.plates)
+        put(
+          part.plates,
+          p,
+          cos,
+          sin,
+          wide,
+          tall,
+          digits.setRGB(Math.floor(number / 10) % 10, number % 10, 0),
+        );
+    }
+    return near[0];
   }
   function begin(meshes) {
     for (const mesh of meshes) mesh.count = 0;
@@ -658,9 +671,10 @@ export function createLifts(
         while (k < segments.length - 1 && segments[k + 1].start <= s) k++;
         const { a, b, cos, sin, start, distance } = segments[k];
         pos.lerpVectors(a, b, (s - start) / distance);
-        const range = place(models[i], pos, cos, sin, scale, path, i + 1, size);
-        if (range < 365 ** 2 && (line.pads || line.size !== 1)) {
-          articulate(models[i], line, s, cos, sin, segments[k]);
+        const range = pos.distanceToSquared(viewer);
+        const part = place(models[i], pos, cos, sin, scale, path, i + 1, size);
+        if (line.pads || line.size !== 1) {
+          articulate(part, line, s, cos, sin, segments[k]);
           if (line.pads && range < 300 ** 2)
             people.ride(line, i, s, pos, cos, sin, line.cabin(i));
         }
@@ -692,8 +706,8 @@ export function createLifts(
   const waiting = [
     ...queue.meshes,
     ...(people?.meshes ?? []),
-    ...pads,
-    ...(ramp ? [ramp] : []),
+    ...fixed,
+    ...carriers,
   ];
   function prepare() {
     // The skiers are built already and only have to reach the GPU.

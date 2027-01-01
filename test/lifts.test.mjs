@@ -215,7 +215,7 @@ test("bubble color comes from the data", () => {
 });
 test("station signs accept accents, long names and no name", () => {
   for (const sign of ["Télésiège Été", "A".repeat(60), "", "日本"]) {
-    const g = geometry("terminal-flat", true, { sign });
+    const g = geometry("terminal-flat", "near", { sign });
     const box = new T.Box3().setFromBufferAttribute(g.attributes.position);
     const size = box.getSize(new T.Vector3());
     assert.ok(Number.isFinite(size.length()) && size.x < 24, sign);
@@ -437,4 +437,103 @@ test("cabin hardware stays visible from across the trail at 320 metres", () => {
     );
   };
   assert.ok(detail(320) > detail(2000) * 3);
+});
+
+// Cast through the finished meshes in model space, with the joints at rest.
+function sample(kind, tier, origin, direction) {
+  const body = geometry(kind, tier);
+  const ray = new T.Raycaster(
+    new T.Vector3(...origin),
+    new T.Vector3(...direction),
+  );
+  const material = new T.MeshBasicMaterial({ side: T.DoubleSide });
+  const meshes = [new T.Mesh(body, material)];
+  for (const j of body.userData.joints) {
+    const mesh = new T.Mesh(j.shape, material);
+    mesh.position.copy(j.origin);
+    mesh.updateMatrixWorld();
+    meshes.push(mesh);
+  }
+  const hit = ray.intersectObjects(meshes)[0];
+  if (!hit) return null;
+  const c = hit.object.geometry.attributes.color,
+    i = hit.face.a;
+  return {
+    point: hit.point,
+    color: new T.Color(c.getX(i), c.getY(i), c.getZ(i)),
+    glass: c.getW(i) < 0,
+  };
+}
+for (const tier of ["near", "mid", "far"]) {
+  test("roof profile, dark loading lane and amber edge at tier " + tier, () => {
+    for (const style of ["dome", "plain", "wedge", "flat"]) {
+      const kind = "terminal-" + style;
+      const above = (z) => sample(kind, tier, [-5, 10, z], [0, -1, 0]);
+      const height = above(0).point.y;
+      assert.ok(
+        Math.abs(
+          height - { dome: 4.72, plain: 3.84, wedge: 3.84, flat: 4.28 }[style],
+        ) < 0.12,
+        kind,
+      );
+      const deck = (z) => sample(kind, tier, [-5, -2, z], [0, -1, 0]).color;
+      assert.ok(deck(3).b < 0.15, kind);
+      assert.ok(deck(4.76).r > 0.8 && deck(4.76).b < 0.1, kind);
+    }
+  });
+  test(
+    "the bubble is a reflective visor open at the rear at tier " + tier,
+    () => {
+      for (const n of [4, 6, 8]) {
+        const kind = "bubble-" + n;
+        assert.ok(sample(kind, tier, [2, -1.72, 0.2], [-1, 0, 0])?.glass);
+        assert.equal(sample(kind, tier, [0, -1.72, 0.2], [-1, 0, 0]), null);
+      }
+    },
+  );
+  test("each chair keeps a footrest below the seat at tier " + tier, () => {
+    for (const n of [1, 2, 3, 4, 6, 8]) {
+      const hit = [0, 0.17, 0.4, 0.55].some(
+        (z) =>
+          sample(
+            "chair-" + n,
+            tier,
+            [2, n === 1 ? -3.18 : -3.25, z],
+            [-1, 0, 0],
+          )?.point.x > 0.45,
+      );
+      assert.ok(hit, n + " seats");
+    }
+  });
+  test("tower sheaves have daylight between wheels at tier " + tier, () => {
+    for (const kind of ["tower", "lattice"]) {
+      const through = (x) =>
+        sample(
+          kind,
+          tier,
+          [x, kind === "tower" ? x * 0.24 - 0.14 : -0.12, 3.6],
+          [0, 0, -1],
+        );
+      assert.ok(through(kind === "tower" ? 2.12 : 1.23), kind);
+      assert.ok(
+        (through(kind === "tower" ? 1.81 : 0.82)?.point.z ?? 0) < 2.87,
+        kind,
+      );
+    }
+  });
+}
+test("line models step down twice as the eye pulls back", () => {
+  const scene = create([lift("bubble-6", 6)]);
+  const eye = camera.clone();
+  function cost(distance) {
+    eye.position.set(160, 0, distance);
+    scene.tick(0, eye);
+    return each(scene.group, (m) =>
+      m.name.startsWith("bubble-6") ? m.geometry.index.count : 0,
+    ).reduce((a, b) => a + b, 0);
+  }
+  const hero = cost(60),
+    middle = cost(550),
+    distant = cost(5000);
+  assert.ok(hero > middle && middle > distant && distant > 0);
 });

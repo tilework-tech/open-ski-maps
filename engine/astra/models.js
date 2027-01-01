@@ -1,4 +1,4 @@
-// The lift kit. Retain the moving joints on close models.
+// Chair bars and hoods pivot at every distance. Smaller hardware moves up close.
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { compact } from "../compact.js";
@@ -14,9 +14,6 @@ import {
 } from "./line.js";
 import { chair, singleChair } from "./chair.js";
 import { gondola } from "./gondola.js";
-
-const BUBBLE = "#0873ee",
-  CABIN = "#3574a1";
 
 const assets = new Map();
 // One vertex-colored material per model keeps both draw calls and night illumination bounded.
@@ -72,73 +69,30 @@ export function liftMaterial() {
   return mat;
 }
 
-function proxy(kind, color, close) {
+function simple(kind, color, tier) {
   const g = new T.Group();
   const iron = 0x242539,
     silver = 0x7c8998,
     snow = 0xe9f6ff;
-  function part(color, x, y, z, w, h, d, geo = new T.BoxGeometry()) {
+  function part(color, x, y, z, w, h, d) {
     const mesh = new T.Mesh(
-      geo,
+      new T.BoxGeometry(),
       new T.MeshStandardMaterial({
         color,
         metalness: color === silver ? 0.62 : 0.15,
-        roughness: color === 0x204566 ? 0.14 : 0.45,
+        roughness: 0.45,
       }),
     );
     mesh.position.set(x, y, z);
     mesh.scale.set(w, h, d);
     g.add(mesh);
   }
-  if (["tbar", "platter", "jbar"].includes(kind)) {
+  if (constant(kind)) {
     part(silver, 0, -0.07, 0, 0.86, 0.23, 0.25);
     part(iron, 0, -0.36, 0, 0.36, 0.42, 0.45);
     part(silver, 0, -2.97, 0, 0.29, 1.57, 0.29);
   }
-  if (kind.startsWith("terminal")) {
-    const style = kind.split("-")[1];
-    part(iron, -2.5, 0.95, 0, 17, 1.25, 10.6);
-    const roof = new T.CylinderGeometry(
-      1,
-      1,
-      1,
-      8,
-      1,
-      false,
-      0,
-      Math.PI,
-    ).rotateZ(Math.PI / 2);
-    part(
-      style === "dome"
-        ? (color ?? 0x1597ff)
-        : style === "flat"
-          ? 0x374760
-          : silver,
-      -2.5,
-      1.56,
-      0,
-      17,
-      style === "dome" ? 2.83 : 2.3,
-      5.3,
-      roof,
-    );
-    part(0x204566, -2.5, 1.48, 0, 17.12, 0.76, 10.72);
-    part(silver, 0, 0, 0, 3, 0.38, 3, new T.CylinderGeometry(1, 1, 1, 12));
-    for (const side of [-1, 1])
-      part(silver, -2.5, -4, side * 4.7, 16, 0.22, 0.25);
-    part(snow, -2.55, -4.55, 0, 16.8, 0.45, 11.14);
-    for (const x of [-8.5, 2.5]) part(iron, x, -8, 0, 1.65, 16, 1.65);
-  } else if (kind === "tower") {
-    part(silver, 0, -4, 0, 0.46, 8, 0.46, new T.CylinderGeometry(0.8, 1, 1, 6));
-    part(silver, 0, 1.44, 0, 0.19, 0.2, 6.5);
-    for (const s of [-1, 1]) {
-      part(silver, 0, 0.48, s * 2.65, 0.18, 2.2, 0.18);
-      for (const x of [-1.55, 0, 1.55])
-        part(iron, x, -0.51, s * 3, 0.6, 0.64, 0.63);
-    }
-    part(silver, 0, -0.4, 0, 0.74, 0.52, 6.35);
-    for (const s of [-1, 1]) part(iron, 0, -0.27, s * 3, 4.5, 0.59, 0.48);
-  } else if (kind === "tbar") {
+  if (kind === "tbar") {
     part(iron, 0, -2, 0, 0.23, 4, 0.23);
     part(0xe8572b, 0, -4, 0, 0.23, 0.24, 2.3);
   } else if (kind === "jbar") {
@@ -159,70 +113,39 @@ function proxy(kind, color, close) {
       part(side, d * 1.21, -3.12, 0, 0.11, 0.81, 2.12);
       part(silver, 0, -2.42, d * 1.08, 2.52, 0.09, 0.09);
       part(silver, d * 1.21, -2.42, 0, 0.09, 0.09, 2.12);
-      if (!close) continue;
       part(snow, 0, -2.92, d * 1.145, 2.49, 0.092, 0.018);
+      if (tier === "far") continue;
+      if (d === 1) part(silver, 0, -0.14, 0, 1.14, 0.15, 0.19);
+      part(silver, d * 1.24, -2.88, 0, 0.06, 0.85, 0.12);
+      if (tier === "mid") continue;
       for (const x of [-1.2, -0.6, 0.6, 1.2])
         part(iron, x, -2.59, d * 1.08, 0.045, 0.34, 0.045);
       for (const z of [-0.9, -0.45, 0, 0.45, 0.9])
         part(iron, d * 1.21, -2.59, z, 0.045, 0.34, 0.045);
     }
-  } else if (kind === "gondola" || kind === "tram") {
-    part(iron, 0, -0.65, 0, 0.29, 1.4, 0.29);
-    const cabin = () =>
-      new T.CylinderGeometry(1, 0.96, 1, 8, 1, false, Math.PI / 8);
-    part(color ?? CABIN, 0, -3.13, 0, 1.23, 1.12, 1.11, cabin());
-    part(0x204566, 0, -2.08, 0, 1.23, 1.13, 1.11, cabin());
-    part(iron, 0, -0.07, 0, 1.28, 0.23, 0.28);
-    for (const s of [-1, 1]) {
-      part(iron, 0, -2.08, s * 1.02, 0.1, 1.18, 0.1);
-      part(silver, s * 0.57, -3.38, 1.19, 0.72, 0.5, 0.33);
-    }
-    part(silver, 0, -1.4, 0, 2.25, 0.36, 2.03);
-    part(snow, 0, -2.7, 0, 2.35, 0.15, 2.13);
-  } else {
-    const bubble = kind.startsWith("bubble"),
-      width = Number(kind.split("-")[1]) * 0.545 + 0.25;
-    part(iron, 0, -0.58, 0, 0.19, 1.16, 0.19);
-    part(silver, 0, -1.12, 0, 0.17, 0.18, width);
-    for (const s of [-1, 1])
-      part(iron, -0.12, -2, s * (width - 0.15) * 0.5, 0.17, 1.72, 0.17);
-    part(iron, 0, -2.72, 0, 0.9, 0.3, width);
-    part(iron, -0.31, -2.31, 0, 0.32, 0.86, width);
-    part(silver, 0.47, -2.19, 0, 0.12, 0.12, width);
-    part(color ?? 0xb93226, -0.28, -2.06, 0, 0.37, 0.16, width);
-    if (bubble)
-      part(
-        color ?? BUBBLE,
-        0.04,
-        -2.14,
-        0,
-        0.85,
-        0.89,
-        width,
-        new T.CylinderGeometry(1, 1, 1, 8).rotateX(Math.PI / 2),
-      );
   }
   return g;
 }
-function build(kind, close, look) {
+function build(kind, tier, look) {
   const [family, detail] = kind.split(/-(.*)/);
-  if (family === "landing") return landing(detail);
-  if (family === "terminal") return terminal(detail, look.sign, look.color);
+  if (family === "landing") return landing(detail, tier);
+  if (family === "terminal")
+    return terminal(detail, look.sign, look.color, tier);
   if (family === "terminalsign") return terminalSign(look.sign, look.color);
-  if (family === "tower") return tower(2);
-  if (family === "lattice") return lattice(close);
+  if (family === "tower") return tower(2, tier);
+  if (family === "lattice") return lattice(tier);
   if (["vault", "truss", "unload"].includes(family))
-    return vintageStation(family, close, look.sign);
-  if (["gondola", "tram"].includes(family)) return gondola(look);
-  if (family === "bubble") return chair(+detail, true, look.color);
-  if (kind === "chair-1") return singleChair(close);
-  return chair(+detail, false, look.color);
+    return vintageStation(family, tier, look.sign);
+  if (["gondola", "tram"].includes(family))
+    return gondola(look, tier, family === "tram");
+  if (family === "bubble") return chair(+detail, true, look.color, tier);
+  if (kind === "chair-1") return singleChair(tier);
+  return chair(+detail, false, look.color, tier);
 }
 // These are light enough to need no detailed kit.
 const plain = (kind) => /^(platter|tbar|jbar|cabriolet)$/.test(kind);
 /** Kinds that look the same at any distance, so they need no second model. */
 export const constant = (kind) => /^(platter|tbar|jbar)$/.test(kind);
-const vintage = (kind) => /^(lattice|vault|truss|unload|chair-1)$/.test(kind);
 
 /**
  * What to draw up close. A terminal's body is large and every terminal with the
@@ -238,22 +161,22 @@ export function details(kind, look) {
 }
 /**
  * Merged, vertex-colored geometry, or null for a sign without letters. `look`
- * holds sign, color, brand and accent.
+ * holds sign, color, brand and accent. Tiers are "near", "mid" and "far".
  */
-export function geometry(kind, close, look = {}) {
+export function geometry(kind, tier, look = {}) {
+  const close = tier === "near";
   const key = [
     kind,
-    close,
+    tier,
     look.color,
     ...(close ? [look.sign, look.brand, look.accent] : []),
   ].join("|");
   if (!assets.has(key)) {
-    const model =
-      plain(kind) || (!close && !vintage(kind))
-        ? proxy(kind, look.color, close)
-        : build(kind, close, look);
+    const model = plain(kind)
+      ? simple(kind, look.color, tier)
+      : build(kind, tier, look);
     const joints = [];
-    if (close)
+    if (close || kind.startsWith("bubble") || kind.startsWith("chair"))
       for (const pivot of [...model.children]) {
         if (
           ![

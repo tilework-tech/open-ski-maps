@@ -7,8 +7,8 @@ import { swap } from "./shader.js";
 // instance is a cluster of trees. Placement comes from a texture with one texel
 // per tree: x, y, z and size. The heading follows from its number in the block.
 
-// Distant trees use two four-sided tiers. Closer trees have five sides and a
-// third tier near the focus. Each side needs its own flat normal, so the
+// A tapered trunk costs three faces. Two staggered skirts take 7,
+// with five more near the focus. The overview uses one wider skirt. The
 // base vertex that starts a side carries that side's normal and the shader
 // reads it with `flat` interpolation. The apex is shared.
 function cones(firstVertex) {
@@ -17,21 +17,25 @@ function cones(firstVertex) {
     member = [],
     index = [];
   for (const [base, radius, tip, sides] of [
-    [0, 0.31, 0.72, 5],
-    [0.32, 0.245, 1, 5],
-    [0.61, 0.174, 1.0, 5],
-    [0, 0.335, 0.72, 4],
-    [0.32, 0.265, 1, 4],
+    [0, 0.044, 0.76, 3],
+    [0.21, 0.298, 0.76, 4],
+    [0.466, 0.231, 1.02, 3],
+    [0.625, 0.156, 1.02, 5],
+    [0, 0.044, 0.76, 3],
+    [0.212, 0.29, 1.02, 5],
   ])
     for (let n = 0; n < CLUSTER; n++) {
       const start = position.length / 3,
         apex = start + sides;
-      const rim = (i) =>
-        new T.Vector3(
-          radius * Math.cos((i * 2 * Math.PI) / sides),
-          base,
-          radius * Math.sin((i * 2 * Math.PI) / sides),
+      const rim = (i) => {
+        i %= sides;
+        const a = (i * 2 * Math.PI) / sides + base * 7.4;
+        return new T.Vector3(
+          radius * Math.cos(a),
+          base ? base + 0.029 * Math.sin(i * 5) : 0,
+          radius * Math.sin(a),
         );
+      };
       const top = new T.Vector3(0, tip, 0);
       for (let i = 0; i < sides; i++) {
         const p = rim(i),
@@ -220,13 +224,15 @@ export function forest({ places, rows, blocks }, gl) {
  vec3 branch=position;
  if(detailed){
    if((birch&&member.y==1.)||(!birch&&member.y==2.)) branch=vec3(0.);
-   if(!birch&&id%3==0)branch.xz*=.74;
- }else if(birch){
-   if(position.y<.01)branch.xz*=.16;
-   else if(position.y<.4){branch.y=.43;branch.xz*=.76;}
+ }else if(birch&&position.y>.1&&position.y<.7){
+   branch.y+=.19+.116*normal.z;
+   branch.xz*=.76;
  }
+ if(!birch&&id%3==0)branch.xz*=.74;
  #ifdef TREE_SHADE
- foliage=vec3(detailed?member.z:position.y, float(birch),float(id%7)/7.);
+ // Map every skirt from dark needles to a snow cap independently of height.
+ float shade=position.y==0.?-1.:(position.y>.72?1.17:.28);
+ foliage=vec3(detailed?member.z:shade, float(birch),float(id%7)/7.);
  #endif
  vec3 transformed=vec3(turn.x*branch.x+turn.y*branch.z,branch.y,turn.x*branch.z-turn.y*branch.x)*spot.w+spot.xyz;
  `,
@@ -307,7 +313,7 @@ export function forest({ places, rows, blocks }, gl) {
     for (const { geometry, userData } of group.children) {
       const close =
         range < 2000 && focus.distanceTo(geometry.boundingSphere.center) < 2500;
-      // Match the projected crown width when four faces replace five.
+      // The eight-face overview has its own trunk and crown.
       const far = range > 4000;
       geometry.setDrawRange(
         far ? CLUSTER * 15 * 3 : 0,
