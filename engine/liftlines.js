@@ -115,20 +115,43 @@ void main(){
 
 const endVertex = `
 ${placeGLSL}
+// How deep the picture of the ground is, which has woods and buildings but no lifts.
+uniform highp sampler2D ground;
 in vec2 corner;
 out vec2 spot;
+flat out float open;
+// How much around the middle of a mark is in view, from 0 to 1.
+float inView(vec4 here){
+ vec4 front=nearer(here,8.+.0015*here.w);
+ vec2 middle=(front.xy/front.w*.5+.5)*view.xy;
+ float deep=front.z/front.w*.5+.5,free=0.;
+ for(int i=0;i<9;i++){
+  vec2 at=middle+vec2(i%3-1,i/3-1)*3.*view.z;
+  free+=step(deep,texelFetch(ground,ivec2(clamp(at,vec2(0.),view.xy-1.)),0).r);
+ }
+ return free/9.;
+}
 void main(){
  ink=paint;
  vec4 here=seen(position);
  near=remoteness(distance(position,cameraPosition));
  spot=corner*(${size(end)}+${number(border + LIGHT)});
- // The mark of a station stands before its roof, from every side.
- gl_Position=here.w>${NEAR}.?nearer(here,${STATION}.):vec4(2.,2.,2.,1.);
+ gl_Position=vec4(2.,2.,2.,1.);
+ open=0.;
+ if(here.w<${NEAR}.||near<=0.)return;
+ // A mark hides as a whole, or its light would show beside a crest or a tree.
+ open=smoothstep(.2,.7,inView(here));
+ if(open<=0.)return;
+ // It stands before the roof of its own station, from every side, and before the
+ // part of its own line that it covers, which can come straight at the eye.
+ float pixel=here.w/(.5*view.y*projectionMatrix[1][1])*view.z;
+ gl_Position=nearer(here,${STATION}.+4.*${size(end)}*pixel);
  gl_Position.xy+=spot*view.z/(.5*view.xy)*gl_Position.w;
 }`;
 const endFragment = `
 ${coverGLSL}
 in vec2 spot;
+flat in float open;
 void main(){
  float off=length(spot),shut=step(.5,ink.a),radius=${size(end)},half_=${number(border / 2)};
  float disc=cover((radius-off)*view.z),ring=cover((half_-abs(off-radius))*view.z);
@@ -138,8 +161,9 @@ void main(){
  float past=max(off-radius,0.)/${number(glow / 2)};
  float light=(1.-shut)*.35*exp(-.5*past*past)*(1.-smoothstep(${number(LIGHT / 2)},${number(LIGHT)},off-radius));
  float all=mark+light*(1.-mark);
- if(all*shown()<.004)discard;
- color=vec4(mix(ink.rgb,mix(tone,line,drawn),mark/all),all*shown());
+ float alpha=all*shown()*open;
+ if(alpha<.004)discard;
+ color=vec4(mix(ink.rgb,mix(tone,line,drawn),mark/all),alpha);
 }`;
 
 /** The points of a cable that its line needs, as [x, y, z]. */
@@ -206,6 +230,7 @@ export function liftLines(paths) {
   }
   const uniforms = {
     view: { value: new T.Vector3(1, 1, 1) },
+    ground: { value: null },
   };
   const paints = [];
   function mesh(
@@ -292,9 +317,13 @@ export function liftLines(paths) {
         paints[i].needsUpdate = true;
       });
     },
-    /** Fit the lines to a picture, with `ratio` of its pixels in a CSS pixel. */
-    look({ width, height }, ratio) {
+    /**
+     * Fit the lines to a picture, with `ratio` of its pixels in a CSS pixel and the
+     * texture `depth` of the ground in it.
+     */
+    look({ width, height }, ratio, depth) {
       uniforms.view.value.set(width, height, ratio);
+      uniforms.ground.value = depth;
     },
   };
 }

@@ -164,7 +164,8 @@
     "the line of a lift lies on its cables, open, closed or chosen, on phone": 12,
     "the line of a lift fades on the way in and leaves the models alone": 10,
     "pointing at a mountain does not find the lift behind it": 20,
-    "the 3D map has nothing on the canvas over it, and the flat map still draws there": 10
+    "the 3D map has nothing on the canvas over it, and the flat map still draws there": 10,
+    "a crest right before a lift hides its stations too, with their light": 6
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,

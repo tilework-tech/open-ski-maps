@@ -247,7 +247,7 @@ export function world(
     output.render(renderer, null, rt);
     const ratio = canvas.width / w;
     lines.look(cam.position, canvas, ratio, remoteness(orbit.getDistance()));
-    lifts.lines.look(canvas, ratio);
+    lifts.lines.look(canvas, ratio, rt.depthTexture);
     renderer.autoClear = false;
     renderer.render(lines.scene, cam);
     if (marks.visible) renderer.render(marks.scene, cam);

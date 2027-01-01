@@ -929,6 +929,49 @@ for (const size of ["desktop", "phone"])
     assert.deepEqual(ui.errors, []);
   });
 
+test("a crest right before a lift hides its stations too, with their light", async (t) => {
+  const painted = async (high) => {
+    const ui = await openPage(t, { width: 1000, height: 700 });
+    await ui.page.evaluate(async (high) => {
+      // A wall of snow that runs beside the whole lift, 25 m from its cable.
+      const raw = resort(
+        {},
+        { ground: (x) => 500 + high * Math.exp(-((x / 15) ** 2)) },
+      );
+      raw.lifts.features = raw.lifts.features
+        .filter((f) => f.id === "bubble")
+        .map((f) => ({
+          ...f,
+          path: [
+            [-25, -500],
+            [-25, 500],
+          ],
+        }));
+      Object.assign(raw.mountain.cameras[0], {
+        target: [0, 0],
+        eye: [2600, 350, 0],
+      });
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({ weather: "Clear", layers: { trees: false } });
+    }, high);
+    await openLifts(ui.page, ["bubble"]);
+    await ui.frames();
+    const pixels = await ui.page.evaluate(async () => {
+      const { data } = await window.liftLines();
+      let n = 0;
+      for (let i = 3; i < data.length; i += 4) n += data[i] > 0;
+      return n;
+    });
+    await ui.shot("crest " + high);
+    assert.deepEqual(ui.errors, []);
+    return pixels;
+  };
+  const open = await painted(0);
+  assert.ok(open > 1000, open + " pixels without the crest");
+  assert.equal(await painted(80), 0);
+});
+
 /** One lift of the invented resort, from the side and far enough for its line. */
 const LIFT_VIEW = [
   [0, 620],
