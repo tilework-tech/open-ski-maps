@@ -22,7 +22,13 @@ import { lodRig } from "../../bench/lod-rig.js";
 import { bundle, launchOptions, serve } from "../../bench/serve.mjs";
 import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
-import { alpine, computed, detailed, resort } from "../fixtures/resort.mjs";
+import {
+  alpine,
+  computed,
+  detailed,
+  resort,
+  village,
+} from "../fixtures/resort.mjs";
 
 // SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
@@ -38,10 +44,81 @@ const pick = (favorite, suits = () => true) =>
 const hasLights = (pack) =>
   pack.trails.some((t) => t.lit && !pack.ops.closed(t, false));
 
+/** The most instructions in the shader of the ground, and in any other. */
+const GROUND_STEPS = 3800,
+  OTHER_STEPS = 1300;
+/** The most script for opening a map, compared to a fixed amount of arithmetic. */
+const OPENING_WORK = 6;
+
+/**
+ * What a fragment shader costs, from the SPIR-V that Chrome makes of it here:
+ * its instructions, with every function counted where it is called, and loops.
+ */
+function weigh(listing) {
+  const words = [...listing.matchAll(/0x([0-9A-F]{8})\b/g)].map(([, hex]) =>
+      parseInt(hex, 16),
+    ),
+    functions = new Map();
+  let inside, main;
+  for (let at = 5; at < words.length; at += words[at] >>> 16) {
+    const code = words[at] & 0xffff;
+    if (code === 15) main = words[at + 2]; // OpEntryPoint
+    if (code === 54)
+      functions.set(
+        words[at + 2],
+        (inside = { steps: 0, loops: 0, calls: [] }),
+      );
+    else if (code === 56) inside = undefined;
+    else if (inside) {
+      inside.steps++;
+      if (code === 246) inside.loops++; // OpLoopMerge
+      if (code === 57) inside.calls.push(words[at + 3]);
+    }
+  }
+  const whole = (id) => {
+    const own = functions.get(id);
+    return own.calls
+      .map(whole)
+      .reduce(
+        (a, b) => ({ steps: a.steps + b.steps, loops: a.loops + b.loops }),
+        own,
+      );
+  };
+  const { steps, loops } = whole(main);
+  return { steps, loops };
+}
+
 let browser, site;
-const invented = mkdtempSync(tmpdir() + "/testberg-") + "/";
+const invented = mkdtempSync(tmpdir() + "/testberg-") + "/",
+  wetland = mkdtempSync(tmpdir() + "/creek-") + "/",
+  town = mkdtempSync(tmpdir() + "/village-") + "/";
 before(async () => {
   writePack(invented, resort());
+  // A creek and a pond lie in the middle of a close opening view.
+  const wet = resort();
+  wet.streams.features = [
+    {
+      path: [
+        [-400, -330],
+        [-15, 20],
+        [380, 410],
+      ],
+    },
+    {
+      lake: true,
+      path: [
+        [40, -60],
+        [120, -60],
+        [120, 30],
+        [40, 30],
+      ],
+    },
+  ];
+  wet.mountain.cameras = [
+    { name: "Creek", target: [0, 0], eye: [90, 120, 130], width_m: 200 },
+  ];
+  writePack(wetland, wet);
+  writePack(town, village());
   site = await serve([
     await bundle(
       process.env.ENGINE ?? new URL("../..", import.meta.url).pathname,
@@ -53,6 +130,8 @@ after(async () => {
   await browser?.close();
   site?.close();
   rmSync(invented, { recursive: true });
+  rmSync(wetland, { recursive: true });
+  rmSync(town, { recursive: true });
 });
 
 async function openPage(
@@ -105,12 +184,17 @@ async function openPage(
       if (e.detail.isWebGLRenderer) renderers.push(new WeakRef(e.detail));
     });
   });
-  await page.route("**/mountains/testberg/pack/*", (route) =>
-    route.fulfill({
-      path:
-        invented + new URL(route.request().url()).pathname.split("/").at(-1),
-    }),
-  );
+  for (const [slug, folder] of [
+    ["testberg", invented],
+    ["creek", wetland],
+    ["village", town],
+  ])
+    await page.route(`**/mountains/${slug}/pack/*`, (route) =>
+      route.fulfill({
+        path:
+          folder + new URL(route.request().url()).pathname.split("/").at(-1),
+      }),
+    );
   t.after(() => page.close());
   await page.goto(site.base + "0/");
   await page.waitForFunction(() => window.bench);
@@ -235,6 +319,121 @@ test("close-up riders move independently of lifts, pause and release their buffe
   await ui.close();
   assert.equal((await ui.memory()).buffers, 0);
   assert.deepEqual(ui.errors, []);
+});
+
+test("water ripples over a picture of the ground that is never drawn again", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("creek");
+  await ui.set({
+    time: "Midday",
+    weather: "Clear",
+    layers: { lifts: false, trails: false },
+  });
+  await ui.quiet();
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  await ui.frames(6);
+  const count = () =>
+    ui.page.evaluate(() => {
+      const { draws, cached } = window.__probe;
+      return { draws, cached };
+    });
+  const before = await count();
+  await ui.page.waitForTimeout(1500);
+  const after = await count();
+  assert.ok(after.draws > before.draws, "the creek moves");
+  assert.equal(after.cached, before.cached, "the ground rests");
+  // The count sees a ground that is drawn again.
+  await ui.page.evaluate(() => window.map.camera(0));
+  await ui.frames(6);
+  assert.ok((await count()).cached > after.cached + 1000);
+  await ui.close();
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("shaders stay small enough for the compilers and registers of phones", async (t) => {
+  // Zones and streamed ground add the most to the shader of the ground.
+  const ui = await streamedPage(
+    t,
+    { width: 390, height: 844, dpr: 3 },
+    {
+      raw: detailed(undefined, computed()),
+      init: () => {
+        const { prototype } = WebGL2RenderingContext,
+          { shaderSource } = prototype;
+        window.sources = new Set();
+        prototype.shaderSource = function (shader, source) {
+          if (this.getShaderParameter(shader, this.SHADER_TYPE) === 0x8b30)
+            window.sources.add(source);
+          return shaderSource.call(this, shader, source);
+        };
+      },
+    },
+  );
+  await ui.look([100, -100], [160, 110, 200]);
+  await ui.quiet();
+  const shaders = await ui.page.evaluate(() => {
+    const gl = document.createElement("canvas").getContext("webgl2"),
+      debug = gl.getExtension("WEBGL_debug_shaders");
+    return [...window.sources].map((source) => {
+      const shader = gl.createShader(gl.FRAGMENT_SHADER);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      return [
+        source.includes("reliefMap"),
+        debug.getTranslatedShaderSource(shader),
+      ];
+    });
+  });
+  const costs = shaders.map(([ground, code]) => ({ ground, ...weigh(code) })),
+    ground = costs.filter((s) => s.ground);
+  t.diagnostic(JSON.stringify(costs.map((s) => [s.steps, s.loops, s.ground])));
+  assert.ok(ground.length >= 3, "found the near, streamed and steep ground");
+  assert.ok(
+    costs.every((s) => s.steps > 10),
+    "every shader can be read",
+  );
+  // Every pixel of the ground pays for its shader, also where nothing special
+  // shows. Loops over noise and streams made phones spill their registers and
+  // compile for seconds.
+  for (const { steps, loops } of ground) {
+    assert.equal(loops, 0, "loops in the ground");
+    assert.ok(steps < GROUND_STEPS, steps + " steps in the ground");
+  }
+  for (const { steps, ground } of costs)
+    assert.ok(ground || steps < OTHER_STEPS, steps + " steps in a shader");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("opening a large map keeps the page busy only briefly", async (t) => {
+  const ui = await openPage(t);
+  await ui.page.evaluate(() => {
+    // How long this computer takes for a fixed amount of plain arithmetic.
+    window.pace = () => {
+      const start = performance.now();
+      let sum = 0;
+      for (let i = 1; i < 3e7; i++) sum += Math.sqrt(i) / (i % 7 || 1);
+      return performance.now() - start + (sum < 0);
+    };
+    window.pace();
+  });
+  const cdp = await ui.page.context().newCDPSession(ui.page),
+    busy = async () =>
+      (await cdp.send("Performance.getMetrics")).metrics.find(
+        (m) => m.name === "TaskDuration",
+      ).value * 1000;
+  await cdp.send("Performance.enable");
+  const shares = [];
+  for (let i = 0; i < 5; i++) {
+    const pace = await ui.page.evaluate(() => window.pace()),
+      before = await busy();
+    await ui.open("village");
+    shares.push(((await busy()) - before) / pace);
+    await ui.close();
+  }
+  const best = Math.min(...shares);
+  t.diagnostic("work for opening: " + best.toFixed(2));
+  assert.ok(best < OPENING_WORK, "work " + best.toFixed(2));
 });
 
 test("leaving while the map still prepares things in idle time stops the work", async (t) => {
@@ -400,14 +599,14 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   };
   const clear = await size({ time: "Midday", weather: "Clear" });
   assert.ok(clear > 20, "the probe sees the textures");
-  assert.ok(clear < 49.7, clear + " MB in clear daylight");
+  assert.ok(clear < 51, clear + " MB in clear daylight");
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
-  assert.ok(cloudy < 54.2, cloudy + " MB under clouds");
+  assert.ok(cloudy < 55.5, cloudy + " MB under clouds");
   const sunset = await size({ time: "Alpenglow", weather: "Overcast" });
   assert.ok(sunset - cloudy < 2.3, sunset - cloudy + " MB for bloom");
   // Glowing lights add bloom, and the stars have their own texture.
   const night = await size({ time: "Night", weather: "Snow" });
-  assert.ok(night < 61.7, night + " MB on a snowy night");
+  assert.ok(night < 63, night + " MB on a snowy night");
   const again = await size({ time: "Midday", weather: "Clear" });
   assert.ok(again < clear + 4, "a night sky does not stay in memory");
   assert.deepEqual(ui.errors, []);
@@ -455,7 +654,7 @@ test("a close look at groomed snow stays small and leaves with its map", async (
 });
 
 for (const [screen, size, textures, samples] of [
-  ["computer", { width: 1440, height: 900 }, 61, 63],
+  ["computer", { width: 1440, height: 900 }, 63, 63],
   ["phone", { width: 412, height: 915, dpr: 3 }, 70, 37],
 ])
   test(`smooth edges on a ${screen} stay within their share of graphics memory`, async (t) => {

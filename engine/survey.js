@@ -473,10 +473,12 @@ export function survey(
  even=mix(even,leaning(textureLod(tiltMap,tiltAt,4.).rg),known);
  up=normalize(mix(up,leaning(texture2D(tiltMap,tiltAt).rg),known));
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
+ // The relief under low sun. The tone at the end says why it is there.
+ float raking=dot(up-even,normalize(vec3(toSun.x,.1*toSun.y,toSun.z)))*3.6*known;
 `,
     /** Adds the shapes of the survey to the `ripple` that wind left in snow. */
     rippleGLSL: `
- ripple+=dot(up-even,raking)*3.6*(1.-.6*timber)*known;
+ ripple+=raking*(1.-.6*timber);
  worn=max(worn,known);
 `,
     /** For shaders of what stands on the ground: how far it rises at a place. */
