@@ -2,6 +2,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
+import * as T from "three";
 import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { createServer } from "vite";
@@ -16,7 +17,7 @@ import {
   watchLines,
 } from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
-import { createPack } from "../../engine/pack.js";
+import { createPack, EXAGGERATION } from "../../engine/pack.js";
 import { avalancheOrg } from "../fixtures/avalanche.mjs";
 import { computed, resort } from "../fixtures/resort.mjs";
 
@@ -113,16 +114,10 @@ async function openPage(
     page.getByRole("button", { name, exact: true }).click();
   /** How many pixels have each color among the lines of trails, routes and lifts. */
   const trace = () =>
-    page.locator("#trace").evaluate(async (c) => {
-      // Reading a canvas a few times makes Chrome smooth its edges in another
-      // way, so read a copy.
-      const { width, height } = c,
-        copy = new OffscreenCanvas(width, height).getContext("2d"),
-        count = {};
-      copy.drawImage(c, 0, 0);
-      const pictures = [copy.getImageData(0, 0, width, height)];
-      if (!c.parentNode.querySelector("#map").getContext("2d"))
-        pictures.push(await window.trailLines());
+    page.locator("#map").evaluate(async (c) => {
+      const count = {},
+        pictures = [await window.trailLines()];
+      if (!c.getContext("2d")) pictures.push(await window.liftLines());
       for (const { data: d } of pictures)
         for (let i = 0; i < d.length; i += 4) {
           if (!d[i + 3]) continue;
@@ -506,7 +501,7 @@ const mapOnly = (page) =>
   page.evaluate(() => {
     const style = document.createElement("style");
     style.textContent =
-      "*, *::before { visibility: hidden !important } #map, #trace { visibility: visible !important }";
+      "*, *::before { visibility: hidden !important } #map { visibility: visible !important }";
     document.querySelector("#host").firstElementChild.shadowRoot.append(style);
   });
 /** The invented resort with one easy run along `path`, and a look at it. */
@@ -820,6 +815,320 @@ test("a ridge hides the part of a line behind it", async (t) => {
   assert.ok(b > a * 1.8, `${b} and ${a} pixels from above`);
 });
 
+/** The colors of the status lines of lifts, and of the bars on closed stations. */
+const liftInk = {
+  open: [[82, 255, 206]],
+  closed: [
+    [186, 192, 206],
+    [255, 194, 173],
+  ],
+  chosen: [[255, 210, 119]],
+};
+/**
+ * Looks at the status lines of lifts on the 3D map. `seen` has the pixels [x, y]
+ * in each color, as the page counts them, and `cables` the corners of the haul
+ * ropes there.
+ */
+const liftLines = (page) =>
+  page.evaluate(async (inks) => {
+    const { width, data, cables } = await window.liftLines(),
+      ratio = width / document.querySelector("#host").clientWidth,
+      seen = Object.fromEntries(Object.keys(inks).map((k) => [k, []]));
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 160) continue;
+      for (const [name, colors] of Object.entries(inks))
+        if (
+          colors.some((c) => c.every((v, k) => Math.abs(v - data[i + k]) < 14))
+        )
+          seen[name].push([
+            ((i / 4) % width) / ratio,
+            Math.floor(i / 4 / width) / ratio,
+          ]);
+    }
+    return { seen, cables: cables.map((p) => p.map((v) => v / ratio)) };
+  }, liftInk);
+/** A report with these lifts open and all others closed. */
+const openLifts = (page, ids) =>
+  page.evaluate(async (ids) => {
+    const { lifts } = await map.ready;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: Object.fromEntries(
+          lifts.map(({ id }) => [id, { open: ids.includes(id) }]),
+        ),
+        closedTrails: [],
+        unreportedTrails: [],
+      },
+    });
+  }, ids);
+
+/** Killington from the southeast, with Skye Peak before the lifts of its far side. */
+async function behindSkyePeak(t, setup) {
+  const ui = await openPage(t, setup),
+    { page } = ui,
+    source = "/mountains/killington/pack/";
+  const views = [
+    { eye: [900, 300, 2200], name: "From behind" },
+    { eye: [-250, 2400, -2600], name: "From the front" },
+  ].map((view) => ({
+    ...view,
+    target: [820, 260],
+    elevation_m: 1100,
+    readout: [0, 0],
+    narrow: { scale: 1 },
+  }));
+  await page.route("**" + source + "mountain.json", async (route) => {
+    const response = await route.fetch(),
+      mountain = await response.json();
+    await route.fulfill({
+      response,
+      json: { ...mountain, cameras: [...mountain.cameras, ...views] },
+    });
+  });
+  await ui.mount(source);
+  await ui.set({ time: "Midday", weather: "Clear" });
+  return {
+    ...ui,
+    async from(name) {
+      await page.evaluate((name) => map.camera(name), name);
+      await ui.frames();
+      return (await liftLines(page)).seen;
+    },
+  };
+}
+const SNOWSHED_DOUBLE = "203680469",
+  SUPERSTAR = "203680474",
+  SKYE_PEAK = "32959913";
+for (const size of ["desktop", "phone"])
+  test(`Skye Peak hides the lifts on its far side on ${size}`, async (t) => {
+    const ui = await behindSkyePeak(t, sizes[size]),
+      { page } = ui;
+    await openLifts(page, [SNOWSHED_DOUBLE]);
+    assert.equal(
+      (await ui.from("From behind")).open.length,
+      0,
+      "a lift at the foot of the far side",
+    );
+    await ui.shot(`far lift behind Skye Peak ${size}`);
+    const front = (await ui.from("From the front")).open.length;
+    assert.ok(front > 30, front + " pixels from the side of the lift");
+
+    // This one climbs the far side up to the peak, where only its end shows.
+    await openLifts(page, [SUPERSTAR]);
+    const whole = (await ui.from("From the front")).open.length,
+      end = (await ui.from("From behind")).open.length;
+    assert.ok(whole > 100, whole + " pixels from the side of the lift");
+    assert.ok(end < whole * 0.2, `${end} of ${whole} pixels behind the peak`);
+
+    // The lift on the near side is in plain view at the same time.
+    await openLifts(page, [SUPERSTAR, SKYE_PEAK]);
+    const near = (await ui.from("From behind")).open.length;
+    assert.ok(near > end + 100, near + " pixels on the near side");
+    assert.deepEqual(ui.errors, []);
+  });
+
+/** One lift of the invented resort, from the side and far enough for its line. */
+const LIFT_VIEW = [
+  [0, 620],
+  [2300, 1100, 700],
+];
+const oneLift = async (t, setup) => {
+  const ui = await oneRun(
+    t,
+    [
+      [-900, -900],
+      [-950, -950],
+    ],
+    LIFT_VIEW,
+    { lift: ["bubble"], setup },
+  );
+  await ui.shot("lift line", { trees: false, places: false, trails: false });
+  return ui;
+};
+/** How far a pixel is from the closest haul rope. */
+const fromCables = (cables) => {
+  // Each piece of rope has eight corners, and the first and last are opposite.
+  const pieces = [];
+  for (let i = 0; i < cables.length; i += 8)
+    pieces.push([cables[i], cables[i + 7]]);
+  return ([x, y]) =>
+    Math.min(
+      ...pieces.map(([[a, b], [c, d]]) => {
+        const [u, v] = [c - a, d - b],
+          s = ((x - a) * u + (y - b) * v) / (u * u + v * v || 1),
+          k = Math.max(0, Math.min(1, s));
+        return Math.hypot(x - a - u * k, y - b - v * k);
+      }),
+    );
+};
+for (const [size, setup] of [
+  ["desktop", { width: 1000, height: 700 }],
+  ["phone", { ...sizes.phone, dpr: 3 }],
+])
+  test(`the line of a lift lies on its cables, open, closed or chosen, on ${size}`, async (t) => {
+    const ui = await oneLift(t, setup),
+      { page } = ui;
+    const middle = async () => {
+      const { open } = (await liftLines(page)).seen;
+      return open[Math.floor(open.length / 2)];
+    };
+    const check = async (state) => {
+      await ui.frames();
+      const { seen, cables } = await liftLines(page),
+        pixels = seen[state];
+      await ui.shot(`lift line ${state} ${size}`);
+      for (const other of Object.keys(liftInk))
+        // The end of a line can have a pixel or two that look like another.
+        if (other !== state)
+          assert.ok(seen[other].length < 5, `${other} while ${state}`);
+      assert.ok(pixels.length > 60, `${pixels.length} pixels when ${state}`);
+      const off = fromCables(cables),
+        worst = Math.max(...pixels.map(off));
+      // Two ropes run beside each other, and the ends have round marks.
+      assert.ok(worst < 9, `${worst.toFixed(1)} px from the cables`);
+      // It runs along the whole lift, and dashes leave only small gaps.
+      const shown = cables.filter(
+        ([x, y]) => x > 0 && y > 0 && x < setup.width && y < setup.height,
+      );
+      let gap = 0;
+      for (const [x, y] of shown)
+        gap = Math.max(
+          gap,
+          Math.min(...pixels.map(([a, b]) => Math.hypot(x - a, y - b))),
+        );
+      assert.ok(shown.length > 20 && gap < 16, `a gap of ${gap.toFixed(1)} px`);
+      return pixels.length;
+    };
+    await openLifts(page, ["bubble"]);
+    const solid = await check("open");
+    await openLifts(page, []);
+    const dashed = await check("closed");
+    assert.ok(dashed < solid * 0.85, `${dashed} of ${solid} pixels in dashes`);
+    await openLifts(page, ["bubble"]);
+    // The middle of the lift is in the middle of the view.
+    await page.mouse.move(...(await middle()));
+    await check("chosen");
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("the line of a lift fades on the way in and leaves the models alone", async (t) => {
+  const ui = await openPage(t, { width: 1000, height: 700 }),
+    far = [4200, 3000, 2100, 1500, 1100, 800, 500];
+  await ui.page.evaluate(async (far) => {
+    const raw = resort();
+    raw.lifts.features = raw.lifts.features.filter((f) => f.id === "bubble");
+    raw.mountain.cameras = far.map((d) => ({
+      name: "At " + d,
+      target: [0, 620],
+      eye: [0.9 * d, 0.436 * d, 0],
+    }));
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ weather: "Clear", layers: { trees: false } });
+  }, far);
+  await openLifts(ui.page, ["bubble"]);
+  const strongest = [];
+  for (const i of far.keys()) {
+    await ui.page.evaluate((i) => map.camera(i), i);
+    await ui.frames();
+    strongest.push(
+      await ui.page.evaluate(async () => {
+        const { data } = await window.liftLines();
+        let most = 0;
+        for (let i = 3; i < data.length; i += 4) most = Math.max(most, data[i]);
+        return most;
+      }),
+    );
+  }
+  assert.equal(strongest[0], 255);
+  assert.ok(strongest.at(-1) < 12, "the models are clear: " + strongest.join());
+  for (let i = 1; i < strongest.length; i++)
+    assert.ok(strongest[i] <= strongest[i - 1], strongest.join());
+  assert.ok(
+    strongest.some((v) => v > 10 && v < 200),
+    "it fades: " + strongest.join(),
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("pointing at a mountain does not find the lift behind it", async (t) => {
+  const ui = await behindSkyePeak(t, sizes.desktop),
+    { page, $ } = ui;
+  await ui.set({ layers: { trails: false, places: false } });
+  /** Names of the lifts under a pointer on places of the map. */
+  const named = async (spots) => {
+    const names = new Set();
+    for (const [x, y] of spots) {
+      await page.mouse.move(x, y);
+      await ui.frames();
+      names.add((await $("#feature h3").allInnerTexts()).join());
+    }
+    return [...names].filter(Boolean);
+  };
+  await openLifts(page, [SKYE_PEAK]);
+  const { open } = await ui.from("From behind"),
+    spots = (list) =>
+      [0.2, 0.35, 0.5, 0.65, 0.8].map((k) => list[Math.floor(list.length * k)]);
+  assert.ok((await named(spots(open))).includes("Skye Peak Express Quad"));
+  await page.mouse.move(5, 5);
+
+  // Where a camera sees the cable of the other lift, 25 m over the ground.
+  const pack = load("killington"),
+    { width, height } = sizes.desktop,
+    cam = new T.PerspectiveCamera(36, width / height, 4, 34000),
+    focus = new T.Vector3(820, (1100 - pack.datum) * EXAGGERATION, 260);
+  const cable = (...eye) => {
+    cam.position.set(...eye).add(focus);
+    cam.lookAt(focus);
+    cam.updateMatrixWorld();
+    return pack.find(SNOWSHED_DOUBLE).path.map(([x, z]) => {
+      const p = new T.Vector3(x, pack.height(x, z) + 25, z).project(cam);
+      return [((1 + p.x) / 2) * width, ((1 - p.y) / 2) * height];
+    });
+  };
+  const hidden = cable(900, 300, 2200);
+  assert.ok(
+    hidden.every(([x, y]) => x > 0 && y > 0 && x < width && y < height),
+    "the hidden lift is within the picture",
+  );
+  assert.ok(!(await named(hidden)).includes("Snowshed Double"));
+  // With nothing in front of it, the same lift answers.
+  await ui.from("From the front");
+  assert.ok(
+    (await named(cable(-250, 2400, -2600))).includes("Snowshed Double"),
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the 3D map has nothing on the canvas over it, and the flat map still draws there", async (t) => {
+  const drawn = async (options, id) => {
+    const ui = await openPage(t, { ...sizes.phone, dpr: 3 });
+    await ui.mount(null, options);
+    const canvas = ui.$("#trace");
+    const seen = [];
+    for (const change of [
+      () => map.camera(0),
+      () => map.select("cabin"),
+      () => map.set({ previous: true }),
+      () => map.set({ layers: { closed: true, backcountry: true } }),
+    ]) {
+      await ui.page.evaluate(change);
+      await ui.frames();
+      seen.push(await canvas.isVisible());
+    }
+    // A hidden canvas would still hold a picture of the whole screen.
+    const { width, height } = sizes.phone,
+      pixels = await canvas.evaluate((c) => c.width * c.height);
+    assert.equal(pixels > width * height, seen[0], id);
+    assert.deepEqual(ui.errors, [], id);
+    return seen;
+  };
+  assert.deepEqual(await drawn({}, "3D"), Array(4).fill(false));
+  assert.deepEqual(await drawn({ renderer: "2d" }, "2D"), Array(4).fill(true));
+});
+
 test("maps mount, leave and swap without leftovers", async (t) => {
   const ui = await openPage(t, sizes.desktop);
   const { page } = ui;
@@ -863,7 +1172,7 @@ test("a map follows its container when the page resizes it", async (t) => {
   });
   await ui.frames();
   await ui.page.waitForTimeout(200);
-  const { width, height } = await ui.$("#trace").boundingBox();
+  const { width, height } = await ui.$("#map").boundingBox();
   assert.deepEqual([width, height], [380, 700]);
   // Container rules, not window rules, pick the phone layout.
   assert.ok((await ui.$("#conditions").boundingBox()).width < 380);
@@ -2503,7 +2812,7 @@ test("a phone turned on its side shows the numbers, and one line when upright", 
 const density = (ui, id) =>
   ui.$(id).evaluate((c) => c.width / c.getBoundingClientRect().width);
 
-test("a sharp phone screen gets lift lines, snow and ground in its own pixels", async (t) => {
+test("a sharp phone screen gets snow and ground in its own pixels", async (t) => {
   const ui = await openPage(t, {
     width: 412,
     height: 915,
@@ -2514,7 +2823,6 @@ test("a sharp phone screen gets lift lines, snow and ground in its own pixels", 
   await mountFull(ui);
   await ui.set({ time: "Midday", weather: "Snow" });
   await ui.frames();
-  assert.equal(await density(ui, "#trace"), 3);
   assert.ok((await density(ui, "#snow")) >= 2);
   const ground = await density(ui, "#map");
   // Three would cost more than twice as many pixels.
@@ -2539,6 +2847,7 @@ test("the flat map is sharp on a phone, and a tap finds the place under it", asy
       options: { renderer: "2d" },
     });
   assert.equal(await density(ui, "#map"), 3);
+  assert.equal(await density(ui, "#trace"), 3);
   await ui.click("Backcountry");
   for (const layer of ["trails", "lifts", "places", "routes", "corridors"])
     await ui.set({ layers: { [layer]: false } });
@@ -2556,12 +2865,11 @@ test("the flat map is sharp on a phone, and a tap finds the place under it", asy
   assert.deepEqual(ui.errors, []);
 });
 
-test("a phone with little memory draws the ground with fewer pixels, and lift lines as sharp", async (t) => {
+test("a phone with little memory draws the ground with fewer pixels", async (t) => {
   const phone = { width: 412, height: 915, touch: true, dpr: 3, memory: 2 },
     ui = await openPage(t, phone);
   await ui.mount(null);
   assert.equal(await density(ui, "#map"), 1.5);
-  assert.equal(await density(ui, "#trace"), 3);
   assert.deepEqual(ui.errors, []);
 });
 

@@ -178,6 +178,7 @@ export function world(
       night: state.style === 3,
       highlight: state.highlight,
       closed: (f) => !pack.ops.running(f, state.previous),
+      shut: (f) => pack.ops.closed(f, state.previous),
       hour: state.sky.localHour,
       reported: (f) => pack.ops.reported(f, state.previous),
       wait: (f) => pack.ops.wait(f, state.previous),
@@ -244,12 +245,9 @@ export function world(
    */
   function composite() {
     output.render(renderer, null, rt);
-    lines.look(
-      cam.position,
-      canvas,
-      canvas.width / w,
-      remoteness(orbit.getDistance()),
-    );
+    const ratio = canvas.width / w;
+    lines.look(cam.position, canvas, ratio, remoteness(orbit.getDistance()));
+    lifts.lines.look(canvas, ratio);
     renderer.autoClear = false;
     renderer.render(lines.scene, cam);
     if (marks.visible) renderer.render(marks.scene, cam);
@@ -298,14 +296,14 @@ export function world(
   }
   /** Find every point of a line on the screen, and whether something hides it. */
   function projectLine(line) {
-    const { count, offset, place, screen, hidden, ground } = line,
+    const { count, lies, place, screen, hidden, ground } = line,
       [a, b, c, d, e, f, g, h2, i, j, k, l, m, n, o, p] =
         viewProjection.elements;
     for (let q = 0; q < count; q++) {
       const x = place[q * 3],
         z = place[q * 3 + 2],
         // Lines on the ground follow it close up.
-        y = place[q * 3 + 1] + offset + (fine && ground ? fine.rise(x, z) : 0),
+        y = place[q * 3 + 1] + (fine && lies ? fine.rise(x, z) : 0),
         near = 1 / (d * x + h2 * y + l * z + p),
         across = (a * x + e * y + i * z + m) * near,
         up = (b * x + f * y + j * z + n) * near,
@@ -398,7 +396,7 @@ export function world(
     composite();
     overlay();
   }
-  /** Draw the lift lines and labels over the scene. */
+  /** Put the labels over the scene. */
   function overlay() {
     viewProjection.multiplyMatrices(
       cam.projectionMatrix,

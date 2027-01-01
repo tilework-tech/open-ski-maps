@@ -88,7 +88,7 @@ Still to do: measure on real phones.
 
 ## Trail lines on the snow, 1 January 2027
 
-Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines are still on that canvas.
+Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines left that canvas later the same day, in a change of their own.
 
 | Killington in software rendering, medians                   |  Before |   After |
 | ----------------------------------------------------------- | ------: | ------: |
@@ -103,7 +103,7 @@ Trails and routes are now painted on the snow in WebGL. Before, they were drawn 
 The worker needs 20 to 80 ms for the lines of a map, and the page under 8 ms. They arrive about 0.8 s before the page can use them. The shader of the lines is ready in 1 ms, and that of the terrain in about 290 ms. Lines take at most 1.3 MB of buffers and 1.1 MB of textures on the maps measured. No real phone was available.
 
 - Pixel comparisons with older engines now differ on purpose along these lines.
-- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map.
+- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map. It reads the lift lines alone through `window.liftLines()`.
 
 ## Pass 6, 30 December 2026
 
@@ -185,7 +185,7 @@ Findings:
 
 Still to do:
 
-1. **Trail and lift lines in WebGL.** Done for trails and routes on 1 January 2027. Lift lines are still on the canvas. In this pass, all lines together took about 40% of an orbit frame.
+1. **Trail and lift lines in WebGL.** Done on 1 January 2027, for trails and routes first and then for lifts. In this pass, all lines together took about 40% of an orbit frame.
 2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.
 3. **Slope readout precision.** Still a product decision.
 

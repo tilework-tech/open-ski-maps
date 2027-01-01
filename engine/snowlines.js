@@ -208,7 +208,23 @@ void main(){
  gl_Position=at(corner,away(here,up,corner,lift(away0,facts.w)+more.x*facts.w,wide*pixel));
 }`;
 
+/**
+ * Places of marks along a line: how many pixels `s` is from the closest even one
+ * and from the closest odd one, and how much is left of the odd ones.
+ *
+ * Marks lie at fixed places of the map. Where a step is a power of two times as
+ * long, every second mark has shrunk away, so none jumps or slides when the view
+ * moves. They stay within 1.5 times the distance `every` that a look asks for.
+ * `scale` is how many pixels a meter has along the line, as a power of two.
+ */
+export const marksGLSL = `
+vec3 marks(float s,float every,float scale){
+ float pixel=max(length(vec2(dFdx(s),dFdy(s))),1e-6);
+ float level=log2(every*1.2)-scale,step_=exp2(floor(level)),pair=2.*step_;
+ return vec3(abs(s-pair*round(s/pair))/pixel,abs(s-pair*floor(s/pair)-step_)/pixel,1.-smoothstep(.35,.65,fract(level)));
+}`;
 const lineFragment = `
+${marksGLSL}
 uniform vec3 view;
 uniform float glow;
 flat in vec4 paint,under,look;
@@ -221,12 +237,8 @@ void main(){
  float side=abs(run.x),beyond=max(max(-run.y,run.y-ends.x),0.),half_=look.x*view.z;
  float solid=length(vec2(beyond,side)),seen=cover(half_-solid),rim=under.a*cover(ends.y-solid);
  if(look.w>.5){
-  // Marks lie at fixed places on the snow. Where a step is a power of two times
-  // as long, every second mark has shrunk away, so none jumps or slides when the
-  // view moves. They stay within 1.5 times the distance that the look asks for.
-  float s=run.z/run.w,pixel=max(length(vec2(dFdx(s),dFdy(s))),1e-6);
-  float level=log2(look.z*view.z*1.2)-scale,step_=exp2(floor(level)),less=1.-smoothstep(.35,.65,fract(level));
-  float pair=2.*step_,even=abs(s-pair*round(s/pair))/pixel,odd=abs(s-pair*floor(s/pair)-step_)/pixel;
+  vec3 mark=marks(run.z/run.w,look.z*view.z,scale);
+  float even=mark.x,odd=mark.y,less=mark.z;
   float reach=.5*look.y*view.z;
   if(look.w<1.5){
    float a=length(vec2(max(even-reach,0.),side)),b=length(vec2(max(odd-reach*less,0.),side)),some=step(.02,less);
