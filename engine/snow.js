@@ -1,0 +1,127 @@
+// What the ground shader draws on snow and under trees beyond the elevation grid
+// and the mask. All of it comes from the one texture of `grain`, which stands
+// still on the map.
+import * as T from "three";
+import { maker } from "./background.js";
+import { GRAIN } from "./grain.js";
+
+/**
+ * Views from closer than this ask for the small shapes. They show from about
+ * 2500 m, so most visits have them long before.
+ */
+const CLOSE = 4500;
+/** How long they take to show once they are made, in ms. */
+const RISING = 700;
+
+/**
+ * The texture of small shapes. It is made away from the page, once somebody
+ * first comes closer, and never before the first picture. Until then, and from
+ * far away, the ground is smooth.
+ * `still` tells whether the visitor prefers that nothing moves.
+ */
+export function smallShapes({ signal, wake, still }) {
+  const plain = new Uint8Array([128, 128, 128, 128, 128, 128, 128, 128]),
+    uniform = { value: layers(plain, 1) },
+    shaped = { value: 0 };
+  let asked = false;
+  function layers(data, size) {
+    const texture = new T.DataArrayTexture(data, size, size, 2);
+    Object.assign(texture, {
+      generateMipmaps: true,
+      minFilter: T.LinearMipmapLinearFilter,
+      magFilter: T.LinearFilter,
+      wrapS: T.RepeatWrapping,
+      wrapT: T.RepeatWrapping,
+      // More would make rock a fifth slower to draw.
+      anisotropy: 1,
+      needsUpdate: true,
+    });
+    return texture;
+  }
+  return {
+    uniforms: { grainMap: uniform, shaped },
+    follow(range) {
+      if (asked || range > CLOSE) return;
+      asked = true;
+      const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
+      later(() => {
+        maker(signal)
+          .then((data) => {
+            uniform.value.dispose();
+            uniform.value = layers(data, GRAIN);
+            const start = performance.now();
+            // They grow out of smooth ground, or the picture would change at once.
+            (function rise() {
+              if (signal.aborted) return;
+              const part = Math.min(1, (performance.now() - start) / RISING);
+              shaped.value = still() ? 1 : part;
+              wake();
+              if (shaped.value < 1) requestAnimationFrame(rise);
+            })();
+          })
+          // The map left first.
+          .catch(() => {});
+      });
+    },
+    dispose: () => uniform.value.dispose(),
+  };
+}
+
+// Two sizes of the texture hide that it repeats. The first axis lies along the
+// wind, which comes from one side everywhere, as on a map.
+export const grainParsGLSL = `
+ uniform mediump sampler2DArray grainMap; uniform float shaped;
+ const vec4 EVEN=vec4(.50196);
+ const vec2 wind=vec2(.83,.56);
+ vec2 downwind(vec2 v){return vec2(dot(v,wind),dot(v,vec2(-wind.y,wind.x)));}
+`;
+/** Reads both sizes. Small shapes fade by themselves before a pixel holds them. */
+export const grainGLSL = `
+ vec2 blown=downwind(loc.xz);
+ vec4 grain=mix(EVEN,texture(grainMap,vec3(blown/14.3,0.)),shaped),swell=mix(EVEN,texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.)),shaped);
+`;
+
+/**
+ * How much of the ground is needles and twigs under trees. Each texel of the
+ * mask is a wood or is not, so close up it would show as squares. Its half size
+ * holds plain averages in every texture format. Read those a little aside, and
+ * let the blotches of the grain decide, place by place, whether needles or snow
+ * lie there. On average that keeps the share of the mask, so nothing changes at
+ * once on the way closer. `level` is where `map` has the half size.
+ */
+export const woodsGLSL = (map, level, texel) => `
+#define woodsNear(meters) textureLod(${map},uv0,log2(meters/${(texel * 2 ** (1 - level)).toFixed(4)})).r
+ // Snow shows between the trees of a glade. Dense woods hide it. A few trees on
+ // open ground leave it white.
+ float wood=mask.r,stand=woodsNear(32.),timber=0.,coarse=1.,scrap=.5;
+ if(stand>.1&&treesOn>0.){
+  coarse=smoothstep(.7,1.7,pixel);
+  if(coarse<1.){
+   wood=mix(textureLod(${map},uv0+(swell.ab-.5)*11./frame.x,${level}.).r,wood,coarse);
+   scrap=smoothstep(0.,1.,.5*(grain.b+swell.b));
+  }
+  timber=max(smoothstep(mix(.55,.72,coarse),1.,wood)*smoothstep(.12,.4,stand),.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood));
+  float soft=.08+.42*smoothstep(.15,1.6,pixel),share=.87*timber,duff=smoothstep(scrap-soft,scrap+soft,share*(1.+2.*soft)-soft);
+  // A thin cover of snow lies around each patch, and trees shade the rest.
+  duff*=.72+.28*smoothstep(scrap,scrap+.45,share);
+  tone=mix(tone,shade*1.04,.5*(1.-coarse)*timber);
+  timber=mix(duff,timber,coarse);
+ }
+`;
+
+/**
+ * Sunlit snow is almost white and ground in shadow is even, so neither shows
+ * small shapes by itself. Shade them by how far they turn from the slope that
+ * they lie on, as if the sun stood low in the same direction. `streamed` adds
+ * the shapes of the survey.
+ */
+export const driftGLSL = (streamed = "") => `
+ vec3 glance=normalize(vec3(toSun.x,.1*toSun.y,toSun.z));
+ vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
+ float ripple=-1.5*dot(lean,downwind(glance.xz))*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
+ float worn=.5-.5*smoothstep(.8,2.4,pixel);
+${streamed}
+ // Almost white snow needs some shade before a slope in the sun can look brighter.
+ tone=mix(tone,shade*.97,clamp(.1*sun*worn-ripple,0.,.82));
+ tone+=clamp(ripple*.5,0.,.5)*(snow-shade)*(1.-.75*sun);
+`;

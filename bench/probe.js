@@ -112,6 +112,14 @@ export function installProbe() {
     const t = texture(this, target);
     if (t) p.textures.set(id(t), chain(w, h, levels) * (bytes[format] ?? 4));
   });
+  wrap("texStorage3D", function ([target, levels, format, w, h, layers]) {
+    const t = this.getParameter(target === 35866 ? 35869 : 32874);
+    if (t)
+      p.textures.set(
+        id(t),
+        chain(w, h, levels) * layers * (bytes[format] ?? 4),
+      );
+  });
   wrap("texImage2D", function (a) {
     const t = texture(this, a[0]);
     if (!t || a[1] !== 0) return;
@@ -316,6 +324,15 @@ export function phoneTextures() {
     if (name === "WEBGL_compressed_texture_etc" && !found)
       throw new Error("This browser cannot read the textures of phones");
     return found;
+  };
+}
+
+/** Runs in the page. Hides every compressed texture format. */
+export function plainTextures() {
+  const { prototype } = WebGL2RenderingContext,
+    { getExtension } = prototype;
+  prototype.getExtension = function (name) {
+    return /compress/.test(name) ? null : getExtension.call(this, name);
   };
 }
 

@@ -38,46 +38,51 @@ export const bumpsGLSL = `
  vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
 `;
 export const rockParsGLSL = `
+ // Broken stone on an upright plane, in two sizes.
+ vec4 broken(vec2 q,vec2 right,vec2 down){
+  return mix(EVEN,.6*textureGrad(grainMap,vec3(q/43.,1.),right/43.,down/43.)+.4*textureGrad(grainMap,vec3(q/9.7+.37,1.),right/9.7,down/9.7),shaped);
+ }
  /**
   * The color of rock, and in alpha how much of it is free of snow. Where it
-  * breaks through depends on the slope alone, and the noise only frays the edge.
-  * Snow lies on steps between its layers.
+  * breaks through depends on the slope alone, and the grain only frays the edge.
+  * Snow fills what lies low in the rock first: its creases and the steps between
+  * its beds. Right and down say how the place changes to the next pixels.
   */
- vec4 rocks(vec3 at,vec3 up,float cliff,float pixel,float sun,vec3 toSun){
+ vec4 rocks(vec3 at,vec3 right,vec3 down,vec3 up,float cliff,float pixel,float sun,vec3 toSun,vec4 swell){
   // No rock below 33 degrees, or 29 on a cliff.
   float run=up.y*${EXAGGERATION.toFixed(2)},climb=dot(up.xz,up.xz);
   if(climb<.3*run*run)return vec4(0.);
   float steep=degrees(atan(sqrt(climb),run))+4.*cliff;
   if(steep<33.)return vec4(0.);
-  // Each size of detail goes before a pixel holds half of it.
-  float coarse=1.-smoothstep(3.,8.,pixel),fine=1.-smoothstep(.7,2.,pixel);
-  // Turned away from the axes, or the noise would end rock along straight lines.
-  vec2 on=mat2(.8,.6,-.6,.8)*at.xz,warp=on+vec2(bumps(on/9.),bumps(on.yx/9.+7.))*5.*coarse;
-  vec3 block=vec3(.5),chip=block;
-  if(coarse>0.)block=mix(block,facet(warp/12.,pixel/12.),coarse);
-  if(fine>0.)chip=mix(chip,facet(warp/3.9+9.,pixel/3.9),fine);
-  // Layers a few meters thick dip to one side. A break shifts them.
-  float layer=(at.y+dot(at.xz,vec2(.16,-.11))+13.*bumps(on/60.)+7.*bumps(on/23.)+4.*block.x+1.6*chip.y)/8.;
-  float rise=fract(layer),soft=clamp(pixel/7.,.03,.5);
-  float ledge=smoothstep(0.,soft,rise)*(1.-smoothstep(.26-soft,.26+soft,rise))
-   *smoothstep(-.35,.1,bumps(on/38.+17.*hash(vec2(floor(layer),5.))))*coarse;
-  vec2 bent=on+22.*vec2(bumps(on/37.+3.),bumps(on.yx/37.+8.));
-  float fray=8.*bumps(bent/58.)+9.*bumps(bent.yx/23.)+6.*bumps(on/9.)+5.*(block.y-.5)+2.5*(chip.x-.5);
-  float bare=steep-36.5+fray*smoothstep(33.,37.,steep);
-  // At most as soft as the slope is short of rock at 33 degrees.
-  float edge=min(.5+1.2*pixel,3.5);
-  bare=smoothstep(-edge,edge,bare-ledge*mix(15.,7.,smoothstep(42.,58.,steep)));
+  float start=smoothstep(33.,37.,steep),fray=11.*(swell.b-.5)+13.*(swell.a-.5),edge=min(.9+1.6*pixel,3.5);
+  if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);
+  // Read it from the side that the slope faces, and from both in between.
+  float side=abs(up.x)-abs(up.z),much=smoothstep(-.06,.06,side);
+  const vec2 dip=vec2(.16,-.11);
+  float high=at.y+dot(at.xz,dip);
+  // The place has no exaggeration, and its changes still do.
+  right.y=right.y/${EXAGGERATION.toFixed(2)}+dot(right.xz,dip);
+  down.y=down.y/${EXAGGERATION.toFixed(2)}+dot(down.xz,dip);
+  vec4 cut=vec4(0.),other=cut;
+  if(much<1.)cut=broken(vec2(at.x,high),right.xy,down.xy);
+  if(much>0.)other=broken(vec2(at.z,high),right.zy,down.zy);
+  vec3 lean=mix(vec3(cut.rg-.50196,0.),vec3(0.,other.gr-.50196),much);
+  cut=mix(cut,other,much);
+  float free=steep-36.5+(fray+24.*(cut.b-.5)+.5)*start,bare=smoothstep(-edge,edge,free);
   if(bare<=0.)return vec4(0.);
-  vec3 face=normalize(up+1.3*vec3(block.x-.5,0.,block.y-.5)*coarse+.9*vec3(chip.x-.5,0.,chip.y-.5)*fine);
+  // Only what turns a face to the side tilts it.
+  lean-=up*dot(lean,up);
+  vec3 face=normalize(up-7.*lean);
   // The light of the sun is already shaded. Turn it to each face.
   float lit=clamp(sun*max(dot(face,toSun),0.)/max(dot(up,toSun),.25),0.,1.);
-  vec3 tone=mix(shade*vec3(.44,.4,.4),snow*vec3(.33,.37,.45),lit);
-  tone*=.8+.34*hash(vec2(floor(layer),3.))+.24*(chip.y-.5)*fine;
-  // Cracks, and the shadow beneath a ledge.
-  tone*=1.-.2*coarse*(1.-smoothstep(.01,.04+pixel/12.,block.z))-.16*fine*(1.-smoothstep(.01,.05+pixel/3.9,chip.z));
-  tone*=1.-.4*coarse*smoothstep(.8,1.,rise);
-  // Wind leaves some snow on the flatter faces.
-  tone=mix(tone,mix(shade,snow,sun),.55*fine*smoothstep(.72,.9,chip.x)*(1.-smoothstep(44.,58.,steep)));
-  return vec4(tone,bare);
+  vec3 tone=mix(shade*vec3(.44,.41,.42),snow*vec3(.35,.375,.43),lit);
+  // Faces keep their form in the shade too, where the sky lights what looks up.
+  tone*=1.+.6*dot(face-up,normalize(vec3(toSun.x,.9,toSun.z)));
+  tone*=(.3+1.3*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),swell.a);
+  float close=1.-smoothstep(.6,1.8,pixel);
+  // Wind leaves snow where the rock looks up, and rock is darker beside it.
+  float settled=smoothstep(.1,.3,face.y-up.y+.3*(.5-cut.b))*(1.-smoothstep(46.,62.,steep))*close;
+  tone*=1.-.22*close*(1.-smoothstep(0.,4.,free));
+  return vec4(mix(tone,mix(shade,snow,sun),.66*settled),bare);
  }
 `;

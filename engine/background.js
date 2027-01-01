@@ -1,3 +1,4 @@
+import { bake } from "./grain.js";
 import { join, prepare, prepareLines, MASK_GRIDS } from "./prepare.js";
 import { shapeTile } from "./survey-tile.js";
 import Preparer from "./worker.js?worker&inline";
@@ -170,4 +171,49 @@ export function helper(signal) {
       if (broken) fail();
       else worker.postMessage({ part: "survey", id, job, bytes });
     });
+}
+
+/**
+ * The texture of small shapes, from a worker that stops right after. A page that
+ * may not have workers makes it bit by bit while it has nothing else to do.
+ */
+export function maker(signal) {
+  return new Promise((resolve, reject) => {
+    signal.throwIfAborted();
+    const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 30));
+    let worker;
+    signal.addEventListener(
+      "abort",
+      () => {
+        worker?.terminate();
+        reject(signal.reason);
+      },
+      { once: true },
+    );
+    function alone() {
+      const baking = bake();
+      later(function go(rest) {
+        if (signal.aborted) return;
+        do {
+          const { done, value } = baking.next();
+          if (done) return resolve(value);
+        } while (rest?.timeRemaining() > 8);
+        later(go);
+      });
+    }
+    try {
+      worker = new Preparer();
+      worker.onmessage = ({ data }) => {
+        worker.terminate();
+        resolve(data);
+      };
+      worker.onerror = (e) => {
+        e.preventDefault();
+        alone();
+      };
+      worker.postMessage({ part: "grain" });
+    } catch {
+      alone();
+    }
+  });
 }
