@@ -3,7 +3,11 @@ import { letters } from "./text.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 /** `brand` is lettered on the end walls, `accent` paints the crest and `color` the cabin. */
-export function gondola({ brand = "", accent = "#009fea", color } = {}) {
+export function gondola(
+  { brand = "", accent = "#009fea", color } = {},
+  tier = "near",
+  tram = false,
+) {
   const group = new T.Group();
   group.name = "Gondola cabin";
   const v = (...xyz) => new T.Vector3(...xyz);
@@ -131,6 +135,67 @@ export function gondola({ brand = "", accent = "#009fea", color } = {}) {
       p.setXYZ(i, ...map(0.08 + p.getX(i) * shrink, p.getY(i) * shrink - 3.07));
     geo.computeVertexNormals();
     put(geo, white);
+  }
+  // Stepped roof with a ventilated machinery fairing and tram running gear.
+  box(edge, [0, -1.22, 0], 1.32, 0.2, 0.82);
+  if (tier !== "far")
+    for (let i = -3; i <= 3; i++)
+      box(midnight, [i * 0.15, -1.11, 0], 0.063, 0.04, 0.74);
+  if (tram) {
+    box(edge, [0, -0.08, 0], 2.21, 0.18, 0.24);
+    for (const x of [-0.94, -0.54, 0.54, 0.94]) {
+      rod(
+        rubber,
+        [x, -0.06, -0.16],
+        [x, -0.06, 0.16],
+        0.154,
+        tier !== "far" ? 10 : 5,
+      );
+      if (tier !== "far")
+        rod(steel, [x, -0.06, -0.18], [x, -0.06, 0.18], 0.09, 6);
+    }
+  }
+  if (tier !== "near") {
+    const ys = [-3.68, -3.34, -2.77, -2.71, -1.63, -1.5, -1.32];
+    for (const s of signs)
+      for (const end of [false, true]) {
+        const p = (u, y) =>
+          end ? [s * X(y), y, -s * u * Z(y)] : [s * u * X(y), y, s * Z(y)];
+        [enamel, midnight, rubber, glass, rubber, enamel].forEach((m, i) => {
+          const a = ys[i],
+            b = ys[i + 1];
+          strip(
+            m,
+            (tier !== "far" ? slices(a, b) : [a, b]).map((y) => [
+              p(-1, y),
+              p(1, y),
+            ]),
+          );
+        });
+        for (const u of tier !== "far" ? [-0.94, 0] : [-0.97]) {
+          const sill = p(u, -2.75),
+            lintel = p(u, -1.5);
+          beam(edge, sill, lintel, 0.105, 0.105);
+        }
+        if (tier !== "far") {
+          const stripe = (u, y) =>
+            p(u, y).map((a, i) => (i === 1 ? a : a * 1.012));
+          strip(
+            shine,
+            slices(-2.68, -1.64).map((y) => [
+              stripe(-0.61 + (y + 2.68) * 0.29, y),
+              stripe(-0.52 + (y + 2.68) * 0.29, y),
+            ]),
+          );
+        }
+      }
+    box(edge, [0, -1.32, 0], 1.98, 0.08, 1.88);
+    box(midnight, [0, -3.69, 0], 1.96, 0.09, 1.86);
+    box(steel, [0, -0.61, 0.22], 0.15, 1.14, 0.22).rotation.x = 0.19;
+    for (const s of signs)
+      box(bright, [s * 0.54, -3.39, 1.05], 0.68, 0.43, 0.24);
+    box(midnight, [0, -0.1, 0.12], 1.32, 0.23, 0.41);
+    return group;
   }
   for (const side of signs) {
     // Glazed end walls and the two sliding door leaves.

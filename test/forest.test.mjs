@@ -155,3 +155,68 @@ test("swapping equal numbers of boughs at constant zoom refreshes shadows", () =
   assert.equal(left, visit(-650));
   assert.notEqual(left, visit(650));
 });
+
+test("the lowest boughs stay clear of the roots at every distance", () => {
+  for (const distance of [1200, 3000, 5000]) {
+    drawn(0, distance);
+    const g = wood.group.children.reduce((a, b) =>
+      focus.distanceTo(a.geometry.boundingSphere.center) <
+      focus.distanceTo(b.geometry.boundingSphere.center)
+        ? a
+        : b,
+    ).geometry;
+    const { position: p } = g.attributes;
+    const { start, count } = g.drawRange;
+    let bottom = Infinity,
+      top = 0,
+      radius = 0;
+    for (const i of g.index.array.subarray(start, start + count)) {
+      const r = Math.hypot(p.getX(i), p.getZ(i));
+      if (r > 0.1) bottom = Math.min(bottom, p.getY(i));
+      top = Math.max(top, p.getY(i));
+      radius = Math.max(radius, r);
+    }
+    assert.ok(bottom > 0.14 && bottom < 0.3, distance + " m");
+    assert.ok(top >= 0.98 && top <= 1.04);
+    assert.ok(radius > 0.24 && radius < 0.34);
+  }
+});
+test("the close crown keeps a folded snow shoulder within the tree budget", () => {
+  const { position: p, member } = wood.hero.geometry.attributes;
+  let shoulders = 0;
+  for (let i = 0; i < p.count; i++) {
+    if (
+      member.getY(i) === 1 &&
+      member.getZ(i) > 0.5 &&
+      Math.hypot(p.getX(i), p.getZ(i)) > 0.12 &&
+      p.getY(i) < 0.6
+    )
+      shoulders++;
+  }
+  assert.ok(shoulders > 75);
+  assert.ok(p.count / 3 <= 340);
+});
+
+test("a birch branch supports the snow even when viewed edge on", () => {
+  const { position: p, member } = wood.hero.geometry.attributes;
+  // Project the lowest fork from every azimuth. A flat fin vanishes edge on.
+  const fork = [];
+  for (let i = 0; i < p.count; i++) {
+    if (member.getY(i) !== 2) continue;
+    const j = i % 3 === 2 ? i - 2 : i + 1;
+    const a = new T.Vector3().fromBufferAttribute(p, i);
+    const b = new T.Vector3().fromBufferAttribute(p, j);
+    if ((a.y - 0.335) * (b.y - 0.335) < 0) {
+      a.lerp(b, (0.335 - a.y) / (b.y - a.y));
+      fork.push([a.x, a.z]);
+    }
+  }
+  for (let i = 0; i < 16; i++) {
+    const a = (i * Math.PI) / 16;
+    const span = fork.map(([x, z]) => x * Math.sin(a) + z * Math.cos(a));
+    assert.ok(
+      Math.max(...span) - Math.min(...span) > 0.01,
+      "branch visible at " + a,
+    );
+  }
+});
