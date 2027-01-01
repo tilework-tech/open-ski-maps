@@ -3467,6 +3467,8 @@ test("Backcountry without computed layers closes once nothing in it shows", asyn
     { name: "Above", target: [0, 0], eye: [0, 7000, 1], width_m: 4400 },
   ];
   await ui.mount(raw);
+  // Where other lines meet, a pixel can have the color of a road.
+  const before = await roadsDrawn(ui);
   await click("Backcountry");
   await click("Layers");
   assert.ok(await routes.isChecked());
@@ -3474,10 +3476,10 @@ test("Backcountry without computed layers closes once nothing in it shows", asyn
   await roads.click();
   await routes.click();
   assert.equal(await pressed(), "true");
-  assert.ok((await roadsDrawn(ui)) > 5);
+  assert.ok((await roadsDrawn(ui)) > before + 5);
   await roads.click();
   assert.equal(await pressed(), "false");
-  assert.equal(await roadsDrawn(ui), 0);
+  assert.equal(await roadsDrawn(ui), before);
   // It opens again as it first did, not empty.
   await click("Backcountry");
   assert.ok(await routes.isChecked());
