@@ -8,7 +8,7 @@ import { groundTiles, placeGround } from "./ground.js";
 import { survey } from "./survey.js";
 import { COLORS, groundColors } from "./palette.js";
 import { masks, reliefPixels } from "./prepare.js";
-import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./relief.js";
+import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
 import {
   beyondGLSL,

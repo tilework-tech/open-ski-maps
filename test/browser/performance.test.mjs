@@ -142,6 +142,8 @@ async function openPage(
         same = now === last ? same + 1 : 0;
         last = now;
         await page.waitForTimeout(500);
+        // A busy computer may draw nothing for seconds, which is no rest.
+        await this.frames(2);
       }
     },
     /** How many workers are left. Chrome tells about a stopped one a while later, more so when it is busy. */
