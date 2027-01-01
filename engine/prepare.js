@@ -6,6 +6,7 @@ import { noisePixels } from "./noise.js";
 import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
+import { seat } from "./streams.js";
 import { coverTexture, litTexture } from "./surface.js";
 import { surface, tileData } from "./tiles.js";
 
@@ -280,10 +281,11 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
+  const flows = seat(pack);
   const land = {
     relief: reliefPixels(pack),
     ...ground(pack),
-    water: shapeWater(pack),
+    water: shapeWater(pack, flows),
     noise: noisePixels(),
   };
   return (density) => ({

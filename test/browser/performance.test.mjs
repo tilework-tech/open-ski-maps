@@ -351,12 +351,15 @@ test("water ripples over a picture of the ground that is never drawn again", asy
 });
 
 test("shaders stay small enough for the compilers and registers of phones", async (t) => {
-  // Zones and streamed ground add the most to the shader of the ground.
+  // Zones and streamed ground add the most to the shader of the ground, and
+  // channels with banks and ice the most to that of water.
+  const raw = detailed(undefined, computed());
+  for (const water of raw.streams.features) water.kind = "stream";
   const ui = await streamedPage(
     t,
     { width: 390, height: 844, dpr: 3 },
     {
-      raw: detailed(undefined, computed()),
+      raw,
       init: () => {
         const { prototype } = WebGL2RenderingContext,
           { shaderSource } = prototype;

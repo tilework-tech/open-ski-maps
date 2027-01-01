@@ -1,3 +1,4 @@
+import { GROOMED, bridging, told } from "./streams.js";
 import { woods } from "./woods.js";
 
 // Ground cover drawn from the pack layers. Red holds forest density, green the
@@ -56,8 +57,23 @@ export function paintCover(pack, canvas) {
   for (const { path, glade, area } of pack.trails)
     if (!glade && !area) draw(path, "#000", 16);
   for (const { path } of pack.buildings) draw(path, "#000", 10, true);
-  ctx.globalCompositeOperation = "lighter";
-  for (const { path, lake } of pack.water) draw(path, "#00f", 10, lake);
+  const water = pack.water.filter((w) => !w.underground),
+    wet = (list) => {
+      // No tree stands in a channel where the pack tells how its water runs.
+      if (told(pack.water))
+        for (const { path, lake } of list) draw(path, "#000", 7, lake);
+      ctx.globalCompositeOperation = "lighter";
+      for (const { path, lake } of list) draw(path, "#00f", 10, lake);
+    };
+  if (told(pack.water)) {
+    const open = (w) => w.lake || w.kind === "river";
+    wet(water.filter((w) => !open(w)));
+    // Snow bridges the smaller streams under a run, and corduroy goes on there.
+    ctx.globalCompositeOperation = "multiply";
+    for (const { path } of bridging(pack)) draw(path, "#ff0", 2 * GROOMED);
+    ctx.globalCompositeOperation = "source-over";
+    wet(water.filter(open));
+  } else wet(water);
   for (const { path } of pack.roads) draw(path, "#0f0", 13);
   ctx.globalCompositeOperation = "source-over";
 }

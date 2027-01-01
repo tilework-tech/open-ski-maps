@@ -2,6 +2,15 @@
 // No DOM or WebGL here, because a worker does this while the files load.
 import earcut from "three/src/extras/lib/earcut.js";
 import { contains } from "./geometry.js";
+import {
+  LONG,
+  box,
+  courses,
+  frozen,
+  levels,
+  simplify,
+  told,
+} from "./streams.js";
 
 /** What a piece is, as the shader reads it. Spare places hold nothing. */
 export const PIECE = {
@@ -17,18 +26,39 @@ export const PIECE = {
  * things one at a time costs much more.
  */
 export const BUNDLE = 32;
-/** Pieces in a row of their texture, each in two texels of four numbers. */
+/** Pieces in a row of their texture, each in some texels of four numbers. */
 export const ROW = 512;
 /** How far a shore covers the lake beside it, in meters. */
 export const SHALLOWS = 10;
+/** The look of an outline whose water flows. A lake has its ice there, up to 127. */
+export const FLOWING = 128;
+/**
+ * What a stretch of a stream is like at both of its ends: half its width, and then
+ * its depth and its ice in one byte each.
+ */
+export const BED = {
+  width: 100,
+  depth: 20,
+  ice: 127,
+  pack(half, depth, ice, i) {
+    const two = (list, scale) => {
+      const [a, b] = [i, i + 1].map((k) =>
+        Math.max(0, Math.min(127, Math.round(list[k] * scale))),
+      );
+      return a + 256 * b;
+    };
+    return [
+      Math.round(half[i] * BED.width),
+      Math.round(half[i + 1] * BED.width),
+      two(depth, BED.depth),
+      two(ice, BED.ice),
+    ];
+  },
+};
 /** Side of a cell in the list of places that have water, in meters. */
 export const CELL = 64;
-/** The longest piece in meters. The ground can bend beneath a longer one. */
-const LONG = 30,
-  // Ponds are level, so their shores need fewer.
-  LONG_SHORE = 80,
-  /** How far a piece may cut a corner of its line, in meters. */
-  CUT = 0.8,
+// Ponds are level, so their shores need fewer pieces than streams. In meters.
+const LONG_SHORE = 80,
   /** How far a stream reaches past its ends, in meters. */
   OVERLAP = 2,
   /** A stream fades out over this much of the lake that it enters. */
@@ -51,7 +81,7 @@ function turning(ring) {
   return sum;
 }
 /** Move the ends of a line out, to overlap one that starts or ends there. */
-function extend(points) {
+function extend(points, far = OVERLAP) {
   for (const [end, next] of [
     [0, 1],
     [-1, -2],
@@ -59,53 +89,9 @@ function extend(points) {
     const [x, z] = points.at(end),
       [u, v] = points.at(next),
       d = Math.hypot(x - u, z - v);
-    points.splice(end, 1, [
-      x + ((x - u) / d) * OVERLAP,
-      z + ((z - v) / d) * OVERLAP,
-    ]);
+    points.splice(end, 1, [x + ((x - u) / d) * far, z + ((z - v) / d) * far]);
   }
   return points;
-}
-const same = (a, b) => a[0] === b[0] && a[1] === b[1];
-
-/** The path with points at most `long` apart, and without those it can spare. */
-function simplify(path, long) {
-  const points = [];
-  for (const [x, z] of path) {
-    const point = [Math.round(x * 2) / 2, Math.round(z * 2) / 2];
-    if (!points.length || !same(points.at(-1), point)) points.push(point);
-  }
-  const out = [points[0]];
-  for (let from = 0; from < points.length - 1;) {
-    const [x, z] = points[from];
-    let to = from + 1;
-    for (let next = to + 1; next < points.length; next++) {
-      const dx = points[next][0] - x,
-        dz = points[next][1] - z,
-        d = Math.hypot(dx, dz);
-      if (!d || d > long) break;
-      let clear = true;
-      for (let k = from + 1; clear && k < next; k++) {
-        const u = points[k][0] - x,
-          v = points[k][1] - z,
-          along = (u * dx + v * dz) / d;
-        clear =
-          Math.abs(u * dz - v * dx) <= CUT * d && along >= 0 && along <= d;
-      }
-      if (!clear) break;
-      to = next;
-    }
-    const [u, v] = points[to],
-      n = Math.ceil(Math.hypot(u - x, v - z) / long);
-    for (let k = 1; k < n; k++)
-      out.push([
-        Math.round((x + ((u - x) * k) / n) * 2) / 2,
-        Math.round((z + ((v - z) * k) / n) * 2) / 2,
-      ]);
-    out.push(points[to]);
-    from = to;
-  }
-  return out;
 }
 /**
  * The direction across the line at each point, as an angle. Two pieces that meet
@@ -198,51 +184,81 @@ function landing(dry, wet, ponds) {
   return [at(far), at(far + mouth)];
 }
 
+/** The numbers of each piece in some blocks. */
+export const piecesOf = ({ pieces, texels }, blocks) =>
+  blocks.flatMap(({ first, bundles }) =>
+    Array.from({ length: bundles * BUNDLE }, (_, k) => {
+      const at = (first * BUNDLE + k) * 4 * texels;
+      return Array.from(pieces.subarray(at, at + 4 * texels));
+    }).filter((p) => p[6] !== PIECE.nothing),
+  );
+
 /**
  * All pieces of a pack's water, for a texture. A piece has 8 whole numbers of 16
  * bits. Places count half meters. A stretch of a line has its two ends, two angles,
  * its kind and how far it covers a lake, and a triangle of a lake has three corners and its kind.
  *
+ * Water that tells its kind has four more numbers per piece, as `BED` packs them.
+ * Its `flows` come from `seat`. `texels` says which of the two it is.
+ *
  * `sets` lists the ponds, their shores and the streams in the order in which they
  * cover each other. Each is in square blocks that can be left out of a view, and
  * a block says where its pieces are. `wet` marks the cells of the map with water.
  */
-export function shapeWater({ water, height, radius }) {
+export function shapeWater(pack, flows) {
+  const { water, height, radius } = pack,
+    rich = told(water),
+    runs = rich ? (flows ?? courses(pack)) : [],
+    levelOf = rich && levels(pack, runs),
+    texels = rich ? 3 : 2;
   const ponds = [],
     // In the order in which they cover each other.
     sets = { ponds: [], shores: [], streams: [] };
   const angle = (a) => Math.round((a / Math.PI) * 32767);
-  for (const { lake, path } of water) {
+  for (const { lake, path, kind } of water) {
     if (!lake || path.length < 3) continue;
-    const ring = simplify([...path, path[0]], LONG_SHORE).slice(0, -1);
+    const ring = simplify(
+      [...path, path[0]],
+      kind === "river" ? LONG : LONG_SHORE,
+    ).slice(0, -1);
     if (ring.length < 3) continue;
     const area = turning(ring);
     if (!area) continue;
     if (area < 0) ring.reverse();
     const xs = ring.map(([x]) => x),
       zs = ring.map(([, z]) => z);
+    const level = rich && levelOf({ path, kind });
     ponds.push({
       ring,
+      level,
+      // A river from bank to bank is open, and its water moves.
+      look: !rich ? 0 : kind === "river" ? FLOWING : Math.round(127 * frozen(pack, level(...ring[0]))), // prettier-ignore
       west: Math.min(...xs),
       east: Math.max(...xs),
       north: Math.min(...zs),
       south: Math.max(...zs),
     });
   }
-  for (const { ring } of ponds) {
+  const stands = (level, ...points) =>
+    rich ? points.map((p) => Math.round(level(...p) * 8)) : [];
+  for (const { ring, level, look } of ponds) {
     const corners = earcut(ring.flat());
     for (let k = 0; k < corners.length; k += 3) {
       const [a, b, c] = [0, 1, 2].map((i) => ring[corners[k + i]]);
-      sets.ponds.push([...a, ...b, ...c, PIECE.lake, 0]);
+      sets.ponds.push(
+        [...a, ...b, ...c, PIECE.lake, 0, ...stands(level, a, b, c), look], // prettier-ignore
+      );
     }
   }
-  const stretch = (set, a, b, turnA, turnB, kind, reach = 0) => {
+  const stretch = (set, a, b, turnA, turnB, kind, reach = 0, bed = []) => {
     const ends = [...a, ...b].map((v) => Math.round(v * 2) / 2);
     // A stretch without a length has no direction.
     if (ends[0] === ends[2] && ends[1] === ends[3]) return;
-    set.push([...ends, angle(turnA) / 2, angle(turnB) / 2, kind, reach]);
+    set.push(
+      [...ends, angle(turnA) / 2, angle(turnB) / 2, kind, reach, ...bed], // prettier-ignore
+    );
   };
-  for (const { ring } of ponds) {
+  for (const { ring, level, look } of ponds) {
     const turns = across(ring, true),
       room = rooms(ring);
     for (let i = 0; i < ring.length; i++) {
@@ -251,31 +267,52 @@ export function shapeWater({ water, height, radius }) {
       stretch(
         sets.shores,
         ...[ring[i], ring[j], turns[i], turns[j], PIECE.shore, reach],
+        rich ? [...stands(level, ring[i], ring[j]), look, 0] : [],
       );
     }
   }
-  for (const { lake, path } of water) {
-    if (lake || path.length < 2) continue;
-    const line = simplify(downhill(path, height), LONG);
-    if (line.length < 2) continue;
-    const points = extend(line),
-      turns = across(points, false),
-      wet = points.map((p) => ponds.some((lake) => inside(p, lake)));
+  /** The pieces of a stream. `bed` packs what it is like from one point to the next. */
+  function run(points, turns, bed = () => [], hidden = []) {
+    // Most streams come near few lakes or none.
+    const { low, high } = box(points),
+      near = ponds.filter(
+        (lake) =>
+          lake.west <= high[0] &&
+          lake.east >= low[0] &&
+          lake.north <= high[1] &&
+          lake.south >= low[1],
+      ),
+      wet = points.map((p) => near.some((lake) => inside(p, lake)));
     // A stream ends where it enters a lake. Maps draw it on to the far side.
     for (let i = 0; i < points.length - 1; i++) {
       const [a, b] = [points[i], points[i + 1]],
-        square = Math.atan2(b[0] - a[0], a[1] - b[1]);
-      if (wet[i] && wet[i + 1]) continue;
+        square = Math.atan2(b[0] - a[0], a[1] - b[1]),
+        add = (from, to, turnA, turnB, kind) =>
+          stretch(sets.streams, from, to, turnA, turnB, kind, 0, bed(i));
+      if (hidden[i] || (wet[i] && wet[i + 1])) continue;
       if (wet[i + 1]) {
-        const [shore, mouth] = landing(a, b, ponds);
-        stretch(sets.streams, a, shore, turns[i], square, PIECE.stream);
-        stretch(sets.streams, shore, mouth, square, square, PIECE.intoB);
+        const [shore, mouth] = landing(a, b, near);
+        add(a, shore, turns[i], square, PIECE.stream);
+        add(shore, mouth, square, square, PIECE.intoB);
       } else if (wet[i]) {
-        const [shore, mouth] = landing(b, a, ponds);
-        stretch(sets.streams, mouth, shore, square, square, PIECE.intoA);
-        stretch(sets.streams, shore, b, square, turns[i + 1], PIECE.stream);
-      } else stretch(sets.streams, a, b, turns[i], turns[i + 1], PIECE.stream);
+        const [shore, mouth] = landing(b, a, near);
+        add(mouth, shore, square, square, PIECE.intoA);
+        add(shore, b, square, turns[i + 1], PIECE.stream);
+      } else add(a, b, turns[i], turns[i + 1], PIECE.stream);
     }
+  }
+  if (!rich)
+    for (const { lake, path } of water) {
+      if (lake || path.length < 2) continue;
+      const line = simplify(downhill(path, height), LONG);
+      if (line.length < 2) continue;
+      const points = extend(line);
+      run(points, across(points, false));
+    }
+  for (const { path, half, depth, ice, hidden } of runs) {
+    // The ends reach out as far as the stream is wide, into the one they meet.
+    const points = extend([...path], Math.max(OVERLAP, half.at(-1)));
+    run(points, across(points, false), (i) => BED.pack(half, depth, ice, i), hidden); // prettier-ignore
   }
   const made = {},
     wide = Math.ceil((2 * radius) / CELL),
@@ -298,7 +335,7 @@ export function shapeWater({ water, height, radius }) {
   for (const [, blocks] of all)
     for (const block of blocks) bundles += Math.ceil(block.length / BUNDLE);
   const pieces = new Int16Array(
-    Math.max(1, Math.ceil((bundles * BUNDLE) / ROW)) * ROW * 8,
+    Math.max(1, Math.ceil((bundles * BUNDLE) / ROW)) * ROW * 4 * texels,
   );
   let first = 0;
   for (const [name, blocks] of all)
@@ -307,13 +344,13 @@ export function shapeWater({ water, height, radius }) {
         high = [-Infinity, -Infinity],
         start = first;
       block.forEach((p, k) => {
-        const from = (start * BUNDLE + k) * 8,
+        const from = (start * BUNDLE + k) * 4 * texels,
           places = p[6] === PIECE.lake ? 6 : 4,
           least = [Infinity, Infinity],
           most = [-Infinity, -Infinity];
         for (let i = 0; i < 6; i++) pieces[from + i] = Math.round(p[i] * 2);
         pieces[from + 6] = p[6];
-        pieces[from + 7] = p[7];
+        for (let i = 7; i < p.length; i++) pieces[from + i] = p[i];
         for (let i = 0; i < places; i++) {
           least[i % 2] = Math.min(least[i % 2], p[i]);
           most[i % 2] = Math.max(most[i % 2], p[i]);
@@ -328,5 +365,5 @@ export function shapeWater({ water, height, radius }) {
       first += Math.ceil(block.length / BUNDLE);
       return { first: start, bundles: first - start, low, high };
     });
-  return { pieces, sets: made, wet };
+  return { pieces, sets: made, wet, texels };
 }
