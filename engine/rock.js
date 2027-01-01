@@ -61,8 +61,9 @@ export const rockParsGLSL = `
   // In usual snow there is no rock below 33 degrees, or 29 on a cliff.
   float run=up.y*${EXAGGERATION.toFixed(2)},climb=dot(up.xz,up.xz);
   if(climb<bareLeast*run*run)return vec4(0.);
-  // The snow of a run ends in an uneven edge.
-  hold+=1.2*(swell.b-.5)*min(hold,1.);
+  // The snow of a run ends in an uneven edge. Nothing adds to that on an open one,
+  // and corduroy is even.
+  hold=min(hold+1.2*(swell.b-.5)*min(hold,1.)*clamp(3.-hold,0.,1.),max(hold,2.));
   vec2 from=mix(bareFrom.xy,bareFrom.zw,clamp((at.y-frame.z)/frame.w,0.,1.));
   float keeps=mix(mix(from.x,from.y,.3*min(hold,1.)+.7*clamp(hold-1.,0.,1.)),${(COMBED - USUAL).toFixed(1)},clamp(hold-2.,0.,1.));
   float steep=degrees(atan(sqrt(climb),run))+4.*cliff-keeps;

@@ -140,6 +140,7 @@
     "thin snow bares a slope that usually holds it, and deep snow fills a steeper one": 9,
     "the foot of a mountain is barer than its top when the report says so": 4,
     "a steep run holds a strip of snow between walls of rock": 5,
+    "an open bowl holds snow inside its outline, and its walls stay bare": 3,
     "close snow shows every height of the grid, also those between the corners of the mesh": 4,
     "a patch of thin trees puts no dark block on open snow": 4,
     "zooming and panning never change the shadows of the forest": 2,

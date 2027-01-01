@@ -89,6 +89,9 @@ const SLIDES = [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1];
 
 /** How long live weather and avalanche forecasts stand before the next look. */
 const REFRESH = 900000;
+const DAY = 24 * 3600000;
+/** Rock that shows this many degrees earlier or later looks different. */
+const VISIBLE = 0.5;
 
 /**
  * Draw one mountain in `container`, which needs a height. `source` is a pack
@@ -252,11 +255,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     readAt = saved.at;
   }
   const sky = weather.atmosphere(new Date(), data.today);
-  /** How much rock shows. The weather that a pack brings along is too old to say. */
+  /** How much rock shows. Weather that was read long ago no longer says. */
   const snowpack = (w, previous) =>
     bareSlopes({
       snow: ops.snow(previous),
-      fresh: readAt && { base: w.base?.snow, summit: w.summit?.snow },
+      fresh: Date.now() - readAt < DAY && {
+        base: w.base?.snow,
+        summit: w.summit?.snow,
+      },
       vertical: pack.vertical,
     });
   const state = {
@@ -888,7 +894,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (
       next.time !== state.sky.time ||
       next.weather !== state.sky.weather ||
-      JSON.stringify(lies) !== JSON.stringify(state.snowpack)
+      ["base", "summit"].some(
+        (end) => Math.abs(lies.off[end] - state.snowpack.off[end]) > VISIBLE,
+      )
     )
       dissolve();
     state.sky = next;

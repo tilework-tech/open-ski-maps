@@ -4612,6 +4612,34 @@ test("a steep run holds a strip of snow between walls of rock", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+test("an open bowl holds snow inside its outline, and its walls stay bare", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  // 43 degrees, seen from in front. The bowl fills the right half.
+  await mountGround(ui, {
+    ground: (x) => 2100 + 0.93 * x,
+    eye: [-330, 220, 0],
+    runs: [
+      {
+        id: "bowl",
+        area: true,
+        path: [
+          [0, 500],
+          [1000, 500],
+          [1000, 900],
+          [0, 900],
+          [0, 500],
+        ],
+      },
+    ],
+  });
+  const shot = await ui.shot("bowl"),
+    sides = [darkColumns(shot, 50, 410), darkColumns(shot, 490, 850)],
+    [bowl, wall] = sides.toSorted((a, b) => a - b);
+  assert.ok(bowl < 0.1, "rock in the bowl: " + bowl);
+  assert.ok(wall > 0.3, "rock beside it: " + wall);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("close snow shows every height of the grid, also those between the corners of the mesh", async (t) => {
   const shots = [];
   for (const ground of [

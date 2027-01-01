@@ -76,19 +76,21 @@ const CLOSED = 1,
   OPEN = 2,
   GROOMED = 3;
 /** Runs without a width are about this wide, in meters. */
-const WIDTH = 32;
+const WIDTH = 32,
+  /** A pack cannot ask for more, which would keep the browser busy. */
+  WIDEST = 200;
 /** Ground that rises less than this per meter never shows rock. */
 const GENTLE = 0.4;
 
 /**
- * How well each run holds snow on a day, in the order of the pack. Corduroy lies
- * on a run also while it is closed. One that nobody reported on, or that waits to
+ * How well each run holds snow on a day, in the order of the pack. Corduroy on
+ * the whole of a run lies there also while it is closed. One that nobody reported on, or that waits to
  * open, holds as much as an open one, because nobody said that it lacks snow.
  */
 export const runHolds = ({ trails, ops }, previous) =>
   Uint8Array.from(trails, (f) => {
     if (f.retired) return 0;
-    if (ops.groomedPath(f, previous)) return GROOMED;
+    if (ops.groomed(f, previous)) return GROOMED;
     const shut =
       ops.closed(f, previous) &&
       ops.reported(f, previous) &&
@@ -136,8 +138,9 @@ export function markRuns(
   for (const [n, { path, area, glade, width_m }] of trails.entries()) {
     const hold = holds[n];
     if (!hold) continue;
-    const reach = (width_m ?? (glade ? 68 : WIDTH)) / 2;
-    for (let k = 1; k < path.length; k++) {
+    const reach = Math.min(WIDEST, width_m ?? (glade ? 68 : WIDTH)) / 2;
+    // The path of an area is its outline.
+    for (let k = 1; !area && k < path.length; k++) {
       const [[a, b], [c, d]] = [path[k - 1], path[k]],
         [u, v] = [c - a, d - b],
         long = u * u + v * v || 1,
