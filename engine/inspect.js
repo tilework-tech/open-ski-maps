@@ -2,7 +2,7 @@ import { icon } from "./icons.js";
 import { lodgePanel } from "./lodge.js";
 import { contains, feet } from "./geometry.js";
 import { liftType, running } from "./lift-card.js";
-import { mapLine, traceLine } from "./lines.js";
+import { drape, drawnGround, mapLine, traceLine } from "./lines.js";
 import { notebook } from "./notes.js";
 import { ago } from "./people.js";
 import {
@@ -10,6 +10,7 @@ import {
   routeGroup,
   drawn,
   drawRoutes,
+  shown,
   gradeOf,
 } from "./routes.js";
 import { remoteness, ribbons } from "./ribbons.js";
@@ -292,14 +293,17 @@ export function inspection({
   function draw() {
     // Everything is drawn in CSS pixels, on as many as the screen has.
     const ratio = extent.width ? trace.width / extent.width : 1;
+    // Close up, the 3D map has nothing to draw here. Leave a clear canvas alone,
+    // because the browser would send all of it to the screen again.
+    const empty = gl && (!state.layers.lifts || !remoteness(distance));
+    trace.hidden = empty;
+    if (empty) return;
     pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, trace.width, trace.height);
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     const line = projections.get(current);
-    trace.hidden = false;
-    // The 2D relief paints the lamps into its ground.
-    const glow = gl ? remoteness(distance) : 0;
-    drawRoutes(pen, projections, current, state, glow, extent);
+    // The 3D map paints trails and routes on its snow.
+    if (!gl) drawRoutes(pen, projections, current, state, extent);
     ribbons(pen, projections, state, distance, ratio);
     if (!line || current.type !== "lift" || gl) return;
     traceLine(pen, line, extent);
@@ -311,30 +315,17 @@ export function inspection({
     pen.lineWidth = 3.5;
     pen.stroke();
   }
-  // Sample long segments against the DEM once for both linework and picking.
-  const samples = new Map();
-  function drape(path) {
-    const points = [],
-      stops = [], // Where the points of the path are among the samples.
-      add = (x, z) => points.push([x, height(x, z), z]);
-    path.forEach(([x, z], i) => {
-      if (i) {
-        const [a, b] = path[i - 1],
-          n = Math.ceil(Math.hypot(x - a, z - b) / 25);
-        for (let j = 1; j < n; j++)
-          add(a + ((x - a) * j) / n, b + ((z - b) * j) / n);
-      }
-      add(x, z);
-      stops.push(points.length - 1);
-    });
-    const line = mapLine(points, { offset: 2, covered: true });
-    line.stops = stops;
-    return line;
+  // Sample long segments against the ground, also to find them under a pointer.
+  const samples = new Map(),
+    ground = drawnGround(pack);
+  function lay(path) {
+    const { points, stops } = drape(path, ground, { apart: 25 });
+    return Object.assign(mapLine(points, { covered: true }), { stops });
   }
   function sample(f) {
     if (!samples.has(f)) {
-      const line = drape(f.path);
-      if (f.approach) line.approach = drape(f.approach);
+      const line = lay(f.path);
+      if (f.approach) line.approach = lay(f.approach);
       samples.set(f, line);
     }
     return samples.get(f);
@@ -345,6 +336,17 @@ export function inspection({
       samples.set(path, mapLine(points, { offset: -6 }));
     }
     return samples.get(path);
+  }
+  // Only a pointer asks where the lines of the 3D map are, so find them then.
+  let late = [],
+    find;
+  function settle() {
+    for (const f of late) {
+      const line = sample(f);
+      find(line);
+      projections.set(f, line);
+    }
+    late = [];
   }
   /** `fill` finds the points of a line on the screen. */
   function project(fill, paths, range = 5000, w = ui.width(), h = ui.height()) {
@@ -358,18 +360,19 @@ export function inspection({
       trace.height = down;
     }
     projections.clear();
-    for (const f of [
-      ...(state.layers.trails ? trails.filter((t) => drawn(t, state)) : []),
-      ...(state.layers.lifts ? lifts : []),
-      ...offmap.filter(visible),
-      ...(navigation && state.shows("corridors") ? navigation.corridors : []),
-      ...(navigation && state.shows("zones") ? navigation.cutback : []),
-    ]) {
-      const path = f.type === "lift" && paths?.find((l) => l.lift === f),
-        line = path ? sampleLift(path) : sample(f);
-      fill(line);
-      if (line.approach) fill(line.approach);
-      projections.set(f, line);
+    find = fill;
+    if (state.layers.lifts)
+      for (const f of lifts) {
+        const path = paths?.find((l) => l.lift === f),
+          line = path ? sampleLift(path) : sample(f);
+        fill(line);
+        projections.set(f, line);
+      }
+    late = shown(pack, state);
+    if (!gl) {
+      settle();
+      for (const { approach } of projections.values())
+        if (approach) fill(approach);
     }
     draw();
   }
@@ -377,7 +380,7 @@ export function inspection({
     if (current === f) return;
     current = f;
     state.highlight = f;
-    engine()?.updateLifts();
+    engine()?.highlight();
     draw();
   }
   /** On a phone, the readout shows only while it is about a chosen place. */
@@ -763,6 +766,7 @@ export function inspection({
           )) + "px";
   }
   function nearest(x, y, hit) {
+    settle();
     let best = ui.width() < 600 ? 13 : 8,
       found = null;
     for (const [f, { count, screen, hidden }] of projections) {

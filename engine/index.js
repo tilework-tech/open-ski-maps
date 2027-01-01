@@ -130,7 +130,12 @@ export function mountSkiMap(container, source, options = {}) {
         gl =
           options.renderer === "2d"
             ? null
-            : canvas.getContext("webgl2", { alpha: false, antialias: roomy });
+            : canvas.getContext("webgl2", {
+                alpha: false,
+                antialias: roomy,
+                // Keeps the glow along lit runs even where they meet.
+                stencil: true,
+              });
       // Covers a failure before the renderer exists to clean up after itself.
       if (gl) {
         // Without this, a browser that drops the context while files load never
@@ -1123,7 +1128,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     );
   }
   update(true);
-  if (gl) await idle(gl, signal);
+  if (gl) {
+    [land.lines] = await Promise.all([land.lines, idle(gl, signal)]);
+    // The context can have gone while the lines were on their way.
+    if (gl.isContextLost()) await idle(gl, signal);
+  }
   engine = (gl ? world : software)(
     canvas,
     gl ?? state,

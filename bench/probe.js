@@ -319,6 +319,99 @@ export function plainTextures() {
   };
 }
 
+/**
+ * Trail lines are painted straight onto the picture of the map. This adds
+ * `window.trailLines()`, which resolves to those lines alone, as a canvas would
+ * hold them: RGBA rows from the top, and clear where nothing is painted. What
+ * the ground, the forest or a building hides is missing, as on the map. On the
+ * 2D relief it reads the canvas of the lines.
+ */
+export function watchLines() {
+  const PASS = "Snow lines";
+  const painted = new WeakSet(); // Renderers that have run the pass.
+  let latest = null,
+    wanted = false,
+    found = null;
+  /** Paint the lines alone on black and on white, which tells how dense they are. */
+  function capture(renderer, draw, scene, camera) {
+    const gl = renderer.getContext(),
+      [w, h] = [gl.drawingBufferWidth, gl.drawingBufferHeight],
+      old = gl.getParameter(gl.COLOR_CLEAR_VALUE);
+    const on = (level) => {
+      const pixels = new Uint8Array(w * h * 4);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.clearColor(level, level, level, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.STENCIL_BUFFER_BIT);
+      draw.call(renderer, scene, camera);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+      return pixels;
+    };
+    const black = on(0),
+      white = on(1),
+      data = new Uint8ClampedArray(w * h * 4);
+    gl.clearColor(...old);
+    for (let y = 0; y < h; y++)
+      for (let x = 0; x < w; x++) {
+        const from = ((h - 1 - y) * w + x) * 4,
+          to = (y * w + x) * 4,
+          alpha = 255 - white[from] + black[from];
+        if (!alpha) continue;
+        for (let k = 0; k < 3; k++)
+          data[to + k] = (black[from + k] * 255) / alpha;
+        data[to + 3] = alpha;
+      }
+    return { width: w, height: h, data };
+  }
+  const tools = (window.__THREE_DEVTOOLS__ ??= new EventTarget());
+  tools.addEventListener("observe", ({ detail: renderer }) => {
+    if (!renderer.isWebGLRenderer) return;
+    latest = new WeakRef(renderer);
+    const draw = renderer.render;
+    renderer.render = function (scene, camera) {
+      if (scene.name === PASS) painted.add(this);
+      if (wanted && scene.name === PASS) {
+        wanted = false;
+        found = capture(this, draw, scene, camera);
+      }
+      // To see what the lines lie on.
+      if (window.hideLines && scene.name === PASS) return;
+      draw.call(this, scene, camera);
+    };
+  });
+  const frame = window.requestAnimationFrame.bind(window),
+    frames = (n) =>
+      new Promise((done) => {
+        const step = () => (n-- ? frame(step) : done());
+        step();
+      });
+  /** The map draws again when the page loses the focus. */
+  const redraw = async () => {
+    window.dispatchEvent(new Event("blur"));
+    await frames(2);
+  };
+  window.trailLines = async () => {
+    const root = document.querySelector("#host").firstElementChild.shadowRoot,
+      canvas = root.querySelector("#map");
+    if (latest?.deref()?.domElement !== canvas) {
+      const { width, height } = root.querySelector("#trace"),
+        copy = new OffscreenCanvas(width, height).getContext("2d");
+      copy.drawImage(root.querySelector("#trace"), 0, 0);
+      return copy.getImageData(0, 0, width, height);
+    }
+    // Without this, a pass with another name would look like a map without lines.
+    if (!painted.has(latest.deref()))
+      throw new Error("This map never painted its trail lines");
+    found = null;
+    wanted = true;
+    await redraw();
+    wanted = false;
+    // Put back the picture that the capture painted over.
+    if (found) await redraw();
+    if (!found) throw new Error("The map did not draw its lines again");
+    return found;
+  };
+}
+
 /** Chrome reports refused WebGL calls as warnings. Each is a missing picture. */
 export const isError = (message) =>
   message.type() === "error" || /INVALID_|WebGL: too/.test(message.text());

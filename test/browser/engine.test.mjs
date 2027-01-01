@@ -12,6 +12,7 @@ import {
   phoneTextures,
   pinMemory,
   plainTextures,
+  watchLines,
 } from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
 import { createPack } from "../../engine/pack.js";
@@ -97,6 +98,7 @@ async function openPage(
   });
   t.after(() => page.close());
   await page.addInitScript(pinMemory, memory);
+  await page.addInitScript(watchLines);
   if (card) await page.addInitScript(claimCard);
   if (textures) await page.addInitScript(textures);
   await page.goto(base + "test/browser/page.html");
@@ -108,20 +110,24 @@ async function openPage(
     }, box);
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
+  /** How many pixels have each color among the lines of trails, routes and lifts. */
   const trace = () =>
-    page.locator("#trace").evaluate((c) => {
+    page.locator("#trace").evaluate(async (c) => {
       // Reading a canvas a few times makes Chrome smooth its edges in another
       // way, so read a copy.
       const { width, height } = c,
         copy = new OffscreenCanvas(width, height).getContext("2d"),
         count = {};
       copy.drawImage(c, 0, 0);
-      const d = copy.getImageData(0, 0, width, height).data;
-      for (let i = 0; i < d.length; i += 4) {
-        if (!d[i + 3]) continue;
-        const key = [d[i], d[i + 1], d[i + 2], d[i + 3]].join();
-        count[key] = (count[key] ?? 0) + 1;
-      }
+      const pictures = [copy.getImageData(0, 0, width, height)];
+      if (!c.parentNode.querySelector("#map").getContext("2d"))
+        pictures.push(await window.trailLines());
+      for (const { data: d } of pictures)
+        for (let i = 0; i < d.length; i += 4) {
+          if (!d[i + 3]) continue;
+          const key = [d[i], d[i + 1], d[i + 2], d[i + 3]].join();
+          count[key] = (count[key] ?? 0) + 1;
+        }
       return count;
     });
   return {
@@ -466,9 +472,9 @@ test("pointing at a drawn line names that line, wherever the map sits", async (t
     map.camera("Overview");
   });
   await ui.frames();
-  const spots = await $("#trace").evaluate((c) => {
+  const spots = await $("#map").evaluate(async (c) => {
     const { left, top } = c.getBoundingClientRect(),
-      d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data,
+      { data: d } = await window.trailLines(),
       out = [];
     const root = c.getRootNode();
     for (let y = 150; y < c.height - 250; y++)
@@ -492,6 +498,325 @@ test("pointing at a drawn line names that line, wherever the map sits", async (t
   await page.mouse.click(x, y);
   assert.match(await $("#feature.locked").innerText(), /Middle/);
   assert.deepEqual(ui.errors, []);
+});
+
+/** Hides the controls, labels and shade, which leaves the map and its lines. */
+const mapOnly = (page) =>
+  page.evaluate(() => {
+    const style = document.createElement("style");
+    style.textContent =
+      "*, *::before { visibility: hidden !important } #map, #trace { visibility: visible !important }";
+    document.querySelector("#host").firstElementChild.shadowRoot.append(style);
+  });
+/** The invented resort with one easy run along `path`, and a look at it. */
+async function oneRun(t, path, [target, eye], { lift = [], setup } = {}) {
+  const ui = await openPage(t, setup ?? { width: 1000, height: 700 });
+  await ui.page.evaluate(
+    async ([path, target, eye, lift]) => {
+      const raw = resort();
+      raw.trails.features = [{ ...raw.trails.features[1], lit: false, path }];
+      delete raw.trails.features[0].grooming;
+      raw.lifts.features = raw.lifts.features.filter((f) =>
+        lift.includes(f.id),
+      );
+      Object.assign(raw.mountain.cameras[0], { target, eye });
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({ time: "Midday", weather: "Clear" });
+    },
+    [path, target, eye, lift],
+  );
+  await mapOnly(ui.page);
+  const shot = async (name, layers) => {
+    await ui.set({ layers });
+    for (let i = 0; i < 4; i++) await ui.frames();
+    return ui.shot(name);
+  };
+  return { ...ui, shot };
+}
+const green = ({ data }, i) =>
+  data[i] < 40 && Math.abs(data[i + 1] - 162) < 20 && data[i + 2] < 120;
+const clearlyOther = (a, b, i) =>
+  [0, 1, 2].some((k) => Math.abs(a.data[i + k] - b.data[i + k]) > 24);
+
+for (const [what, layer, path, look, lift] of [
+  [
+    "a lift station",
+    "lifts",
+    [
+      [-90, 1204],
+      [90, 1204],
+    ],
+    [
+      [0, 1200],
+      [70, 60, 90],
+    ],
+    ["bubble"],
+  ],
+  [
+    "a lift tower",
+    "lifts",
+    [
+      [-160, 600],
+      [160, 600],
+    ],
+    [
+      [0, 600],
+      [90, 60, 130],
+    ],
+    ["bubble"],
+  ],
+  [
+    "a lodge",
+    "places",
+    [
+      [800, 940],
+      [1000, 940],
+    ],
+    [
+      [900, 940],
+      [60, 70, 120],
+    ],
+  ],
+  [
+    // Distant trees make way for lines, and buildings must not.
+    "a lodge far away",
+    "places",
+    [
+      [800, 925],
+      [1000, 925],
+    ],
+    [
+      [900, 940],
+      [250, 700, 1300],
+    ],
+  ],
+])
+  test(`${what} covers the trail line that passes behind it`, async (t) => {
+    const ui = await oneRun(t, path, look, { lift }),
+      show = (trails, on) =>
+        ui.shot(`${layer} ${what} ${trails} ${on}`, {
+          trails,
+          lifts: false,
+          places: false,
+          trees: false,
+          [layer]: on,
+        });
+    const [line, thing, both, bare] = [
+      await show(true, false),
+      await show(false, true),
+      await show(true, true),
+      await show(false, false),
+    ];
+    let crossing = 0,
+      over = 0,
+      free = 0,
+      kept = 0;
+    for (let i = 0; i < line.data.length; i += 4) {
+      if (!green(line, i)) continue;
+      if (clearlyOther(thing, bare, i)) {
+        crossing++;
+        if (green(both, i) && !green(thing, i)) over++;
+      } else {
+        free++;
+        if (green(both, i)) kept++;
+      }
+    }
+    assert.ok(crossing > 30, `the line passes behind it: ${crossing} pixels`);
+    // Corners and eaves share some pixels with the snow beside them.
+    assert.ok(over < 3 + crossing * 0.05, `${over} of ${crossing} are on top`);
+    // Riders and waiting skiers may stand on the rest.
+    assert.ok(free > 100 && kept > free * 0.85, `${kept} of ${free} stay`);
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("trees in front of a run cover its line, and most of it still shows", async (t) => {
+  const ui = await oneRun(
+      t,
+      [
+        [-700, 700],
+        [700, 700],
+      ],
+      [
+        [0, 700],
+        [0, 260, 620],
+      ],
+    ),
+    look = (trees) => ui.shot("trees " + trees, { trees, places: false });
+  const open = await look(false),
+    wooded = await look(true);
+  let line = 0,
+    dark = 0;
+  for (let i = 0; i < open.data.length; i += 4) {
+    if (!green(open, i)) continue;
+    line++;
+    if (!green(wooded, i)) dark++;
+  }
+  assert.ok(line > 1000, line + " pixels without trees");
+  assert.ok(dark > line * 0.05, `trees cover ${dark} of ${line} pixels`);
+  assert.ok(dark < line * 0.5, `trees cover ${dark} of ${line} pixels`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("trees make way for the line of a run that is far away", async (t) => {
+  const path = [
+      [-700, 700],
+      [700, 700],
+    ],
+    ui = await oneRun(t, path, [
+      [0, 700],
+      [0, 1100, 2100],
+    ]),
+    look = (trees) => ui.shot("far trees " + trees, { trees, places: false });
+  const open = await look(false),
+    wooded = await look(true);
+  let line = 0,
+    kept = 0;
+  for (let i = 0; i < open.data.length; i += 4)
+    if (green(open, i)) {
+      line++;
+      if (green(wooded, i)) kept++;
+    }
+  assert.ok(line > 500, line + " pixels without trees");
+  assert.ok(kept > line * 0.97, `${kept} of ${line} pixels stay`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the 3D map marks glades with trees, shades areas and dots the way up", async (t) => {
+  const ui = await openPage(t, { width: 1000, height: 700 }),
+    raw = computed();
+  raw.mountain.cameras = [{ name: "Above", target: [0, 0], eye: [0, 5200, 1] }];
+  raw.operations.today.closedTrails = [];
+  raw.trails.features = [
+    raw.trails.features.find((f) => f.glade),
+    {
+      id: "bowl",
+      name: "Bowl",
+      difficulty: "intermediate",
+      area: true,
+      path: [
+        [300, 300],
+        [1000, 300],
+        [1000, 1000],
+        [300, 1000],
+        [300, 300],
+      ],
+    },
+  ];
+  await ui.mount(raw);
+  const count = async (layers) => {
+    await ui.set({ layers: { lifts: false, places: false, ...layers } });
+    await ui.frames();
+    return ui.page.evaluate(async () => {
+      const { data } = await window.trailLines(),
+        found = { tree: 0, shade: 0, purple: 0 };
+      for (let i = 0; i < data.length; i += 4) {
+        const [r, g, b, a] = data.subarray(i, i + 4);
+        const near = (x, y, z) =>
+          Math.abs(r - x) + Math.abs(g - y) + Math.abs(b - z) < 24;
+        if (a > 230 && near(23, 115, 76)) found.tree++;
+        // The ground stays visible under the shade.
+        if (a > 20 && a < 80 && near(0, 101, 230)) found.shade++;
+        if (a > 230 && near(220, 174, 255)) found.purple++;
+      }
+      return found;
+    });
+  };
+  const trails = await count({});
+  assert.ok(trails.tree > 30, trails.tree + " pixels of trees");
+  assert.ok(trails.shade > 2000, trails.shade + " pixels of shade");
+  assert.equal(trails.purple, 0);
+  const routes = await count({ trails: false, backcountry: true });
+  assert.deepEqual([routes.tree, routes.shade], [0, 0]);
+  assert.ok(routes.purple > 100, routes.purple + " pixels of ski lines");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("riders ski on top of the line of their run", async (t) => {
+  const ui = await oneRun(
+    t,
+    [
+      [0, 100],
+      [0, 1300],
+    ],
+    [
+      [0, 560],
+      [70, 110, 210],
+    ],
+  );
+  const picture = await ui.shot("riders", {
+      trees: false,
+      places: false,
+      lifts: false,
+    }),
+    lines = await ui.page.evaluate(async () => {
+      const { data } = await window.trailLines();
+      return Array.from(data);
+    });
+  let painted = 0,
+    skied = 0;
+  for (let i = 0; i < lines.length; i += 4) {
+    if (lines[i + 3] < 255) continue;
+    painted++;
+    // Whoever stands on the line hides the color that was painted there.
+    if (
+      [0, 1, 2].some((k) => Math.abs(lines[i + k] - picture.data[i + k]) > 24)
+    )
+      skied++;
+  }
+  assert.ok(painted > 500, painted + " pixels of line");
+  assert.ok(skied > 15, skied + " pixels have a rider on them");
+  assert.ok(skied < painted * 0.4, "the rest of the line shows");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a ridge hides the part of a line behind it", async (t) => {
+  // The hill rises 430 m between the eye and the far half, which turns aside.
+  const near = [
+      [0, 900],
+      [0, 60],
+    ],
+    beyond = [
+      [0, -200],
+      [500, -900],
+    ],
+    low = [
+      [0, 500],
+      [0, 120, 900],
+    ],
+    above = [
+      [0, 0],
+      [0, 4200, 10],
+    ];
+  const painted = async (path, look) => {
+    const ui = await oneRun(t, path, look);
+    await ui.shot("ridge " + path.length + look[1][1], {
+      trees: false,
+      lifts: false,
+      places: false,
+    });
+    const pixels = await ui.page.evaluate(async () => {
+      const { data } = await window.trailLines();
+      let n = 0;
+      for (let i = 3; i < data.length; i += 4) n += data[i] > 200;
+      return n;
+    });
+    assert.deepEqual(ui.errors, []);
+    return pixels;
+  };
+  const half = await painted(near, low),
+    whole = await painted([...near, ...beyond], low);
+  assert.ok(half > 800, half + " pixels on the near side");
+  assert.ok(
+    Math.abs(whole - half) < half * 0.05,
+    `${whole} and ${half} pixels`,
+  );
+  // From above, the far half is as plain to see.
+  const [a, b] = [
+    await painted(near, above),
+    await painted([...near, ...beyond], above),
+  ];
+  assert.ok(b > a * 1.8, `${b} and ${a} pixels from above`);
 });
 
 test("maps mount, leave and swap without leftovers", async (t) => {
@@ -1636,14 +1961,14 @@ for (const [size, setup] of Object.entries({
       await groundOnly(ui.page);
       const out = [];
       for (const { weather, lines } of views) {
-        await ui.page.evaluate((weather) => map.set({ weather }), weather);
         // The colored trail lines keep their width and could cover the glow.
-        await ui
-          .$("#trace")
-          .evaluate(
-            (c, value) => c.style.setProperty("visibility", value, "important"),
-            lines ? "visible" : "hidden",
-          );
+        await ui.page.evaluate(
+          ([weather, lines]) => {
+            window.hideLines = !lines;
+            map.set({ weather });
+          },
+          [weather, lines],
+        );
         await ui.frames();
         out.push(await ui.shot(`far ${size} ${weather} ${lines} ${lit}`));
       }
@@ -2162,7 +2487,7 @@ test("a phone turned on its side shows the numbers, and one line when upright", 
 const density = (ui, id) =>
   ui.$(id).evaluate((c) => c.width / c.getBoundingClientRect().width);
 
-test("a sharp phone screen gets lines, snow and ground in its own pixels", async (t) => {
+test("a sharp phone screen gets lift lines, snow and ground in its own pixels", async (t) => {
   const ui = await openPage(t, {
     width: 412,
     height: 915,
@@ -2215,7 +2540,7 @@ test("the flat map is sharp on a phone, and a tap finds the place under it", asy
   assert.deepEqual(ui.errors, []);
 });
 
-test("a phone with little memory draws the ground with fewer pixels, and lines as sharp", async (t) => {
+test("a phone with little memory draws the ground with fewer pixels, and lift lines as sharp", async (t) => {
   const phone = { width: 412, height: 915, touch: true, dpr: 3, memory: 2 },
     ui = await openPage(t, phone);
   await ui.mount(null);
@@ -2224,7 +2549,7 @@ test("a phone with little memory draws the ground with fewer pixels, and lines a
   assert.deepEqual(ui.errors, []);
 });
 
-test("lines keep their place and width on every screen, and only get sharper", async (t) => {
+test("trail lines keep their place and width on every screen, and only get sharper", async (t) => {
   /** Rows and columns that the lines reach, and the area they cover. */
   const drawn = async (dpr) => {
     const ui = await openPage(t, { width: 390, height: 700, dpr });
@@ -2233,9 +2558,8 @@ test("lines keep their place and width on every screen, and only get sharper", a
     // Close up, some lines cross the edge of the picture.
     await ui.page.evaluate(() => map.camera(1));
     await ui.frames();
-    return ui.$("#trace").evaluate((c) => {
-      const { width, height } = c,
-        { data } = c.getContext("2d").getImageData(0, 0, width, height),
+    return ui.page.evaluate(async () => {
+      const { width, height, data } = await window.trailLines(),
         scale = width / 390,
         out = { scale, left: 1e9, right: 0, top: 1e9, bottom: 0, area: 0 };
       for (let i = 3; i < data.length; i += 4) {
@@ -2255,7 +2579,8 @@ test("lines keep their place and width on every screen, and only get sharper", a
   const plain = await drawn(1),
     sharp = await drawn(3);
   assert.ok(plain.area > 500, "there are lines");
-  assert.deepEqual([plain.scale, sharp.scale], [1, 3]);
+  // The ground goes up to 2 pixels, and its lines are painted with it.
+  assert.deepEqual([plain.scale, sharp.scale], [1, 2]);
   for (const side of ["left", "right", "top", "bottom"])
     assert.ok(
       Math.abs(plain[side] - sharp[side]) < 1.5,
@@ -3006,10 +3331,17 @@ test("the Backcountry bar explains the layers that show, and only those", async 
   assert.deepEqual(ui.errors, []);
 });
 
-/** How many pixels show the color of logging roads. */
+/** How many pixels show the color of logging roads. Few lie fully in a dot. */
 const roadsDrawn = async (ui) => {
   await ui.frames();
-  return (await ui.trace())[sand] ?? 0;
+  const wanted = sand.split(",").map(Number);
+  return Object.entries(await ui.trace()).reduce((n, [key, count]) => {
+    const color = key.split(",").map(Number);
+    return color[3] > 128 &&
+      wanted.slice(0, 3).every((v, k) => Math.abs(v - color[k]) < 12)
+      ? n + count
+      : n;
+  }, 0);
 };
 for (const size of ["desktop", "phone", "relief"])
   test(
@@ -3680,10 +4012,8 @@ test("a trail line lies where the camera sees its run", async (t) => {
     map.set({ layers: { lifts: false, places: false } });
   });
   await ui.frames();
-  const { left, right, top, bottom } = await ui.$("#trace").evaluate((c) => {
-    const { data, width } = c
-        .getContext("2d")
-        .getImageData(0, 0, c.width, c.height),
+  const { left, right, top, bottom } = await ui.page.evaluate(async () => {
+    const { width, data } = await window.trailLines(),
       xs = [],
       ys = [];
     for (let i = 3; i < data.length; i += 4)

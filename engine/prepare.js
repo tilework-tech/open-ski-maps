@@ -1,6 +1,7 @@
 // The heavy work of opening a map: decoding the grids, painting the ground mask,
 // shaping the terrain and planting the forest. It has no DOM and no WebGL, so
 // workers can do it, and the page does the same when it cannot have them.
+import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
 import { coverTexture, litTexture } from "./surface.js";
@@ -283,6 +284,12 @@ export function prepareTerrain(raw) {
     land: { ...land, forest: arrange(plant(pack, density)) },
   });
 }
+/** The lines on the terrain. The map needs them last, when the GPU is ready. */
+export function prepareLines(raw, grids) {
+  const { pack, fill } = outlinePack(raw);
+  fill({ dem: grids.dem });
+  return layLines(pack);
+}
 export const join = (a, b) => ({
   grids: { ...a.grids, ...b.grids },
   land: { ...a.land, ...b.land },
@@ -294,8 +301,10 @@ export const join = (a, b) => ({
 export function prepare(raw, want, createCanvas) {
   if (!want) return { grids: decodeGrids(raw) };
   const finish = prepareTerrain(raw),
-    { density, made } = prepareMask(raw, want, createCanvas);
-  return join(made, finish(density));
+    { density, made } = prepareMask(raw, want, createCanvas),
+    all = join(made, finish(density));
+  all.land.lines = prepareLines(raw, all.grids);
+  return all;
 }
 /** What can move to another thread without a copy, which empties it here. */
 export function buffersOf(made) {

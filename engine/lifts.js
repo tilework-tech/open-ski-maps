@@ -829,17 +829,17 @@ export function createLifts(
       dark &&
       !path.lift.transfer &&
       !/^(gondola|chondola)$/.test(path.lift.archetype) &&
-      exits(start)[0].resting === true);
+      exits(start).ways[0].resting === true);
   for (const line of served) {
     const { foot } = line.pads[1];
     line.feed = {
       near: (eye, within) =>
         within === Infinity || foot.distanceToSquared(eye) < within ** 2,
-      ways: () => exits(line.start),
+      exits: () => exits(line.start),
       each: (time, since, until, visit) =>
         people.departed(
           line,
-          exits(line.start),
+          exits(line.start).ways,
           last === undefined ? 0 : Math.max(0, time - last) * 0.001,
           since,
           until,
@@ -848,7 +848,7 @@ export function createLifts(
     };
   }
   /**
-   * The open lifts with a top `within` some meters of the eye. `ways` finds the
+   * The open lifts with a top `within` some meters of the eye. `exits` finds the
    * ways down from there, and `each` visits the people on them by a time in the
    * milliseconds of `tick`, as `departed` in passengers.js explains.
    */
