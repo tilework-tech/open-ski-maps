@@ -208,9 +208,9 @@ void main(){
  if(look.w>.5){
   // Marks lie at fixed places on the snow. Where a step is a power of two times
   // as long, every second mark has shrunk away, so none jumps or slides when the
-  // view moves. They stay within 1.41 times the distance that the look asks for.
+  // view moves. They stay within 1.5 times the distance that the look asks for.
   float s=run.z/run.w,pixel=max(length(vec2(dFdx(s),dFdy(s))),1e-6);
-  float level=log2(look.z*view.z*1.4142)-scale,step_=exp2(floor(level)),less=1.-smoothstep(0.,1.,fract(level));
+  float level=log2(look.z*view.z*1.2)-scale,step_=exp2(floor(level)),less=1.-smoothstep(.35,.65,fract(level));
   float pair=2.*step_,even=abs(s-pair*round(s/pair))/pixel,odd=abs(s-pair*floor(s/pair)-step_)/pixel;
   float reach=.5*look.y*view.z;
   if(look.w<1.5){

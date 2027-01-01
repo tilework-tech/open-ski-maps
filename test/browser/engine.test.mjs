@@ -3234,10 +3234,17 @@ test("the Backcountry bar explains the layers that show, and only those", async 
   assert.deepEqual(ui.errors, []);
 });
 
-/** How many pixels show the color of logging roads. */
+/** How many pixels show the color of logging roads. Few lie fully in a dot. */
 const roadsDrawn = async (ui) => {
   await ui.frames();
-  return (await ui.trace())[sand] ?? 0;
+  const wanted = sand.split(",").map(Number);
+  return Object.entries(await ui.trace()).reduce((n, [key, count]) => {
+    const color = key.split(",").map(Number);
+    return color[3] > 128 &&
+      wanted.slice(0, 3).every((v, k) => Math.abs(v - color[k]) < 12)
+      ? n + count
+      : n;
+  }, 0);
 };
 for (const size of ["desktop", "phone", "relief"])
   test(
