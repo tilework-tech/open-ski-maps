@@ -27,7 +27,16 @@ function onProcessor(gl) {
 }
 
 /** The WebGL scene: terrain, forest, buildings, lifts and the camera. */
-export function world(canvas, context, state, place, pack, ui, prepared) {
+export function world(
+  canvas,
+  context,
+  state,
+  place,
+  pack,
+  ui,
+  prepared,
+  { fetch } = {},
+) {
   const { radius, height } = pack,
     { cameras, name, brand } = pack.mountain,
     { signal } = ui;
@@ -113,7 +122,20 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
   light.shadow.normalBias = 2.3;
   light.shadow.bias = -0.00023;
   scene.add(light, new T.AmbientLight(0xffdfec, 1.45));
-  const land = landscape(scene, pack, prepared, context, sunDepth),
+  const land = landscape(scene, pack, prepared, context, sunDepth, {
+      renderer,
+      roomy,
+      signal,
+      fetch,
+      still: ui.still,
+      wake: () => (dirty = true),
+      add(object) {
+        scene.add(object);
+        renderer.setRenderTarget(rt);
+        renderer.compile(object, cam, scene);
+        renderer.setRenderTarget(null);
+      },
+    }),
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   const transport = new T.Scene(),
@@ -147,8 +169,11 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
         : height(a + step, b + step) * (i + j - 1))
     );
   }
-  const cats = snowcats(transport, snow),
-    riders = skiers(transport, pack, snow, state),
+  const { fine } = land;
+  /** The surface under what moves, which follows streamed ground close up. */
+  const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
+  const cats = snowcats(transport, surface),
+    riders = skiers(transport, pack, surface, state),
     updateParks = parks(scene, pack, snow);
   function updateLifts() {
     lifts.update({
@@ -271,8 +296,9 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
         viewProjection.elements;
     for (let q = 0; q < count; q++) {
       const x = place[q * 3],
-        y = place[q * 3 + 1] + offset,
         z = place[q * 3 + 2],
+        // Lines on the ground follow it close up.
+        y = place[q * 3 + 1] + offset + (fine && ground ? fine.rise(x, z) : 0),
         near = 1 / (d * x + h2 * y + l * z + p),
         across = (a * x + e * y + i * z + m) * near,
         up = (b * x + f * y + j * z + n) * near,
@@ -295,7 +321,8 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     return [(0.5 + v.x / 2) * w, (0.5 - v.y / 2) * h, v.z > 1 || v.z < 0];
   }
   function draw() {
-    const floor = height(cam.position.x, cam.position.z) + 20;
+    const { x, z } = cam.position,
+      floor = height(x, z) + (fine?.rise(x, z) ?? 0) + 20;
     if (cam.position.y < floor) {
       const range = orbit.getDistance();
       cam.position.y = floor;
@@ -328,6 +355,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
       state.parkPins,
     );
     trees = land.detail(cam, orbit.target, pushed);
+    if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
     if (renderer.shadowMap.needsUpdate) shadowTrees = trees;
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
@@ -381,6 +409,7 @@ export function world(canvas, context, state, place, pack, ui, prepared) {
     }
     // Vehicles and riders rest for visitors who prefer less motion.
     if (!ui.still()) clock += t - lastFrame;
+    if (fine?.tick(t - lastFrame)) dirty = true;
     lastFrame = t;
     if (flight) {
       const frac = clamp((t - flight.t) / 750),

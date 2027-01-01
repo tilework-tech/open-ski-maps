@@ -25,6 +25,14 @@ export const OPTIONAL = {
 export const ZONES = ["clear", "hike-in", "hike-out", "no-way-out"];
 export const TREES = ["open", "gladed", "dense"];
 
+/**
+ * Streamed ground: tiles of 512 m with a height every meter. The grid of a tile
+ * has one more node before each edge and after it.
+ */
+export const DETAIL = { tile: 512, side: 514 };
+/** The position of a tile, from its name in the pack. */
+export const tileAt = (key) => key.split("-").map(Number);
+
 export const clamp = (a, l = 0, r = 1) => Math.max(l, Math.min(r, a));
 
 // Each plane starts with a predictor byte. The rest is the zigzag difference
@@ -156,6 +164,36 @@ function toBytes(value) {
     return Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
   return value instanceof ArrayBuffer ? new Uint8Array(value) : value;
 }
+/**
+ * Where the streamed ground of a pack is. Null when it has none, has no address
+ * to read it from, or describes it in a way that makes no sense.
+ */
+function streamed({ mountain: { detail, terrain, radius_m }, folder }) {
+  if (!detail || !folder) return null;
+  const { folder: name, scale, offset_m: offset, tiles } = detail,
+    { size, spacing_m: spacing } = terrain.dem;
+  if (
+    !/^[\w-]+$/.test(name) ||
+    !(scale > 0) ||
+    !Number.isFinite(offset) ||
+    !Array.isArray(tiles) ||
+    !tiles.every((key) => /^\d{1,2}-\d{1,2}$/.test(key)) ||
+    // Blocks of fine ground fit a grid with a node every 10 m. The radius becomes
+    // a part of shaders, so it must be a number that the grid bears out.
+    spacing !== 10 ||
+    !Number.isInteger(radius_m) ||
+    radius_m % 10 ||
+    (size - 1) * spacing !== 2 * radius_m
+  )
+    return null;
+  const known = new Set(tiles);
+  return {
+    scale,
+    offset,
+    has: (i, j) => known.has(i + "-" + j),
+    url: (i, j) => `${folder}${name}/${i}-${j}.bin`,
+  };
+}
 function check(mountain) {
   if (mountain?.format !== FORMAT)
     throw new Error("Not an " + FORMAT + " mountain.json");
@@ -173,7 +211,10 @@ const extras = ({ files = {} }) =>
   Object.keys(OPTIONAL)
     // Samples are for people who edit a pack. The map shows only reports.
     .filter((name) => files[name] && !/\.sample\./.test(files[name]));
-/** Every file that `readFiles` asks for, by name, for hosts that keep a copy. */
+/**
+ * Every file that `readFiles` asks for, by name, for hosts that keep a copy.
+ * Streamed ground is not among them.
+ */
 export const packFiles = (mountain) => [
   "mountain.json",
   ...LAYERS.map((name) => name + ".json"),
@@ -225,7 +266,7 @@ export async function readFiles(source, { signal, fetch: get = fetch } = {}) {
       ]),
     ),
   ]);
-  return { mountain, ...layers, grids };
+  return { mountain, ...layers, grids, folder };
 }
 
 /** Decode the grids of a pack object, or only some of them by name. */
@@ -351,6 +392,7 @@ export function outlinePack(raw) {
     navigation,
     weather: usableWeather(raw.weather),
     ops: operations(raw.operations),
+    detail: streamed(raw),
     find: (id) => index.get(String(id)),
     cell,
     elevation,

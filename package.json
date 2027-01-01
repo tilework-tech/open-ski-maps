@@ -16,6 +16,7 @@
     "preview": "vite preview",
     "mountain": "node pipeline/build-mountain.mjs",
     "backcountry": "node pipeline/build-backcountry.mjs",
+    "detail": "node pipeline/build-detail.mjs",
     "import:pack": "node tools/import-pack.mjs",
     "live:ops": "node pipeline/live/ops/run.mjs",
     "live:weather": "node pipeline/live/weather/run.mjs",

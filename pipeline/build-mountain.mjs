@@ -21,6 +21,7 @@ import { resolveConfig } from "./lib/config.mjs";
 import { credits, weather } from "./lib/credits.mjs";
 import { elevationSources, skipSurveys } from "./lib/elevation.mjs";
 import { canopyTiles } from "./lib/canopy.mjs";
+import { keepDetail } from "./lib/detail.mjs";
 import { readJson, readPack, writePack } from "./lib/files.mjs";
 import { frameFor, landCoverTiles, terrariumTiles } from "./lib/frame.mjs";
 import { cache, json, request } from "./lib/http.mjs";
@@ -527,6 +528,11 @@ async function build() {
       hazards: encodeGrid(hazards, size),
     },
   };
+  // Other packs need not be readable, because a build may be there to repair them.
+  if (readJson(join(packDir, "mountain.json"))?.detail) {
+    warnings.push(...keepDetail(pack, readPack(packDir)));
+    pack.mountain.generated.warnings = warnings;
+  }
   try {
     pack.weather = await snapshot(mountain);
   } catch (error) {

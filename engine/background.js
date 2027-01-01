@@ -1,4 +1,5 @@
 import { join, prepare, MASK_GRIDS } from "./prepare.js";
+import { shapeTile } from "./survey-tile.js";
 import Preparer from "./worker.js?worker&inline";
 
 /**
@@ -90,4 +91,58 @@ export function preparer(signal) {
     const made = failed ? null : await away(raw, want);
     return made ?? prepare(raw, want, () => document.createElement("canvas"));
   };
+}
+
+/**
+ * A worker that shapes tiles of streamed ground, from the first one until the
+ * signal aborts. The page does it itself if it may not have workers.
+ */
+export function helper(signal) {
+  const waiting = new Map();
+  let broken = false,
+    worker,
+    last = 0;
+  signal.addEventListener(
+    "abort",
+    () => {
+      worker?.terminate();
+      waiting.clear();
+    },
+    { once: true },
+  );
+  function fail() {
+    broken = true;
+    worker?.terminate();
+    for (const { job, bytes, resolve } of waiting.values())
+      // Inside a promise, so that a damaged tile fails alone.
+      resolve(Promise.resolve().then(() => shapeTile(job, bytes)));
+    waiting.clear();
+  }
+  function start() {
+    try {
+      worker = new Preparer();
+    } catch {
+      return fail();
+    }
+    worker.onerror = (e) => {
+      e.preventDefault();
+      fail();
+    };
+    worker.onmessageerror = fail;
+    worker.onmessage = ({ data: { id, made, error } }) => {
+      const asked = waiting.get(id);
+      waiting.delete(id);
+      if (error) asked.reject(new Error(error));
+      else asked.resolve(made);
+    };
+  }
+  return (job, bytes) =>
+    new Promise((resolve, reject) => {
+      signal.throwIfAborted();
+      const id = ++last;
+      waiting.set(id, { job, bytes, resolve, reject });
+      if (!worker && !broken) start();
+      if (broken) fail();
+      else worker.postMessage({ part: "survey", id, job, bytes });
+    });
 }
