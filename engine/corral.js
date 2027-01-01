@@ -144,13 +144,14 @@ export function corral(group, paths, snow, fresh) {
       minutes,
       stopped,
       open,
+      empty,
       hour,
     } of paths) {
       if (
         closed ||
         stopped ||
         lift.retired ||
-        (minutes == null ? !open : !(minutes > 0)) ||
+        (minutes == null ? !open || empty : !(minutes > 0)) ||
         camera.distanceToSquared(points[0]) >= FAR ** 2
       )
         continue;

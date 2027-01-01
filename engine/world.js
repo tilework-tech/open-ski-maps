@@ -5,7 +5,8 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
 import { createSky } from "./sky.js";
-import { skiers, trailExit } from "./skiers.js";
+import { skiers } from "./skiers.js";
+import { descents } from "./descents.js";
 import { snowcats } from "./snowcats.js";
 import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
@@ -139,6 +140,7 @@ export function world(
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   const transport = new T.Scene(),
+    slopes = descents(pack, snow, state),
     lifts = createLifts(
       transport,
       pack.lifts,
@@ -147,7 +149,7 @@ export function world(
         brand: name,
         accent: brand?.accent,
       },
-      { snow, findExit: (p) => trailExit(p, pack, snow, state) },
+      { snow, exits: slopes.exits },
     );
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
@@ -173,7 +175,7 @@ export function world(
   /** The surface under what moves, which follows streamed ground close up. */
   const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
   const cats = snowcats(transport, surface),
-    riders = skiers(transport, pack, surface, state),
+    riders = skiers(transport, pack, surface, state, { slopes, lifts }),
     updateParks = parks(scene, pack, snow);
   function updateLifts() {
     lifts.update({
