@@ -304,7 +304,8 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
   const materials = [surface(0), surface(1)],
     group = new T.Group(),
     ripples = new T.Group(),
-    shape = patches();
+    shape = patches(),
+    repeated = [];
   group.name = "Water";
   ripples.name = "Ripples";
   ripples.visible = false;
@@ -332,6 +333,7 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
       for (const [layer, renderOrder] of layers) {
         const mesh = new T.Mesh(g, materials[layer]);
         mesh.renderOrder = renderOrder;
+        if (layer) repeated.push(mesh);
         group.add(mesh);
       }
       const moving = new T.Mesh(g, shimmer);
@@ -345,6 +347,14 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
     light() {
       toSun.value.copy(sun.position).normalize();
       brightness.value = (sun.intensity / Math.PI) * sun.color.r;
+    },
+    /** Leave out what the shader would drop anyway, seen from this eye. */
+    thin(eye) {
+      for (const mesh of repeated) {
+        const { center, radius } = mesh.geometry.boundingSphere;
+        mesh.visible =
+          eye.distanceTo(center) - radius < BARE * shared.focal.value;
+      }
     },
     /** `focal` is how many pixels of the picture one unit has, one unit away. */
     fit: (focal) => (shared.focal.value = focal),

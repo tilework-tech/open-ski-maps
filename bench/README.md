@@ -31,7 +31,7 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | Before #101        |                1428 |        13.8 |              0 |
 | Before #105        |                3518 |         140 |            124 |
 | #106               |                4636 |         183 |            165 |
-| Now                |                2227 |          41 |             39 |
+| Now                |                2253 |          34 |             32 |
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 

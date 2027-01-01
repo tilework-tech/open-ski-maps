@@ -543,6 +543,7 @@ ${contourGLSL}`,
     detail(cam, focus, pushed) {
       snow.focus(cam.position, focus);
       stand.thin(cam.position, focus, pushed, cam);
+      rivers.thin(cam.position);
       return fine?.follow(cam, focus, pushed);
     },
     flow: rivers.tick,
