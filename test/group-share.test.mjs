@@ -5,6 +5,7 @@ import {
   groupService,
   idTokenOf,
   memoryTable,
+  unverifiedTokenOf,
 } from "./fixtures/group-service.mjs";
 
 const MINUTE = 60 * 1000,
@@ -95,6 +96,29 @@ test("only people who are signed in start a group", async () => {
     assert.match(json.error, /sign in/i);
   }
   assert.equal(db.items.size, 0);
+});
+
+test("starting a group needs a confirmed email address, but going on with one does not", async () => {
+  const { call, db } = service(),
+    start = (idToken) =>
+      call("POST", "/api/group/rooms", {
+        idToken,
+        body: { slug: "testberg", memberId: ada },
+      });
+  const { status, json } = await start(unverifiedTokenOf("ada"));
+  // The website tells this from a 401, which asks to sign in again. 403 would become a page.
+  assert.equal(status, 422);
+  assert.match(json.error, /email/i);
+  assert.equal(db.items.size, 0);
+
+  // A group from before the address counted keeps its pin.
+  const { roomId } = (await start(idTokenOf("ada"))).json,
+    { status: moved } = await call(
+      "PUT",
+      `/api/group/rooms/${roomId}/members/${ada}`,
+      { token: adaToken, idToken: unverifiedTokenOf("ada"), body: spot },
+    );
+  assert.equal(moved, 200);
 });
 
 test("whoever started the group shares a position only while signed in, and friends need no account", async () => {

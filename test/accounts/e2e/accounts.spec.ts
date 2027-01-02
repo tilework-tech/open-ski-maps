@@ -12,9 +12,11 @@ import { distribution, groupService } from "../../fixtures/group-service.mjs";
 import {
   PROJECT,
   all,
+  confirm,
   emulated,
   empty,
   mails,
+  pause,
   put,
   register,
 } from "../emulators";
@@ -55,7 +57,7 @@ test.beforeEach(async ({ context }) => {
         return claims &&
           claims.aud === PROJECT &&
           claims.exp > Date.now() / 1000
-          ? claims.sub
+          ? { uid: claims.sub, verified: claims.email_verified === true }
           : null;
       },
     }),
@@ -118,11 +120,23 @@ async function signUp(page: Page, handle = "ada_skis") {
   await box.getByLabel("Password").fill(PASSWORD);
   await box.getByRole("button", { name: "Create my account" }).click();
 }
-/** Somebody who has an account already, on a page of the site. */
-async function member(page: Page, handle = "ada_skis", path = "/account") {
+/** Somebody who just signed up, and has not opened the link in the email. */
+async function newcomer(page: Page, handle = "ada_skis", path = "/account") {
   await page.goto("/account");
   await signUp(page, handle);
   await expect(page.locator("#page .handle")).toHaveText("@" + handle);
+  if (path !== "/account") await page.goto(path);
+}
+/** Somebody who has an account already, on a page of the site. */
+async function member(page: Page, handle = "ada_skis", path = "/account") {
+  await newcomer(page, handle);
+  await confirm(handle + "@example.com");
+  // The browser learns of it with the next page.
+  await page.goto("/account");
+  await expect(page.locator("#page")).toContainText("Signed in as");
+  await expect(
+    page.getByRole("button", { name: "Resend verification email" }),
+  ).toHaveCount(0);
   if (path !== "/account") await page.goto(path);
 }
 async function drawn(page: Page) {
@@ -238,8 +252,13 @@ test("an account without a username chooses one before anything else", async ({
   await dialog(page).getByLabel("Username").fill("powder");
   await dialog(page).getByRole("button", { name: "Save username" }).click();
   await expect(dialog(page).getByRole("alert")).toContainText("@powder is taken"); // prettier-ignore
+  // With Google, the address is confirmed from the start. Here a link does it.
   await dialog(page).getByLabel("Username").fill("ada_skis");
   await dialog(page).getByRole("button", { name: "Save username" }).click();
+  await dialog(page).getByRole("button", { name: "Resend verification email" }).click(); // prettier-ignore
+  await expect(dialog(page).getByRole("status")).toContainText("ada@example.com"); // prettier-ignore
+  await confirm("ada@example.com");
+  await dialog(page).getByRole("button", { name: "I verified — refresh" }).click(); // prettier-ignore
   await expect(dialog(page)).toContainText("Post shared note");
 });
 test("a password changes only with the current one", async ({ page }) => {
@@ -313,6 +332,10 @@ test("starting a group asks for an account and goes on, and a friend joins witho
   expect(site.requests).toEqual([]);
   await page.getByRole("button", { name: "Start a group" }).click();
   await signUp(page);
+  await expect(dialog(page)).toContainText("Confirm your email");
+  expect(site.requests).toEqual([]);
+  await confirm("ada_skis@example.com");
+  await dialog(page).getByRole("button", { name: "I verified — refresh" }).click(); // prettier-ignore
   const link = page.getByRole("textbox", { name: "Group link" });
   await expect(link).toBeVisible();
 
@@ -385,6 +408,142 @@ test("a shared note goes from the map to the feed, and its author edits and dele
   await edited.getByRole("button", { name: "Confirm delete" }).click();
   await expect(panel(page)).toContainText("No shared notes for this day yet");
   expect(await all("posts")).toEqual([]);
+});
+test("a new account confirms its email address before it posts, and then waits between two notes", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await newcomer(page);
+  await expect(page.locator("#page")).toContainText("Confirm your email");
+  await shot(page, "account-unconfirmed");
+  await page.goto("/m/" + SMALL);
+  await drawn(page);
+  await openNotes(page);
+  await expect(
+    panel(page).getByRole("button", { name: "Confirm your email" }),
+  ).toBeVisible();
+  await shot(page, "notes-unconfirmed");
+  await panel(page).getByRole("button", { name: "Post shared note" }).click();
+  await expect(dialog(page)).toContainText("Confirm your email");
+  await expect(dialog(page)).toContainText("ada_skis@example.com");
+  await expect(dialog(page).getByLabel("Your note")).toHaveCount(0);
+  await shot(page, "confirm-email");
+  // Pressing it too early says so.
+  await dialog(page).getByRole("button", { name: "I verified — refresh" }).click(); // prettier-ignore
+  await expect(dialog(page).getByRole("alert")).toContainText("not confirmed yet"); // prettier-ignore
+  const before = (await mails()).length;
+  await dialog(page).getByRole("button", { name: "Resend verification email" }).click(); // prettier-ignore
+  await expect(dialog(page).getByRole("status")).toContainText("ada_skis@example.com"); // prettier-ignore
+  expect(await mails()).toHaveLength(before + 1);
+  await confirm("ada_skis@example.com");
+  await dialog(page).getByRole("button", { name: "I verified — refresh" }).click(); // prettier-ignore
+  // It goes on with what the visitor wanted.
+  await dialog(page).getByLabel("Your note").fill("First tracks.");
+  await dialog(page).getByRole("button", { name: "Post note" }).click();
+  await expect(panel(page).getByRole("article")).toHaveText([/First tracks/]);
+  await expect(
+    panel(page).getByRole("button", { name: "Confirm your email" }),
+  ).toBeHidden();
+
+  await panel(page).getByRole("button", { name: "Post shared note" }).click();
+  await dialog(page).getByLabel("Your note").fill("Second tracks.");
+  await dialog(page).getByRole("button", { name: "Post note" }).click();
+  await expect(dialog(page).getByRole("alert")).toContainText("half a minute");
+  await shot(page, "too-soon");
+  // The text is still there for the next try.
+  await expect(dialog(page).getByLabel("Your note")).toHaveValue("Second tracks."); // prettier-ignore
+  const { uid } = (await all("usernames"))[0];
+  await pause(uid);
+  await dialog(page).getByRole("button", { name: "Post note" }).click();
+  await expect(panel(page).getByRole("article")).toHaveCount(2);
+  expect(errors).toEqual([]);
+});
+test("the account page confirms an email address, and an unconfirmed author can only delete", async ({
+  page,
+}) => {
+  await newcomer(page);
+  const { uid } = (await all("usernames"))[0];
+  await seed({ body: "From before.", handle: "ada_skis", authorId: uid }, 10);
+  await put("usernames/ada_skis", { uid, createdAt: new Date() });
+  await seed({ body: "From before too.", handle: "ada_skis", authorId: uid }, 20); // prettier-ignore
+  await put("usernames/ada_skis", { uid, createdAt: new Date() });
+  await page.reload();
+  const posts = page.locator("#page").getByRole("article");
+  await expect(posts).toHaveCount(2);
+  await posts.first().getByRole("button", { name: "Edit" }).click();
+  await posts.first().getByLabel("Your note").fill("Better.");
+  await posts.first().getByRole("button", { name: "Save note" }).click();
+  await expect(dialog(page)).toContainText("Confirm your email");
+  await dialog(page).getByRole("button", { name: "Close" }).click();
+  await expect(posts.first().getByRole("alert")).toContainText(/confirm your email/i); // prettier-ignore
+  await expect(posts.first().getByLabel("Your note")).toHaveValue("Better.");
+  await posts.last().getByRole("button", { name: "Delete" }).click();
+  await posts.last().getByRole("button", { name: "Confirm delete" }).click();
+  await expect(posts).toHaveCount(1);
+  await expect(dialog(page)).toHaveCount(0);
+
+  const confirmed = page.getByRole("button", { name: "I verified — refresh" });
+  await confirm("ada_skis@example.com");
+  await confirmed.click();
+  await expect(confirmed).toHaveCount(0);
+  // What was typed before is still there.
+  await expect(posts.getByLabel("Your note")).toHaveValue("Better.");
+  await posts.getByRole("button", { name: "Save note" }).click();
+  await expect(posts).toContainText("Better.");
+  await expect(posts).toContainText("Edited");
+});
+test("an author from before addresses were confirmed saves an edit right after confirming", async ({
+  page,
+}) => {
+  await newcomer(page);
+  const { uid } = (await all("usernames"))[0];
+  await seed({ body: "From before.", handle: "ada_skis", authorId: uid }, 10);
+  await put("usernames/ada_skis", { uid, createdAt: new Date() });
+  // That browser remembers only the account and its name.
+  await page.evaluate(() => {
+    const key = "openskimaps.account",
+      { uid, handle } = JSON.parse(localStorage.getItem(key)!);
+    localStorage.setItem(key, JSON.stringify({ uid, handle }));
+  });
+  await page.goto("/u/ada_skis");
+  const posts = page.locator("#page").getByRole("article");
+  await posts.getByRole("button", { name: "Edit" }).click();
+  await posts.getByLabel("Your note").fill("Better.");
+  await posts.getByRole("button", { name: "Save note" }).click();
+  await expect(dialog(page)).toContainText("Confirm your email");
+  await expect(posts.getByLabel("Your note")).toHaveValue("Better.");
+  await confirm("ada_skis@example.com");
+  await dialog(page).getByRole("button", { name: "I verified — refresh" }).click(); // prettier-ignore
+  await expect(posts).toContainText("Better.");
+  await expect(posts).toContainText("Edited");
+});
+test("someone who corrects a mistyped address is led back to signing in", async ({
+  page,
+}) => {
+  await newcomer(page);
+  await page.locator("summary", { hasText: "Email" }).click();
+  await page.getByLabel("New email").fill("ada@example.org");
+  await page.getByLabel("Current password").last().fill(PASSWORD);
+  await page.getByRole("button", { name: "Send confirmation link" }).click();
+  await expect(page.locator("#page")).toContainText("Open the link that we sent to ada@example.org"); // prettier-ignore
+  await fetch((await mails()).at(-1)!.oobLink);
+  // Firebase then ends every sign-in from before, which the emulator does not.
+  await page.route(/accounts:lookup/, (route) =>
+    route.fulfill({
+      status: 400,
+      json: { error: { code: 400, message: "TOKEN_EXPIRED" } },
+    }),
+  );
+  await page.getByRole("button", { name: "I verified — refresh" }).click();
+  await expect(page.locator("#page")).toContainText("Sign in to share notes");
+  await page.unroute(/accounts:lookup/);
+  await page.getByRole("button", { name: "Sign in or create account" }).click();
+  await dialog(page).getByLabel("Email").fill("ada@example.org");
+  await dialog(page).getByLabel("Password").fill(PASSWORD);
+  await dialog(page).getByRole("button", { name: "Sign in with email" }).click(); // prettier-ignore
+  await expect(page.locator("#page")).toContainText("Signed in as ada@example.org"); // prettier-ignore
+  await expect(page.locator("#page")).not.toContainText("Confirm your email");
 });
 test("a note can be pinned to a place on the map", async ({
   page,

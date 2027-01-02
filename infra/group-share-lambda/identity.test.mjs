@@ -6,6 +6,7 @@ import { firebaseIdentity } from './identity.mjs'
 const PROJECT = 'testberg-project'
 const NOW = Date.UTC(2027, 0, 9, 15)
 const keys = Object.fromEntries(['first', 'second', 'stranger'].map((kid) => [kid, generateKeyPairSync('rsa', { modulusLength: 2048 })]))
+const ADA = { uid: 'ada', verified: true }
 const part = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
 function tokenFor(claims = {}, { kid = 'first', alg = 'RS256', key = keys[kid].privateKey } = {}) {
   const seconds = NOW / 1000
@@ -13,6 +14,7 @@ function tokenFor(claims = {}, { kid = 'first', alg = 'RS256', key = keys[kid].p
     iss: 'https://securetoken.google.com/' + PROJECT,
     aud: PROJECT,
     sub: 'ada',
+    email_verified: true,
     iat: seconds - 60,
     auth_time: seconds - 600,
     exp: seconds + 3540,
@@ -43,8 +45,11 @@ const identity = () =>
 
 test('a token that Google signed for this project says who it is', async () => {
   const whoIs = identity()
-  expect(await whoIs(tokenFor())).toBe('ada')
+  expect(await whoIs(tokenFor())).toEqual(ADA)
   expect(asked).toEqual(['https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'])
+})
+test.each([false, undefined, 'true', 1])('a token that says %j about the email address does not count as confirmed', async (email_verified) => {
+  expect(await identity()(tokenFor({ email_verified }))).toEqual({ uid: 'ada', verified: false })
 })
 test.each([
   ['that has expired', () => tokenFor({ exp: NOW / 1000 - 1 })],
@@ -69,14 +74,14 @@ test.each([
 })
 test('a clock that is half a minute behind Google still takes a fresh token', async () => {
   const fresh = NOW / 1000 + 30
-  expect(await identity()(tokenFor({ iat: fresh, auth_time: fresh }))).toBe('ada')
+  expect(await identity()(tokenFor({ iat: fresh, auth_time: fresh }))).toEqual(ADA)
 })
 test('the keys are asked for once, until they run out', async () => {
   const whoIs = identity()
   for (let i = 0; i < 5; i++) await whoIs(tokenFor())
   expect(asked).toHaveLength(1)
   time += 3601 * 1000
-  expect(await whoIs(tokenFor({ exp: time / 1000 + 60 }))).toBe('ada')
+  expect(await whoIs(tokenFor({ exp: time / 1000 + 60 }))).toEqual(ADA)
   expect(asked).toHaveLength(2)
 })
 test('a key that is new is looked up, but made-up keys do not cause a flood', async () => {
@@ -84,7 +89,7 @@ test('a key that is new is looked up, but made-up keys do not cause a flood', as
   await whoIs(tokenFor())
   published = ['first', 'second']
   time += 61 * 1000
-  expect(await whoIs(tokenFor({}, { kid: 'second' }))).toBe('ada')
+  expect(await whoIs(tokenFor({}, { kid: 'second' }))).toEqual(ADA)
   for (let i = 0; i < 20; i++) expect(await whoIs(tokenFor({}, { kid: 'stranger' }))).toBeNull()
   expect(asked).toHaveLength(2)
 })
@@ -98,21 +103,21 @@ test('while Google is out of reach, known keys go on past their time, and unknow
   time += 3601 * 1000
   reachable = false
   const token = tokenFor({ exp: time / 1000 + 600 })
-  expect(await whoIs(token)).toBe('ada')
+  expect(await whoIs(token)).toEqual(ADA)
   expect(asked).toHaveLength(2)
   for (let i = 0; i < 5; i++) {
-    expect(await whoIs(token)).toBe('ada')
+    expect(await whoIs(token)).toEqual(ADA)
     await expect(whoIs(tokenFor({ exp: time / 1000 + 600 }, { kid: 'stranger' }))).rejects.toThrow()
   }
   expect(asked).toHaveLength(2)
   time += 61 * 1000
   reachable = true
-  expect(await whoIs(token)).toBe('ada')
+  expect(await whoIs(token)).toEqual(ADA)
   expect(asked).toHaveLength(3)
 })
 test('without a connection, keys that are still good go on working', async () => {
   const whoIs = identity()
   await whoIs(tokenFor())
   reachable = false
-  expect(await whoIs(tokenFor())).toBe('ada')
+  expect(await whoIs(tokenFor())).toEqual(ADA)
 })
