@@ -312,6 +312,7 @@ export function parks(scene, { trails, lifts, ops }, height) {
     );
     mesh.frustumCulled = mesh.visible = false;
     scene.add(mesh);
+    if (kind === "jump") mesh.name = "takeoff";
     batch.mesh = mesh;
     batch.placed = [];
   }

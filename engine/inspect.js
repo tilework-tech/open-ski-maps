@@ -516,8 +516,33 @@ export function inspection({
     delete card.dataset.statusSource;
     card.scrollTop = 0;
     const row = (tag, s) => card.append(node(tag, s));
-    if (!f) return;
-    if (typeof f === "string") {
+    if (lock && gl && (spot || f?.type === "trail")) {
+      const row = node("div", ""),
+        start = node("button", "Drop in here"),
+        gear = node("select", "");
+      gear.setAttribute("aria-label", "Equipment");
+      gear.append(new Option("Skis"), new Option("Snowboard"));
+      const point = spot;
+      start.onclick = () =>
+        engine().drop(point, gear.selectedIndex === 1, start);
+      row.className = "launch";
+      row.append(start, gear);
+      card.append(row);
+    }
+    if (!f || typeof f === "string") {
+      if (lock) {
+        const dismiss = node("button", "×");
+        dismiss.setAttribute("aria-label", "Dismiss");
+        dismiss.onclick = clear;
+        card.prepend(dismiss);
+        card.insertBefore(
+          node("strong", f || feet(elevation(...spot))),
+          dismiss.nextSibling,
+        );
+        position(x, y);
+        return;
+      }
+      if (!f) return;
       row("span", f);
       position(x, y);
       return;
@@ -534,7 +559,7 @@ export function inspection({
       const btn = node("button", "×");
       btn.setAttribute("aria-label", "Dismiss");
       btn.onclick = clear;
-      card.append(btn);
+      card.prepend(btn);
     }
     if (f.type === "corridor") {
       row("small", "Computed terrain corridor (canopy + slope)");
@@ -887,7 +912,7 @@ export function inspection({
     spot = hit;
     mark(hit, x, y);
     canvas.style.cursor = f ? "pointer" : "";
-    show(f, x, y, lock && !!f && typeof f !== "string");
+    show(f, x, y, lock && ((gl && !!hit) || (!!f && typeof f !== "string")));
     if (hit) {
       read(...hit);
       reading(true);
@@ -980,6 +1005,7 @@ export function inspection({
       enable(f);
     if (gl && f.park && !f.area) engine().jump(f, "Park");
     else if (f.type !== "lodge") focus(f);
+    spot = null;
     show(f, 0, 0, true);
     return true;
   }

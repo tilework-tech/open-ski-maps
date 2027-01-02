@@ -69,6 +69,20 @@ async function programs(browser, url) {
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
+  if (process.env.RIDE) {
+    await page.evaluate(() => window.map.set({ time: "Night" }));
+    await page.locator("#map").focus();
+    await page.keyboard.press("Shift+s");
+    await page.waitForFunction(() =>
+      window.linked.some((pair) => pair[0].includes("SHADER_NAME Downhill")),
+    );
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    );
+  }
   const found = await page.evaluate(() => window.linked);
   await page.close();
   return found;
@@ -148,11 +162,13 @@ try {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
         if (fragment.includes("vec3 steep=warnings")) subject += " steep";
         trees.add(subject);
-      } else continue;
+      } else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
+      else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
         for (const cost of stats)
           if (
+            subject === "downhill" ||
             subject.startsWith("tree") ||
             subject.startsWith("bough") ||
             cost.stage.startsWith("FRAG")

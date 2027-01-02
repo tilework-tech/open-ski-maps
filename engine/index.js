@@ -294,6 +294,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     time: "Live",
     weatherChoice: "Live",
     weather: data.today,
+    get weatherCurrent() {
+      return Date.now() - readAt < DAY;
+    },
     snowpack: snowpack(data.today, false),
     sky,
     // The previous day opens at midday.

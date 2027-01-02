@@ -251,7 +251,8 @@ export function survey(
     }
     coarse = new Int16Array(half * half);
   }
-  let blurred = false;
+  let blurred = false,
+    observe;
   function put([a, b], { lift, tilt, known }) {
     if (gl.isContextLost()) return;
     const { state, properties } = renderer;
@@ -280,6 +281,7 @@ export function survey(
     send(textures.lift, gl.RED_INTEGER, gl.SHORT, lift);
     send(textures.tilt, gl.RG, gl.UNSIGNED_BYTE, tilt);
     send(textures.known, gl.RED, gl.UNSIGNED_BYTE, known, KNOWN);
+    observe?.(a, b, lift);
     blurred = true;
     for (let z = 0; z < tile; z += 2)
       for (let x = 0; x < tile; x += 2)
@@ -386,6 +388,13 @@ export function survey(
   return {
     group,
     uniforms,
+    // A close observer needs the same one-metre heights that go to the GPU.
+    // Refill an existing window from the tile cache when it starts listening.
+    observe(fn) {
+      observe = fn;
+      if (fn && opened) stream.forget();
+      return { count, disc, share };
+    },
     /** Sink the drawn ground where fine ground lies. Goes after `placeGround`. */
     sink(shader) {
       shader.uniforms.disc = uniforms.disc;

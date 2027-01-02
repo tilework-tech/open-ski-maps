@@ -540,6 +540,8 @@ ${contourGLSL}`,
   });
   scene.add(rivers.group);
   return {
+    forest: land.forest,
+    snow,
     /** Streamed ground, or null. */
     fine,
     // Shaders to compile ahead of their first use.

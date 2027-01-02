@@ -15,8 +15,9 @@ const write = (name, body) => {
 beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'offline-'))
   write('index.html', '<!doctype html><html><head><script type="module" src="/main.js"></script></head><body></body></html>')
-  write('main.js', 'import { relief } from "./relief.js"; console.log(relief); import("./viewer.js"); import("./tracker.js"); import("./accounts.js"); new Worker(new URL("./relief.worker.js", import.meta.url), { type: "module" })')
+  write('main.js', 'import { relief } from "./relief.js"; console.log(relief); import("./viewer.js"); import("./engine/minigame/ride.js"); import("./tracker.js"); import("./accounts.js"); new Worker(new URL("./relief.worker.js", import.meta.url), { type: "module" })')
   write('viewer.js', 'export const viewer = "the viewer"; console.log(viewer)')
+  write('engine/minigame/ride.js', 'console.log("downhill")')
   write('tracker.js', 'import { send } from "posthog-js-lite"; send()')
   write('node_modules/posthog-js-lite/index.js', 'export const send = () => console.log("tracker")')
   write('node_modules/posthog-js-lite/package.json', '{"name":"posthog-js-lite","type":"module","main":"index.js"}')
@@ -45,6 +46,8 @@ const named = (files) => Object.keys(files).filter((name) => files['sw.js'].incl
 test('the worker keeps the page and the scripts that a map needs, and no others', async () => {
   const files = await site()
   const kept = named(files)
+  expect(Object.keys(files).some((name) => /ride-/.test(name))).toBe(true)
+  expect(kept.some((name) => /ride-/.test(name))).toBe(false)
   expect(kept.some((name) => /viewer/.test(name))).toBe(true)
   expect(kept.some((name) => /index-.*\.js/.test(name))).toBe(true)
   // Analytics, accounts and the relief service need a signal anyway.

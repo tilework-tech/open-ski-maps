@@ -7,7 +7,7 @@ const SHARDS = 10
 
 const site = ['desktop', 'mobile'].map((device) => ({
   name: `site on ${device}`,
-  run: `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric"`,
+  run: `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric|drop in, carve"`,
 }))
 const smoke = { name: 'smoke', run: 'npm run test:browser:part -- --smoke' }
 const shards = Array.from({ length: SHARDS }, (_, i) => ({

@@ -3779,3 +3779,23 @@ a[role="button"] {
   letter-spacing: 0;
   text-transform: none;
 }
+
+#feature .launch {
+  display: flex;
+  clear: both;
+  gap: 6px;
+  padding: 8px 0;
+}
+#feature .launch button {
+  flex: 1;
+  margin: 0;
+  background: var(--gold);
+  color: #201c30;
+}
+#feature .launch select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: white;
+  background: #302d42;
+  padding: 6px;
+}
