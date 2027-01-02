@@ -30,8 +30,8 @@ const SIDE = CLUSTER * 3,
 // Boughs cover the trees this close to the eye, and those this close to the
 // focus. They grow out of the cones as a tree comes within reach and while the
 // eye comes down between the two heights, as much with each step of a zoom.
-const FRONT = { reach: 465, from: 2000, to: 800 },
-  MIDDLE = { reach: 415, from: 1800, to: 650 };
+const FRONT = { reach: 320, from: 2000, to: 800 },
+  MIDDLE = { reach: 310, from: 1800, to: 650 };
 // The most trees with boughs at once, far from and close to the focus.
 const SLOTS = [400, 4000];
 const ELEVENTH = 11; // So often a tree is a birch.
@@ -116,6 +116,7 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
         LEAST,
       );
   const atlas = new T.Texture(sprays);
+  atlas.minFilter = T.LinearMipmapNearestFilter;
   atlas.needsUpdate = !!sprays;
   const materials = new Map();
   // Terrain selects the normal or hazard material before each view. Only the

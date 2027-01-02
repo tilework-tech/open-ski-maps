@@ -68,8 +68,8 @@ export function boughs(slots, birch) {
     }
     pin(-1, 0, r, w);
     pin(1, 0, r, w, 0.018);
-    pin(1, 1, root, 0.9 * w);
-    pin(-1, 1, root, 0.9 * w);
+    pin(1, 1, root, 0.72 * w);
+    pin(-1, 1, root, 0.72 * w);
     indices.push(start, start + 2, start + 1, start, start + 3, start + 2);
   }
   if (birch) {

@@ -109,7 +109,7 @@ scene.cycles.samples = 6
 scene.cycles.use_denoising = False
 scene.render.film_transparent = True
 scene.view_settings.view_transform = 'Raw'
-scene.render.resolution_x = scene.render.resolution_y = 512
+scene.render.resolution_x = scene.render.resolution_y = 384
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = 'WEBP'
 scene.render.image_settings.color_mode = 'RGBA'
