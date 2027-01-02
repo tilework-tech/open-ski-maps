@@ -1,7 +1,7 @@
 // Turns one tile of streamed ground into what the graphics card needs. It has no
 // DOM and no WebGL, so a worker can do it.
 import { DETAIL, EXAGGERATION, decodeGrid } from "./pack.js";
-import { tileData } from "./tiles.js";
+import { drawnNodes } from "./lines.js";
 
 const { tile, side } = DETAIL;
 /** `lift` counts in hundredths of a display meter. */
@@ -21,23 +21,37 @@ const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
  * ground, because something stands on it.
  */
 export function surveyJob(pack, i, j, flats = []) {
-  const { radius, size, dem, demScale, datum, detail } = pack,
-    spacing = 2 * pack.spacing,
-    last = (size - 1) / 2,
+  const { radius, size, spacing, dem, demScale, datum, detail } = pack,
+    { level, falls: shares } = drawnNodes(pack),
+    last = pack.size - 1,
     west = i * tile,
     north = j * tile,
     left = Math.floor(west / spacing) - MARGIN,
     top = Math.floor(north / spacing) - MARGIN,
     n = Math.ceil(tile / spacing) + 2 * MARGIN + 1,
-    levels = new Float32Array((n + 1) ** 2);
-  const inside = (k) => Math.max(0, Math.min(last, k)),
-    at = (a, b) => dem[(inside(b) * size + inside(a)) * 2],
+    levels = new Float32Array((n + 1) ** 2),
+    falls = new Uint8Array((n + 1) ** 2),
+    lean = new Float32Array(2 * (n + 1) ** 2);
+  const inside = (v) => Math.max(0, Math.min(last, v)),
+    at = (a, b) => dem[inside(b) * size + inside(a)],
     // Carry the slope on past the edge, so that the normals there stay the same.
-    beyond = (a, b) => 2 * at(a, b) - at(2 * inside(a) - a, 2 * inside(b) - b);
+    beyond = (a, b) => 2 * at(a, b) - at(2 * inside(a) - a, 2 * inside(b) - b),
+    up = (demScale * EXAGGERATION) / (8 * spacing);
   for (let b = 0; b <= n; b++)
-    for (let a = 0; a <= n; a++)
-      levels[b * (n + 1) + a] =
-        (beyond(left + a, top + b) * demScale - datum) * EXAGGERATION;
+    for (let a = 0; a <= n; a++) {
+      const k = b * (n + 1) + a,
+        i = left + a,
+        j = top + b,
+        rise = (u, v) => beyond(i - u, j - v) - beyond(i + u, j + v),
+        aslant = [rise(1, 1), rise(1, -1)],
+        x = (2 * rise(1, 0) + aslant[0] + aslant[1]) * up,
+        z = (2 * rise(0, 1) + aslant[0] - aslant[1]) * up,
+        long = Math.sqrt(x * x + 1 + z * z);
+      levels[k] = level(inside(i), inside(j));
+      falls[k] = shares(inside(i), inside(j));
+      lean[2 * k] = x / long;
+      lean[2 * k + 1] = z / long;
+    }
   const bare = [];
   for (let b = -1; b <= 1; b++)
     for (let a = -1; a <= 1; a++)
@@ -46,6 +60,8 @@ export function surveyJob(pack, i, j, flats = []) {
     n,
     spacing,
     levels,
+    falls,
+    lean,
     // The first node of the drawn ground, from the corner of the tile.
     from: [left * spacing - west, top * spacing - north],
     bare,
@@ -102,19 +118,12 @@ function shares({ bare, flats }) {
  * the drawn ground itself.
  */
 export function shapeTile(job, bytes) {
-  const { n, spacing, levels, from, scale, base } = job,
+  const { n, spacing, levels, falls, lean, from, scale, base } = job,
     wide = n + 1,
     lift = new Int16Array(tile * tile),
     tilt = new Uint8Array(tile * tile * 2),
     fine = bytes && decodeGrid(bytes, { size: side, type: "uint16" }),
     share = fine && shares(job);
-  // The normals of the drawn ground, from the code that makes them.
-  const [{ tilt: lean }] = tileData({
-    n,
-    spacing,
-    elevation: (a, b) => levels[b * wide + a],
-    tile: [n, n],
-  });
   for (let z = 0, k = 0; z < tile; z++) {
     const v = (z - from[1]) / spacing,
       row = Math.floor(v),
@@ -123,21 +132,25 @@ export function shapeTile(job, bytes) {
       const u = (x - from[0]) / spacing,
         column = Math.floor(u),
         f = u - column;
-      // The corners around this node on the drawn ground, and their shares.
+      // The corners around this node on the drawn ground, and their shares. Where
+      // the first and last corner share a side, count rows from below.
       const a = row * wide + column,
-        right = a + 1,
-        below = a + wide,
-        far = f + g >= 1,
-        corner = far ? below + 1 : a,
-        p = far ? f + g - 1 : 1 - f - g,
-        q = far ? 1 - g : f,
-        r = far ? 1 - f : g;
+        turned = falls[a],
+        down = turned ? 1 - g : g,
+        west = turned ? a + wide : a,
+        below = turned ? a : a + wide,
+        right = west + 1,
+        far = f + down >= 1,
+        corner = far ? below + 1 : west,
+        p = far ? f + down - 1 : 1 - f - down,
+        q = far ? 1 - down : f,
+        r = far ? 1 - f : down;
       const blend = (values, size, at) =>
         values[corner * size + at] * p +
         values[right * size + at] * q +
         values[below * size + at] * r;
-      let nx = blend(lean, 2, 0) / 32767,
-        nz = blend(lean, 2, 1) / 32767;
+      let nx = blend(lean, 2, 0),
+        nz = blend(lean, 2, 1);
       const much = share ? share[k] : 0;
       if (much) {
         // The grid starts one node before the tile.

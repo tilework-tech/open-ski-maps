@@ -213,7 +213,7 @@ test("transferring forest density leaves the same trees, lights and ground as on
     });
     assert.ok(terrain, "density reached the terrain worker");
     const whole = join(made, terrain);
-    whole.land.lines = prepareLines(raw, { dem: terrain.grids.dem.slice() });
+    whole.land.lines = prepareLines(raw, structuredClone(terrain.grids));
     assert.deepEqual(whole, prepare(raw, { mask }, canvas));
   }
 });
