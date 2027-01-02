@@ -3,7 +3,16 @@ import { deleteApp, getApps } from "firebase/app";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { startAccounts } from "../../web/src/account-service";
 import { startPosts, type Draft } from "../../web/src/posts";
-import { SETTINGS, all, emulated, empty, mails, put } from "./emulators";
+import {
+  SETTINGS,
+  all,
+  confirm,
+  emulated,
+  empty,
+  mails,
+  pause,
+  put,
+} from "./emulators";
 
 const real = globalThis.fetch;
 beforeEach(async () => {
@@ -25,12 +34,33 @@ const PASSWORD = "first tracks";
 async function open({ reload = false } = {}) {
   await forget();
   if (!reload) localStorage.clear();
-  return { accounts: startAccounts(SETTINGS), posts: startPosts(SETTINGS) };
+  const [accounts, posts] = await Promise.all([
+    startAccounts(SETTINGS),
+    startPosts(SETTINGS),
+  ]);
+  return { accounts, posts };
 }
-async function member(handle: string, email = handle + "@example.com") {
+/** Somebody who just signed up, and has not opened the link in the email. */
+async function newcomer(handle: string, email = handle + "@example.com") {
   const app = await open(),
     { uid } = await app.accounts.signUp(email, PASSWORD, handle);
   return { ...app, me: { uid, handle } };
+}
+async function member(handle: string, email = handle + "@example.com") {
+  const app = await newcomer(handle, email);
+  await confirm(email);
+  await app.accounts.refresh();
+  return app;
+}
+type Member = Awaited<ReturnType<typeof member>>;
+/** Posts one after the other, with the pause that the rules want. */
+async function postAll({ posts, me }: Member, drafts: Draft[]) {
+  const made = [];
+  for (const one of drafts) {
+    if (made.length) await pause(me.uid);
+    made.push(await posts.create(me, one));
+  }
+  return made;
 }
 const draft = (change: Partial<Draft> = {}): Draft => ({
   mountainSlug: "testberg",
@@ -162,6 +192,119 @@ test("a new email address needs the password, and changes only once its link was
   );
 });
 
+test("signing up sends a link, and the account counts as confirmed only after it was opened", async () => {
+  const { accounts } = await newcomer("ada_skis");
+  expect((await mails()).at(-1)).toMatchObject({
+    email: "ada_skis@example.com",
+    requestType: "VERIFY_EMAIL",
+  });
+  expect((await accounts.current())!.verified).toBe(false);
+  expect((await accounts.refresh())!.verified).toBe(false);
+  await confirm("ada_skis@example.com");
+  expect((await accounts.refresh())!.verified).toBe(true);
+  expect((await accounts.current())!.verified).toBe(true);
+});
+test("the link can be sent again", async () => {
+  const { accounts } = await newcomer("ada_skis"),
+    sent = (await mails()).length;
+  await accounts.sendConfirmation();
+  expect(await mails()).toHaveLength(sent + 1);
+  await confirm("ada_skis@example.com");
+  expect((await accounts.refresh())!.verified).toBe(true);
+});
+test("an account is there even when the link could not be sent", async () => {
+  const { accounts } = await open(),
+    stubbed = globalThis.fetch;
+  vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) =>
+    String(input instanceof Request ? input.url : input).includes("sendOobCode")
+      ? Promise.reject(new TypeError("Failed to fetch"))
+      : stubbed(input, init),
+  );
+  expect(
+    await accounts.signUp("ada@example.com", PASSWORD, "ada_skis"),
+  ).toMatchObject({ handle: "ada_skis", verified: false });
+  await expect(accounts.sendConfirmation()).rejects.toThrow("No connection");
+});
+test("someone who opened the link and reloads the page can post at once", async () => {
+  const { me } = await newcomer("ada_skis");
+  await confirm("ada_skis@example.com");
+  // The browser still holds a sign-in from before the link was opened.
+  const { accounts, posts } = await open({ reload: true });
+  expect((await accounts.current())!.verified).toBe(true);
+  expect((await posts.create(me, draft())).handle).toBe("ada_skis");
+});
+test("without a confirmed address a post, an edit and a report say what is missing, and deleting works", async () => {
+  const bo = await member("bo_skis"),
+    { id: other } = await bo.posts.create(bo.me, draft());
+  const { posts, me } = await newcomer("ada_skis"),
+    ada = { ...me, unverified: true as const };
+  await expect(posts.create(ada, draft())).rejects.toThrow(
+    /confirm your email/i,
+  );
+  await expect(posts.report(ada, other, "spam")).rejects.toThrow(
+    /confirm your email/i,
+  );
+  // A note from before addresses were confirmed.
+  await put("posts/old", {
+    ...draft(),
+    authorId: me.uid,
+    handle: me.handle,
+    createdAt: new Date(),
+    updatedAt: new Date(),
+  });
+  await expect(
+    posts.edit(ada, "old", {
+      body: "Firmer.",
+      category: "note",
+      skiDate: "2027-01-01",
+    }),
+  ).rejects.toThrow(/confirm your email/i);
+  await posts.remove("old");
+  expect(await posts.get("old")).toBeUndefined();
+});
+test("a second post right away is asked to wait, and goes through later", async () => {
+  const { posts, me } = await member("ada_skis");
+  await posts.create(me, draft({ body: "one" }));
+  await expect(posts.create(me, draft({ body: "two" }))).rejects.toThrow(
+    /half a minute/i,
+  );
+  expect(bodies(await posts.page({}))).toEqual(["one"]);
+  await pause(me.uid);
+  await posts.create(me, draft({ body: "two" }));
+  expect(bodies(await posts.page({}))).toEqual(["two", "one"]);
+});
+test("a device with yesterday's date is asked to check its clock, not to wait", async () => {
+  const { posts, me } = await member("ada_skis");
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.now() - 86400000 });
+  try {
+    await expect(posts.create(me, draft())).rejects.toThrow(/date/);
+  } finally {
+    vi.useRealTimers();
+  }
+  await posts.create(me, draft());
+  vi.useFakeTimers({ toFake: ["Date"], now: Date.now() - 86400000 });
+  try {
+    await expect(posts.create(me, draft())).rejects.toThrow(/date/);
+  } finally {
+    vi.useRealTimers();
+  }
+});
+test("after 30 posts in a day the next one says to come back tomorrow", async () => {
+  const { posts, me } = await member("ada_skis");
+  await posts.create(me, draft());
+  await put(
+    "postLimits/" + me.uid,
+    { lastPostAt: new Date(Date.now() - 60000), dayCount: 30 },
+    { only: true },
+  );
+  await expect(posts.create(me, draft())).rejects.toThrow(/30 notes/);
+  await put("postLimits/" + me.uid, { day: "2026-01-01" }, { only: true });
+  // Yesterday's count is over. Its first post of this day has to be another document.
+  await posts.remove((await posts.page({})).posts[0].id);
+  await posts.create(me, draft({ body: "a new day" }));
+  expect(bodies(await posts.page({}))).toEqual(["a new day"]);
+});
+
 test("a post shows at once, to people without an account too", async () => {
   const { posts, me } = await member("ada_skis");
   const made = await posts.create(
@@ -199,7 +342,8 @@ test("a post that was stored counts as posted, even when nothing can be read aft
     async (input: RequestInfo | URL, init?: RequestInit) => {
       if (stored) throw new TypeError("Failed to fetch");
       const response = await stubbed(input, init);
-      stored = true;
+      const address = input instanceof Request ? input.url : String(input);
+      stored = address.includes(":commit");
       return response;
     },
   );
@@ -208,11 +352,15 @@ test("a post that was stored counts as posted, even when nothing can be read aft
     handle: "ada_skis",
     authorId: me.uid,
   });
+  expect(stored).toBe(true);
 });
 test("a feed is chronological, newest first, and goes on page by page without gaps", async () => {
-  const { posts, me } = await member("ada_skis");
-  for (const body of ["one", "two", "three", "four", "five"])
-    await posts.create(me, draft({ body }));
+  const ada = await member("ada_skis"),
+    { posts } = ada;
+  await postAll(
+    ada,
+    ["one", "two", "three", "four", "five"].map((body) => draft({ body })),
+  );
   const first = await posts.page({}, undefined, 2);
   expect(bodies(first)).toEqual(["five", "four"]);
   const second = await posts.page({}, first.next, 2);
@@ -223,23 +371,19 @@ test("a feed is chronological, newest first, and goes on page by page without ga
 });
 test("a feed narrows to a mountain, a day, an author or a category", async () => {
   const ada = await member("ada_skis");
-  await ada.posts.create(ada.me, draft({ body: "here, new year" }));
-  await ada.posts.create(
-    ada.me,
+  await postAll(ada, [
+    draft({ body: "here, new year" }),
     draft({
       body: "here, the day before",
       skiDate: "2026-12-31",
       category: "powder",
     }),
-  );
-  await ada.posts.create(
-    ada.me,
     draft({
       body: "elsewhere",
       mountainSlug: "otherberg",
       mountainName: "Otherberg",
     }),
-  );
+  ]);
   const { posts, me } = await member("bo_skis");
   await posts.create(me, draft({ body: "from Bo" }));
   expect(bodies(await posts.page({ mountain: "testberg" }))).toEqual([
@@ -320,8 +464,10 @@ test("a post shows the name that its author has now, and not one that somebody e
 });
 test("a rename that loses its signal halfway still counts, and every post shows the new name", async () => {
   const ada = await member("ada_skis");
-  for (let i = 0; i < 23; i++)
-    await ada.posts.create(ada.me, draft({ body: "Run " + i }));
+  await postAll(
+    ada,
+    Array.from({ length: 23 }, (_, i) => draft({ body: "Run " + i })),
+  );
   const stubbed = globalThis.fetch;
   let commits = 0;
   vi.stubGlobal("fetch", (input: RequestInfo | URL, init?: RequestInit) => {
@@ -342,8 +488,10 @@ test("a rename that loses its signal halfway still counts, and every post shows 
 test("a new handle follows the author to old posts, and the old one is free again", async () => {
   const ada = await member("ada_skis");
   // More than one batch.
-  for (let i = 0; i < 23; i++)
-    await ada.posts.create(ada.me, draft({ body: "Run " + i }));
+  await postAll(
+    ada,
+    Array.from({ length: 23 }, (_, i) => draft({ body: "Run " + i })),
+  );
   expect((await ada.accounts.claim("ada_rides")).handle).toBe("ada_rides");
   expect(await stored()).toEqual({ ada_rides: 23 });
   const shown = await ada.posts.page({ author: ada.me.uid }, undefined, 50);

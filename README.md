@@ -14,9 +14,9 @@ Weather is live, estimated for the summit and base from the [US and Canadian wea
 
 Use **Find** to search for a terrain park or halfpipe. The card shows the resort’s report when available. Zoom in on an open park to see illustrative obstacles along the mapped run. Their positions and number can differ from the actual setup.
 
-Friends can share a link and see each other live on a map, once the group function is deployed. Starting a group needs a free account, and joining needs none. See [group sharing](docs/group-sharing.md).
+Friends can share a link and see each other live on a map, once the group function is deployed. Starting a group needs a free account with a confirmed email address, and joining needs none. See [group sharing](docs/group-sharing.md).
 
-With an account, you can also share public notes about a mountain and a day. Everyone can read them on the map and at `/feed`. Maps never need an account. See [accounts and shared notes](docs/accounts.md).
+With such an account, you can also share public notes about a mountain and a day. Everyone can read them on the map and at `/feed`. Maps never need an account. See [accounts and shared notes](docs/accounts.md).
 
 For days without a signal, open a mountain and choose **Layers**, then **Save offline**, which needs a free account. Its 3D map and your location then work without a connection, and the last weather and lift status show when they were read. See [offline maps](docs/offline-maps.md).
 
