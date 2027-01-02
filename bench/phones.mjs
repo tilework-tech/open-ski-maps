@@ -148,13 +148,16 @@ try {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
         if (fragment.includes("vec3 steep=warnings")) subject += " steep";
         trees.add(subject);
-      } else continue;
+      } else if (vertex.includes("pieceMap"))
+        subject = fragment.includes("flowTime") ? "ripples" : "water";
+      else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
+      else if (fragment.includes("mirrorDepth")) subject = "reflection";
+      else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
         for (const cost of stats)
           if (
-            subject.startsWith("tree") ||
-            subject.startsWith("bough") ||
+            !["near", "streamed"].includes(subject) ||
             cost.stage.startsWith("FRAG")
           )
             rows.push({ engine, subject, gpu: gpu[0], ...cost });

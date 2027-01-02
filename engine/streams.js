@@ -169,7 +169,13 @@ function finder(paths, where) {
             dz = z - az - v * t,
             away = dx * dx + dz * dz;
           if (away <= reach * reach)
-            hits.push({ line, away: Math.sqrt(away), along: from + size * t });
+            hits.push({
+              line,
+              u,
+              v,
+              away: Math.sqrt(away),
+              along: from + size * t,
+            });
         }
       }
     return hits;
@@ -627,3 +633,20 @@ export const frozen = ({ base, vertical, datum }, level) =>
     0,
     1,
   );
+
+/** Bearing of the nearest river line, even inside an outline that hides the line. */
+export function riverCurrent(pack) {
+  const lines = [];
+  for (const { kind, lake, underground, path } of pack.water) {
+    if (kind !== "river" || lake || underground || path.length < 2) continue;
+    const points = simplify(path, LONG);
+    if (pack.height(...points.at(-1)) - pack.height(...points[0]) > 4)
+      points.reverse();
+    lines.push(points);
+  }
+  const find = finder(lines);
+  return (x, z) => {
+    const hit = nearest(find([x, z], NEAR));
+    return hit ? Math.atan2(hit.v, hit.u) : null;
+  };
+}

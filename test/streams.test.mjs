@@ -6,7 +6,7 @@ import { createCanvas } from "@napi-rs/canvas";
 import { createPack } from "../engine/pack.js";
 import { PIECE, piecesOf, shapeWater } from "../engine/channels.js";
 import { paintCover } from "../engine/cover.js";
-import { courses, seat } from "../engine/streams.js";
+import { courses, seat, riverCurrent } from "../engine/streams.js";
 import { evenGround } from "../engine/lines.js";
 import { resort, wetland } from "./fixtures/resort.mjs";
 import { folder, load, slugs } from "./packs.mjs";
@@ -418,4 +418,37 @@ test("real maps keep their water small and in place", () => {
     const widths = all.flatMap((c) => Array.from(c.half, (h) => 2 * h));
     assert.ok(Math.max(...widths) > 3 * Math.min(...widths), slug);
   }
+});
+
+test("an outlined river takes its current from its downhill line through a bend", () => {
+  const pack = land(
+    [
+      {
+        kind: "river",
+        path: [
+          [600, 600],
+          [0, 600],
+          [0, -600],
+        ],
+      },
+      {
+        kind: "river",
+        lake: true,
+        path: [
+          [-18, -600],
+          [18, -600],
+          [18, 582],
+          [600, 582],
+          [600, 618],
+          [-18, 618],
+        ],
+      },
+    ],
+    { ground: (x, z) => 900 - 0.04 * (x + z) },
+  );
+  const angle = riverCurrent(pack);
+  assert.ok(Number.isFinite(angle(400, 590)));
+  assert.ok(Math.sin(angle(8, 100)) > 0.99, "flows south first");
+  assert.ok(Math.cos(angle(400, 590)) > 0.99, "flows east after the bend");
+  assert.equal(angle(-1100, 0), null, "a distant river cannot steer a pond");
 });
