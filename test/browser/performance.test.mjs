@@ -24,6 +24,7 @@ import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
 import {
   alpine,
+  bumps,
   computed,
   detailed,
   resort,
@@ -2376,6 +2377,140 @@ test("leaving while fine ground is on its way stops the downloads", async (t) =>
   await ui.page.waitForTimeout(500);
   assert.equal(ended.length, held.length);
   assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("streetlights stand on surveyed ground, each with its light on the road beside it", async (t) => {
+  const raw = detailed(),
+    z = -100;
+  raw.roads.features = [
+    {
+      ...raw.roads.features[0],
+      path: [
+        [-400, z],
+        [400, z],
+      ],
+    },
+  ];
+  raw.streams.features = [];
+  const ui = await streamedPage(t, undefined, { raw });
+  await ui.set({
+    layers: { trees: false, lifts: false, places: false, trails: false },
+  });
+  /** Draw without some of the models, and return the camera and the posts. */
+  const hide = (...names) =>
+    ui.page.evaluate((names) => {
+      const r = renderers.at(-1).deref();
+      window.whole ??= r.render;
+      r.render = function (scene, camera) {
+        const gone = [];
+        scene.traverseVisible((o) => names.includes(o.name) && gone.push(o));
+        if (scene.getObjectByName("Lampposts")) window.seen = { scene, camera };
+        for (const o of gone) o.layers.disable(0);
+        window.whole.call(this, scene, camera);
+        for (const o of gone) o.layers.enable(0);
+      };
+      map.camera(0);
+    }, names);
+  /** Look at a place, and say where places near it show on the page. */
+  const aim = async (x) => {
+    await ui.look([x, z], [20, 95, 75]);
+    await ui.quiet();
+    const view = await ui.page.evaluate(() => {
+      const { camera } = window.seen;
+      return camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse)
+        .elements;
+    });
+    return (x, y, z) => {
+      const at = (k) =>
+        view[k] * x + view[4 + k] * y + view[8 + k] * z + view[12 + k];
+      return [
+        (0.5 + at(0) / at(3) / 2) * 1050,
+        (0.5 - at(1) / at(3) / 2) * 720,
+      ];
+    };
+  };
+  const without = async (...names) => {
+    await hide(...names);
+    await ui.frames(4);
+    return (await ui.picture()).data;
+  };
+  await hide();
+  await aim(0);
+  const posts = await ui.page.evaluate(() => {
+    const posts = [];
+    window.seen.scene.traverse((o) => {
+      if (o.name !== "Lampposts") return;
+      const own = o.matrix.clone();
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, own);
+        const [x, , z] = own.premultiply(o.matrixWorld).elements.slice(12);
+        if (Math.abs(x) < 60)
+          posts.push({ x, z, level: bench.pack.height(x, z) });
+      }
+    });
+    return posts;
+  });
+  assert.equal(posts.length, 3);
+  const surveyed = (x, z) => 1.55 * bumps(x, z);
+  assert.ok(
+    posts.some(({ x, z }) => Math.abs(surveyed(x, z)) > 2),
+    "the survey moves some of them by more than 2 m",
+  );
+  for (const { x, z: aside, level } of posts) {
+    const pixel = await aim(x),
+      all = await without(),
+      bare = await without("Lampposts"),
+      ground = level + surveyed(x, aside),
+      [column, foot] = pixel(x, ground, aside),
+      [tip, top] = pixel(x, ground + 5, aside),
+      meter = (foot - top) / 5,
+      rows = [];
+    // Only the pole, and not the lamp beside it.
+    for (
+      let row = Math.round(foot - 9 * meter);
+      row < foot + 5 * meter;
+      row++
+    ) {
+      const on = column + ((tip - column) * (foot - row)) / (foot - top);
+      for (const dx of [-1, 0, 1]) {
+        const k = 4 * (row * 1050 + Math.round(on) + dx);
+        if (Math.abs(all[k] - bare[k]) > 12) rows.push(row);
+      }
+    }
+    assert.ok(rows.length > 3 * meter, "a pole at " + x.toFixed());
+    const over = (foot - Math.max(...rows)) / meter,
+      high = (foot - Math.min(...rows)) / meter;
+    assert.ok(Math.abs(over) < 1, `the foot at ${x.toFixed()} is ${over} m up`);
+    assert.ok(high > 5 && high < 7.5, `${high} m high at ${x.toFixed()}`);
+  }
+
+  await ui.set({ time: "Night" });
+  let lean = 0;
+  for (const { x, z: aside, level } of posts) {
+    const pixel = await aim(x),
+      night = await without("Lampposts", "Streetlights"),
+      side = Math.sign(aside - z);
+    /** How warm the asphalt is at a place on the road. */
+    const [near, far, between] = [
+      [x, z + 2.5 * side],
+      [x, z - 2.5 * side],
+      [x + 29, z],
+    ].map(([x, z]) => {
+      const [column, row] = pixel(x, level + surveyed(x, z), z).map(Math.round);
+      let sum = 0;
+      for (let j = -2; j <= 2; j++)
+        for (let i = -2; i <= 2; i++) {
+          const k = 4 * ((row + j) * 1050 + column + i);
+          sum += night[k] - night[k + 2];
+        }
+      return sum / 25;
+    });
+    assert.ok(near > between + 40, `${near} by the lamp, ${between} between`);
+    lean += near - far;
+  }
+  // The moon lights the slopes of both lanes differently, so look at all of them.
+  assert.ok(lean > 40, `${lean} warmer on the sides of the lamps`);
   assert.deepEqual(ui.errors, []);
 });
 

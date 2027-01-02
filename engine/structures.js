@@ -2,6 +2,7 @@ import * as T from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { groundColors } from "./palette.js";
 import { swap } from "./shader.js";
+import { expectStreetlights } from "./streetlights.js";
 
 const timber = 0x452c2c,
   cedar = 0x945836,
@@ -858,67 +859,6 @@ function facades(group, height, glass, material) {
   return { decorate, finish };
 }
 
-function streetlights(scene, { roads, radius, height }) {
-  const bulbs = [];
-  for (const { path } of roads) {
-    let next = 0;
-    for (let i = 1; i < path.length; i++) {
-      const [x, z] = path[i - 1],
-        dx = path[i][0] - x,
-        dz = path[i][1] - z,
-        d = Math.hypot(dx, dz);
-      for (; next < d; next += 58) {
-        const a = x + (dx * next) / d,
-          b = z + (dz * next) / d;
-        if (Math.max(Math.abs(a), Math.abs(b)) < radius - 20)
-          bulbs.push(new T.Matrix4().makeTranslation(a, height(a, b) + 5, b));
-      }
-      next -= d;
-    }
-  }
-  const material = new T.MeshBasicMaterial({
-    transparent: true,
-    depthWrite: false,
-  });
-  material.color.setRGB(4, 1.87, 0.55);
-  // Draw a warm point with a feathered rim. Let it cover a few pixels
-  // at map scale, then ease down to a small bulb in a close view.
-  material.onBeforeCompile = (s) => {
-    s.vertexShader =
-      "varying vec2 bulb;\n" +
-      swap(
-        s.vertexShader,
-        "#include <project_vertex>",
-        `
-      bulb=uv*2.-1.;
-      vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
-      mvPosition.xy+=position.xy*mix(.14,1.,smoothstep(80.,1550.,length(mvPosition.xyz)));
-      gl_Position=projectionMatrix*mvPosition;
-    `,
-      );
-    s.fragmentShader =
-      "varying vec2 bulb;\n" +
-      swap(
-        s.fragmentShader,
-        "#include <opaque_fragment>",
-        `
-      diffuseColor.a*=1.-smoothstep(.38,1.,length(bulb));
-      #include <opaque_fragment>
-    `,
-      );
-  };
-  const lamp = new T.InstancedMesh(
-    new T.PlaneGeometry(11.5, 11.5),
-    material,
-    bulbs.length,
-  );
-  bulbs.forEach((m, i) => lamp.setMatrixAt(i, m));
-  // After water, which would paint over those in front of it.
-  lamp.renderOrder = 6;
-  scene.add(lamp);
-  return lamp;
-}
-
 export function structures(scene, pack) {
   const group = new T.Group();
   scene.add(group);
@@ -947,11 +887,10 @@ export function structures(scene, pack) {
   }
   shells.finish();
   finish();
-  const lamps = streetlights(scene, pack);
+  expectStreetlights(pack);
   return (state) => {
     update(state);
     group.visible = state.layers.places;
-    lamps.visible = state.style === 3;
     glass.color.setRGB(
       ...(state.style === 3
         ? [2.23, 0.89, 0.23]

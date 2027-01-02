@@ -268,6 +268,7 @@
     "fine ground shows the survey's bumps, and the far view stays as it was": 30,
     "where nothing was surveyed, a close look shows the map's own ground": 25,
     "leaving while fine ground is on its way stops the downloads": 6,
+    "streetlights stand on surveyed ground, each with its light on the road beside it": 40,
     "fine ground comes back after the graphics context was lost": 14,
     "zooming in on the forest never swaps its detail all at once": 90,
     "zooming in on a lift station never swaps its detail all at once": 70,
