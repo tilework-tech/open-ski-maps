@@ -171,7 +171,7 @@ export function world(
   // Lifts are drawn after the ground, apart from their ramps and shadows.
   const casters = createCasters(scene, renderer),
     liftShadows = new T.Group();
-  casters.add(liftShadows);
+  casters.group.add(liftShadows);
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
@@ -181,7 +181,7 @@ export function world(
   const cats = snowcats(transport, surface),
     riders = skiers(transport, pack, surface, state, { slopes, lifts }),
     updateParks = parks(scene, pack, snow, {
-      casters,
+      casters: casters.group,
       relight: () => (renderer.shadowMap.needsUpdate = true),
     }),
     lines = snowLines(pack, prepared.lines, fine);
@@ -560,11 +560,12 @@ export function world(
       .find((o) => o.isAmbientLight)
       .color.setHex(night ? 0x5371b0 : 0xffdfec);
     // The color of snow in the shade, in each light.
-    lifts.sun(
-      light.position,
-      [0x6a5aa8, 0x1c6fce, 0x6a3f9c, 0x0c1a48][state.style],
-      0.52 * (1 - a.cloudiness * 0.65),
-    );
+    const shade = {
+      color: [0x6a5aa8, 0x1c6fce, 0x6a3f9c, 0x0c1a48][state.style],
+      dark: 0.52 * (1 - a.cloudiness * 0.65),
+    };
+    lifts.sun(light.position, shade);
+    riders.tint(shade);
     if (graded) graded.visible = state.layers.lifts;
     liftShadows.visible = state.layers.lifts;
     light.color.setHex(
@@ -899,8 +900,8 @@ export function world(
       if (disposed) return;
       readyMarks();
       plant();
-      if (!grading) grade();
       const busy = flight || navigating || keys.size;
+      if (!grading && !busy) grade();
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
     });
@@ -948,6 +949,7 @@ export function world(
       land.restore();
       sky.restore();
       depthOnly();
+      casters.attach();
       renderer.shadowMap.needsUpdate = true;
       update();
     },
@@ -997,7 +999,7 @@ export function world(
       disposed = true;
       cancelAnimationFrame(frame);
       orbit.dispose();
-      for (const root of [scene, casters, lines.scene, transport])
+      for (const root of [scene, casters.group, lines.scene, transport])
         root.traverse((o) => {
           o.geometry?.dispose();
           o.material?.dispose();

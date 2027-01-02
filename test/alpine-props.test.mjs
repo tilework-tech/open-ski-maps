@@ -4,6 +4,7 @@ import * as T from "three";
 import { structures } from "../engine/structures.js";
 import { parks } from "../engine/parks.js";
 import { snowcats } from "../engine/snowcats.js";
+import { approaches } from "../engine/approach.js";
 import { corral } from "../engine/corral.js";
 import { createPack } from "../engine/pack.js";
 import { resort } from "./fixtures/resort.mjs";
@@ -164,9 +165,29 @@ test("a groomer banks across a side slope so both tracks meet the snow", () => {
 
 test("the lift maze flanks a reported queue and fades with the skiers", () => {
   const group = new T.Group(),
+    lift = { seats: 4 },
+    // The line waits to the west, away from the lift.
+    [way] = approaches(
+      [
+        {
+          lift,
+          x: 0,
+          z: 0,
+          ux: -1,
+          uz: 0,
+          wx: 0,
+          wz: 1,
+          ahead: 46,
+          queue: true,
+        },
+      ],
+      {},
+      () => 0,
+    ),
     path = {
       points: [new T.Vector3(), new T.Vector3(100, 10, 0)],
-      lift: { seats: 4 },
+      lift,
+      way,
       minutes: 8,
       open: true,
       hour: 10,

@@ -114,7 +114,14 @@ for (const slug of [
       made = build(pack);
     made.lifts.tick(0, far);
     const found = stations(made.lifts);
-    assert.ok(made.ramps.length > 10 && found.length > 10);
+    // Only a deck that is walled in has no ramp.
+    const decks = made.lifts.paths.filter(
+      ({ lift }) => !/^(surface|carpet|tram)$/.test(lift.archetype),
+    ).length;
+    assert.ok(
+      made.ramps.length >= 0.8 * 2 * decks,
+      `${made.ramps.length} ramps on ${2 * decks} decks`,
+    );
     const hits = new Set();
     for (const ramp of made.ramps) {
       const own = middleOf(ramp, made);
@@ -220,9 +227,17 @@ test("a ramp joins the deck to the snow and never floats or sinks", () => {
               position.getY(i) - snow(position.getX(i), position.getZ(i));
             assert.ok(over < 0.5, `${ramp.lift.name} floats ${over} m`);
           }
+      const { x, z } = ramp.middle,
+        // Beside a slope, the snow itself is higher than the deck.
+        slope = Math.max(
+          ...[-45, 0, 45].flatMap((u) =>
+            [-45, 0, 45].map((v) => snow(x + u, z + v)),
+          ),
+        );
+      assert.ok(highest > ramp.level - 0.3, "reaches the deck");
       assert.ok(
-        Math.abs(highest - ramp.level) < 2.2 || highest > ramp.level,
-        "reaches the deck",
+        highest < Math.max(ramp.level, slope) + 2.2,
+        `${ramp.lift.name} rises ${highest - ramp.level} m over its deck`,
       );
     }
   }
@@ -266,6 +281,62 @@ test("people walk up and glide down on the snow of the ramp", () => {
     }
   }
   assert.ok(checked > 200, checked + " people");
+});
+
+test("at night nobody rides to a top without a lit run, whether it has a ramp or not", () => {
+  for (const walled of [false, true]) {
+    const pack = createPack(resort()),
+      lift = {
+        ...pack.lifts[0],
+        archetype: "quad",
+        seats: 4,
+        path: [
+          [0, 0],
+          [160, 0],
+          [330, 0],
+        ],
+      };
+    const around = {
+      // A wall around the summit, which leaves no way off its deck.
+      buildings: walled
+        ? [
+            {
+              path: [
+                [335, -90],
+                [450, -90],
+                [450, 90],
+                [335, 90],
+              ],
+            },
+          ]
+        : [],
+    };
+    const lifts = createLifts(
+      new T.Scene(),
+      [lift],
+      () => 0,
+      {},
+      {
+        around,
+        exits: () => ({ ways: [{ resting: true }] }),
+      },
+    );
+    assert.equal(
+      lifts.ways.some((way) => way.top),
+      !walled,
+    );
+    const riding = (night) => {
+      lifts.update({ night, closed: () => false, reported: () => true });
+      lifts.tick(0, { position: new T.Vector3(300, 60, 60) });
+      let n = 0;
+      lifts.group.traverse((mesh) => {
+        if (/^Passenger/.test(mesh.name)) n += mesh.count;
+      });
+      return n;
+    };
+    assert.ok(riding(false) > 0);
+    assert.equal(riding(true), 0);
+  }
 });
 
 test("a queue on the left still waits on the left where there is room", () => {

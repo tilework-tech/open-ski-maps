@@ -6,7 +6,7 @@ import { descents, sample } from "./descents.js";
 import { upload } from "./instances.js";
 import { PEOPLE, PERSON } from "./passengers.js";
 import { random } from "./random.js";
-import { disc, patches } from "./shades.js";
+import { disc, patches, tint } from "./shades.js";
 import { swap } from "./shader.js";
 
 const LIMIT = 96,
@@ -152,6 +152,7 @@ export function skiers(
     ranked = [];
   let close,
     meshes,
+    light,
     eye,
     time,
     zoom,
@@ -381,6 +382,7 @@ export function skiers(
       feed.each(time, since, until, glide);
     if (count && !meshes) {
       meshes = [model(false), model(true), shadows()];
+      if (light) tint(meshes[2], light);
       scene.add(...meshes);
     }
     // Rank after testing the whole frustum, including trails late in the pack.
@@ -425,6 +427,11 @@ export function skiers(
   }
   return {
     tick,
+    /** The color and depth of shade in this light, for `tint` in shades.js. */
+    tint(look) {
+      light = look;
+      if (meshes) tint(meshes[2], look);
+    },
     get visible() {
       return visible;
     },

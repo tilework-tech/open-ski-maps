@@ -1,6 +1,6 @@
 import * as T from "three";
 import { prop } from "./astra/prop.js";
-import { ACROSS, APART, BERM, GAP, RAMP, openWay } from "./approach.js";
+import { ACROSS, APART, BERM, GAP, RAMP } from "./approach.js";
 import { show } from "./instances.js";
 import { disc, patches } from "./shades.js";
 
@@ -96,22 +96,6 @@ const LONGEST = 36;
 const CROWD = 640;
 /** The most meters that a waiting skier moves in a second. */
 export const SWAY = SHUFFLE * PACE;
-/** A way straight off the line, for a path that has none. */
-function straight({ points: [a, b], lift }) {
-  const d = Math.hypot(b.x - a.x, b.z - a.z),
-    [ux, uz] = [(a.x - b.x) / d, (a.z - b.z) / d];
-  return openWay({
-    lift,
-    x: a.x,
-    z: a.z,
-    ux,
-    uz,
-    wx: uz,
-    wz: -ux,
-    ahead: 46,
-    queue: true,
-  });
-}
 /** The most sections of netting along one ramp. */
 const NETS = 2 * Math.floor((RAMP - 3.6) / APART);
 /** Netting along the edges of a ramp, wherever it is high over the snow. */
@@ -212,7 +196,7 @@ export function corral(group, paths, snow, fresh, ramps = 0) {
         continue;
       const shown =
           1 - T.MathUtils.smoothstep(camera.distanceTo(points[0]), NEAR, FAR),
-        { place, begin, side, rows, lanes } = (path.way ??= straight(path)),
+        { place, begin, side, rows, lanes } = path.way,
         ambient = minutes == null,
         // Groups stand around four by four, and a line fills its lanes.
         deep = Math.min(4, rows),

@@ -14,7 +14,7 @@ import { show } from "./instances.js";
 import { distance } from "./navigation.js";
 import { liftLines } from "./liftlines.js";
 import { ropes } from "./ropes.js";
-import { caster, disc, patches } from "./shades.js";
+import { caster, disc, patches, tint } from "./shades.js";
 
 // The map exaggerates lift dimensions and speed to read at resort scale.
 // Astra models face +X. The 3 m lane offset is measured from the tower center.
@@ -478,8 +478,18 @@ export function createLifts(
         path,
       });
     }
+    // Towers in the middle of a line can stand before another station.
+    const towers = support
+      .filter(
+        ({ asset }) => !/^(terminal|truss|vault)/.test(looks.get(asset).kind),
+      )
+      .map(({ p }) => p);
     for (const end of ends) end.left = end.lift.queue === "left";
-    const found = approaches(ends, { ...around, stations, woods }, snow);
+    const found = approaches(
+      ends,
+      { ...around, stations, towers, woods },
+      snow,
+    );
     served.forEach((line, i) => {
       connect(line, found.slice(2 * i, 2 * i + 2), snow);
       line.path.way = found[2 * i];
@@ -764,8 +774,9 @@ export function createLifts(
   const base = new T.Matrix4(),
     bounds = new T.Sphere(new T.Vector3(), MARGIN);
   let view; // What the camera sees, if the caller says so.
-  const hidden = (p) => {
+  const hidden = (p, radius = MARGIN) => {
     bounds.center.copy(p);
+    bounds.radius = radius;
     return !!view && !view.intersectsSphere(bounds);
   };
   for (const { pads: ends } of served)
@@ -789,7 +800,7 @@ export function createLifts(
   }
 
   // Meters to the side per meter down along the light, and where that leads.
-  const ray = { x: 0, z: 0, toX: 1, toZ: 0, stretch: 1 };
+  const ray = { x: 0, z: 0, toX: 1, toZ: 0, stretch: 1, slant: 0 };
   const frame = shade.instanceMatrix.array,
     under = new T.Vector3();
   /**
@@ -823,7 +834,8 @@ export function createLifts(
         66,
       ),
       size = closeness(range, SHADE) * free;
-    if (size <= 0) return;
+    // The light carries it no farther than this from the carrier.
+    if (size <= 0 || hidden(pos, 30 + 45 * ray.slant)) return;
     let x = pos.x,
       z = pos.z;
     for (let i = 0; i < 3; i++) {
@@ -832,7 +844,7 @@ export function createLifts(
       z = pos.z - ray.z * drop;
     }
     const y = surface(x, z);
-    if (hidden(under.set(x, y, z))) return;
+    if (hidden(under.set(x, y, z), 20)) return;
     const east = (surface(x + 3, z) - surface(x - 3, z)) / 6,
       south = (surface(x, z + 3) - surface(x, z - 3)) / 6,
       long = size * line.size * (cabin ? 4.6 : 2.3),
@@ -856,18 +868,16 @@ export function createLifts(
     );
   }
   /** Where the light comes from, and the color and depth of shade in it. */
-  function sun({ x, y, z }, color, dark) {
+  function sun({ x, y, z }, look) {
     const flat = Math.hypot(x, z) || 1,
       slant = flat / Math.max(y, 0.2 * flat);
     ray.x = x / Math.max(y, 0.2 * flat);
     ray.z = z / Math.max(y, 0.2 * flat);
+    ray.slant = slant;
     ray.toX = x / flat;
     ray.toZ = z / flat;
     ray.stretch = Math.min(1.4, 0.5 * slant);
-    for (const { material } of [shade, queue.shade]) {
-      material.color.setHex(color);
-      material.opacity = dark;
-    }
+    for (const mesh of [shade, queue.shade]) tint(mesh, look);
     dirty = true;
   }
   /** Plain models of all that stands still, to cast shadows. */
@@ -1109,11 +1119,10 @@ export function createLifts(
    * Nobody takes a chair at night without a lit run to ski down. Cabins and
    * two-way links also take people who do not ski.
    */
-  const empty = ({ path, start, pads }) =>
+  const empty = ({ path, start }) =>
     (path.empty ??=
       !!exits &&
       dark &&
-      !!pads[1].way.rise &&
       !path.lift.transfer &&
       !/^(gondola|chondola)$/.test(path.lift.archetype) &&
       exits(start).ways[0].resting === true);

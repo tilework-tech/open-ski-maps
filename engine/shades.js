@@ -5,21 +5,25 @@ import * as T from "three";
 /**
  * Things that only cast shadows. They join the scene while the shadow map is
  * drawn, which happens when the light or something in the list changes, and never
- * while the view turns.
+ * while the view turns. Call `attach` again after a lost graphics context, because
+ * three.js then starts over with a new shadow map.
  */
 export function createCasters(scene, renderer) {
-  const group = new T.Group(),
-    { shadowMap } = renderer,
-    { render } = shadowMap;
+  const group = new T.Group();
   group.name = "Casters";
-  shadowMap.render = function (...all) {
-    if (!shadowMap.needsUpdate) return;
-    group.updateMatrixWorld();
-    scene.add(group);
-    render.apply(shadowMap, all);
-    scene.remove(group);
-  };
-  return group;
+  function attach() {
+    const { shadowMap } = renderer,
+      { render } = shadowMap;
+    shadowMap.render = (...all) => {
+      if (!shadowMap.needsUpdate) return;
+      group.updateMatrixWorld();
+      scene.add(group);
+      render.apply(shadowMap, all);
+      scene.remove(group);
+    };
+  }
+  attach();
+  return { group, attach };
 }
 /** Copies of one model that only cast shadows. */
 export function caster(geometry, poses, name) {
@@ -60,6 +64,11 @@ export function patches(geometry, count) {
   mesh.count = 0;
   mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
   return mesh;
+}
+/** Give patches the color and the depth of shade in this light. */
+export function tint({ material }, { color, dark }) {
+  material.color.setHex(color);
+  material.opacity = dark;
 }
 /** A flat disc of one meter, for `patches`. */
 export const disc = () => new T.CircleGeometry(1, 12).rotateX(-Math.PI / 2);

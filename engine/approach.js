@@ -364,13 +364,14 @@ const NONE = 400;
  * its station, the end of the cable (`x`, `z`), the axis off the line (`ux`, `uz`)
  * and the side of its lane (`wx`, `wz`). `ramp` tells whether there is a deck,
  * `level` high, and `queue` whether people wait there, `ahead` meters off without
- * one. The second argument is what stands around: the `stations` of all lifts,
- * buildings and water. `woods` tells where trees are.
+ * one. The second argument is what stands around: the `stations` and `towers`
+ * of all lifts, buildings, water, roads and lodges. `woods` tells where trees are.
  */
 export function approaches(
   ends,
   {
     stations: others = [],
+    towers = [],
     buildings = [],
     water = [],
     roads = [],
@@ -415,7 +416,7 @@ export function approaches(
       top,
       ...footprint(lift, middle.x, middle.z, ux, uz),
     })),
-    taken = [];
+    taken = towers.map(({ x, z }) => rectangle(x, z, 1, 0, 3, 3, 3));
 
   const spot = {};
   /**
@@ -490,11 +491,12 @@ export function approaches(
       );
     };
     blocked.look = look;
+    blocked.forget = () => seen.clear();
     blocked.crowd = near.length + outlines.length;
     return blocked;
   }
   /** What is wrong with a ramp, or `NONE` if it runs into something. */
-  function judge(end, blocked, { place, length, edge, foot }, plan) {
+  function judge(end, blocked, { place, length, foot }, plan) {
     const { x, z, ux, uz, wx, wz } = end,
       { tracks, leaving } = (plan.spots ??= track(plan));
     let cost = 0;
@@ -638,7 +640,6 @@ export function approaches(
   return ends.map((end) => {
     const way = ways.get(end),
       blocked = surroundings(end, 105),
-      // What a way keeps does not hold on to the cells.
       { look } = blocked;
     if (end.queue && (way.ramp || !end.ramp)) {
       const line = wait(end, blocked, way),
@@ -653,6 +654,8 @@ export function approaches(
         });
       }
     }
+    // The way keeps `look`, and would keep the cells with it.
+    blocked.forget();
     return {
       ...end,
       ...way,
@@ -744,6 +747,3 @@ function riser({ level }, { place, edge, foot }, snow) {
     return Math.max(ground, deck + (ground - deck) * smooth(t, 0.5, 1));
   };
 }
-
-/** A way straight off a line, for lifts whose surroundings nobody gave. */
-export const openWay = (end) => approaches([end], {}, () => 0)[0];

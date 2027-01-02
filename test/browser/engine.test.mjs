@@ -5586,6 +5586,24 @@ test("a lift throws its shadow on the snow, and turning the map draws none again
   await ui.page.mouse.up();
   await ui.frames();
   assert.equal(await passes(), before);
+  // Shadows come back with a graphics context that the browser dropped.
+  await ui.page.evaluate(async () => {
+    map.camera(0);
+    const gl = document
+        .querySelector("#host")
+        .firstElementChild.shadowRoot.querySelector("#map")
+        .getContext("webgl2"),
+      drop = gl.getExtension("WEBGL_lose_context");
+    drop.loseContext();
+    await new Promise((r) => setTimeout(r, 300));
+    drop.restoreContext();
+    await new Promise((r) => setTimeout(r, 1500));
+  });
+  const again = await shade("lift shadow after a lost context");
+  assert.ok(
+    again.west > 0.8 * shown.west,
+    `the shadow is back: ${again.west} of ${shown.west}`,
+  );
   assert.deepEqual(ui.errors, []);
 });
 
