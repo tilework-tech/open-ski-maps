@@ -5662,29 +5662,269 @@ test("the beacon of a machine flashes while the map rests", async (t) => {
   assert.deepEqual(ui.errors, []);
 });
 
+/** How much darker than both its sides a line from top to bottom is, at most. */
+async function darkestLine(ui, name) {
+  const { data } = await ui.shot(name),
+    columns = Array.from({ length: 700 }, (_, k) => {
+      let sum = 0;
+      for (let y = 100; y < 500; y++) sum += data[4 * (y * 900 + k + 100)];
+      return sum / 400;
+    });
+  return Math.max(
+    ...columns
+      .slice(12, -12)
+      .map((v, k) => (columns[k] + columns[k + 24]) / 2 - v),
+  );
+}
+
 test("contour lines shape the overview and leave a close slope alone", async (t) => {
   const line = async (eye) => {
     const ui = await openPage(t, { width: 900, height: 600 });
     // They run from the top of the picture to its bottom here.
     await mountGround(ui, { ground: (x) => 600 + 0.3 * x, eye });
-    const { data } = await ui.shot("contours " + eye),
-      columns = Array.from({ length: 700 }, (_, k) => {
-        let sum = 0;
-        for (let y = 100; y < 500; y++) sum += data[4 * (y * 900 + k + 100)];
-        return sum / 400;
-      });
+    const darkest = await darkestLine(ui, "contours " + eye);
     assert.deepEqual(ui.errors, []);
-    // How much darker a column is than those on both sides of it.
-    return Math.max(
-      ...columns
-        .slice(12, -12)
-        .map((v, k) => (columns[k] + columns[k + 24]) / 2 - v),
-    );
+    return darkest;
   };
   const close = await line([0, 150, 15]),
     far = await line([0, 2400, 60]);
   assert.ok(far > 8, "in the overview: " + far);
   assert.ok(close < 4, "close up: " + close);
+});
+
+test("contour lines leave with their switch in Layers and come back with it", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  await mountGround(ui, {
+    ground: (x) => 600 + 0.3 * x,
+    eye: [0, 2400, 60],
+  });
+  // `mountGround` hides the controls for the picture.
+  const control = ui.page.getByLabel("Contour lines", { exact: true }),
+    flip = async () => {
+      await control.dispatchEvent("click");
+      await ui.frames();
+      return darkestLine(ui, "contours " + (await control.isChecked()));
+    };
+  assert.ok(await control.isChecked());
+  const off = await flip(),
+    on = await flip();
+  assert.ok(off < 1, "switched off: " + off);
+  assert.ok(on > 8, "switched on again: " + on);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the flat relief has no contour lines, so it offers no switch for them", async (t) => {
+  const ui = await openPage(t, sizes.relief);
+  await ui.mount(null, sizes.relief.options);
+  await ui.click("Layers");
+  assert.ok(await ui.page.getByRole("switch", { name: "Lifts" }).isVisible());
+  assert.equal(
+    await ui.page.getByRole("switch", { name: "Contour lines" }).count(),
+    0,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+/** A host that keeps what the visitor chose in Layers, and opens each map with it. */
+async function keeping(t) {
+  const ui = await openPage(t, sizes.desktop);
+  await ui.page.evaluate(() => (window.kept = {}));
+  return Object.assign(ui, {
+    /** Opens the next map, as `raw` or as the change that it makes to the invented resort. */
+    async next(raw = null, layers) {
+      await ui.page.evaluate(
+        async ([raw, layers]) => {
+          window.map?.destroy();
+          window.map = mountSkiMap(
+            document.querySelector("#host"),
+            raw ?? resort(),
+            {
+              layers,
+              savedLayers: window.kept,
+              onLayers: (change) => Object.assign(window.kept, change),
+            },
+          );
+          await map.ready;
+        },
+        [raw, layers],
+      );
+    },
+    async isOn(name) {
+      await ui.click("Layers");
+      const on = await ui.page
+        .getByRole("switch", { name, exact: true })
+        .isChecked();
+      await ui.click("Layers");
+      return on;
+    },
+    backcountryIsOn: async () =>
+      (await ui.$("#backcountry").getAttribute("aria-pressed")) === "true",
+  });
+}
+
+test("the next map opens with the layers that the visitor chose on the last one", async (t) => {
+  const ui = await keeping(t);
+  await ui.next();
+  await ui.toggle("Contour lines");
+  await ui.toggle("Tree Cover");
+  await ui.toggle("Steepness Warning");
+  await ui.click("Hide weather");
+  await ui.click("Backcountry");
+  await ui.toggle("Logging roads & tracks");
+  await ui.next();
+  for (const [name, on] of [
+    ["Contour lines", false],
+    ["Tree Cover", false],
+    ["Steepness Warning", true],
+    ["Weather", false],
+    ["Logging roads & tracks", true],
+    // Nobody touched these.
+    ["Trails", true],
+    ["Lifts", true],
+  ])
+    assert.equal(await ui.isOn(name), on, name);
+  assert.ok(await ui.backcountryIsOn());
+  assert.ok(
+    await ui.page.getByRole("button", { name: "Show weather" }).isVisible(),
+  );
+  // What the visitor takes back is taken back on the next map too.
+  await ui.click("Show weather");
+  await ui.toggle("Contour lines");
+  await ui.click("Backcountry");
+  await ui.next();
+  assert.ok(await ui.isOn("Weather"));
+  assert.ok(await ui.isOn("Contour lines"));
+  assert.equal(await ui.backcountryIsOn(), false);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("only the visitor's own choices reach the next map", async (t) => {
+  const ui = await keeping(t),
+    raw = resort();
+  // This view turns on a layer by itself.
+  raw.mountain.cameras.push({
+    ...raw.mountain.cameras[0],
+    name: "Steep",
+    layers: ["steepness"],
+  });
+  await ui.next(raw);
+  await ui.page.evaluate(() => map.camera("Steep"));
+  assert.ok(await ui.isOn("Steepness Warning"));
+  await ui.set({ layers: { lifts: false } });
+  await ui.toggle("Tree Cover");
+  await ui.next();
+  assert.equal(await ui.isOn("Steepness Warning"), false);
+  assert.ok(await ui.isOn("Lifts"));
+  assert.equal(await ui.isOn("Tree Cover"), false);
+  // The host's own layers come before what the visitor chose elsewhere.
+  await ui.next(null, { trees: true });
+  assert.ok(await ui.isOn("Tree Cover"));
+  await ui.next();
+  assert.equal(await ui.isOn("Tree Cover"), false);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map that lacks a layer leaves the choice for the maps that have it", async (t) => {
+  const ui = await keeping(t),
+    bare = resort();
+  bare.mountain.backcountry = { available: false, because: [] };
+  for (const f of bare.trails.features) delete f.grooming;
+  bare.operations = undefined;
+  await ui.next();
+  await ui.click("Backcountry");
+  await ui.toggle("Highlight groomed runs");
+  await ui.next(bare);
+  assert.ok(await ui.$("#backcountry").isHidden());
+  assert.ok(await ui.$("#terrain").isHidden());
+  await ui.click("Layers");
+  assert.ok(
+    await ui.page
+      .getByText("Highlight groomed runs", { exact: true })
+      .isHidden(),
+  );
+  await ui.click("Layers");
+  await ui.toggle("Tree Cover");
+  await ui.next();
+  assert.ok(await ui.backcountryIsOn());
+  assert.ok(await ui.isOn("Highlight groomed runs"));
+  assert.equal(await ui.isOn("Tree Cover"), false);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map with roads alone keeps to them and leaves the Backcountry view for other maps", async (t) => {
+  const ui = await keeping(t),
+    roads = resort();
+  roads.backcountry.features = roads.backcountry.features.filter(
+    (f) => f.kind === "track",
+  );
+  await ui.next();
+  await ui.click("Backcountry");
+  // Nothing but roads is no backcountry skiing, so this map has no button.
+  await ui.next(roads);
+  assert.ok(await ui.$("#backcountry").isHidden());
+  assert.equal(await ui.backcountryIsOn(), false);
+  await ui.toggle("Logging roads & tracks");
+  await ui.next(roads);
+  assert.ok(await ui.isOn("Logging roads & tracks"));
+  await ui.toggle("Logging roads & tracks");
+  await ui.next();
+  assert.ok(await ui.backcountryIsOn());
+  assert.equal(await ui.isOn("Logging roads & tracks"), false);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the parts of Backcountry carry over, but never as an empty view", async (t) => {
+  const ui = await keeping(t),
+    full = computed(),
+    roadless = computed(),
+    isPressed = async (name) =>
+      (await ui.page
+        .getByRole("button", { name, exact: true })
+        .getAttribute("aria-pressed")) === "true";
+  roadless.backcountry.features = roadless.backcountry.features.filter(
+    (f) => f.kind !== "track",
+  );
+  // This opens the view with the roads alone.
+  await ui.next(full);
+  await ui.toggle("Logging roads & tracks");
+  await ui.next(full);
+  assert.ok(await ui.backcountryIsOn());
+  assert.ok(await isPressed("Logging roads"));
+  assert.equal(await isPressed("Hike zones"), false);
+  await ui.next(roadless);
+  assert.ok(await ui.backcountryIsOn());
+  assert.ok(await isPressed("Hike zones"));
+  // What the visitor changes there counts.
+  await ui.click("Tree density");
+  await ui.next(roadless);
+  assert.ok(await isPressed("Hike zones"));
+  assert.equal(await isPressed("Tree density"), false);
+  // The bar still offers more when the visitor has switched off every part.
+  await ui.next(full);
+  for (const part of [
+    "Logging roads",
+    "Hike zones",
+    "Ski lines",
+    "Mapped routes",
+  ])
+    await ui.click(part);
+  await ui.next(full);
+  assert.ok(await ui.backcountryIsOn());
+  for (const part of ["Logging roads", "Hike zones", "Tree density"])
+    assert.equal(await isPressed(part), false, part);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a search result that opens Backcountry does not open it on the next map", async (t) => {
+  const ui = await keeping(t);
+  await ui.next();
+  await ui.find("Far Traverse");
+  assert.ok(await ui.backcountryIsOn());
+  await ui.click("Dismiss");
+  await ui.toggle("Logging roads & tracks");
+  await ui.next();
+  assert.equal(await ui.backcountryIsOn(), false);
+  assert.deepEqual(ui.errors, []);
 });
 
 test("the shadow of a building falls on close snow with soft edges, not in blocks", async (t) => {

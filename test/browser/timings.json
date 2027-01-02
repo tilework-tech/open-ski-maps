@@ -175,7 +175,15 @@
     "machines shine at night from close up to an overview, wherever the map has its middle, on phone": 14,
     "the light of a machine lies on uneven snow as on even snow": 9,
     "a hill between the eye and a machine hides its lights": 8,
-    "the beacon of a machine flashes while the map rests": 5
+    "the beacon of a machine flashes while the map rests": 5,
+    "contour lines leave with their switch in Layers and come back with it": 8,
+    "the flat relief has no contour lines, so it offers no switch for them": 3,
+    "the next map opens with the layers that the visitor chose on the last one": 25,
+    "only the visitor's own choices reach the next map": 25,
+    "a map that lacks a layer leaves the choice for the maps that have it": 20,
+    "a map with roads alone keeps to them and leaves the Backcountry view for other maps": 22,
+    "the parts of Backcountry carry over, but never as an empty view": 30,
+    "a search result that opens Backcountry does not open it on the next map": 14
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -269,6 +277,7 @@
     "shaders stay small enough for the compilers and registers of phones": 14,
     "opening a large map keeps the page busy only briefly": 16,
     "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60,
-    "machines at night cost a picture only where one can see them, and never one of the ground": 18
+    "machines at night cost a picture only where one can see them, and never one of the ground": 18,
+    "contour lines come and go without a shader, a texture, a buffer or a redraw at rest": 10
   }
 }
