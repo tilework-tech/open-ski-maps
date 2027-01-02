@@ -454,6 +454,14 @@ export function corduroy(pack) {
       skied,
       ribTint: tint,
     },
+    covers(x, z) {
+      if (!enabled.value) return false;
+      const v =
+        ribs.value.image.data[
+          wrap(Math.round(z / step)) * side + wrap(Math.round(x / step))
+        ];
+      return (v & FULL) > FULL / 2 && Math.abs(metersAt(v)) < REACH;
+    },
     /** Wears corduroy down for the time that the map shows. */
     wear({ auto, sky }) {
       skied.value = skiedOut(auto ? sky.localHour : HOURS[sky.time], lit);

@@ -73,6 +73,20 @@ async function programs(browser, url) {
     await page.waitForFunction(() =>
       window.linked.some(([v]) => v.includes("trimColor=color.a")),
     );
+  if (process.env.RIDE) {
+    await page.evaluate(() => window.map.set({ time: "Night" }));
+    await page.locator("#map").focus();
+    await page.keyboard.press("Shift+s");
+    await page.waitForFunction(() =>
+      window.linked.some((pair) => pair[0].includes("SHADER_NAME Downhill")),
+    );
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    );
+  }
   const found = await page.evaluate(() => window.linked);
   await page.close();
   return found;
@@ -164,6 +178,7 @@ try {
         subject = fragment.includes("flowTime") ? "ripples" : "water";
       else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
       else if (fragment.includes("mirrorDepth")) subject = "reflection";
+      else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
       else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
       else continue;
       for (const gpu of gpus) {
