@@ -167,6 +167,23 @@ async function refreshWater() {
     underground: count((w) => w.underground),
   };
 }
+/** Carry the lodge models over, which fit only the outlines they were made for. */
+function keepLodgeModels(config, pack, old) {
+  for (const id of config.lodgeModels) {
+    const path = (layer) => layer.buildings.find((b) => b.model === id)?.path;
+    if (
+      !old.lodgeModels ||
+      !path(pack.lodges) ||
+      JSON.stringify(path(old.lodges)) !== JSON.stringify(path(pack.lodges))
+    )
+      throw Error(
+        "Rebuild the lodge models for changed footprint " +
+          id +
+          " before publishing",
+      );
+  }
+  pack.lodgeModels = old.lodgeModels;
+}
 async function refreshLodges() {
   const { config, pack, frame, load } = surveyed(),
     query = mapQuery(frame.bounds),
@@ -192,7 +209,10 @@ async function refreshLodges() {
     after = names(lodges);
   const missing = (from, other) =>
     [...from].filter(([id]) => !other.has(id)).map(([id, n]) => `${n} (${id})`);
+  const old = { ...pack };
+  delete pack.lodgeModels;
   pack.lodges = lodges;
+  if (config.lodgeModels?.length) keepLodgeModels(config, pack, old);
   // Other credits can name the same source in their own words, so compare the text.
   const others = pack.mountain.attribution.filter(
     (credit) => credit.text !== usaStructures.text,
@@ -618,23 +638,7 @@ async function build() {
       hazards: encodeGrid(hazards, size),
     },
   };
-  if (config.lodgeModels?.length) {
-    const old = existing();
-    for (const id of config.lodgeModels) {
-      const path = (layer) => layer.buildings.find((b) => b.model === id)?.path;
-      if (
-        !old.lodgeModels ||
-        !path(pack.lodges) ||
-        JSON.stringify(path(old.lodges)) !== JSON.stringify(path(pack.lodges))
-      )
-        throw Error(
-          "Rebuild the lodge models for changed footprint " +
-            id +
-            " before publishing",
-        );
-    }
-    pack.lodgeModels = old.lodgeModels;
-  }
+  if (config.lodgeModels?.length) keepLodgeModels(config, pack, existing());
   // Other packs need not be readable, because a build may be there to repair them.
   if (readJson(join(packDir, "mountain.json"))?.detail) {
     warnings.push(...keepDetail(pack, readPack(packDir)));
