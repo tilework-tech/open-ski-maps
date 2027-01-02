@@ -49,6 +49,8 @@ jobs:
             node infra/group-share-lambda/build.mjs
             (cd dist-group-lambda && zip -qr ../group-share.zip .)
           fi
+          node infra/village-lambda/build.mjs
+          (cd dist-village-lambda && zip -qr ../village.zip .)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site
@@ -64,6 +66,11 @@ jobs:
           name: group-share
           path: group-share.zip
           if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: village
+          path: village.zip
+          if-no-files-found: error
 
   publish:
     needs: build
@@ -94,18 +101,34 @@ jobs:
         with:
           name: group-share
           path: .
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: village
+          path: .
       - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
         with:
           role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
           aws-region: us-east-1
           mask-aws-account-id: true
+      # Maps ask for village places only when live/village.json says that the service is there. Until an
+      # administrator has updated the stack, the function is missing, and the rest is published without it.
+      - name: Update village function
+        run: |
+          if aws lambda update-function-code --function-name open-ski-maps-village --zip-file fileb://village.zip --no-cli-pager > /dev/null 2> "$RUNNER_TEMP/village.log"; then
+            echo '{ "ready": true }' > dist/live/village.json
+          elif grep -qE 'AccessDeniedException|ResourceNotFoundException' "$RUNNER_TEMP/village.log"; then
+            echo "::warning::The stack has no village function yet. Run the deploy-stack workflow."
+          else
+            cat "$RUNNER_TEMP/village.log"
+            exit 1
+          fi
       # New hashed files go first, so the new page never points at a missing file.
       - name: Upload hashed files
         run: |
           aws s3 sync dist/mountains "s3://$BUCKET/mountains" --cache-control "public,max-age=31536000,immutable"
           aws s3 sync dist/assets "s3://$BUCKET/assets" --cache-control "public,max-age=31536000,immutable"
       - name: Upload the rest
-        run: aws s3 sync dist "s3://$BUCKET" --exclude "assets/*" --exclude "mountains/*" --exclude "ops-history/*" --delete --cache-control "public,max-age=300"
+        run: aws s3 sync dist "s3://$BUCKET" --exclude "assets/*" --exclude "mountains/*" --exclude "ops-history/*" --exclude "village-cache/*" --delete --cache-control "public,max-age=300"
       - name: Update live status function
         run: aws lambda update-function-code --function-name open-ski-maps-live-ops --zip-file fileb://live-ops.zip --no-cli-pager > /dev/null
       - name: Update group sharing function

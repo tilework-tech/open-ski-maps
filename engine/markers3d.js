@@ -8,6 +8,7 @@ import * as T from "three";
 import { icons } from "./icons.js";
 import { clamp } from "./pack.js";
 import { routeStyles } from "./routes.js";
+import { giveWay } from "./village.js";
 
 /** Height in map units of a stake close up, where people are about 3 tall. */
 const TALL = 6;
@@ -34,7 +35,8 @@ const BAMBOO = "#d6ad62",
   TIMBER = "#7d4f30",
   WEATHERED = "#8d7261",
   PLUM = "#553069",
-  SNOW = "#f6f8ff";
+  SNOW = "#f6f8ff",
+  STEEL = "#8b94a8";
 
 /** What each kind is made of. `ink` is for its icon and `board` for its name. */
 const kinds = {
@@ -148,6 +150,73 @@ const kinds = {
       add(sign(0, 0.25, 0.78, 0.074), "#ffd02e", { ink: "#2b2018" });
     },
   },
+  // Places in town have street signs, each in a shape and color of its own.
+  parking: {
+    icon: "parking",
+    board: ["#143a80", "#ffffff"],
+    build(add) {
+      add(pole(0.026, 0.95), STEEL);
+      add(box(0.42, 0.42, 0.04, [0, 0.77, 0.01]), SNOW);
+      add(box(0.37, 0.37, 0.02, [0, 0.77, 0.035]), "#1f63d8");
+      add(sign(0, 0.3, 0.77, 0.049), "#1f63d8", { ink: "#ffffff" });
+    },
+  },
+  transit: {
+    icon: "transit",
+    board: ["#3c2374", "#ffffff"],
+    build(add) {
+      add(pole(0.026, 0.95), STEEL);
+      add(disc(0.235, 0.04, 0.76, 0.01), SNOW);
+      add(disc(0.205, 0.02, 0.76, 0.035), "#7444cc");
+      add(sign(0, 0.25, 0.76, 0.049), "#7444cc", { ink: "#ffffff" });
+    },
+  },
+  ski: {
+    icon: "ski",
+    board: ["#75123c", "#ffffff"],
+    build(add) {
+      add(pole(0.026, 0.95), STEEL);
+      const shield = (r) =>
+        [
+          [-1, 0.95],
+          [1, 0.95],
+          [1, -0.2],
+          [0, -1.15],
+          [-1, -0.2],
+        ].map(([x, y]) => [x * r, 0.79 + y * r]);
+      add(outline(shield(0.22), 0.04, 0.01), SNOW);
+      add(outline(shield(0.19), 0.02, 0.035), "#d42f6d");
+      add(sign(0, 0.24, 0.8, 0.049), "#d42f6d", { ink: "#ffffff" });
+    },
+  },
+  // A board that hangs from an arm, as over the door of an inn.
+  dining: {
+    icon: "dining",
+    board: ["#5c2413", "#ffe9c9"],
+    build(add) {
+      add(pole(0.028, 1, 0, -0.24), TIMBER);
+      add(box(0.5, 0.035, 0.035, [-0.02, 0.96, 0]), TIMBER);
+      add(box(0.36, 0.34, 0.04, [0.03, 0.74, 0.01]), "#ffe9c9");
+      add(box(0.32, 0.3, 0.02, [0.03, 0.74, 0.035]), "#b8451f");
+      add(sign(0.03, 0.26, 0.74, 0.049), "#b8451f", { ink: "#ffe9c9" });
+    },
+  },
+  essentials: {
+    icon: "essentials",
+    board: ["#f6f8ff", "#1c6b48"],
+    build(add) {
+      add(pole(0.026, 0.95), STEEL);
+      const rhombus = (r) => [
+        [0, 0.77 + r],
+        [r, 0.77],
+        [0, 0.77 - r],
+        [-r, 0.77],
+      ];
+      add(outline(rhombus(0.27), 0.04, 0.01), "#1f7a52");
+      add(outline(rhombus(0.23), 0.02, 0.035), SNOW);
+      add(sign(0, 0.22, 0.77, 0.049), SNOW, { ink: "#1f7a52" });
+    },
+  },
 };
 
 // Parts of the models. They face the eye along z.
@@ -221,17 +290,19 @@ function model(kind) {
 }
 
 const kindOf = (f) =>
-  f.type !== "pin"
-    ? f.kind === "exit" || f.kind === "hazard"
-      ? f.kind
-      : "backcountry"
-    : f.feature
-      ? f.freshness === "Reshaped"
-        ? "reshaped"
-        : "park"
-      : f.personal
-        ? "note"
-        : "community";
+  f.type === "village"
+    ? f.category
+    : f.type !== "pin"
+      ? f.kind === "exit" || f.kind === "hazard"
+        ? f.kind
+        : "backcountry"
+      : f.feature
+        ? f.freshness === "Reshaped"
+          ? "reshaped"
+          : "park"
+        : f.personal
+          ? "note"
+          : "community";
 
 const vertexShader = `
 attribute vec3 tint,ink,face;
@@ -428,6 +499,39 @@ export function createStakes({ surface, hides, ground }) {
     uniforms.letters.value?.dispose();
     uniforms.letters.value = null;
   }
+  const heightOf = (s) =>
+      (s.size * view.focal) / view.cam.position.distanceTo(s),
+    widthOf = (s, tall) =>
+      tall * Math.max(0.62, s.plank[0] * (s.chosen ? 1 : s.near));
+  const spot = new T.Vector3();
+  /** Hide what the eye cannot see, and of the stakes that yield those without room. */
+  function sort() {
+    const boxes = new Map();
+    for (const s of stakes) {
+      const was = s.hidden;
+      s.hidden = s.away;
+      if (s.away) continue;
+      const { x, y, z } = spot.copy(s).project(view.cam);
+      if (z > 1) continue;
+      const tall = heightOf(s);
+      boxes.set(s, {
+        x: (0.5 + x / 2) * view.width,
+        y: (0.5 - y / 2) * view.height,
+        tall,
+        wide: widthOf(s, tall),
+        shown: !was,
+      });
+    }
+    const all = [...boxes.keys()],
+      firm = (s) => !s.yields || s.chosen,
+      loose = all.filter((s) => !firm(s));
+    if (!loose.length) return;
+    const room = giveWay(
+      loose.map((s) => boxes.get(s)),
+      all.filter(firm).map((s) => boxes.get(s)),
+    );
+    loose.forEach((s, i) => (s.hidden = !room[i]));
+  }
   /** Put the numbers of every stake where the GPU reads them. */
   function write() {
     group.visible = stakes.some((s) => s.grown > 0 || !s.hidden);
@@ -472,16 +576,17 @@ export function createStakes({ surface, hides, ground }) {
       return uniforms.letters.value;
     },
     /**
-     * Plant a stake for each { f, icon, words, shows }: a feature, its icon if it
-     * has one of its own, its name with a line below that, and whether its layer
-     * is on. Whatever stood there before does not rise again.
+     * Plant a stake for each { f, icon, words, shows, yields }: a feature, its icon
+     * if it has one of its own, its name with a line below that, whether its layer
+     * is on, and whether it makes room for the stakes before it. Whatever stood
+     * there before does not rise again.
      */
     plant(features) {
       const before = new Map(stakes.map((s) => [s.f.type + s.f.id, s]));
       clear();
       stakes = features
         .slice(0, COLUMN * COLUMNS)
-        .map(({ f, icon, words, shows }, row) => {
+        .map(({ f, icon, words, shows, yields }, row) => {
           const kind = kindOf(f),
             old = before.get(f.type + f.id),
             [x, z] = f.path
@@ -493,6 +598,7 @@ export function createStakes({ surface, hides, ground }) {
             row,
             words,
             shows,
+            yields,
             icon: icon ?? kinds[kind].icon,
             x,
             z,
@@ -502,6 +608,7 @@ export function createStakes({ surface, hides, ground }) {
             open: old?.open ?? 0,
             lit: old?.lit ?? 0,
             near: 0,
+            away: old?.away ?? true,
             hidden: old?.hidden ?? true,
             chosen: old?.chosen ?? false,
           };
@@ -546,6 +653,9 @@ export function createStakes({ surface, hides, ground }) {
         const chosen = !!f && s.f.type === f.type && s.f.id === f.id;
         news ||= s.chosen !== chosen;
         s.chosen = chosen;
+        // One that waited for room comes up at once. The others make room with
+        // the next view, so that a passing pointer does not stir them.
+        if (chosen && !s.away) s.hidden = false;
       }
       return news;
     },
@@ -576,8 +686,9 @@ export function createStakes({ surface, hides, ground }) {
           pixels = SEEN[0] + (SEEN[1] - SEEN[0]) * far;
         s.size = Math.max(TALL, (pixels * away) / focal);
         s.near = clamp((FOLD[1] - away) / (FOLD[1] - FOLD[0]));
-        s.hidden = !s.shows() || hides(eye, { x: s.x, y: s.y + SHOWN, z: s.z });
+        s.away = !s.shows() || hides(eye, { x: s.x, y: s.y + SHOWN, z: s.z });
       }
+      sort();
       write();
     },
     tick,
@@ -587,16 +698,10 @@ export function createStakes({ surface, hides, ground }) {
         .filter((s) => !s.hidden)
         .map((s) => {
           const [x, y, behind] = project({ x: s.x, y: s.y, z: s.z, offset: 0 });
-          const away = view.cam.position.distanceTo(s),
-            tall = (s.size * view.focal) / away;
-          return { s, x, y, behind, tall, wide: 0 };
+          const tall = heightOf(s);
+          return { s, x, y, behind, tall, wide: widthOf(s, tall) };
         })
-        .filter(({ behind }) => !behind)
-        .map((b) => ({
-          ...b,
-          wide:
-            b.tall * Math.max(0.62, b.s.plank[0] * (b.s.chosen ? 1 : b.s.near)),
-        }));
+        .filter(({ behind }) => !behind);
     },
     /** The feature of the stake that shows within `reach` CSS pixels, if any. */
     at(x, y, reach, project, renderer) {
