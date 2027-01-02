@@ -288,6 +288,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
     // The size of the mask that needs no decoding.
     woodMap: { value: covers[1] ?? covers[0] },
     reliefMap: { value: relief },
+    toSun: { value: new T.Vector3(0, 1, 0) },
+    lowSun: { value: new T.Vector3(0, 1, 0) },
     bareFrom: { value: new T.Vector4() },
     bareLeast: { value: 1 },
     styleId: { value: 0 },
@@ -364,6 +366,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
  ${lookGLSL}
  uniform vec2 contour;
  uniform float treesOn,trailsOn,steepOn,rainAmount;
+ // Toward the sun, and toward one that stands low in the same direction.
+ uniform vec3 toSun,lowSun;
  // Red refines the forest in alpha.
  vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
  // Red is the forest. Green is water above its middle and a lit road below, and
@@ -396,9 +400,9 @@ export function landscape(scene, pack, land, gl, sun, look) {
  float elev=loc.y/${EXAGGERATION.toFixed(2)}+frame.y;
 ${
   near
-    ? `${grainGLSL(...halfMask)}
+    ? `${grainGLSL(...halfMask, streamed ? fine.driftGLSL : "")}
  // Rock needs the most registers, so it comes before there is much to keep.
- vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,hold,pixel,sun,toSun,swell);
+ vec4 rock=rocks(vec3(loc.x,elev,loc.z),dFdx(loc),dFdy(loc),${streamed ? "stone" : "up"},steep.b,hold,pixel,sun,vec2(grain.a,swell.a));
 ${readMask(maskKind, maskSize)}`
     : ""
 }
@@ -417,15 +421,14 @@ ${placeGLSL} bool night=styleId==3.;
 ${woodsGLSL(...halfMask, extent / maskSize)}
  rock.a*=(1.-.8*timber)*(1.-mask.b);
 ${groomedGLSL}
-${driftGLSL(streamed ? fine.rippleGLSL : "")}
+${driftGLSL}
  if(rainAmount>0.){
   float wet=clamp(.57+patchy*3.+ripple*.3,0.,1.);
-  tone=mix(tone,night?vec3(.09,.15,.32):vec3(.24,.34,.44),wet*.85)+vec3(.45,.58,.67)*gloss*(.34+wet)*(night?.48:1.);
+  tone=mix(tone,night?vec3(.09,.15,.32):vec3(.24,.34,.44),wet*.85)+vec3(.45,.58,.67)*shine*(.34+wet)*(night?.48:1.);
  }
  
- vec3 forest=(mix(woodsDark,woodsLight,sun*.76)+patchy*.52)*vec3(.61,.81,.74);
- // Close up, needles and twigs are browner and lie in light and dark flecks.
- forest*=mix(vec3(1.),mix(night?vec3(1.15,1.,.9):vec3(1.5,.86,.62),vec3(.8,.94,.92),fleck)*(.66+.74*scrap),1.-coarse);
+ // Close up, needles and twigs are browner and lie in the shade of the trees.
+ vec3 forest=(mix(woodsDark,woodsLight,sun*mix(.4,.76,coarse))+patchy*.52)*mix(vec3(1.3,.93,.8),vec3(.61,.81,.74),coarse);
  tone=mix(tone,forest,timber);
  tone+=patchy*.36;
  if(styleId==1.){
@@ -582,13 +585,19 @@ ${contourGLSL}`,
     flow: rivers.tick,
     ripples: rivers.ripples,
     groom: snow.update,
+    grooming: snow.working,
     /** Keep lines on the ground as wide on every screen. */
     fit(ratio, focal) {
       uniforms.contour.value.y = ratio;
       rivers.fit(focal);
     },
     /** Light what three.js does not light itself. Goes after the sun has moved. */
-    light: rivers.light,
+    light() {
+      const { toSun, lowSun } = uniforms,
+        { x, y, z } = toSun.value.copy(sun.position).normalize();
+      lowSun.value.set(x, 0.1 * y, z).normalize();
+      rivers.light();
+    },
     update(state) {
       const {
         trails,
@@ -629,6 +638,7 @@ ${contourGLSL}`,
         cloudiness: state.sky.cloudiness,
       }))
         uniforms[name].value = +value;
+      snow.wear(state);
       const bare = bareUniforms(state.snowpack);
       uniforms.bareFrom.value.fromArray(bare.from);
       uniforms.bareLeast.value = bare.least;
@@ -636,6 +646,7 @@ ${contourGLSL}`,
         ? (state.treeline ?? 0)
         : 0;
       const colors = groundColors(state.style, state.sky);
+      snow.tone(colors, state.style === 3);
       for (const name of COLORS)
         uniforms[name].value.fromArray(
           zones ? plainGround(colors[name], state) : colors[name],

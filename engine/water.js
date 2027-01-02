@@ -382,7 +382,6 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
       T.RGBAIntegerFormat,
       T.ShortType,
     ),
-    toSun = { value: new T.Vector3(0, 1, 0) },
     brightness = { value: 1 },
     time = { value: 0 },
     shared = {
@@ -395,7 +394,6 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
       pieceMap: { value: pieces },
       sunView: { value: sun.shadow.matrix },
       focal: { value: 1000 },
-      toSun,
       brightness,
       flowTime: time,
     };
@@ -477,7 +475,6 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
     ripples,
     /** Light the water like the ground. Goes after the sun has moved. */
     light() {
-      toSun.value.copy(sun.position).normalize();
       brightness.value = (sun.intensity / Math.PI) * sun.color.r;
     },
     /** Leave out what the shader would drop anyway, seen from this eye. */

@@ -39,7 +39,6 @@ export const bumpsGLSL = `
  // registers until then, and phones have few.
  vec3 steep=warnings(cells,share);
  float hold=held(cells,share);
- vec3 toSun=(vec4(directionalLights[0].direction,0.)*viewMatrix).xyz;
 `;
 export const rockParsGLSL = `
  // From how many degrees beyond the usual ones rock shows, off the runs and on
@@ -57,18 +56,18 @@ export const rockParsGLSL = `
   * Snow fills what lies low in the rock first: its creases and the steps between
   * its beds. Right and down say how the place changes to the next pixels.
   */
- vec4 rocks(vec3 at,vec3 right,vec3 down,vec3 up,float cliff,float hold,float pixel,float sun,vec3 toSun,vec4 swell){
+ vec4 rocks(vec3 at,vec3 right,vec3 down,vec3 up,float cliff,float hold,float pixel,float sun,vec2 blot){
   // In usual snow there is no rock below 33 degrees, or 29 on a cliff.
   float run=up.y*${EXAGGERATION.toFixed(2)},climb=dot(up.xz,up.xz);
   if(climb<bareLeast*run*run)return vec4(0.);
   // The snow of a run ends in an uneven edge. Nothing adds to that on an open one,
   // and corduroy is even.
-  hold=min(hold+1.2*(swell.b-.5)*min(hold,1.)*clamp(3.-hold,0.,1.),max(hold,2.));
+  hold=min(hold+1.2*(blot.x-.5)*min(hold,1.)*clamp(3.-hold,0.,1.),max(hold,2.));
   vec2 from=mix(bareFrom.xy,bareFrom.zw,clamp((at.y-frame.z)/frame.w,0.,1.));
   float keeps=mix(mix(from.x,from.y,.3*min(hold,1.)+.7*clamp(hold-1.,0.,1.)),${(COMBED - USUAL).toFixed(1)},clamp(hold-2.,0.,1.));
   float steep=degrees(atan(sqrt(climb),run))+4.*cliff-keeps;
   if(steep<33.)return vec4(0.);
-  float start=smoothstep(33.,37.,steep),fray=11.*(swell.b-.5)+13.*(swell.a-.5),edge=min(.9+1.6*pixel,3.5);
+  float start=smoothstep(33.,37.,steep),fray=11.*(blot.x-.5)+13.*(blot.y-.5),edge=min(.9+1.6*pixel,3.5);
   if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);
   // Read it from the side that the slope faces, and from both in between.
   float side=abs(up.x)-abs(up.z),much=smoothstep(-.06,.06,side);
@@ -92,7 +91,7 @@ export const rockParsGLSL = `
   vec3 tone=mix(shade*vec3(.44,.41,.42),snow*vec3(.35,.375,.43),lit);
   // Faces keep their form in the shade too, where the sky lights what looks up.
   tone*=1.+.6*dot(face-up,normalize(vec3(toSun.x,.9,toSun.z)));
-  tone*=(.3+1.3*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),swell.a);
+  tone*=(.3+1.3*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),blot.y);
   float close=1.-smoothstep(.6,1.8,pixel);
   // Wind leaves snow where the rock looks up, and rock is darker beside it.
   float settled=smoothstep(.1,.3,face.y-up.y+.3*(.5-cut.b))*(1.-smoothstep(46.,62.,steep))*close;
