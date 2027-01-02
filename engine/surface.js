@@ -71,9 +71,11 @@ export function coverTexture(pack, kind, createCanvas, sendDensity) {
   if (sendDensity) {
     for (let top = 0; top < size; top += strip) {
       const rows = Math.min(strip, size - top),
-        { data } = pen.getImageData(0, top, size, rows);
-      for (let i = 0; i < size * rows; i++)
-        density[top * size + i] = data[4 * i];
+        { data } = pen.getImageData(0, top, size, rows),
+        pixels = new Uint32Array(data.buffer, data.byteOffset, size * rows),
+        from = top * size;
+      // Red is in the lowest byte.
+      for (let i = 0; i < pixels.length; i++) density[from + i] = pixels[i];
     }
     sendDensity(density);
   }
@@ -82,13 +84,19 @@ export function coverTexture(pack, kind, createCanvas, sendDensity) {
       image = pen.getImageData(0, top, size, rows).data,
       pixels = new Uint32Array(image.buffer, image.byteOffset, size * rows),
       from = top * size;
-    for (let i = 0; i < pixels.length; i++) {
+    if (!sendDensity)
+      for (let i = 0; i < pixels.length; i++) density[from + i] = pixels[i];
+    // Most texels look like the one before them.
+    for (let i = 0, last = 0, levels = 0; i < pixels.length; i++) {
       const v = pixels[i];
-      if (!sendDensity) density[from + i] = v;
-      pixels[i] =
-        five[v & 255] |
-        (five[(v >>> 8) & 255] << 8) |
-        (five[(v >>> 16) & 255] << 16);
+      if (v !== last) {
+        last = v;
+        levels =
+          five[v & 255] |
+          (five[(v >>> 8) & 255] << 8) |
+          (five[(v >>> 16) & 255] << 16);
+      }
+      pixels[i] = levels;
     }
     if (compress) {
       compress(pixels, size, rows, data, from);

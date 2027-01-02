@@ -12,6 +12,8 @@ node bench/duel.mjs ../old,. 8 mobile                           # frame time, en
 node bench/phones.mjs ../old,.                                  # registers and cycles on phones, see below
 node bench/close-up.mjs ../old .                                # pictures of the ground from close by
 node bench/still.mjs ../old,. 12 mobile                         # time for one such picture, and its shader
+node bench/opening.mjs ../old,. 5 killington,snowbird           # what opening costs a phone, without drawing
+node bench/views.mjs ../old,. 2 mobile killington,snowbird      # frames in a turn and at rest, in three views
 ```
 
 Run nothing else during a speed test, and check for leftover Chrome processes first. Set `GPU=1` on a computer with a graphics card.
@@ -21,11 +23,49 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - A full circle in 24 frames turns 15° per frame. The slow orbit turns 1.5° and shows what the engine saves between similar frames.
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
+- `opening.mjs` leaves out every draw call, or software rendering would hide the script. It slows the page and the workers four times. `WORKERS=1` slows only the page, as the tables before 2 January 2027 did. `--profile` names the slowest functions.
+- `views.mjs` waits until no tile of streamed ground is on its way. Its turns are long enough for a slow device to choose how many pixels it draws. At rest, a frame can have nothing new to draw, which makes the median shorter.
 - `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show. It leaves out streamed ground. `SPOT=x,z` sweeps a place in map meters with its streamed ground instead.
 - `close-up.mjs` saves pictures to `.bench/close-up` for comparing by eye. `ONLY` picks scenes, `DEVICE` picks `desktop` or `mobile`, and `TIMES` picks times of day. `TIMES=8:30,15:30` takes clock times of the previous day. `TEXTURES=bc7,eac,plain` takes each picture in every format of the ground mask. `SNOW=usual,8,130` takes each with these depths reported in inches, where `usual` means no report. `RUNS=1` shows the trail lines.
 - `still.mjs` gives the median time to draw the ground and forest once, in each of a few places. Engines take turns in one browser. It then gives the length of the ground shader and the time to compile it in a fresh browser. `SPOTS` picks places. `SNOW=8` reports that many inches of snow.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
+
+## A faster start and fewer pixels in a turn, 2 January 2027
+
+On a simulated phone, the page spent more than half of the opening waiting for its workers. They now make the same bytes in less time. Meanwhile the page builds lifts and buildings, and the GPU compiles the shaders. In a turn, a slow device draws the ground with at least 60% of the width and height, and sharp again 100 ms after it stops. At rest, a copy of the finished picture replaces the trail lines and the tone mapping.
+
+Medians of 5 visits at 390×844 with 3 device pixels. Nothing is drawn, and everything runs four times slower.
+
+| Until ready          | Before #101 |  Before |   After |
+| -------------------- | ----------: | ------: | ------: |
+| Killington           |     5679 ms | 6081 ms | 3447 ms |
+| Snowbird             |     4396 ms | 4322 ms | 2358 ms |
+| Whistler Blackcomb   |     6155 ms | 6547 ms | 4237 ms |
+| Only the page slowed |             |         |         |
+| Killington           |     2342 ms | 2707 ms | 2019 ms |
+| Snowbird             |     2155 ms | 2090 ms | 1720 ms |
+| Whistler Blackcomb   |     3045 ms | 2916 ms | 2354 ms |
+
+Medians of displayed frames in software rendering, turning / at rest, 2 visits.
+
+| Before → after                   |             Phone |           Desktop |
+| -------------------------------- | ----------------: | ----------------: |
+| Killington, overview             |  350/100 → 267/50 |  483/117 → 383/83 |
+| Killington, lift base            | 467/167 → 317/133 | 517/167 → 383/133 |
+| Killington, run close up         |  400/117 → 267/83 | 450/133 → 317/100 |
+| Snowbird, overview               |   250/67 → 167/17 |   300/83 → 200/50 |
+| Snowbird, lift base              | 350/133 → 233/117 | 400/150 → 283/117 |
+| Snowbird, run close up           |  317/100 → 217/83 |  350/100 → 233/83 |
+| Whistler Blackcomb, overview     | 483/200 → 417/150 | 633/217 → 500/150 |
+| Whistler Blackcomb, lift base    | 450/183 → 383/150 | 467/217 → 383/167 |
+| Whistler Blackcomb, run close up |  300/117 → 250/83 | 333/150 → 250/100 |
+
+- The copy of the picture takes 3 bytes per pixel, 4 MB on this phone. It comes with the first moving frames at rest, so maps with reduced motion go without.
+- The glow of lit runs was painted by the GPU and read back. That waited for the shaders, for up to three seconds here, so its canvas is in memory now.
+- After a turn, a slow device draws the ground once more with all pixels. That picture takes as long as any did before.
+- The shaders of the ground and the trees did not change for phones.
+- Software rendering spends about 100 ms of a turn on the corners of the ground, whatever the pixels. A phone should gain more from fewer pixels. No real phone was available.
 
 ## Skied-out corduroy and crisp snow, 2 January 2027
 

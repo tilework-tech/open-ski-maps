@@ -1,7 +1,7 @@
 import * as T from "three";
 import { swap } from "./shader.js";
 
-// All haul ropes and carpets as one mesh. Thousands of 12-triangle instances
+// All haul ropes and carpets as one mesh. Thousands of small instances
 // cost more to start than to draw. `spread` holds each corner's offset from
 // the cable axis, so the shader can still narrow a rope as the camera nears.
 // `paint` holds a color and the thickness. Both are fractions of 16 bits.
@@ -16,14 +16,18 @@ const cube = new T.BoxGeometry(),
     const p = cube.attributes.position;
     return (p.getX(i) > 0) + 2 * (p.getY(i) > 0) + 4 * (p.getZ(i) > 0);
   },
-  faces = Array.from(cube.index.array, corner);
+  // Each piece goes on in the next one, so nobody sees its two ends. They come
+  // first in a box.
+  faces = Array.from(cube.index.array, corner).slice(12);
 
 /** Each cable is { a, b, path }. Cables of one path must be adjacent. */
 export function ropes(cables) {
   const n = cables.length * 8,
     position = new Float32Array(n * 3),
     spread = new Int16Array(n * 4),
-    index = new (n > 65535 ? Uint32Array : Uint16Array)(cables.length * 36),
+    index = new (n > 65535 ? Uint32Array : Uint16Array)(
+      cables.length * faces.length,
+    ),
     paint = new T.BufferAttribute(new Uint16Array(n * 4), 4, true),
     ranges = new Map();
   const axis = new T.Vector3(1, 0, 0),
@@ -52,7 +56,7 @@ export function ropes(cables) {
         .round()
         .toArray(spread, at * 4);
     }
-    faces.forEach((c, j) => (index[i * 36 + j] = i * 8 + c));
+    faces.forEach((c, j) => (index[i * faces.length + j] = i * 8 + c));
   });
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.BufferAttribute(position, 3));
