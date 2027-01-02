@@ -75,6 +75,12 @@ test("a bad sample does not stand on the horizon as a spire", () => {
       [-3500, 2875, 700],
       [-3375, 2875, 400],
       [3750, -3000, -350],
+      // A wall of them, which no single place stands out from.
+      ...[-500, -375, -250, -125, 0, 125, 250, 375, 500].flatMap((z) => [
+        [3000, z, 500],
+        [3125, z, 800],
+        [3250, z, 700],
+      ]),
     ],
     raw = resort(
       {},

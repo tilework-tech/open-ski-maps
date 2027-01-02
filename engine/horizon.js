@@ -8,6 +8,10 @@ const SPIKE = 80;
 const STEEP = 150;
 /** Where there is one spike, smaller ones are likely too. */
 const BUMP = 40;
+/** And no cliff there is this high between two places, in meters. */
+const CLIFF = 250;
+/** Mending one place can uncover the next. */
+const ROUNDS = 6;
 /** So many places around a spike can be wrong as well. */
 const REACH = 8;
 /** They are, this far from what is usual around them. */
@@ -45,17 +49,41 @@ function spikes(heights, side, scale, least) {
     }
   return found;
 }
+/** Both ends of each step that is too high for a cliff. */
+function cliffs(heights, side, scale) {
+  const found = [],
+    limit = CLIFF / scale;
+  for (let j = 0, k = 0; j < side; j++)
+    for (let i = 0; i < side; i++, k++) {
+      if (i < side - 1 && Math.abs(heights[k] - heights[k + 1]) > limit)
+        found.push([i, j], [i + 1, j]);
+      if (j < side - 1 && Math.abs(heights[k] - heights[k + side]) > limit)
+        found.push([i, j], [i, j + 1]);
+    }
+  return found;
+}
 /**
  * The heights with bad places replaced by what lies around them, or the same array
  * if none are bad. `scale` is the size of a step in meters.
  */
 export function mend(heights, side, scale) {
-  if (!spikes(heights, side, scale, SPIKE).length) return heights;
+  let out = heights;
+  if (spikes(out, side, scale, SPIKE).length)
+    for (let round = 0; round < ROUNDS; round++) {
+      const found = [
+        ...spikes(out, side, scale, BUMP),
+        ...cliffs(out, side, scale),
+      ];
+      // So many are noise and not mistakes.
+      if (!found.length || found.length > out.length / 50) break;
+      out = fill(out, side, scale, found);
+    }
+  return out;
+}
+/** Replaces what is odd near the places in `found`. */
+function fill(heights, side, scale, found) {
   const bad = new Uint8Array(side * side),
     near = (v, far) => [Math.max(0, v - far), Math.min(side - 1, v + far)];
-  const found = spikes(heights, side, scale, BUMP);
-  // That many are noise and not mistakes.
-  if (found.length > bad.length / 50) return heights;
   for (const [x, z] of found) {
     const [west, east] = near(x, REACH),
       [north, south] = near(z, REACH);
@@ -86,22 +114,14 @@ export function mend(heights, side, scale) {
   if (holes.length > bad.length / 4) return heights;
   for (const k of holes) out[k] = sum / (bad.length - holes.length);
   // Let each hole settle into the ground around it.
-  for (let round = 0; round < 60; round++)
+  for (let round = 0; round < 100; round++)
     for (const k of holes) {
-      const i = k % side;
-      let total = 0,
-        count = 0;
-      for (const [on, at] of [
-        [i > 0, k - 1],
-        [i < side - 1, k + 1],
-        [k >= side, k - side],
-        [k < bad.length - side, k + side],
-      ])
-        if (on) {
-          total += out[at];
-          count++;
-        }
-      out[k] = total / count;
+      const i = k % side,
+        west = i > 0 ? k - 1 : k + 1,
+        east = i < side - 1 ? k + 1 : k - 1,
+        north = k >= side ? k - side : k + side,
+        south = k < bad.length - side ? k + side : k - side;
+      out[k] = (out[west] + out[east] + out[north] + out[south]) / 4;
     }
   return out;
 }
