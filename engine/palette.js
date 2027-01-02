@@ -56,6 +56,17 @@ const gray = {
   haze: [0.83, 0.868, 0.94],
   mid: [0.6, 0.7, 0.81],
 };
+// Light from the whole sky, without the weather layer. Shade is pale and the
+// forest light, so that every run shows, but slopes still turn from white to blue.
+const soft = {
+  woodsDark: [0.26, 0.4, 0.43],
+  woodsLight: [0.4, 0.57, 0.56],
+  shade: [0.69, 0.77, 0.9],
+  snow: [1.02, 1, 0.98],
+  distant: [0.45, 0.59, 0.72],
+  haze: [0.84, 0.94, 1.1],
+  mid: [0.56, 0.7, 0.84],
+};
 const rain = {
   distant: [0.22, 0.31, 0.427],
   haze: [0.37, 0.46, 0.56],
@@ -72,7 +83,8 @@ const morning = {
 export const COLORS = Object.keys(looks);
 
 /** All colors by name. `style` counts through the four kinds of light. */
-export function groundColors(style, { deck, wet, time }) {
+export function groundColors(style, { deck, wet, time, diffuse }) {
+  if (diffuse) return soft;
   const night = style === 3,
     dull = style === 1 && deck > 0;
   return Object.fromEntries(
