@@ -85,7 +85,6 @@ export function encodeGrid(cells, size) {
   }
   return zlibSync(all, { level: 9 });
 }
-const UNZIG = Uint8Array.from({ length: 256 }, (_, v) => (v >>> 1) ^ -(v & 1));
 export function decodeGrid(bytes, { size, type, planes = 1 }) {
   const wide = type === "uint16",
     area = size * size,
@@ -102,8 +101,16 @@ export function decodeGrid(bytes, { size, type, planes = 1 }) {
       low = p * stride + 1,
       base = p * area;
     if (!kind && !wide) {
-      // Without a prediction, each byte stands for itself.
-      for (let i = 0; i < area; i++) out[base + i] = UNZIG[raw[low + i]];
+      // Without a prediction, each byte stands for itself. Take four at once, from
+      // a copy, because whole words need to start at a fourth byte.
+      const own = new Uint8Array((area + 3) & ~3),
+        four = new Uint32Array(own.buffer);
+      own.set(raw.subarray(low, low + area));
+      for (let i = 0; i < four.length; i++) {
+        const zig = four[i];
+        four[i] = ((zig >>> 1) & 0x7f7f7f7f) ^ ((zig & 0x01010101) * 255);
+      }
+      out.set(own.subarray(0, area), base);
       continue;
     }
     // Millions of cells pass through here, so carry the neighbors along the row

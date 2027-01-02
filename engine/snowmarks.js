@@ -35,6 +35,8 @@ void main(){
 }`;
 const fragmentShader = `
 uniform highp sampler2D ground;
+// The share of it that holds the picture.
+uniform vec4 portion;
 // The size of the picture in its own pixels, and how many make a CSS pixel.
 uniform vec3 frame;
 uniform mat4 lens;
@@ -49,7 +51,7 @@ void over(vec3 color,float alpha){
 }
 float cover(float inside){return clamp(inside*frame.z+.5,0.,1.);}
 void main(){
- float z=texelFetch(ground,ivec2(gl_FragCoord.xy),0).r;
+ float z=texelFetch(ground,ivec2(gl_FragCoord.xy*portion.xy),0).r;
  if(z>=1.)discard;
  float far=lens[3][2]/(z*2.-1.+lens[2][2]);
  vec3 place=vec3((gl_FragCoord.xy/frame.xy*2.-1.+vec2(lens[2][0],lens[2][1]))*far/vec2(lens[0][0],lens[1][1]),-far);
@@ -94,11 +96,12 @@ void main(){
  gl_FragColor=sum;
 }`;
 
-/** `surface` gives the height of the ground, and `depth` is that of its picture. */
-export function createMarks({ surface, depth, radius }) {
+/** `surface` gives the height of the ground. `ground` has the `depth` of its picture. */
+export function createMarks({ surface, ground, radius }) {
   const scene = new T.Scene(),
     uniforms = {
-      ground: { value: depth },
+      ground: { value: ground.depth },
+      portion: ground.portion,
       frame: { value: new T.Vector3(1, 1, 1) },
       lens: { value: new T.Matrix4() },
       focal: { value: 1 },

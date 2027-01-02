@@ -9,7 +9,7 @@ import { NOISE } from "./noise.js";
 import { survey } from "./survey.js";
 import { water } from "./water.js";
 import { COLORS, groundColors } from "./palette.js";
-import { masks, shapeGround } from "./prepare.js";
+import { masks, reliefOf } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
 import { bareUniforms, markRuns, runHolds } from "./snowpack.js";
@@ -521,6 +521,8 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
     trees = stand.group;
   const canopy = new T.Group();
   canopy.add(trees, stand.hero);
+  for (const mesh of [...trees.children, ...stand.hero.children])
+    mesh.material = plain;
   scene.add(canopy);
   const rivers = water(pack, land.water, {
     uniforms,
@@ -545,7 +547,7 @@ ${contourGLSL}`,
     restore() {
       stand.restore();
       fine?.restore();
-      relief.image.data = shapeGround(pack).relief;
+      relief.image.data = reliefOf(pack);
       markRuns(relief.image.data, pack, runs.holds);
       relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.

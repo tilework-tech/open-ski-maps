@@ -32,7 +32,7 @@ export function paintCover(pack, canvas) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const image = ctx.createImageData(n, n),
     pixels = new Uint32Array(image.data.buffer),
-    shades = DENSITY.map((v) => (0xff000000 | v) >>> 0),
+    shades = Uint32Array.from(DENSITY, (v) => 0xff000000 | v),
     trees = woods(pack);
   for (let i = 0; i < pixels.length; i++) pixels[i] = shades[trees[i]];
   ctx.putImageData(image, 0, 0);
@@ -88,7 +88,9 @@ export function paintLit(pack, canvas, previous = false, size = 2048) {
   const lit = pack.trails.filter((t) => t.lit && pack.ops.running(t, previous)),
     width = Math.max(26, (2 * 2 * pack.radius) / size);
   canvas.width = canvas.height = size;
-  const ctx = canvas.getContext("2d");
+  // In memory, because all of it is read back. The GPU has shaders to compile by
+  // then, and would answer late.
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   const draw = pen(ctx, pack.radius);

@@ -192,6 +192,7 @@ export function survey(
     tiltMap: { value: null },
     knownMap: { value: null },
     drawnMap: { value: null },
+    drawnRise: { value: new T.Vector2(...near.rise) },
     // The middle of the disc and how far it reaches.
     disc: { value: new T.Vector3() },
     // How much of the survey shows inside it, from 0 to 1.
@@ -399,17 +400,18 @@ export function survey(
     },
     /** Let a shader read the blocks of fine ground. */
     lay(shader) {
-      const { spacing, rise } = near;
+      const { spacing } = near;
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader =
         `${discGLSL}${liftGLSL}
  uniform highp usampler2D drawnMap;
+ uniform vec2 drawnRise;
  attribute vec4 cell;
  attribute vec3 corner;
  vec4 drawnAt(ivec2 node){
   uint t=texelFetch(drawnMap,min(node,ivec2(${(2 * radius) / spacing})),0).r;
   vec2 tilt=(vec2(t>>16&255u,t>>24)-128.)/127.;
-  return vec4(tilt.x,sqrt(max(0.,1.-dot(tilt,tilt))),tilt.y,float((t&65535u)>>1)*${rise[0].toExponential(8)}+${rise[1].toExponential(8)});
+  return vec4(tilt.x,sqrt(max(0.,1.-dot(tilt,tilt))),tilt.y,float((t&65535u)>>1)*drawnRise.x+drawnRise.y);
  }
 ` +
         swap(
