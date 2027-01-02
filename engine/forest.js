@@ -420,7 +420,13 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
           `
         vec4 pigment=texture2D(sprays,spray.xy);
         bool needles=abs(spray.z-1.)<.5;
-        if(needles && pigment.a<.47) discard;
+        // An edge-on spray stretches its texels into thin streaks. Fade
+        // the cutout with the ratio of projected area to squared span.
+        vec2 dx=dFdx(spray.xy),dy=dFdy(spray.xy);
+        float area=abs(dx.x*dy.y-dx.y*dy.x);
+        float span=dot(dx,dx)+dot(dy,dy);
+        float edge=clamp(1.-6.*area/max(span,1e-12),0.,1.);
+        if(needles && pigment.a<.47+edge*spray.w) discard;
       `,
         );
     }
@@ -566,7 +572,13 @@ function paint(shader) {
       vec3 atSun=point.xyz/point.w;
       atSun.z+=directionalLightShadows[0].shadowBias;
       canopyLight=any(lessThan(atSun,vec3(0.)))||any(greaterThan(atSun,vec3(1.)))?1.:texture(sunDepth,atSun);
+    #else
+      canopyLight=1.;
     #endif
+    // A lower branch sees more snow. The projected ground hemisphere
+    // shrinks as the crown normal tilts toward the sky.
+    // Negative keeps the plain skirt cap throughout the transition.
+    foliage.w=-1.-(1.-objectNormal.y)*max(0.,1.-position.y);
     `,
     );
   shader.fragmentShader =
@@ -580,18 +592,31 @@ function paint(shader) {
     shader.fragmentShader,
     "tone+=smoothstep(.7,1.02,level)*.06;",
     `
-    float load=foliage.z;
-    vec3 closeColor=mix(woodsDark,woodsLight,.12+.34*sun);
+    float daylight=night||deck>0.?0.:1.-cloudiness;
+    float bounce=daylight*toSun.y*(-1.-foliage.w)*(1.-sun);
+    vec3 closeColor;
     if(needles){
+      float load=foliage.z;
       float rim=1.-abs(dot(normal,normalize(vViewPosition)));
-      vec3 green=mix(woodsDark,woodsLight,.16+sun*.68);
+      vec3 green=mix(woodsDark,woodsLight,.16+sun*.77);
       green*=.82+.58*pigment.g+.12*load;
-      green+=woodsLight*(.15*rim+sun*.09);
-      vec3 snowLight=mix(shade,snow,.04+.89*sun);
-      float cover=smoothstep(.52,.94,pigment.r+.22*load-.14);
-      closeColor=mix(green,snowLight,cover)*(.18+.81*pigment.b)*mix(.62,1.,smoothstep(.04,.39,foliage.x));
-    } else if(spray.z<2.5 && foliage.y>.5) {
-      closeColor=mix(shade,snow,sun)*.76;
+      // The shadow map sees an opaque cone. Its outer needles still
+      // transmit some light at grazing angles even in the cone's shade.
+      float forward=max(0.,dot(normalize(loc-cameraPosition),toSun));
+      forward*=forward;
+      float glow=forward*forward*daylight*clamp(2.-2.5*toSun.y,0.,1.);
+      green+=vec3(.74,.34,.08)*glow*(.29+rim)*(.22+.78*canopyLight);
+      float sheen=rim*rim*sun*daylight;
+      vec3 snowLight=mix(shade,snow,.04+.89*sun)+vec3(.12,.14,.17)*sheen;
+      float cover=smoothstep(.52,.94,pigment.r+.22*load-.23+.19*level);
+      closeColor=mix(green,snowLight,cover)*mix(.62,1.,smoothstep(.04,.39,foliage.x));
+      closeColor+=vec3(.08,.16,.25)*bounce;
+      closeColor*=.18+.81*pigment.b;
+    } else {
+      float grain=2.*pigment.g-1.;
+      closeColor=foliage.y>.5?mix(shade,snow,sun)*(.73+.05*grain):
+        mix(woodsDark,vec3(.52,.31,.19),.28+.48*sun+.07*grain);
+      closeColor+=vec3(.08,.16,.25)*bounce;
     }
     tone=mix(tone,closeColor,spray.w);
     tone+=smoothstep(.7,1.02,level)*.06;
