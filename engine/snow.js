@@ -164,7 +164,7 @@ export const driftGLSL = `
  tone+=clamp(ripple*.6,0.,.5)*mix(shade*vec3(.5,.62,.5),(snow-shade)*.5,smoothstep(.05,.7,sun+ripple*.3));
  if(rainAmount==0.){
   // What is mirrored does not enter the snow, so it replaces light and adds none.
-  tone=mix(tone,haze,(1.-timber)*.25*graze*(1.-shine));
-  tone+=(1.-timber)*shine*(1.+groomed*4.*pattern)*(1.2*snow-.25*tone);
+  tone=mix(tone,haze,(1.-timber)*.25*graze*max(0.,1.-shine));
+  tone+=(1.-timber)*shine*max(0.,1.+groomed*4.*pattern)*(1.2*snow-.25*tone);
  }
 `;

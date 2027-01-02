@@ -187,11 +187,13 @@ const skyMap = ({ data, size }) =>
 // The light of the sky and of sunlit ground around a place, which counts most
 // where the sun does not reach. It is the same for snow, rock and woods, because
 // `tone` already holds how much of it each sends on.
-const skyGLSL = ({ size, step }, extent) => `
- vec4 around=texture2D(skyMap,uv0*${(extent / (size * step)).toFixed(6)}+${(0.5 / size).toFixed(6)});
+const skyGLSL = `
+ vec4 around=texture2D(skyMap,uv0*skyAt.x+skyAt.y);
  float bounced=max(0.,dot(around.gba,fromSun.xyz)+fromSun.w);
  tone*=mix(vec3(1.),1.-1.25*(1.-around.r)+bounced*bounce,1.-.75*sun);
 `;
+/** How much of the light from sunlit ground shows. All of it would leave little shade. */
+const BOUNCE = 0.55;
 const createCanvas = () => document.createElement("canvas");
 const litMap = (levels) => {
   const [{ data, width, height }] = levels,
@@ -321,6 +323,14 @@ export function landscape(scene, pack, land, gl, sun, look) {
     toSun: { value: new T.Vector3(0, 1, 0) },
     lowSun: { value: new T.Vector3(0, 1, 0) },
     skyMap: { value: skyMap(land.skylight) },
+    // Where a place of the map is in it. This is no constant of the shader, because
+    // the map takes over the shaders of its rehearsal.
+    skyAt: {
+      value: new T.Vector2(
+        extent / (land.skylight.size * land.skylight.step),
+        0.5 / land.skylight.size,
+      ),
+    },
     // The sun as `skyMap` counts directions, and what its light on snow around adds
     // to each color in the shade.
     fromSun: { value: new T.Vector4(1, 0, 0, 0) },
@@ -357,8 +367,6 @@ export function landscape(scene, pack, land, gl, sun, look) {
   const lampsGLSL = nightRuns
     ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);"
     : "";
-  // A shader that names `land` itself would keep all of it in memory.
-  const aroundGLSL = skyGLSL(land.skylight, extent);
   // The half size is a texture of its own, or the second size of one.
   const halfMask = maskKind === "plain" ? ["coverMap", 1] : ["coverHalf", 0];
   function material(kind, ground) {
@@ -403,7 +411,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
  uniform vec2 contour;
  uniform float treesOn,trailsOn,steepOn,contoursOn,rainAmount;
  // Toward the sun, and toward one that stands low in the same direction.
- uniform vec3 toSun,lowSun,bounce; uniform vec4 fromSun,skyward; uniform vec2 sunwind; uniform sampler2D skyMap;
+ uniform vec3 toSun,lowSun,bounce; uniform vec4 fromSun,skyward; uniform vec2 sunwind,skyAt; uniform sampler2D skyMap;
  // Red refines the forest in alpha.
  vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
  // Red is the forest. Green is water above its middle and a lit road below, and
@@ -478,7 +486,7 @@ ${driftGLSL}
  }
 ${ribsGLSL}
  tone=mix(tone,rock.rgb,rock.a);
-${aroundGLSL}
+${skyGLSL}
  `
      : tree
        ? `
@@ -706,13 +714,6 @@ ${contourGLSL}`,
         ? (state.treeline ?? 0)
         : 0;
       const colors = groundColors(light, state.sky);
-      // Clouds spread the light of the sun over the whole sky.
-      const direct = diffuse ? 0.3 : 1 - Math.min(1, 2 * state.sky.cloudiness);
-      uniforms.bounce.value.fromArray(
-        colors.snow.map(
-          (v, i) => Math.max(0, v / colors.shade[i] - 0.5) * direct,
-        ),
-      );
       // Corduroy is as clear in soft light as in the sun.
       snow.tone(diffuse ? groundColors(1, {}) : colors, light === 3);
       for (const name of COLORS)
@@ -720,6 +721,14 @@ ${contourGLSL}`,
           // Soft light has no warm cast to take away.
           zones && !diffuse ? plainGround(colors[name], state) : colors[name],
         );
+      // Clouds spread the light of the sun over the whole sky.
+      const direct = diffuse ? 0.3 : 1 - Math.min(1, 2 * state.sky.cloudiness);
+      uniforms.bounce.value
+        .copy(uniforms.snow.value)
+        .divide(uniforms.shade.value)
+        .subScalar(0.5)
+        .max(new T.Vector3())
+        .multiplyScalar(BOUNCE * direct);
     },
   };
 }

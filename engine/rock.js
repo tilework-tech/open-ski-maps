@@ -69,7 +69,7 @@ export const rockParsGLSL = `
   float steep=degrees(atan(sqrt(climb),run))+4.*cliff-keeps;
   if(steep<33.)return vec4(0.);
   float start=smoothstep(33.,37.,steep),fray=11.*(blot.x-.5)+13.*(blot.y-.5),edge=min(.9+1.6*pixel,3.5);
-  if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);
+  if(steep-36.5+(fray+19.)*start<-edge)return vec4(0.);
   // Read it from the side that the slope faces, and from both in between.
   float side=abs(up.x)-abs(up.z),much=smoothstep(-.06,.06,side);
   const vec2 dip=vec2(.16,-.11);

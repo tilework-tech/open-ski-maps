@@ -5158,7 +5158,7 @@ test("corduroy has fine grooves close up", async (t) => {
   const [groomed, bare] = [turns(await shot(0, true)), turns(await shot(0, false))], // prettier-ignore
     far = await shot(1, true);
   t.diagnostic(JSON.stringify({ groomed, bare, far: turns(far) }));
-  assert.ok(groomed > 24, groomed + " edges of grooves");
+  assert.ok(groomed > 1.4 * bare, `${groomed} edges, and ${bare} without`);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -5325,10 +5325,10 @@ test("bare snow has texture and no hard-edged blocks when seen close", async (t)
  */
 async function mountGround(
   ui,
-  { ground, flags, trees, eye = [0, 420, 60], runs = [] },
+  { ground, flags, trees, eye = [0, 420, 60], at = [500, 500], runs = [] },
 ) {
   await ui.page.evaluate(
-    async ([ground, flags, trees, eye, runs]) => {
+    async ([ground, flags, trees, eye, at, runs]) => {
       const { encodeGrid } = await import("/engine/pack.js"),
         read = (code) => (code ? (0, eval)(`(${code})`) : () => 0),
         raw = resort({}, { ground: read(ground), trees: read(trees) }),
@@ -5358,7 +5358,7 @@ async function mountGround(
       else raw.operations.today.closedTrails = [];
       raw.mountain.cameras[0] = {
         ...raw.mountain.cameras[0],
-        target: [500, 500],
+        target: at,
         eye,
         layers: [],
       };
@@ -5366,7 +5366,7 @@ async function mountGround(
       await map.ready;
       map.set({ time: "Midday", weather: "Clear", layers: { trails: false } });
     },
-    [ground, flags, trees, eye, runs].map((v) =>
+    [ground, flags, trees, eye, at, runs].map((v) =>
       typeof v === "function" ? v.toString() : v,
     ),
   );
@@ -7314,25 +7314,29 @@ function tint({ data, width }, [left, top, wide, high]) {
 
 test("a slope in the shade takes warm light from the sunlit snow across the valley", async (t) => {
   const seen = [];
-  // The evening sun stands in the west. This slope falls to the east, and only one
-  // of the two has another slope across from it.
-  for (const ground of [
-    (x) => 600 + 0.6 * Math.max(0, 700 - x),
-    (x) => 600 + 0.6 * Math.max(0, 700 - x, x - 800),
-  ]) {
+  // Two places on one mountain. The evening sun stands in the west, and both lie in
+  // the shade of a slope that falls to the east. Only the one in the south has
+  // another slope across from it.
+  for (const z of [-1200, 1000]) {
     const ui = await openPage(t, { width: 900, height: 600 });
-    await mountGround(ui, { ground, trees: () => 0, eye: [190, 160, 40] });
+    await mountGround(ui, {
+      ground: (x, z) =>
+        600 +
+        0.6 * Math.max(0, 700 - x) +
+        (z > 0 ? 0.6 * Math.max(0, x - 800) * Math.min(1, z / 200) : 0),
+      trees: () => 0,
+      at: [500, z],
+      eye: [190, 160, 40],
+    });
     await ui.set({ time: "Golden Hour" });
     await ui.frames();
-    seen.push(
-      tint(await ui.shot("valley " + seen.length), [350, 200, 200, 200]),
-    );
+    seen.push(tint(await ui.shot("slope at " + z), [350, 200, 200, 200]));
     assert.deepEqual(ui.errors, []);
   }
   t.diagnostic(JSON.stringify(seen));
   const [[red, , blue], [lit, , cool]] = seen;
   assert.ok(red < blue, "the slope lies in the shade");
-  assert.ok(lit > red + 5, `red ${red} alone and ${lit} in the valley`);
+  assert.ok(lit > red + 8, `red ${red} alone and ${lit} in the valley`);
   assert.ok(lit - red > 1.5 * (cool - blue), "the light is that of the sun");
 });
 
