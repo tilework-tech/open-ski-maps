@@ -1,4 +1,4 @@
-// What shading the ground and trees costs on phones, without a phone.
+// What it costs to shade ground, trees, buildings, water and air on phones.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -69,6 +69,10 @@ async function programs(browser, url) {
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
+  if (await page.evaluate(() => !!window.bench.pack.lodgeUrl))
+    await page.waitForFunction(() =>
+      window.linked.some(([v]) => v.includes("trimColor=color.a")),
+    );
   const found = await page.evaluate(() => window.linked);
   await page.close();
   return found;
@@ -148,6 +152,14 @@ try {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
         if (fragment.includes("vec3 steep=warnings")) subject += " steep";
         trees.add(subject);
+      } else if (fragment.includes("uniform vec3 roofSnow")) {
+        subject = vertex.includes("#define GLAZED")
+          ? "glass"
+          : vertex.includes("#define WOODWORK")
+            ? vertex.includes("trimColor=color.a")
+              ? "lodge"
+              : "trim"
+            : "village";
       } else if (vertex.includes("pieceMap"))
         subject = fragment.includes("flowTime") ? "ripples" : "water";
       else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";

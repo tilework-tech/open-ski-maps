@@ -237,6 +237,8 @@
     "a full device says so and keeps the map open": 11
   },
   "performance.test.mjs": {
+    "unreadable lodge models leave the first picture intact": 24,
+    "lodge models arrive after first paint, settle and leave other mountains alone": 45,
     "five mountains in a row leave nothing behind": 33,
     "close-up riders move independently of lifts, pause and release their buffers": 9,
     "leaving while the map still prepares things in idle time stops the work": 7,

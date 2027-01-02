@@ -129,7 +129,7 @@ function finishes(scene) {
     hazeAmount: { value: 0 },
     cloudiness: { value: 0 },
   };
-  function material(vertexColors, kind) {
+  function material(vertexColors, kind, finish = finishGLSL) {
     const m = new T.MeshLambertMaterial({ vertexColors, flatShading: true });
     if (kind) m.defines = { [kind]: 1 };
     m.onBeforeCompile = (s) => {
@@ -175,7 +175,9 @@ function finishes(scene) {
           swap(
             s.vertexShader,
             "#include <begin_vertex>",
-            "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
+            vertexColors
+              ? "#include <begin_vertex>\n trimColor=color.a<.1?vec3(2.,0.,0.):color.rgb;"
+              : "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
           );
         frag = "varying vec3 trimColor;\n" + frag;
       }
@@ -184,7 +186,7 @@ function finishes(scene) {
         `
        uniform vec3 roofSnow,roofShade,roofAir,hearth;
        uniform float hazeAmount,cloudiness;
-      ` + swap(frag, "#include <opaque_fragment>", finishGLSL);
+      ` + swap(frag, "#include <opaque_fragment>", finish);
     };
     return m;
   }
@@ -841,21 +843,25 @@ function facades(group, height, glass, material) {
       );
       trimBatches(group, frames, box, material(false, "WOODWORK"));
     }
-    if (panes.length) {
-      const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
-      panes.forEach((matrix, i) => {
-        mesh.setMatrixAt(i, matrix);
-        mesh.setColorAt(
-          i,
-          new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
-        );
-      });
-      mesh.castShadow = mesh.receiveShadow = true;
-      mesh.computeBoundingSphere();
-      group.add(mesh);
-    }
+    windows(group, glass, panes);
   }
   return { decorate, finish };
+}
+
+function windows(group, glass, panes) {
+  if (panes.length) {
+    const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
+    panes.forEach((matrix, i) => {
+      mesh.setMatrixAt(i, matrix);
+      mesh.setColorAt(
+        i,
+        new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
+      );
+    });
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.computeBoundingSphere();
+    group.add(mesh);
+  }
 }
 
 function streetlights(scene, { roads, radius, height }) {
@@ -919,17 +925,14 @@ function streetlights(scene, { roads, radius, height }) {
   return lamp;
 }
 
-export function structures(scene, pack) {
-  const group = new T.Group();
-  scene.add(group);
-  const { glass, material, update } = finishes(scene);
+function batch(group, pack, buildings, { material, glass }) {
   const shells = village(group, material(true)),
     { decorate, finish } = facades(group, pack.height, glass, material);
   const labels = [
     ...pack.lodges,
     ...pack.places.filter((l) => l.kind !== "peak"),
   ];
-  for (const { path, height_m = 12, name } of pack.buildings) {
+  for (const { path, height_m = 12, name } of buildings) {
     let x = 0,
       z = 0;
     for (const p of path) {
@@ -947,8 +950,43 @@ export function structures(scene, pack) {
   }
   shells.finish();
   finish();
+}
+
+export function structures(scene, pack) {
+  const group = new T.Group();
+  scene.add(group);
+  const { glass, material, update } = finishes(scene);
+  const targets = pack.lodgeUrl && pack.buildings.filter((b) => b.model);
+  const finishesForMap = { material, windows, glass, finishGLSL };
+  batch(
+    group,
+    pack,
+    targets ? pack.buildings.filter((b) => !b.model) : pack.buildings,
+    finishesForMap,
+  );
+  if (targets) {
+    const temporary = new T.Group();
+    group.add(temporary);
+    batch(temporary, pack, targets, finishesForMap);
+    refresh.load = async (options) => {
+      try {
+        const { replace } = await import("./lodge-models.js");
+        return await replace(
+          temporary,
+          pack.lodgeUrl,
+          targets,
+          options,
+          finishesForMap,
+        );
+      } catch {
+        // Optional geometry can be missing on a saved map.
+        return false;
+      }
+    };
+  }
   const lamps = streetlights(scene, pack);
-  return (state) => {
+  return refresh;
+  function refresh(state) {
     update(state);
     group.visible = state.layers.places;
     lamps.visible = state.style === 3;
@@ -959,5 +997,5 @@ export function structures(scene, pack) {
           ? [0.082, 0.196, 0.295]
           : [1.35, 0.59, 0.18]),
     );
-  };
+  }
 }

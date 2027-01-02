@@ -35,6 +35,8 @@ export function readPack(folder) {
   }
   for (const [name, { file }] of Object.entries(mountain.terrain))
     raw.grids[name] = new Uint8Array(readFileSync(join(folder, file)));
+  if (raw.lodges.buildings.some((b) => b.model))
+    raw.lodgeModels = readFileSync(join(folder, "lodges.glb"));
   const { detail } = mountain;
   // A tile that is missing stays away, and validation names it.
   if (detail)
@@ -55,6 +57,10 @@ export function writeDetail(folder, { mountain: { detail }, tiles }) {
   for (const key of detail.tiles)
     writeFileSync(join(into, key + ".bin"), tiles[key]);
 }
+export function writeLodges(folder, layer, models) {
+  writeFileSync(join(folder, "lodges.json"), stringify(layer));
+  if (models) writeFileSync(join(folder, "lodges.glb"), models);
+}
 export function writePack(folder, raw) {
   mkdirSync(folder, { recursive: true });
   const files = {};
@@ -63,8 +69,10 @@ export function writePack(folder, raw) {
       files[name] = file;
       writeFileSync(join(folder, file), stringify(raw[name]));
     }
+  writeLodges(folder, raw.lodges, raw.lodgeModels);
   for (const name of LAYERS)
-    writeFileSync(join(folder, name + ".json"), stringify(raw[name]));
+    if (name !== "lodges")
+      writeFileSync(join(folder, name + ".json"), stringify(raw[name]));
   for (const [name, { file }] of Object.entries(raw.mountain.terrain))
     writeFileSync(join(folder, file), raw.grids[name]);
   writeDetail(folder, raw);
