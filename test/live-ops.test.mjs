@@ -674,6 +674,92 @@ test("the Killington dashboard gives status and grooming", () => {
   );
 });
 
+/** What the map gets from a page of a real source, on a small invented mountain. */
+const onMap = (slug, text, now, { extra = {}, ...names } = {}) => {
+  const features = (list = []) => list.map((name) => ({ id: name, name }));
+  return convert(
+    { text, extra },
+    sources.find((s) => s.slug === slug),
+    {
+      lifts: features(names.lifts),
+      trails: features(names.trails),
+      timeZone: names.timeZone ?? "America/New_York",
+    },
+    new Date(now),
+  ).file;
+};
+
+test("the date of Killington's snow report says nothing about the age of its lifts and trails", () => {
+  const page = (date) => `
+    <div class="heading">Snow Report</div>
+    <div class="condition-report-date">Updated ${date} 8:21 AM</div>
+    <a><div>24 Hour</div><div>3"</div></a>
+    <div class="lift-row" data-lift-status="expected"><div class="lift-name">Summit</div></div>
+    <div class="lift-row" data-lift-status="closed"><div class="lift-name">Valley</div></div>
+    <div class="trail-row" data-type="alpine_trail" data-trail-status="open"><span class="trail-name">Alpha</span></div>`;
+  const read = (slug, date) =>
+    onMap(slug, page(date), "2027-01-02T05:06:00Z", {
+      lifts: ["Summit", "Valley"],
+      trails: ["Alpha"],
+    });
+  for (const slug of ["killington", "pico"]) {
+    const old = read(slug, "December 30, 2026");
+    assert.deepEqual(old.today.lifts, { Valley: { open: false } });
+    assert.deepEqual(old.today.states, { Summit: "scheduled" });
+    assert.equal(old.reportedOn, undefined);
+    // Snow of three days ago is not the snow of the last 24 hours.
+    assert.equal(old.snow, undefined);
+    assert.equal(read(slug, "January 2, 2027").snow.snowfall24h_cm, 7.6);
+  }
+});
+
+test("Saskadena Six may write its hours in small letters", () => {
+  const page = `<p>Friday, January 1st, 8:40am</p>
+    <div class="node--type-lift-trail"><span class="title">Alpha</span><span class="status">Open</span></div>`;
+  const file = onMap("saskadena-six", page, "2027-01-01T17:00:00Z", {
+    trails: ["Alpha"],
+  });
+  assert.equal(file.reportedOn, "2027-01-01");
+});
+
+test("grooming rows under unknown names do not hide the lifts of Kicking Horse", () => {
+  const field = (key, html) =>
+    `parent.document.getElementById('${key}').innerHTML= "${html} ";`;
+  const text =
+    field("snowReportTH_SnowreportLiftsSaveDate", "JANUARY 1, 2027 | 9:32am") +
+    field("GroomReportSaveDate", "Last Grooming Update: 2027-01-01 08:47") +
+    field("snowReportPioneerStatus", "PIONEER: <span>CLOSED</span>") +
+    field(
+      "groom-element",
+      "<table class='groomTable'>" +
+        ["Gold Rush", "Grouse", "Mummery"]
+          .map(
+            (name) =>
+              `<tr><td class='run-name'>${name}</td><td><i class='glyphicon-ok'></i></td></tr>`,
+          )
+          .join("") +
+        "</table>",
+    );
+  const read = (lifts) =>
+    onMap("kicking-horse", text, "2027-01-02T05:00:00Z", {
+      lifts,
+      trails: ["Blaster", "Porcupine", "Wapiti"],
+      timeZone: "America/Edmonton",
+    });
+  assert.deepEqual(read(["Pioneer"]).today.lifts, { Pioneer: { open: false } });
+  // A groomed run that shares the name of a lift does not count against the lift.
+  const twin = text.replace("PIONEER", "GROUSE");
+  assert.deepEqual(
+    onMap("kicking-horse", twin, "2027-01-02T05:00:00Z", {
+      lifts: ["Grouse"],
+      trails: ["Blaster", "Porcupine", "Wapiti"],
+    }).today.lifts,
+    { Grouse: { open: false } },
+  );
+  // A page whose lifts have other names may have changed.
+  assert.throws(() => read(["Summit", "Valley"]), /names match/);
+});
+
 test("a groomed icon in the shared widget is not the status of the run", () => {
   const icon = (name, label) =>
     `<span class="SnowReport-item-status"><i class="pti pti-${name}"></i><span>${label}</span></span>`;
@@ -1541,6 +1627,19 @@ test("the report date goes into the file, across languages and New Year", async 
   assert.match(await on("2027-03-03", "mardi 2 février 2027"), /old/);
   // This day was a Saturday last year.
   assert.match(await on("2026-12-27", "Saturday, December 27"), /date/);
+});
+
+test("a report can give its day as today or yesterday, at the resort", () => {
+  const read = (text, now) =>
+    reportDate(text, new Date(now), { timeZone: "America/Denver" });
+  // Late in the evening it is already the next day in universal time.
+  const late = "2027-01-02T05:10:00Z";
+  assert.deepEqual(read("3:21 pm today", late), { date: "2027-01-01", age: 0 });
+  assert.deepEqual(read("3:21 pm yesterday.", late), {
+    date: "2026-12-31",
+    age: 1,
+  });
+  assert.equal(read("No update today, the road is shut", late), null);
 });
 
 test("a damaged file, or one whose provider was dropped, leaves the index", async () => {

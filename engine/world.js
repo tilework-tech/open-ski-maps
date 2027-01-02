@@ -4,6 +4,7 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { landscape } from "./terrain.js";
 import { structures } from "./structures.js";
+import { roads } from "./roads.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
@@ -15,7 +16,6 @@ import { createCasters } from "./shades.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
-import { drawnGround } from "./lines.js";
 import { occluder } from "./occlusion.js";
 import { createStakes } from "./markers3d.js";
 import { remoteness } from "./ribbons.js";
@@ -146,7 +146,8 @@ export function world(
     }),
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
-  const snow = drawnGround(pack),
+  const streets = roads(scene, pack, prepared, light, land.fine, orbit),
+    { snow } = streets,
     { fine } = land,
     /** The surface under what moves, which follows streamed ground close up. */
     surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow,
@@ -570,6 +571,7 @@ export function world(
       night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
     );
     land.light();
+    streets.update(state);
     const key = [
       state.auto,
       light.position.x,
@@ -1003,6 +1005,7 @@ export function world(
           if (o.isInstancedMesh) o.dispose();
         });
       land.dispose();
+      streets.dispose();
       disposeModels();
       for (const item of [rt, bloom, output, sky, lines, stakes, marks])
         item.dispose();

@@ -14,7 +14,7 @@ const RIDGE = 0.95;
 /** How far the snow below a deck reaches under it, in meters. */
 const EDGE_BANK = 9;
 /** Meters between two sections of a ramp. */
-const STEP = 4.4;
+const STEP = 3.6;
 /** Across one half of a ramp: the track, its ridge, and the bank outside it. */
 const ACROSS = [0, 3.4, HALF, 8, BERM];
 const EVERY = 2 * ACROSS.length - 1 + 4;

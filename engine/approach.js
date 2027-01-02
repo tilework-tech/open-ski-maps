@@ -369,7 +369,14 @@ const NONE = 400;
  */
 export function approaches(
   ends,
-  { stations: others = [], buildings = [], water = [], woods },
+  {
+    stations: others = [],
+    buildings = [],
+    water = [],
+    roads = [],
+    lodges = [],
+    woods,
+  },
   snow,
 ) {
   const walls = [];
@@ -384,6 +391,21 @@ export function approaches(
     walls.push({ path, margin, hard, west, east, north, south });
   };
   for (const { path } of buildings) outline(path, 0.5, true);
+  // Keep the porch of a lodge free, and roads, where there is other snow.
+  for (const { path, name } of buildings) {
+    const middle = [0, 1].map(
+      (k) => path.reduce((sum, p) => sum + p[k], 0) / path.length,
+    );
+    if (
+      lodges.some(
+        (l) =>
+          (name && l.name === name) ||
+          Math.hypot(l.x - middle[0], l.z - middle[1]) < 38,
+      )
+    )
+      outline([...path, path[0]], 8, false);
+  }
+  for (const { path } of roads) outline(path, 6, false);
   for (const { path, lake, kind, underground } of water)
     if (!underground)
       if (lake) outline(path, 1, true);

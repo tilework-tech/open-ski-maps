@@ -1,44 +1,205 @@
 import * as T from "three";
-import { prop } from "./astra/prop.js";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
+import { groundColors } from "./palette.js";
 import { swap } from "./shader.js";
 
 const timber = 0x452c2c,
-  slate = 0x414455,
-  snow = 0xe4eff9;
-const siding = [0x975639, 0x804438, 0x745146, 0x526071];
-const palette = new Map();
-function rgb(hex) {
-  if (!palette.has(hex))
-    palette.set(
-      hex,
-      new T.Color(hex).toArray().map((c) => Math.round(255 * c)),
-    );
-  return palette.get(hex);
+  cedar = 0x945836,
+  snow = 0xe4eff9,
+  rail = 0xbd8152,
+  decking = 0x80503f;
+// Red above the paint range selects coursed stone in the trim pass.
+const masonry = new T.Color(2, 0, 0);
+const finishesById = [timber, cedar, snow, masonry, rail, decking];
+
+// The terrain pass keeps only the comparison depth attachment. Three's
+// default packed-color sampler would read an empty pixel here.
+const sunLoop = swap(
+  T.ShaderChunk.lights_fragment_begin,
+  "directionalShadowMap[ i ]",
+  "sunDepth",
+);
+const shadowGLSL = `
+ uniform highp sampler2DShadow sunDepth;
+ #include <shadowmap_pars_fragment>
+ float getShadow(sampler2DShadow depths,vec2 size,float intensity,float bias,float radius,vec4 coord){
+   vec3 at=coord.xyz/coord.w;
+   if(any(lessThan(at.xy,vec2(0.)))||any(greaterThan(at,vec3(1.))))return 1.;
+   return mix(1.,texture(depths,at+vec3(0.,0.,bias)),intensity);
+ }
+`;
+
+// The four bytes of each wall corner hold a bay number, finish, eave
+// height and height above the stone. Roof edges use the last byte for
+// the transition from dark fascia to the rolled lip of the snow.
+const finishGLSL = `
+ #ifdef GLAZED
+   // A single pass shades both the raised timber and the recessed glass.
+   // Filter the three lights and their transom down to a single lit pane.
+   vec2 edge=min(pane,1.-pane);
+   float rim=min(edge.x,edge.y);
+   float aa=max(.002,fwidth(rim)*.5);
+   float bar=min(abs(abs(pane.x-.5)-.155),abs(pane.y-.72));
+   float opening=smoothstep(.039-aa,.044+aa,rim)*smoothstep(.011-aa,.018+aa,bar);
+   float recess=.52+.48*smoothstep(.032,.108,rim);
+   vec3 glow=diffuse*vColor.rgb*mix(vec3(.53,.52,.6),vec3(1.41,1.36,1.23),pane.y);
+   outgoingLight=mix(outgoingLight*vec3(.075,.033,.026),glow*recess,opening);
+ #else
+ float dist=length(vViewPosition);
+ vec3 site=cameraPosition-vViewPosition*mat3(viewMatrix);
+ float cap=0.;
+ #ifdef WOODWORK
+   vec3 paint=trimColor;
+   cap=step(.8,paint.b);
+   // Chimney shafts use the same coursing as the plinth.
+   if(paint.r>1.){
+     float row=site.y*1.7;
+     vec2 stone=vec2(site.x+site.z+floor(row)*.53,row);
+     float face=fract(dot(floor(stone),vec2(.31,.67)));
+     vec2 joint=smoothstep(vec2(.4),vec2(.5),abs(fract(stone)-.5));
+     paint=vec3(.215,.173,.148)*(.8+.4*face-.49*max(joint.x,joint.y));
+   }
+   outgoingLight*=paint;
+ #else
+   vec4 wall=vColor*255.;
+   float h=wall.a*.5-64., eave=wall.b*.5;
+   float u=wall.r;
+   vec2 pixel=max(fwidth(vec2(u,h)),vec2(.002,.02));
+   if(eave<.1){
+     cap=smoothstep(61.55,62.25,h);
+     outgoingLight*=vec3(.068,.034,.026);
+   }else if(dot(normal,viewMatrix[1].xyz)<-.4){
+     outgoingLight*=vec3(.085,.047,.04);
+   }else{
+     float course=floor(h*1.36);
+     vec2 block=vec2(u*3.8+course*.47,h*1.36);
+     float fleck=fract(dot(floor(block),vec2(.37,.71)));
+     vec2 mortar=smoothstep(vec2(.43,.38),vec2(.5),abs(fract(block)-.5));
+     float fine=1.-smoothstep(.14,.85,pixel.y);
+     vec3 stone=mix(vec3(.113,.095,.103),vec3(.25,.204,.17),.33+fine*(fleck-.4));
+     stone*=1.-.44*fine*max(mortar.x,mortar.y);
+     float board=u*10., seam=abs(fract(board)-.5);
+     float stain=mod(floor(wall.g+.5),8.)/8.;
+     vec3 wood=mix(vec3(.13,.055,.035),vec3(.36,.166,.068),stain);
+     float grain=fract(floor(board)*.618);
+     wood*=1.+fine*(grain*.24-.14+.38*smoothstep(.28,.36,seam)-.85*smoothstep(.4,.49,seam));
+     wood*=.64+.36*smoothstep(0.,2.7,eave-h);
+     float ledge=1.-smoothstep(.12,.33+pixel.y,abs(h));
+     outgoingLight*=mix(stone,wood,smoothstep(-.1,.1,h))*(1.-.55*ledge);
+     // Smaller houses share a row of windows across each wall. Keep
+     // mullions and recessed reveals in one pass, even at map scale.
+     if(wall.g<7.5 && h>0.){
+       vec2 pane=vec2(fract(u),h/max(eave,1.));
+       vec2 p=abs(pane-.5);
+       vec2 edge=p-vec2(.29,.228);
+       float frame=max(edge.x,edge.y);
+       float aa=max(pixel.x,pixel.y/eave)*.5;
+       float light=fract(floor(u)*.37+stain);
+       vec3 glow=hearth*(.44+.75*pane.y)*(.34+.66*light);
+       float lit=1.-smoothstep(-.025-aa,-.012+aa,frame);
+       lit*=smoothstep(.008,.023+aa,min(p.x,abs(pane.y-.565)));
+       outgoingLight=mix(outgoingLight,vec3(.032,.016,.02),1.-smoothstep(.016-aa,.03+aa,frame));
+       outgoingLight=mix(outgoingLight,glow,lit);
+     }
+   }
+ #endif
+ float direct=clamp(reflectedLight.directDiffuse.r,0.,1.);
+ float sun=.65*smoothstep(.01,.85,direct)+.35*direct;
+ // Snow settles in shallow bands across the pitch. The windward
+ // side catches less light than a level field of unbroken snow.
+ float ripple=sin(site.x*.87+site.z*.23)+sin(site.z*1.9-site.x*.52);
+ float drift=smoothstep(-1.,1.,ripple)*.065*(1.-smoothstep(160.,620.,dist));
+ vec3 roofTone=mix(roofShade,roofSnow,sun*(.76+.17*dot(normal,viewMatrix[1].xyz)-drift));
+ outgoingLight=mix(outgoingLight,.92*pow(roofTone,vec3(2.28)),cap);
+ float air=hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*.6;
+ outgoingLight=mix(outgoingLight,roofAir,air+cloudiness*smoothstep(650.,8000.,dist)*.55);
+ #endif
+ #include <opaque_fragment>
+`;
+
+function finishes(scene) {
+  const glass = material(false, "GLAZED");
+  const sun = scene.children.find((o) => o.isDirectionalLight);
+  const uniforms = {
+    sunDepth: { value: sun?.shadow.map?.depthTexture },
+    roofSnow: { value: new T.Vector3() },
+    roofShade: { value: new T.Vector3() },
+    roofAir: { value: new T.Vector3() },
+    hearth: { value: glass.color },
+    hazeAmount: { value: 0 },
+    cloudiness: { value: 0 },
+  };
+  function material(vertexColors, kind) {
+    const m = new T.MeshLambertMaterial({ vertexColors, flatShading: true });
+    if (kind) m.defines = { [kind]: 1 };
+    m.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, uniforms);
+      // Corners are shared between faces. Fragment derivatives give the
+      // face normal. Use the sun's depth bias without a vertex normal.
+      s.vertexShader = swap(
+        s.vertexShader,
+        "#include <shadowmap_vertex>",
+        `
+       #if defined(USE_SHADOWMAP) && NUM_DIR_LIGHT_SHADOWS > 0
+         vDirectionalShadowCoord[0]=directionalShadowMatrix[0]*worldPosition;
+       #endif
+      `,
+      );
+      if (kind === "GLAZED")
+        s.vertexShader =
+          "varying vec2 pane;\n" +
+          swap(
+            s.vertexShader,
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\n pane=position.xy+.5;",
+          );
+      let frag = swap(
+        s.fragmentShader,
+        "#include <shadowmap_pars_fragment>",
+        shadowGLSL,
+      );
+      frag = swap(frag, "#include <lights_fragment_begin>", sunLoop);
+      frag = swap(
+        frag,
+        "#include <color_fragment>",
+        "diffuseColor.rgb=vec3(1.);",
+      );
+      if (kind === "WOODWORK") {
+        s.uniforms.paints = { value: finishesById.map((c) => new T.Color(c)) };
+        s.vertexShader =
+          `
+          uniform vec3 paints[${finishesById.length}];
+          attribute float shadeId;
+          varying vec3 trimColor;
+        ` +
+          swap(
+            s.vertexShader,
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
+          );
+        frag = "varying vec3 trimColor;\n" + frag;
+      }
+      if (kind === "GLAZED") frag = "varying vec2 pane;\n" + frag;
+      s.fragmentShader =
+        `
+       uniform vec3 roofSnow,roofShade,roofAir,hearth;
+       uniform float hazeAmount,cloudiness;
+      ` + swap(frag, "#include <opaque_fragment>", finishGLSL);
+    };
+    return m;
+  }
+  function update({ style, sky = {} }) {
+    const colors = groundColors(style, sky);
+    uniforms.roofSnow.value.fromArray(colors.snow);
+    uniforms.roofShade.value.fromArray(colors.shade);
+    uniforms.roofAir.value.fromArray(colors.haze.map((x) => 0.92 * x ** 2.28));
+    uniforms.hazeAmount.value = sky.haze ?? 1;
+    uniforms.cloudiness.value = sky.cloudiness ?? 0;
+  }
+  return { material, update, glass };
 }
 
-// Shared corners and flat fragment normals keep a whole village small.
-// The spare color byte measures height above the masonry in half metres.
-function village(group) {
-  const material = new T.MeshLambertMaterial({
-    vertexColors: true,
-    flatShading: true,
-  });
-  material.onBeforeCompile = (s) => {
-    s.fragmentShader = swap(
-      s.fragmentShader,
-      "#include <color_fragment>",
-      `
-   float h = vColor.a * 127.5 - 64.;
-   float seam = max(.025, fwidth(h));
-   vec3 stone = vec3(.116,.111,.137);
-   float course = abs(fract(h * 1.4) - .5);
-   float joint = (1.-smoothstep(.01, .02+seam, course)) * (1.-smoothstep(.02,.4,seam));
-   diffuseColor.rgb *= mix(stone, vColor.rgb, smoothstep(-seam,seam,h)) * (1.-.13*joint);
-   // Fascia shares vertices with both soffit and cap.
-   if(h>=60.) diffuseColor.rgb=mix(vec3(.045,.031,.037),vec3(.78,.86,.94),smoothstep(61.7-seam,61.7+seam,h));
- `,
-    );
-  };
+function village(group, material) {
   // A village can have thousands of buildings. Fixed arrays hold as many corners
   // as 16 bits can number, and each mesh gets a copy of the part in use.
   const MOST = 1 << 16;
@@ -47,26 +208,39 @@ function village(group) {
     used = 0;
   function finish() {
     if (!used) return;
-    const g = new T.BufferGeometry(),
-      attribute = (array, size, whole) =>
-        new T.BufferAttribute(array.slice(0, points * size), size, whole);
-    g.setAttribute("position", attribute(pos, 3));
-    g.setAttribute("color", attribute(color, 4, true));
+    const g = new T.BufferGeometry();
+    // Local 16-bit positions leave room for porches in dense villages.
+    // A four-component stride stays aligned on Metal. The mesh transform
+    // also restores world coordinates for shadow passes and ray casts.
+    const bounds = new T.Box3().setFromArray(pos.subarray(0, points * 3));
+    const scale = bounds.getSize(new T.Vector3()).divideScalar(65535);
+    const coords = new Uint16Array(points * 4);
+    for (let i = 0; i < points; i++) {
+      coords[4 * i] = Math.round((pos[3 * i] - bounds.min.x) / scale.x);
+      coords[4 * i + 1] = Math.round((pos[3 * i + 1] - bounds.min.y) / scale.y);
+      coords[4 * i + 2] = Math.round((pos[3 * i + 2] - bounds.min.z) / scale.z);
+    }
+    g.setAttribute("position", new T.BufferAttribute(coords, 4));
+    g.setAttribute(
+      "color",
+      new T.BufferAttribute(color.slice(0, 4 * points), 4, true),
+    );
     g.setIndex(new T.BufferAttribute(indices.slice(0, used), 1));
     const mesh = new T.Mesh(g, material);
-    mesh.castShadow = true;
+    mesh.position.copy(bounds.min);
+    mesh.scale.copy(scale);
+    mesh.castShadow = mesh.receiveShadow = true;
     group.add(mesh);
     points = used = 0;
   }
-  function point(x, y, z, tint, h = 60) {
+  function point(x, y, z, h = 63.5, bay = 0, finish = 0, high = 0) {
     pos[points * 3] = x;
     pos[points * 3 + 1] = y;
     pos[points * 3 + 2] = z;
-    const [red, green, blue] = rgb(tint),
-      at = points * 4;
-    color[at] = red;
-    color[at + 1] = green;
-    color[at + 2] = blue;
+    const at = points * 4;
+    color[at] = bay;
+    color[at + 1] = finish;
+    color[at + 2] = Math.min(255, Math.round(2 * high));
     color[at + 3] = Math.max(0, Math.min(255, Math.round(128 + 2 * h)));
     return points++;
   }
@@ -90,7 +264,7 @@ function village(group) {
     indices ??= new Uint16Array(6 * MOST);
     // Four corners at each point of the outline and wherever the ridge cuts it, and
     // one where it cuts the roof.
-    if (points + 10 * (path.length + 2) > MOST) finish();
+    if (points + 10 * path.length + 32 > MOST) finish();
     const outline = path.map(([x, z]) => new T.Vector2(x, -z));
     if (outline[0].equals(outline.at(-1))) outline.pop();
     if (T.ShapeUtils.isClockWise(outline)) outline.reverse();
@@ -103,6 +277,10 @@ function village(group) {
       return { a, b, w, dx: u / (w || 1), dz: v / (w || 1) };
     });
     const front = edges.reduce((a, b) => (a.w > b.w ? a : b));
+    const large = front.w >= 35 && high >= 9;
+    const entry = (large || detail) && front.w >= 10 && high >= 8;
+    const seed = Math.abs(Math.floor(front.a.x * 13 + front.a.z * 7));
+    const shed = !detail && front.w < 22 && seed % 4 === 0;
     let low = Infinity,
       top = -Infinity,
       sum = 0;
@@ -126,30 +304,63 @@ function village(group) {
       lo = Math.min(...cross),
       hi = Math.max(...cross),
       mid = (lo + hi) / 2;
-    const pitch = Math.min(0.52, 18 / (hi - lo));
-    const ridge = eave + (pitch * (hi - lo)) / 2;
-    const wall =
-      siding[Math.abs(Math.floor(front.a.x + front.a.z)) % siding.length];
-    const wood = detail ? 0x965539 : wall;
+    const pitch = Math.min(
+      shed ? 0.24 : 0.47 + (seed % 5) * 0.065,
+      19 / (hi - lo),
+    );
+    const axis = shed ? lo - 3 : mid;
+    const ridge = eave + (hi - axis) * pitch;
+    const wood = (detail ? 8 : 0) + (seed % 8);
+    // One integer interval per window bay, including along gable walls.
+    // Reverse the count on very long outlines to stay within one byte.
+    let bay = 0,
+      direction = 1;
+    for (const edge of edges) {
+      edge.a.bay = bay;
+      const count = Math.min(100, Math.round(edge.w / 5.8));
+      if (bay + direction * count > 255 || bay + direction * count < 0)
+        direction = -direction;
+      bay += direction * count;
+      edge.endBay = bay;
+    }
     // Offset along the bisector. Limit the miter at acute corners and tiny notches.
     for (const [i, b] of edges.entries()) {
       const a = edges.at(i - 1),
         p = b.a;
-      const reach = Math.min(detail ? 1.65 : 0.85, 0.4 * a.w, 0.4 * b.w);
+      const reach = Math.min(entry ? 2 : 1.24, 0.4 * a.w, 0.4 * b.w);
       const scale = reach / Math.max(0.65, 1 + a.dx * b.dx + a.dz * b.dz);
       p.ox = p.x - (a.dz + b.dz) * scale;
       p.oz = p.z + (a.dx + b.dx) * scale;
-      p.d = p.oz * front.dx - p.ox * front.dz - mid;
+      p.d = p.oz * front.dx - p.ox * front.dz - axis;
       outline[i].set(p.ox, -p.oz);
     }
-    function corner(p) {
-      const y = ridge - Math.abs(across(p) - mid) * pitch;
-      const lip = ridge - Math.abs(p.d) * pitch;
-      p.base = point(p.x, low - 6, p.z, wood, low - 6 - plinth);
-      p.lintel = point(p.x, y - 0.6, p.z, wood, Math.min(59, y - 0.6 - plinth));
-      p.soffit = point(p.ox, lip - 0.55, p.oz, timber);
+    function wall(p) {
+      const y = ridge - Math.abs(across(p) - axis) * pitch;
 
-      p.cap = point(p.ox, lip + 0.55, p.oz, snow, 63.5);
+      p.base = point(
+        p.x,
+        low - 6,
+        p.z,
+        low - 6 - plinth,
+        p.bay,
+        wood,
+        eave - plinth,
+      );
+      p.lintel = point(
+        p.x,
+        y - 0.6,
+        p.z,
+        Math.min(59, y - 0.6 - plinth),
+        p.bay,
+        wood,
+        eave - plinth,
+      );
+    }
+    function corner(p) {
+      wall(p);
+      const lip = ridge - Math.abs(p.d) * pitch;
+      p.soffit = point(p.ox, lip - 0.62, p.oz, 60);
+      p.cap = point(p.ox, lip + 0.58, p.oz);
     }
     ring.forEach(corner);
     function join(a, b) {
@@ -178,9 +389,15 @@ function village(group) {
       return cuts.get(key);
     }
     const ends = [];
-    for (const { a, b } of edges) {
+    for (const { a, b: next, endBay } of edges) {
+      let b = next;
+      // The seam needs both the first and last bay numbers.
+      if (next.bay !== endBay) {
+        b = { ...next, bay: endBay };
+        wall(b);
+      }
       // Pair successive crossings, so a ridge never bridges a courtyard.
-      if (detail && a.d < 0 !== b.d < 0) {
+      if (entry && a.d < 0 !== b.d < 0) {
         const p = a.d === 0 ? a : b.d === 0 ? b : cut(a, b);
         ends.push(
           (p.ox - front.a.x) * front.dx + (p.oz - front.a.z) * front.dz,
@@ -188,6 +405,7 @@ function village(group) {
       }
       if (a.d * b.d < 0) {
         const p = cut(a, b);
+        p.bay = Math.round(a.bay + ((b.bay - a.bay) * a.d) / (a.d - b.d));
         corner(p);
         join(a, p);
         join(p, b);
@@ -206,7 +424,7 @@ function village(group) {
           if (a.d * sign >= 0) poly.push(a.cap);
           if (a.d * b.d < 0) {
             const p = cut(a, b);
-            p.cap ??= point(p.ox, ridge + 0.55, p.oz, snow, 63.5);
+            p.cap ??= point(p.ox, ridge + 0.58, p.oz);
             poly.push(p.cap);
           }
         });
@@ -214,8 +432,29 @@ function village(group) {
           triangle(poly[0], poly[j - 1], poly[j]);
       }
     }
+    // Close each attic under a cross roof without adding another draw.
+    function attic(t, y, out, half, rise, depth) {
+      const { a, dx, dz } = front;
+      function end(x, level, d) {
+        return point(a.x + dx * x - dz * d, level, a.z + dz * x + dx * d, 60);
+      }
+      const back = out - depth;
+      const left = end(t - half, y, out),
+        right = end(t + half, y, out),
+        peak = end(t, y + rise, out);
+      const l = end(t - half, y, back),
+        r = end(t + half, y, back),
+        p = end(t, y + rise, back);
+      triangle(left, right, peak);
+      triangle(l, p, r);
+      quad(l, left, peak, p);
+      quad(right, r, p, peak);
+      quad(l, r, right, left);
+    }
     return {
+      attic,
       edges,
+      entry,
       front,
       eave,
       plinth,
@@ -230,121 +469,265 @@ function village(group) {
   return { build, finish };
 }
 
-// The frame shares its transform with the recessed pane. Local Z faces out.
+// Three rings form the back, crown and inner bevel of the casing.
+// The pane closes the innermost ring. Local Z faces out.
 function windowFrame() {
-  const { part, finish } = prop();
-  function bar(color, x, y, z, w, h, d) {
-    const box = new T.BoxGeometry();
-    // Keep the front and the long sides. The other faces are embedded
-    // in masonry or covered by the adjoining bars.
-    const normal = box.attributes.normal,
-      indices = [];
-    for (const i of box.index.array) {
-      if (normal.getZ(i) > 0 || (w > h ? normal.getY(i) : normal.getX(i)))
-        indices.push(i);
+  const geometry = new T.BufferGeometry();
+  const positions = [],
+    indices = [];
+  for (const [radius, depth] of [
+    [0.55, -0.65],
+    [0.5, 1.86],
+    [0.461, 0.5],
+  ]) {
+    for (const [x, y] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ]) {
+      positions.push(x * radius, y * radius, depth);
     }
-    box.setIndex(indices);
-    part(color, x, y, z, w, h, d, 0, box);
   }
-  for (const side of [-1, 1]) {
-    bar(timber, side * 0.5, 0, 0.78, 0.048, 1, 1.9);
-    bar(side === 1 ? timber : 0xbd8152, 0, side * 0.5, 0.82, 1.08, 0.058, 2.2);
+  for (let i = 0; i < 8; i++) {
+    const next = i % 4 === 3 ? i - 3 : i + 1;
+    indices.push(i, next, next + 4, i, next + 4, i + 4);
   }
-  bar(slate, 0, 0, 0.67, 0.032, 1, 1.41);
-  bar(slate, 0, 0.24, 0.67, 1, 0.031, 1.42);
-  return finish();
+  indices.push(8, 9, 10, 8, 10, 11);
+  geometry.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  return geometry;
 }
 
-function facades(group, height) {
+// Box corners repeat in the same order. Reuse one index buffer across
+// batches and apply each transform once. Eight bytes per corner
+// store a position relative to the batch bounds and a paint number.
+function trimBatches(group, list, shape, material) {
+  const size = Math.min(512, list.length);
+  const base = shape.getAttribute("position"),
+    pattern = shape.index.array;
+  const index = new T.Uint16BufferAttribute(size * pattern.length, 1);
+  for (let i = 0; i < size; i++) {
+    for (let k = 0; k < pattern.length; k++)
+      index.array[i * pattern.length + k] = i * base.count + pattern[k];
+  }
+  const corner = new T.Vector3(),
+    bounds = new T.Box3();
+  const positions = new Float64Array(size * base.count * 3);
+  for (let start = 0; start < list.length; start += size) {
+    const count = Math.min(list.length - start, size);
+    const data = new T.InterleavedBuffer(
+      new Uint16Array(count * base.count * 4),
+      4,
+    );
+    bounds.makeEmpty();
+    let n = 0;
+    for (let i = start; i < start + count; i++) {
+      const { matrix, color } = list[i];
+      const id = finishesById.indexOf(color);
+      for (let k = 0; k < base.count; k++) {
+        corner.fromBufferAttribute(base, k).applyMatrix4(matrix);
+        bounds.expandByPoint(corner);
+        corner.toArray(positions, n * 3);
+        data.array[n * 4 + 3] = id;
+        n++;
+      }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.InterleavedBufferAttribute(data, 3, 0));
+    g.setAttribute("shadeId", new T.InterleavedBufferAttribute(data, 1, 3));
+    g.setIndex(index);
+    g.setDrawRange(0, count * pattern.length);
+    const mesh = new T.Mesh(g, material);
+    mesh.position.copy(bounds.min);
+    bounds.getSize(mesh.scale).divideScalar(65535);
+    for (let i = 0; i < n; i++) {
+      corner
+        .fromArray(positions, i * 3)
+        .sub(mesh.position)
+        .divide(mesh.scale)
+        .round()
+        .toArray(data.array, i * 4);
+    }
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+}
+
+function facades(group, height, glass, material) {
   const frames = [],
     panes = [];
-  const glass = new T.MeshBasicMaterial();
-  glass.onBeforeCompile = (s) => {
-    s.vertexShader =
-      "varying float reflection;\n" +
-      swap(
-        s.vertexShader,
-        "#include <begin_vertex>",
-        "#include <begin_vertex>\n reflection=position.y+.5;",
-      );
-    s.fragmentShader =
-      "varying float reflection;\n" +
-      swap(
-        s.fragmentShader,
-        "#include <color_fragment>",
-        `
- #include <color_fragment>
- diffuseColor.rgb *= mix(vec3(.52,.58,.7), vec3(1.5,1.39,1.25), reflection);
- `,
-      );
-  };
   function decorate(
-    { edges, front, eave, plinth, floor, ridge, pitch, mid, across, ends },
+    {
+      attic,
+      edges,
+      entry: hasEntry,
+      front,
+      eave,
+      plinth,
+      floor,
+      ridge,
+      pitch,
+      mid,
+      across,
+      ends,
+    },
     lodge,
     detail,
   ) {
     const h = eave - plinth;
     for (const edge of edges) {
       const { a, dx, dz, w } = edge;
-      if (w < 1.8) continue;
-      const yaw = -Math.atan2(dz, dx);
-      function part(t, y, out, width, high, depth, color) {
-        const matrix = new T.Matrix4()
-          .makeRotationY(yaw)
-          .scale(new T.Vector3(width, high, depth))
-          .setPosition(a.x + dx * t - dz * out, y, a.z + dz * t + dx * out);
+      const entrance = hasEntry && edge === front;
+      if (w < 1.8 || (!detail && !entrance)) continue;
+      const t = w / 2;
+      const grade = (out, along = t) =>
+        height(a.x + dx * along - dz * out, a.z + dz * along + dx * out);
+      const porch = entrance ? Math.max(floor + 0.72, grade(3) + 0.45) : 0;
+      const awning = porch + Math.min(6.1, h * 0.56);
+      const entry = entrance && awning <= eave - 1;
+
+      function part(t, y, out, width, high, depth, color, tilt = 0) {
+        // Build the frame directly from its wall tangent and outward normal.
+        const c = Math.cos(tilt),
+          s = Math.sin(tilt);
+        const matrix = new T.Matrix4().set(
+          dx * c * width, -dx * s * high, -dz * depth, a.x + dx * t - dz * out,
+          s * width, c * high, 0, y,
+          dz * c * width, -dz * s * high, dx * depth, a.z + dz * t + dx * out,
+          0, 0, 0, 1
+        ); // prettier-ignore
         if (color) frames.push({ matrix, color });
         else panes.push(matrix);
       }
-      if (!detail) {
-        if (edge === front && w > 5)
-          part(
-            w / 2,
-            plinth + h * 0.54,
-            0.12,
-            Math.min(7, w * 0.72),
-            Math.min(h * 0.52, 4.8),
-            0.22,
-          );
-        continue;
-      }
-      const entry = lodge && edge === front && w >= 10;
-      const bays = Math.max(1, Math.round(w / 6));
-      const width = w / bays;
-      const rows = h > 13 ? 2 : 1,
-        row = h / rows;
-      part(w / 2, plinth, 0.17, w, 0.52, 0.66, slate);
-      part(w / 2, eave - 1, 0.25, w, 0.74, 0.82, timber);
-      if (rows > 1) part(w / 2, plinth + row, 0.25, w, 0.63, 0.88, timber);
-      for (let i = 0; i <= bays; i++) {
-        const t = i * width;
-        const peak =
-          ridge -
-          Math.abs(across({ x: a.x + t * dx, z: a.z + t * dz }) - mid) * pitch -
-          0.65;
-        part(t, (peak + plinth) / 2, 0.24, 0.49, peak - plinth, 0.78, timber);
-        if (i === bays || width < 3) continue;
-        const center = t + width / 2;
-        for (let j = 0; j < rows; j++) {
-          if (entry && j === 0 && Math.abs(center - w / 2) < width * 0.5 + 2)
-            continue;
-          const wide = width * (lodge ? 0.81 : 0.67),
-            tall = Math.min(6.7, row * 0.7);
-          const y = plinth + (j + 0.48) * row;
-          part(center, y, 0.1, wide, tall, 0.22);
+      if (detail) {
+        const bays = Math.max(1, Math.round(w / 5.8));
+        const width = w / bays;
+        const rows = h > 13 ? 2 : 1,
+          row = h / rows;
+        part(w / 2, plinth, 0.17, w, 0.52, 0.76, timber);
+        part(w / 2, eave - 1, 0.25, w, 0.74, 0.82, timber);
+        if (rows > 1) part(w / 2, plinth + row, 0.25, w, 0.63, 0.88, timber);
+        for (let i = 0; i <= bays; i++) {
+          const t = i * width;
+          const peak =
+            ridge -
+            Math.abs(across({ x: a.x + t * dx, z: a.z + t * dz }) - mid) *
+              pitch -
+            0.65;
+          part(t, (peak + plinth) / 2, 0.24, 0.43, peak - plinth, 0.78, timber);
+          if (i === bays || width < 3) continue;
+          const center = t + width / 2;
+          for (let j = 0; j < rows; j++) {
+            if (entry && j === 0 && Math.abs(center - w / 2) < width * 0.5 + 2)
+              continue;
+            const wide = width * (lodge ? 0.68 : 0.6),
+              tall = Math.min(5.3, row * 0.64);
+            const y = plinth + (j + 0.48) * row;
+            part(center, y, 0.1, wide, tall, 0.22);
+          }
         }
       }
       if (!entry) continue;
-      const t = w / 2,
-        deck = Math.min(19, w - 0.5);
-      const porch = floor + 0.48;
-      const awning = porch + Math.min(6.6, h * 0.61);
-      part(t, porch - 0.42, 2.85, deck, 0.85, 6, 0x80503f);
+      const deck = Math.min(19, w - 0.5);
+      part(t, porch - 0.42, 2.85, deck, 0.85, 6, decking);
+      // Sample ground beyond the deck. On steep banks stone
+      // risers extend below grade, just like the main foundation.
+      const steps = T.MathUtils.clamp(
+        Math.ceil((porch - grade(9)) / 0.38),
+        2,
+        12,
+      );
+      const rise = Math.max(0.16, (porch - grade(5.85 + steps * 0.58)) / steps);
+      for (let j = 0; j < steps; j++) {
+        const out = 6.14 + j * 0.58,
+          ground =
+            Math.min(grade(out), grade(out, t - 3.4), grade(out, t + 3.4)) -
+            0.85,
+          step = porch - (j + 1) * rise;
+        if (ground < step) {
+          part(t, (ground + step) * 0.5, out, 6.8, step - ground, 0.6, masonry);
+          part(t, step, out, 6.95, 0.14, 0.65, snow);
+        }
+      }
       part(t, (porch + awning) / 2, 0.35, 4.8, awning - porch, 0.95, timber);
       part(t, (porch + awning) / 2, 0.88, 3.98, awning - porch - 0.7, 0.18);
       part(t, (porch + awning) / 2, 1, 0.19, awning - porch, 0.3, timber);
-      part(t, awning, 2.84, 9, 0.55, 6, timber);
-      part(t, awning + 0.5, 2.84, 9.35, 0.5, 6.38, snow);
+      for (const side of [-1, 1]) {
+        part(t + side * 2.9, porch + 3, 0.24, 0.52, 1.06, 0.37);
+        part(t + side * 2.9, porch + 3.6, 0.24, 0.75, 0.2, 0.63, timber);
+      }
+      // Paired sloping timbers and their snow, with a recessed truss
+      // under the front edge. Local +Z points out of the doorway.
+      function gable(x, y, out, half, depth, slope) {
+        const tilt = Math.atan(slope);
+        const run = half / Math.cos(tilt);
+        for (const side of [-1, 1]) {
+          const at = x + side * half * 0.5;
+          part(
+            at,
+            y + half * slope * 0.5,
+            out,
+            run + 0.15,
+            0.52,
+            depth,
+            timber,
+            -side * tilt,
+          );
+          part(
+            at,
+            y + half * slope * 0.5 + 0.5,
+            out,
+            run + 0.24,
+            0.52,
+            depth + 0.24,
+            snow,
+            -side * tilt,
+          );
+        }
+        part(
+          x,
+          y - 0.12,
+          out + depth * 0.5 - 0.48,
+          half * 1.72,
+          0.42,
+          0.52,
+          cedar,
+        );
+        part(
+          x,
+          y + half * slope * 0.45,
+          out + depth * 0.5 - 0.48,
+          0.32,
+          half * slope,
+          0.46,
+          cedar,
+        );
+      }
+      gable(t, awning, 2.88, 4.85, 6.22, 0.48);
+      // A lower cross ridge intersects the main pitch before the apex.
+      const inset = across(a) - mid;
+      const lip = ridge - inset * pitch;
+      const half = Math.min(7.5, w * 0.32, inset * 0.8);
+      if (half > 2.8) {
+        const rise = Math.min(half * 0.84, inset * pitch * 0.86);
+        const depth = rise / pitch + 3;
+        gable(t, lip - 0.12, 3.1 - depth * 0.5, half, depth, rise / half);
+        attic(t, lip - 0.28, 2.38, half * 0.94, rise * 0.94, depth - 0.85);
+        // Glazed dormer face, with the cheeks sunk into the main pitch.
+        part(t, lip - 0.44, 1, half * 1.58, 1.34, 2.77, timber);
+        const tall = Math.min(2.8, rise * 0.45);
+        part(t, lip + tall * 0.5, 2.43, half * 0.87, tall, 0.15);
+        if (lodge && w > 30 && inset > 7) {
+          for (const side of [-1, 1]) {
+            const x = t + side * w * 0.326;
+            gable(x, lip + 0.48, -1.3, 3.2, 6, 0.78);
+            attic(x, lip + 0.24, 1, 2.94, 2.31, 5);
+            part(x, lip + 0.06, -0.2, 4.5, 1.54, 2.42, timber);
+            part(x, lip + 0.84, 1.05, 2.55, 1.32, 0.15);
+          }
+        }
+      }
       for (const side of [-1, 1]) {
         part(
           t + side * 3.7,
@@ -360,6 +743,16 @@ function facades(group, height) {
           const ground =
             height(a.x + dx * along - dz * 5.38, a.z + dz * along + dx * 5.38) -
             2;
+          if (ground < porch - 0.4)
+            part(
+              along,
+              (ground + porch - 0.4) / 2,
+              5.38,
+              0.95,
+              porch - 0.4 - ground,
+              0.95,
+              masonry,
+            );
           const top = porch + 1.8;
           if (ground < top)
             part(
@@ -374,13 +767,45 @@ function facades(group, height) {
         }
         part(
           t + side * (deck / 4 + 1.75),
+          porch + 1.91,
+          5.38,
+          deck / 2 - 3.5,
+          0.16,
+          0.47,
+          snow,
+        );
+        part(
+          t + side * (deck / 4 + 1.75),
           porch + 1.73,
           5.38,
           deck / 2 - 3.5,
           0.22,
           0.4,
-          0xbd8152,
+          rail,
         );
+      }
+      // A timber gallery runs out to the gabled porch on either side.
+      if (h > 12) {
+        const level = plinth + h * 0.5;
+        for (const side of [-1, 1]) {
+          const length = (w - 11) * 0.5;
+          if (length < 3) continue;
+          const x = t + side * (5 + length * 0.5);
+          part(x, level, 1.4, length, 0.65, 3, timber);
+          part(x, level + 1.76, 2.7, length, 0.26, 0.36, cedar);
+          part(x, level + 1.98, 2.7, length, 0.2, 0.42, snow);
+          const n = Math.ceil(length / 1.72);
+          for (let j = 0; j <= n; j++)
+            part(
+              x + length * (j / n - 0.5),
+              level + 0.93,
+              2.7,
+              0.21,
+              1.6,
+              0.28,
+              timber,
+            );
+        }
       }
       const center = mid - across(a);
       let span = 0,
@@ -395,7 +820,7 @@ function facades(group, height) {
           width,
           0.32,
           0.81,
-          0xd6e5f2,
+          snow,
         );
         if (width > span) {
           span = width;
@@ -403,49 +828,34 @@ function facades(group, height) {
         }
       }
       if (span > 7) {
-        part(chimney, ridge + 1.3, center, 1.67, 4, 1.71, slate);
-        part(chimney, ridge + 3.43, center, 2.2, 0.44, 2.2, timber);
-        part(chimney, ridge + 3.77, center, 2.24, 0.26, 2.24, snow);
+        part(chimney, ridge + 1.3, center, 2.2, 5, 2.1, masonry);
+        part(chimney, ridge + 3.93, center, 2.72, 0.44, 2.72, timber);
+        part(chimney, ridge + 4.31, center, 2.84, 0.38, 2.84, snow);
       }
     }
   }
   function finish() {
-    for (const list of [frames, panes]) {
-      if (!list.length) continue;
-      const windows = list === panes;
-      const mesh = new T.InstancedMesh(
-        windows
-          ? new T.PlaneGeometry().translate(0, 0, 0.5)
-          : new T.BoxGeometry(),
-        windows ? glass : new T.MeshLambertMaterial(),
-        list.length,
+    if (frames.length) {
+      const box = mergeVertices(
+        new T.BoxGeometry().deleteAttribute("normal").deleteAttribute("uv"),
       );
-      list.forEach((v, i) => {
-        mesh.setMatrixAt(i, windows ? v : v.matrix);
+      trimBatches(group, frames, box, material(false, "WOODWORK"));
+    }
+    if (panes.length) {
+      const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
+      panes.forEach((matrix, i) => {
+        mesh.setMatrixAt(i, matrix);
         mesh.setColorAt(
           i,
-          windows
-            ? new T.Color().setScalar(
-                i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1,
-              )
-            : new T.Color(v.color),
+          new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
         );
       });
-      mesh.castShadow = !windows;
+      mesh.castShadow = mesh.receiveShadow = true;
       mesh.computeBoundingSphere();
       group.add(mesh);
-      if (windows) {
-        const trim = new T.InstancedMesh(
-          windowFrame(),
-          new T.MeshLambertMaterial({ vertexColors: true }),
-          list.length,
-        );
-        trim.instanceMatrix = mesh.instanceMatrix;
-        group.add(trim);
-      }
     }
   }
-  return { decorate, finish, glass };
+  return { decorate, finish };
 }
 
 function streetlights(scene, { roads, radius, height }) {
@@ -512,8 +922,9 @@ function streetlights(scene, { roads, radius, height }) {
 export function structures(scene, pack) {
   const group = new T.Group();
   scene.add(group);
-  const shells = village(group),
-    { decorate, finish, glass } = facades(group, pack.height);
+  const { glass, material, update } = finishes(scene);
+  const shells = village(group, material(true)),
+    { decorate, finish } = facades(group, pack.height, glass, material);
   const labels = [
     ...pack.lodges,
     ...pack.places.filter((l) => l.kind !== "peak"),
@@ -538,14 +949,15 @@ export function structures(scene, pack) {
   finish();
   const lamps = streetlights(scene, pack);
   return (state) => {
+    update(state);
     group.visible = state.layers.places;
     lamps.visible = state.style === 3;
     glass.color.setRGB(
       ...(state.style === 3
-        ? [2.7, 1.08, 0.3]
+        ? [2.23, 0.89, 0.23]
         : state.style === 1
           ? [0.082, 0.196, 0.295]
-          : [1.66, 0.76, 0.25]),
+          : [1.35, 0.59, 0.18]),
     );
   };
 }

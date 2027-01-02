@@ -179,9 +179,11 @@ async function pinFor(page: Page, name: string) {
 test('homepage, animated region and cluster zoom, then pin to terrain and back', async ({ page }) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Open Ski Maps' })).toBeVisible()
-  await expect(page.locator('#stats')).toContainText(new RegExp(live.length + '\\s*live 3D maps'))
-  await expect(page.locator('#stats')).toContainText(new RegExp(new Set(catalog.map((m) => m.region)).size + '\\s*regions'))
-  await expect(page.locator('meta[name=description]')).toHaveAttribute('content', new RegExp(`${catalog.length} mountains`))
+  await expect(page.locator('#stats span')).toHaveText([
+    `${catalog.length} mountains`,
+    `${new Set(catalog.map((m) => m.region)).size} regions`,
+  ])
+  await expect(page.locator('#live-count')).toBeEmpty()
   // The overview comes with the site. Only a closer look asks the terrain service.
   await settled(page)
   await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
@@ -698,7 +700,7 @@ test('explorer map finishes tiles that it left behind and came back to', async (
   await expect.poll(() => stretch(page)).toBeLessThan(1.1)
   await expect(page.locator('#relief')).toHaveAttribute('data-loading', 'false')
 })
-test('explorer map keeps its controls and live count, without a key to statuses', async ({ page }) => {
+test('explorer map keeps its controls, without a key to statuses', async ({ page }) => {
   await page.goto('/explore')
   await settled(page)
   const map = page.getByRole('region', { name: 'Regional map' })
@@ -706,8 +708,6 @@ test('explorer map keeps its controls and live count, without a key to statuses'
   await expect(map).not.toContainText(/3D Live|Queued|Planned/)
   for (const label of ['Zoom in', 'Zoom out', 'Fit all mountains', 'Map scale'])
     await expect(map.getByLabel(label)).toBeVisible()
-  await expect(page.locator('#live-count')).toHaveText(`${live.length} live 3D maps`)
-  await expect(page.locator('#live-count .dot')).toBeVisible()
 })
 test('explorer map fits, names and filters mountains from coast to coast', async ({ page }) => {
   test.skip(!!process.env.SITE_URL, 'Needs the development server, which serves the catalog as a module')
@@ -789,7 +789,7 @@ test('every region zooms until each of its live pins stands alone, without fetch
   for (const [area, code] of regions) {
     await chooseState(page, area)
     const count = live.filter((m) => m.region === code).length
-    await expect(page.locator('#live-count')).toHaveText(`${count} live 3D ${count === 1 ? 'map' : 'maps'}`)
+    await expect(page.locator('#live-count')).toHaveText(`${count} ${count === 1 ? 'mountain' : 'mountains'}`)
     for (const { name } of live.filter((m) => m.region === code)) {
       await chooseState(page, area)
       await pinFor(page, name)
