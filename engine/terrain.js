@@ -350,6 +350,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
   const lampsGLSL = nightRuns
     ? " if(night)tone=mix(tone,vec3(1.6,1.35,.81),texture2D(lights,uv0).r*trailsOn);"
     : "";
+  // A shader that names `land` itself would keep all of it in memory.
+  const aroundGLSL = skyGLSL(land.skylight, extent);
   // The half size is a texture of its own, or the second size of one.
   const halfMask = maskKind === "plain" ? ["coverMap", 1] : ["coverHalf", 0];
   function material(kind, ground) {
@@ -478,7 +480,7 @@ ${driftGLSL}
  }
 ${ribsGLSL}
  tone=mix(tone,rock.rgb,rock.a);
-${skyGLSL(land.skylight, extent)}
+${aroundGLSL}
  `
      : tree
        ? `
