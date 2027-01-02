@@ -1122,7 +1122,8 @@ test("the forest keeps its density through a full turn", async (t) => {
     style.textContent = css;
     window.bench.root().append(style);
   }, quiet);
-  await ui.frames(6);
+  // The small shapes of snow arrive in idle time, and late on a busy computer.
+  await ui.quiet();
   const before = await ui.page.screenshot();
   const differs = (a, b) => {
     let n = 0;
