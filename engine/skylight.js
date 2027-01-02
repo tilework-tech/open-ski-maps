@@ -76,8 +76,8 @@ function level({ dem, demScale, size, spacing }, every) {
  * Four bytes for each place of a grid of `size` by `size`, `step` meters apart,
  * all as parts of the light on open flat ground. The first is the light of the
  * sky. The others are a vector, with 128 for 0 in the last two: its product with
- * the direction of the sun, up first and then east and south, is the sunlight
- * that the ground around sends here. So one texture fits every time of day.
+ * the direction toward the sun, height first and then east and south, is what the
+ * ground around sends here of its light. So one texture fits every time of day.
  *
  * Each direction is a walk over the whole grid that keeps the outline of the
  * ground behind it, which finds every horizon in one pass. See Timonen and
