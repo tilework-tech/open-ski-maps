@@ -184,30 +184,21 @@ export function arrange(points, block = 1000) {
   return {
     places,
     rows,
+    blockSize: block,
     blocks: Array.from(blocks.values(), (trees) => {
       const count = Math.ceil(trees.length / CLUSTER),
-        first = new Float32Array(count * 4),
+        start = slot * CLUSTER,
         [x, y, z, radius] = enclose(trees),
         stand = [x, y, z];
-      let at = slot * CLUSTER * 4;
+      let at = start * 4;
       for (const tree of trees) {
         places[at++] = tree[0];
         places[at++] = tree[1];
         places[at++] = tree[2];
         places[at++] = tree[3];
       }
-      for (let i = 0; i < count; i++)
-        first.set(
-          [
-            (slot + i) * CLUSTER,
-            0, // One bit per tree replaced with snow boughs.
-            Math.cos(i * CLUSTER * TURN),
-            Math.sin(i * CLUSTER * TURN),
-          ],
-          i * 4,
-        );
       slot += count;
-      return { first, stand, radius, trees: trees.length };
+      return { start, stand, radius, trees: trees.length };
     }),
   };
 }

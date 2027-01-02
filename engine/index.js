@@ -1,6 +1,7 @@
 import "./fonts.css";
 import css from "./style.css?inline";
 import { fetchForecast, forecastAt } from "./avalanche.js";
+import { loadSprays } from "./astra/boughs.js";
 import { preparer } from "./background.js";
 import { conditions as weatherFor } from "./conditions.js";
 import { forecastCard } from "./forecast-card.js";
@@ -150,11 +151,13 @@ export function mountSkiMap(container, source, options = {}) {
             gl.getExtension("WEBGL_lose_context")?.loseContext();
         });
       }
-      const raw = await files,
+      const sprays = gl && loadSprays(),
+        raw = await files,
         { pack, fill } = outlinePack(raw),
         preparing = prepare(raw, gl && { mask: maskFormat(gl) }).then(
-          ({ grids, land }) => {
+          async ({ grids, land }) => {
             fill(grids);
+            if (gl) land.forest.sprays = await sprays;
             return land;
           },
         );
