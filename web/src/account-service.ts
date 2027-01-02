@@ -9,6 +9,7 @@ import {
   initializeAuth,
   reauthenticateWithCredential,
   reauthenticateWithPopup,
+  sendEmailVerification,
   sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
@@ -43,6 +44,8 @@ export interface Account {
   handle: string | null
   /** Whether it has a password. An account that came from Google has none at first. */
   password: boolean
+  /** Whether its email address is confirmed. It always is for an account that came from Google. */
+  verified: boolean
 }
 
 /** What Firebase says, in words for the visitor. */
@@ -84,8 +87,8 @@ const BATCH = 20,
   PAGE = 50
 
 /** Accounts in Firebase Auth, and their names in Firestore. */
-export function startAccounts(settings: FirebaseSettings) {
-  const app = appFor(settings),
+export async function startAccounts(settings: FirebaseSettings) {
+  const app = await appFor(settings),
     db = getFirestore(app)
   // On phones, the resolver gets the Google window ready now, or the browser would block it later.
   const auth = initializeAuth(app, {
@@ -95,13 +98,25 @@ export function startAccounts(settings: FirebaseSettings) {
   const nameOf = (handle: string) => doc(db, 'usernames', handle),
     profileOf = (uid: string) => doc(db, 'users', uid)
 
+  /**
+   * Whether the address is confirmed, also for the rules. They read the token, which can be older than the
+   * confirmation by up to an hour, so a token that does not know of it is replaced.
+   */
+  async function isVerified(user: User) {
+    if (!user.emailVerified) return false
+    const { claims } = await user.getIdTokenResult()
+    if (claims.email_verified !== true) await user.getIdToken(true)
+    return true
+  }
   async function describe(user: User): Promise<Account> {
-    const handle = (await getDoc(profileOf(user.uid))).data()?.handle ?? null
+    const verified = await isVerified(user),
+      handle = (await getDoc(profileOf(user.uid))).data()?.handle ?? null
     return {
       uid: user.uid,
       email: user.email ?? '',
       handle,
       password: user.providerData.some(({ providerId }) => providerId === EmailAuthProvider.PROVIDER_ID),
+      verified,
     }
   }
   function me(): User {
@@ -172,6 +187,8 @@ export function startAccounts(settings: FirebaseSettings) {
     if (password === undefined) return void (await reauthenticateWithPopup(user, new GoogleAuthProvider()))
     await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email ?? '', password))
   }
+  const sendConfirmation = () =>
+    plainly(() => sendEmailVerification(me()), { 'auth/too-many-requests': 'Too many emails. Wait a few minutes, and look in your spam folder.' })
   const proving = { 'auth/invalid-credential': NOT_RIGHT, 'auth/wrong-password': NOT_RIGHT, 'auth/missing-password': NOT_RIGHT }
 
   return {
@@ -186,8 +203,24 @@ export function startAccounts(settings: FirebaseSettings) {
       // Without this look, a taken handle would leave an account without a name.
       if ((await plainly(() => getDoc(nameOf(checked(handle))))).exists()) throw taken(handle)
       await plainly(() => createUserWithEmailAndPassword(auth, email, password))
+      // The account is there either way, and the link can be sent again.
+      await sendConfirmation().catch(() => {})
       return claim(handle)
     },
+    /** Sends the link that confirms the email address. */
+    sendConfirmation,
+    /** The account as it is now, after the visitor opened the link somewhere. Null when that ended the sign-in. */
+    refresh: (): Promise<Account | null> =>
+      plainly(async () => {
+        try {
+          await me().reload()
+        } catch (error) {
+          // A new address ends every sign-in from before.
+          if (!auth.currentUser) return null
+          throw error
+        }
+        return describe(me())
+      }),
     /** Opens the window of Google. Call it right in a click, or the browser blocks it. */
     google: () => plainly(async () => describe((await signInWithPopup(auth, new GoogleAuthProvider())).user)),
     claim,
@@ -215,4 +248,4 @@ export function startAccounts(settings: FirebaseSettings) {
     },
   }
 }
-export type AccountService = ReturnType<typeof startAccounts>
+export type AccountService = Awaited<ReturnType<typeof startAccounts>>

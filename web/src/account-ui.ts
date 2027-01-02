@@ -1,5 +1,5 @@
 import type { Account, AccountService } from './account-service'
-import { HANDLE_RULE, isHandle, type Accounts, type Person, type Reason } from './auth'
+import { HANDLE_RULE, Trouble, isHandle, needsEmail, type Accounts, type Person, type Reason } from './auth'
 import { inWords } from './community'
 import { postList, type Site } from './feed'
 import { button, field, node, sheet, status, submit } from './sheet'
@@ -8,6 +8,7 @@ const WHY: Record<Reason, [title: string, why: string]> = {
   offline: ['Save maps offline', 'You need a free account to save maps on this device. The download starts right after you sign in.'],
   group: ['Share your location', 'You need a free account to start a group. Friends who open your link need none.'],
   post: ['Share a note', 'You need a free account to post notes that everyone can read.'],
+  delete: ['Delete a note', 'Sign in to delete your note.'],
   report: ['Report a note', 'You need a free account to report a note.'],
   account: ['Your account', 'Share notes, save maps offline and ski with friends.'],
 }
@@ -53,9 +54,52 @@ function formOf(act: string, ...fields: HTMLElement[]) {
   return { form, trouble, send }
 }
 
+/** Helps to confirm the email address of an account. `next` gets the account, or null when the visitor must sign in again. */
+function confirmation(service: AccountService, { email }: Account, next: (account: Account | null) => void) {
+  const box = node('div', '', 'confirm'),
+    form = node('form'),
+    check = node('button', 'I verified — refresh', 'main'),
+    trouble = status(true),
+    news = status(),
+    again = button('Resend verification email', () => {
+      trouble.textContent = ''
+      news.textContent = 'Sending…'
+      again.disabled = true
+      service
+        .sendConfirmation()
+        .then(
+          () => (news.textContent = `A new link is on its way to ${email}.`),
+          (error) => {
+            news.textContent = ''
+            trouble.textContent = inWords(error)
+          },
+        )
+        .finally(() => (again.disabled = false))
+    }),
+    row = node('div', '', 'row')
+  check.type = 'submit'
+  row.append(again, check)
+  form.append(trouble, news, row)
+  form.onsubmit = (e) => {
+    e.preventDefault()
+    news.textContent = ''
+    void submit(form, trouble, inWords, async () => {
+      const account = await service.refresh()
+      if (account && !account.verified) throw new Trouble('Your email address is not confirmed yet. Open the link in the email first.')
+      next(account)
+    })
+  }
+  box.append(
+    node('p', `Before you share, edit or report notes or start a group, open the link in our email to ${email}.`),
+    node('p', 'No email? Look in your spam folder, or send it again. You can change a wrong address in your account.', 'small'),
+    form,
+  )
+  return box
+}
+
 /**
- * Asks the visitor to sign in or to create an account, and says why. Resolves with the person, or with
- * nobody when the dialog is closed.
+ * Asks the visitor to sign in or to create an account, and says why. If `reason` needs one, it also asks
+ * for a confirmed email address. Resolves with the person, or with nobody when the dialog is closed.
  */
 export async function askToSignIn(reason: Reason, accounts: Accounts): Promise<Person | undefined> {
   const [title, why] = WHY[reason]
@@ -65,11 +109,26 @@ export async function askToSignIn(reason: Reason, accounts: Accounts): Promise<P
     open = true
   void closed.then(() => (open = false))
 
-  /** Goes on with an account: to its username if it has none yet, or back to what the visitor wanted. */
+  /** Goes on with an account: to what it still lacks, or back to what the visitor wanted. */
   function enter(account: Account) {
-    person = accounts.remember(account)
-    if (person) close()
-    else if (open) chooseName()
+    const known = accounts.remember(account)
+    if (known && (account.verified || !needsEmail(reason))) {
+      person = known
+      close()
+    } else if (!open) return
+    else if (known) confirmEmail(account)
+    else chooseName()
+  }
+  function confirmEmail(account: Account) {
+    heading.textContent = 'Confirm your email'
+    body.replaceChildren(
+      confirmation(service!, account, (now) => {
+        if (now) return enter(now)
+        accounts.remember(null)
+        choose('in')
+      }),
+    )
+    heading.focus()
   }
   function chooseName() {
     const handle = handleField(),
@@ -152,7 +211,7 @@ export async function askToSignIn(reason: Reason, accounts: Accounts): Promise<P
       node('p', 'or', 'or'),
       form,
       creating
-        ? node('p', 'Only your username is public. Your email is used to sign in and to reset your password.', 'small')
+        ? node('p', 'Only your username is public. Your email is used to sign in and to reset your password. We send you a link to confirm it.', 'small')
         : button('Forgot password?', () => reset(email.value), 'quiet'),
     )
     ;(creating ? handle : email).focus()
@@ -164,7 +223,9 @@ export async function askToSignIn(reason: Reason, accounts: Accounts): Promise<P
     body.replaceChildren(node('p', why, 'why'), news)
     try {
       service = await accounts.service()
-      const account = await service.current()
+      let account = await service.current()
+      // The link can have been opened on another device.
+      if (account && !account.verified && needsEmail(reason)) account = await service.refresh()
       if (!open) return
       if (account) enter(account)
       else choose(reason === 'account' ? 'in' : 'up')
@@ -184,7 +245,8 @@ export async function askToSignIn(reason: Reason, accounts: Accounts): Promise<P
 export async function accountPage(host: HTMLElement, site: Site) {
   const { accounts, signal } = site,
     title = node('h1', 'Your account'),
-    news = status()
+    news = status(),
+    notice = node('section', '', 'settings-box notice')
   host.replaceChildren(title, news)
   /** What a visitor without an account sees. */
   function welcome() {
@@ -289,10 +351,15 @@ export async function accountPage(host: HTMLElement, site: Site) {
     profile.dataset.route = '/u/' + person.handle
     news.textContent = ''
     host.replaceChildren(title, profile, news, box, node('h2', 'My posts'), posts.el)
+    if (!account.verified) {
+      notice.replaceChildren(node('h2', 'Confirm your email'), confirmation(service, account, accounts.remember))
+      box.before(notice)
+    }
     void posts.show({ search: { author: person.uid }, empty: 'You have not shared a note yet. Open a mountain and post one.' })
   }
-  const stop = accounts.subscribe(() => void draw())
-  signal.addEventListener('abort', stop, { once: true })
+  // A confirmed address only takes the notice away, because somebody can be writing below it.
+  for (const stop of [accounts.onOther(() => void draw()), accounts.subscribe(() => accounts.person()?.unverified || notice.remove())])
+    signal.addEventListener('abort', stop, { once: true })
   if (accounts.person()) await draw()
   else {
     welcome()

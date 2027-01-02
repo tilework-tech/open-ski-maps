@@ -39,8 +39,9 @@ beforeAll(async () => {
 beforeEach(() => env.clearFirestore());
 afterAll(() => env.cleanup());
 
-const as = (uid: string) =>
-  env.authenticatedContext(uid).firestore() as unknown as Firestore;
+/** Somebody who is signed in, with a confirmed email address unless the test says otherwise. */
+const as = (uid: string, token: object = { email_verified: true }) =>
+  env.authenticatedContext(uid, token).firestore() as unknown as Firestore;
 const visitor = () =>
   env.unauthenticatedContext().firestore() as unknown as Firestore;
 const now = () => serverTimestamp();
@@ -84,8 +85,38 @@ const note = (change: object = {}) => ({
   updatedAt: now(),
   ...change,
 });
-const post = (db: Firestore, change: object = {}, id = "post-1") =>
-  setDoc(doc(db, "posts", id), note(change));
+const TODAY = dayFromNow(0);
+const idOf = (count = 1, uid = "ada", day = TODAY) => `${uid}_${day}_${count}`;
+/** What counts the posts of a person. */
+const limits = (change: object = {}) => ({
+  lastPostAt: now(),
+  day: TODAY,
+  dayCount: 1,
+  ...change,
+});
+/** Posts as the app does: the post and the count of its author go together. */
+function post(
+  db: Firestore,
+  change: object = {},
+  { uid = "ada", count = 1, id = idOf(count, uid) } = {},
+) {
+  const batch = writeBatch(db);
+  batch.set(doc(db, "posts", id), note(change));
+  batch.set(doc(db, "postLimits", uid), limits({ dayCount: count }));
+  return batch.commit();
+}
+/** Writes past the rules, as an administrator does. */
+const put = (path: string, fields: object) =>
+  env.withSecurityRulesDisabled((context) =>
+    setDoc(doc(context.firestore() as unknown as Firestore, path), fields, {
+      merge: true,
+    }),
+  );
+/** Lets time go by since the last post of a person. */
+const pause = (seconds = 31, uid = "ada") =>
+  put("postLimits/" + uid, {
+    lastPostAt: Timestamp.fromMillis(Date.now() - seconds * 1000),
+  });
 /** Ada, who has a handle, and her database. */
 async function ada() {
   const db = as("ada");
@@ -196,27 +227,31 @@ test("a post is public at once, and everyone can read the feed", async () => {
 test("a note can be about a feature or a pin", async () => {
   const db = await ada();
   await assertSucceeds(
-    post(
-      db,
-      { targetType: "trail", targetId: "way/12", targetName: "Superstar" },
-      "trail",
-    ),
+    post(db, {
+      targetType: "trail",
+      targetId: "way/12",
+      targetName: "Superstar",
+    }),
   );
+  await pause();
   await assertSucceeds(
-    post(db, { targetType: "pin", coordinates: [43.6, -72.8] }, "pin"),
+    post(db, { targetType: "pin", coordinates: [43.6, -72.8] }, { count: 2 }),
   );
+  await pause();
   // Whole degrees arrive as whole numbers.
   await assertSucceeds(
-    post(db, { targetType: "pin", coordinates: [43, -72] }, "whole"),
+    post(db, { targetType: "pin", coordinates: [43, -72] }, { count: 3 }),
   );
 });
 test("posting needs an account with a handle, and a name that is its own", async () => {
   await ada();
   await assertFails(post(visitor()));
-  await assertFails(post(as("bo"), { authorId: "bo", handle: "bo_skis" }));
+  const mine = { authorId: "bo", handle: "bo_skis" };
+  await assertFails(post(as("bo"), mine, { uid: "bo" }));
   await assertSucceeds(claim(as("bo"), "bo", "bo_skis"));
-  await assertFails(post(as("bo")));
-  await assertFails(post(as("bo"), { authorId: "bo" }));
+  await assertFails(post(as("bo"), {}, { uid: "bo" }));
+  await assertFails(post(as("bo"), { authorId: "bo" }, { uid: "bo" }));
+  await assertSucceeds(post(as("bo"), mine, { uid: "bo" }));
 });
 test.each<[string, object]>([
   ["an empty body", { body: "" }],
@@ -249,19 +284,23 @@ test.each<[string, object]>([
       ([, v]) => (v as { _methodName?: string })?._methodName !== "deleteField",
     ),
   );
-  await assertFails(setDoc(doc(db, "posts", "post-1"), fields));
+  const batch = writeBatch(db);
+  batch.set(doc(db, "posts", idOf()), fields);
+  batch.set(doc(db, "postLimits", "ada"), limits());
+  await assertFails(batch.commit());
 });
 test("a note can be about today, where it is already tomorrow", async () => {
   const db = await ada();
-  await assertSucceeds(post(db, { skiDate: dayFromNow(0) }, "today"));
-  await assertSucceeds(post(db, { skiDate: dayFromNow(1) }, "tomorrow"));
+  await assertSucceeds(post(db, { skiDate: dayFromNow(0) }));
+  await pause();
+  await assertSucceeds(post(db, { skiDate: dayFromNow(1) }, { count: 2 }));
 });
 test("a body of 500 characters fits", async () => {
   await assertSucceeds(post(await ada(), { body: "x".repeat(500) }));
 });
 test("the author edits the text, the category and the day, and nothing else", async () => {
   const db = await ada(),
-    mine = doc(db, "posts", "post-1");
+    mine = doc(db, "posts", idOf());
   await assertSucceeds(post(db));
   await assertSucceeds(
     updateDoc(mine, {
@@ -288,18 +327,18 @@ test("nobody else edits or deletes a post, and its author can delete it", async 
   await assertSucceeds(claim(as("bo"), "bo", "bo_skis"));
   for (const other of [as("bo"), visitor()]) {
     await assertFails(
-      updateDoc(doc(other, "posts", "post-1"), {
+      updateDoc(doc(other, "posts", idOf()), {
         body: "Mine now.",
         updatedAt: now(),
       }),
     );
-    await assertFails(deleteDoc(doc(other, "posts", "post-1")));
+    await assertFails(deleteDoc(doc(other, "posts", idOf())));
   }
-  await assertSucceeds(deleteDoc(doc(db, "posts", "post-1")));
+  await assertSucceeds(deleteDoc(doc(db, "posts", idOf())));
 });
 test("after a rename the author brings old posts up to date without marking them as edited", async () => {
   const db = await ada(),
-    mine = doc(db, "posts", "post-1");
+    mine = doc(db, "posts", idOf());
   await assertSucceeds(post(db));
   await assertSucceeds(rename(db, "ada", "ada_skis", "ada_rides"));
   await assertFails(updateDoc(mine, { handle: "ada_skies" }));
@@ -318,18 +357,168 @@ test("nobody posts under a name while giving it up", async () => {
     updatedAt: now(),
   });
   batch.delete(doc(db, "usernames", "ada_skis"));
-  batch.set(doc(db, "posts", "post-1"), note());
+  batch.set(doc(db, "posts", idOf()), note());
+  batch.set(doc(db, "postLimits", "ada"), limits());
   await assertFails(batch.commit());
+});
+
+test("without a confirmed email address, a person takes a handle and a new one, but shares nothing", async () => {
+  for (const token of [{ email_verified: false }, {}]) {
+    await env.clearFirestore();
+    const db = as("ada", token);
+    await assertSucceeds(claim(db, "ada", "ada_skis"));
+    await assertSucceeds(rename(db, "ada", "ada_skis", "ada_rides"));
+    await assertFails(post(db, { handle: "ada_rides" }));
+    // The same post goes through once the address is confirmed.
+    await assertSucceeds(post(as("ada"), { handle: "ada_rides" }));
+  }
+});
+test("without a confirmed email address, an author cannot change an old post, but can delete it", async () => {
+  await assertSucceeds(post(await ada()));
+  const db = as("ada", { email_verified: false }),
+    mine = doc(db, "posts", idOf()),
+    change = { body: "Softer now.", updatedAt: now() };
+  await assertFails(updateDoc(mine, change));
+  await assertSucceeds(updateDoc(doc(as("ada"), "posts", idOf()), change));
+  await assertSucceeds(deleteDoc(mine));
+});
+
+test("the next post waits for half a minute", async () => {
+  const db = await ada();
+  await assertSucceeds(post(db));
+  await assertFails(post(db, {}, { count: 2 }));
+  await pause(25);
+  await assertFails(post(db, {}, { count: 2 }));
+  await pause(30);
+  await assertSucceeds(post(db, {}, { count: 2 }));
+});
+test("deleting a post gives neither the time nor the count back", async () => {
+  const db = await ada();
+  await assertSucceeds(post(db));
+  await assertSucceeds(deleteDoc(doc(db, "posts", idOf())));
+  await assertFails(post(db, {}, { count: 2 }));
+  await pause();
+  await assertFails(post(db));
+  await assertSucceeds(post(db, {}, { count: 2 }));
+});
+test("edits and deletes need no pause, and do not count", async () => {
+  const db = await ada();
+  await assertSucceeds(post(db));
+  for (const body of ["One.", "Two.", "Three."])
+    await assertSucceeds(
+      updateDoc(doc(db, "posts", idOf()), { body, updatedAt: now() }),
+    );
+  await assertSucceeds(deleteDoc(doc(db, "posts", idOf())));
+  const counted = await getDoc(doc(db, "postLimits", "ada"));
+  expect(counted.data()!.dayCount).toBe(1);
+});
+test("a day has room for 30 posts, and the next day starts again", async () => {
+  const db = await ada();
+  await put("postLimits/ada", { day: TODAY, dayCount: 29 });
+  await pause();
+  await assertSucceeds(post(db, {}, { count: 30 }));
+  await pause();
+  await assertFails(post(db, {}, { count: 31 }));
+  // Starting again at one is for the next day.
+  await assertFails(post(db));
+  await put("postLimits/ada", { day: dayFromNow(-1) });
+  await assertFails(post(db, {}, { count: 31 }));
+  await assertSucceeds(post(db));
+});
+test("a new day does not shorten the pause", async () => {
+  const db = await ada();
+  await put("postLimits/ada", { day: dayFromNow(-1), dayCount: 4 });
+  await pause(5);
+  await assertFails(post(db));
+  await pause();
+  await assertSucceeds(post(db));
+});
+test("a post without its count is refused", async () => {
+  const db = await ada();
+  await assertFails(setDoc(doc(db, "posts", idOf()), note()));
+  // The count of a post that is gone does not stand for a new one.
+  await assertSucceeds(post(db));
+  await assertSucceeds(deleteDoc(doc(db, "posts", idOf())));
+  await assertFails(setDoc(doc(db, "posts", idOf()), note()));
+});
+test("one count does not carry several posts", async () => {
+  const db = await ada(),
+    batch = writeBatch(db);
+  for (const count of [1, 2]) batch.set(doc(db, "posts", idOf(count)), note());
+  batch.set(doc(db, "postLimits", "ada"), limits());
+  await assertFails(batch.commit());
+  await assertFails(post(db, {}, { id: "another" }));
+});
+test("nobody posts on the count of somebody else", async () => {
+  await ada();
+  const bo = as("bo"),
+    batch = writeBatch(bo);
+  await assertSucceeds(claim(bo, "bo", "bo_skis"));
+  batch.set(
+    doc(bo, "posts", idOf()),
+    note({ authorId: "bo", handle: "bo_skis" }),
+  );
+  batch.set(doc(bo, "postLimits", "ada"), limits());
+  await assertFails(batch.commit());
+  // Nor does anybody take the place of the next post of somebody else.
+  const mine = { authorId: "bo", handle: "bo_skis" };
+  await assertFails(post(bo, mine, { uid: "bo", id: idOf() }));
+  await assertSucceeds(post(bo, mine, { uid: "bo" }));
+});
+test("of two posts at the same time, one gets through", async () => {
+  await ada();
+  const results = await Promise.allSettled(
+    ["One.", "Two."].map((body) => post(as("ada"), { body })),
+  );
+  expect(results.map((r) => r.status).sort()).toEqual([
+    "fulfilled",
+    "rejected",
+  ]);
+});
+test.each<[string, object]>([
+  ["a time in the past", { lastPostAt: Timestamp.fromMillis(0) }],
+  ["yesterday", { day: dayFromNow(-1) }],
+  ["tomorrow", { day: dayFromNow(1) }],
+  ["a day in another form", { day: TODAY.replaceAll("-", "/") }],
+  ["a day that is no text", { day: 20270102 }],
+  ["a count of zero", { dayCount: 0 }],
+  ["a count that starts high", { dayCount: 2 }],
+  ["a count in words", { dayCount: "1" }],
+  ["a field that the app does not know", { extra: 1 }],
+  ["no day", { day: undefined }],
+])("a count with %s is refused", async (_, change) => {
+  const db = await ada(),
+    fields = Object.fromEntries(
+      Object.entries(limits(change)).filter(([, v]) => v !== undefined),
+    );
+  await assertFails(setDoc(doc(db, "postLimits", "ada"), fields));
+});
+test("only its owner reads a count, and nobody removes or rewinds it", async () => {
+  const db = await ada(),
+    mine = doc(db, "postLimits", "ada");
+  await assertSucceeds(post(db));
+  expect((await assertSucceeds(getDoc(mine))).data()!.dayCount).toBe(1);
+  for (const other of [as("bo"), visitor()])
+    await assertFails(getDoc(doc(other, "postLimits", "ada")));
+  await assertFails(getDocs(query(collection(db, "postLimits"), limit(1))));
+  await pause();
+  await assertFails(deleteDoc(mine));
+  await assertFails(setDoc(mine, limits()));
+  await assertFails(setDoc(mine, limits({ dayCount: 3 })));
+  await assertFails(post(db, {}, { count: 3 }));
+  await assertFails(
+    setDoc(doc(as("bo"), "postLimits", "ada"), limits({ dayCount: 2 })),
+  );
 });
 
 const report = (
   db: Firestore,
   uid: string,
   change: object = {},
-  id = "post-1_" + uid,
+  id = idOf() + "_" + uid,
 ) =>
   setDoc(doc(db, "reports", id), {
-    postId: "post-1",
+    postId: idOf(),
     reporterId: uid,
     reason: "spam",
     createdAt: now(),
@@ -342,8 +531,14 @@ test("people who are signed in report a post once, and nobody reads the reports"
   await assertSucceeds(report(bo, "bo"));
   await assertFails(report(bo, "bo"));
   await assertFails(report(bo, "bo", {}, "another-id"));
-  await assertFails(getDoc(doc(bo, "reports", "post-1_bo")));
-  await assertFails(deleteDoc(doc(bo, "reports", "post-1_bo")));
+  await assertFails(getDoc(doc(bo, "reports", idOf() + "_bo")));
+  await assertFails(deleteDoc(doc(bo, "reports", idOf() + "_bo")));
+});
+test("a report needs a confirmed email address", async () => {
+  await assertSucceeds(post(await ada()));
+  await assertFails(report(as("bo", { email_verified: false }), "bo"));
+  await assertFails(report(as("bo", {}), "bo"));
+  await assertSucceeds(report(as("bo"), "bo"));
 });
 test("a report is about a post that exists, in the name of the reporter, with a reason", async () => {
   await assertSucceeds(post(await ada()));

@@ -1,5 +1,5 @@
 // Answers /api/group/*: friends who share a link see each other's position on a map. Only people with
-// an account start a room. Whoever has its code can see it and join without one, and only the holder of
+// an account and a confirmed email address start a room. Whoever has its code can see it and join without one, and only the holder of
 // a member's token can move or remove that member's pin. docs/group-sharing.md describes the requests.
 import { createHash, randomBytes } from 'node:crypto'
 
@@ -114,16 +114,17 @@ export function createHandler({ store, whoIs, now = () => new Date(), log = cons
     return { room, members: members.filter((m) => time - m.updatedAt < ACTIVE_MS), pins: members }
   }
 
-  /** The account of the sender, as a hash, because the table need not know people. */
+  /** The account of the sender. Its ID is a hash, because the table need not know people. */
   async function account(event) {
     // The signature of the distribution replaces the Authorization header.
-    const uid = await whoIs(event.headers?.['x-id-token'])
-    if (!uid) throw new Refusal(401, 'Sign in first')
-    return hashOf(uid)
+    const person = await whoIs(event.headers?.['x-id-token'])
+    if (!person) throw new Refusal(401, 'Sign in first')
+    return { owner: hashOf(person.uid), verified: person.verified }
   }
 
   async function start(event, time) {
-    const owner = await account(event)
+    const { owner, verified } = await account(event)
+    if (!verified) throw new Refusal(422, 'Confirm your email address first')
     const body = bodyOf(event)
     only(body, ['slug', 'memberId'])
     const { slug = null, memberId } = body
@@ -149,7 +150,7 @@ export function createHandler({ store, whoIs, now = () => new Date(), log = cons
     const hash = tokenHash(event)
     const { person, age } = positionOf(bodyOf(event))
     const { room, members, pins } = await open(roomId, time)
-    if (memberId === room.ownerPin && (await account(event)) !== room.owner) throw stranger()
+    if (memberId === room.ownerPin && (await account(event)).owner !== room.owner) throw stranger()
     const others = members.filter((m) => m.memberId !== memberId)
     const isNew = !pins.some((m) => m.memberId === memberId)
     // Two people who join in the same instant can both take the last place. That does no harm.

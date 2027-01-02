@@ -409,6 +409,25 @@ form[aria-busy='true'] button[type='submit'] {
   border-radius: 16px;
   background: #1c1c2e;
 }
+#page .notice {
+  border-color: #ff9860;
+}
+#site #page .notice h2 {
+  margin: 0 0 4px;
+  font-size: 19px;
+}
+.confirm .row button {
+  flex: 1 0 auto;
+}
+.confirm .small {
+  margin-top: 6px;
+  color: #c9c8d6;
+  font-size: 13px;
+}
+#page .confirm .news {
+  margin: 12px 0 0;
+  color: #a8ecd0;
+}
 #page details {
   margin-top: 10px;
   padding-top: 4px;
