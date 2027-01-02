@@ -5,9 +5,12 @@ import { swap } from "./shader.js";
 
 const timber = 0x452c2c,
   cedar = 0x945836,
-  snow = 0xe4eff9;
+  snow = 0xe4eff9,
+  rail = 0xbd8152,
+  decking = 0x80503f;
 // Red above the paint range selects coursed stone in the trim pass.
 const masonry = new T.Color(2, 0, 0);
+const finishesById = [timber, cedar, snow, masonry, rail, decking];
 
 // The terrain pass keeps only the comparison depth attachment. Three's
 // default packed-color sampler would read an empty pixel here.
@@ -46,7 +49,7 @@ const finishGLSL = `
  vec3 site=cameraPosition-vViewPosition*mat3(viewMatrix);
  float cap=0.;
  #ifdef WOODWORK
-   vec3 paint=vColor.rgb;
+   vec3 paint=trimColor;
    cap=step(.8,paint.b);
    // Chimney shafts use the same coursing as the plinth.
    if(paint.r>1.){
@@ -161,6 +164,21 @@ function finishes(scene) {
         "#include <color_fragment>",
         "diffuseColor.rgb=vec3(1.);",
       );
+      if (kind === "WOODWORK") {
+        s.uniforms.paints = { value: finishesById.map((c) => new T.Color(c)) };
+        s.vertexShader =
+          `
+          uniform vec3 paints[${finishesById.length}];
+          attribute float shadeId;
+          varying vec3 trimColor;
+        ` +
+          swap(
+            s.vertexShader,
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
+          );
+        frag = "varying vec3 trimColor;\n" + frag;
+      }
       if (kind === "GLAZED") frag = "varying vec2 pane;\n" + frag;
       s.fragmentShader =
         `
@@ -481,6 +499,61 @@ function windowFrame() {
   return geometry;
 }
 
+// Box corners repeat in the same order. Reuse one index buffer across
+// batches and apply each transform once. Eight bytes per corner
+// store a position relative to the batch bounds and a paint number.
+function trimBatches(group, list, shape, material) {
+  const size = Math.min(512, list.length);
+  const base = shape.getAttribute("position"),
+    pattern = shape.index.array;
+  const index = new T.Uint16BufferAttribute(size * pattern.length, 1);
+  for (let i = 0; i < size; i++) {
+    for (let k = 0; k < pattern.length; k++)
+      index.array[i * pattern.length + k] = i * base.count + pattern[k];
+  }
+  const corner = new T.Vector3(),
+    bounds = new T.Box3();
+  const positions = new Float64Array(size * base.count * 3);
+  for (let start = 0; start < list.length; start += size) {
+    const count = Math.min(list.length - start, size);
+    const data = new T.InterleavedBuffer(
+      new Uint16Array(count * base.count * 4),
+      4,
+    );
+    bounds.makeEmpty();
+    let n = 0;
+    for (let i = start; i < start + count; i++) {
+      const { matrix, color } = list[i];
+      const id = finishesById.indexOf(color);
+      for (let k = 0; k < base.count; k++) {
+        corner.fromBufferAttribute(base, k).applyMatrix4(matrix);
+        bounds.expandByPoint(corner);
+        corner.toArray(positions, n * 3);
+        data.array[n * 4 + 3] = id;
+        n++;
+      }
+    }
+    const g = new T.BufferGeometry();
+    g.setAttribute("position", new T.InterleavedBufferAttribute(data, 3, 0));
+    g.setAttribute("shadeId", new T.InterleavedBufferAttribute(data, 1, 3));
+    g.setIndex(index);
+    g.setDrawRange(0, count * pattern.length);
+    const mesh = new T.Mesh(g, material);
+    mesh.position.copy(bounds.min);
+    bounds.getSize(mesh.scale).divideScalar(65535);
+    for (let i = 0; i < n; i++) {
+      corner
+        .fromArray(positions, i * 3)
+        .sub(mesh.position)
+        .divide(mesh.scale)
+        .round()
+        .toArray(data.array, i * 4);
+    }
+    mesh.castShadow = mesh.receiveShadow = true;
+    group.add(mesh);
+  }
+}
+
 function facades(group, height, glass, material) {
   const frames = [],
     panes = [];
@@ -557,7 +630,7 @@ function facades(group, height, glass, material) {
       }
       if (!entry) continue;
       const deck = Math.min(19, w - 0.5);
-      part(t, porch - 0.42, 2.85, deck, 0.85, 6, 0x80503f);
+      part(t, porch - 0.42, 2.85, deck, 0.85, 6, decking);
       // Sample ground beyond the deck. On steep banks stone
       // risers extend below grade, just like the main foundation.
       const steps = T.MathUtils.clamp(
@@ -708,7 +781,7 @@ function facades(group, height, glass, material) {
           deck / 2 - 3.5,
           0.22,
           0.4,
-          0xbd8152,
+          rail,
         );
       }
       // A timber gallery runs out to the gabled porch on either side.
@@ -762,29 +835,19 @@ function facades(group, height, glass, material) {
     }
   }
   function finish() {
-    for (const list of [frames, panes]) {
-      if (!list.length) continue;
-      const windows = list === panes;
-      const mesh = new T.InstancedMesh(
-        windows
-          ? windowFrame()
-          : mergeVertices(
-              new T.BoxGeometry()
-                .deleteAttribute("normal")
-                .deleteAttribute("uv"),
-            ),
-        windows ? glass : material(false, "WOODWORK"),
-        list.length,
+    if (frames.length) {
+      const box = mergeVertices(
+        new T.BoxGeometry().deleteAttribute("normal").deleteAttribute("uv"),
       );
-      list.forEach((v, i) => {
-        mesh.setMatrixAt(i, windows ? v : v.matrix);
+      trimBatches(group, frames, box, material(false, "WOODWORK"));
+    }
+    if (panes.length) {
+      const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
+      panes.forEach((matrix, i) => {
+        mesh.setMatrixAt(i, matrix);
         mesh.setColorAt(
           i,
-          windows
-            ? new T.Color().setScalar(
-                i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1,
-              )
-            : new T.Color(v.color),
+          new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
         );
       });
       mesh.castShadow = mesh.receiveShadow = true;
