@@ -357,6 +357,7 @@ export function watchLines() {
   let latest = null,
     passes = 0,
     wanted = false,
+    parts = null, // Which models of the lifts to look at, and not their lines.
     found = null;
   /** Paint the lines alone on black and on white, which tells how dense they are. */
   function capture(renderer, draw, scene, camera) {
@@ -412,12 +413,22 @@ export function watchLines() {
       if (wanted !== LIFTS) return;
       wanted = false;
       // All that hides them has left its depth by now.
-      lifts.traverse((o) => o.layers.enable(ALONE));
+      const shown = [];
+      (parts ? lifts.parent : lifts).traverse((o) => {
+        if (!parts || parts.test(o.name)) shown.push(o);
+      });
+      // Without the lights, the models would need other shaders.
+      if (parts) scene.traverse((o) => o.isLight && shown.push(o));
+      for (const o of shown) o.layers.enable(ALONE);
       const { mask } = camera.layers;
       camera.layers.set(ALONE);
       found = capture(this, draw, scene, camera);
       camera.layers.mask = mask;
+      for (const o of shown) o.layers.disable(ALONE);
       found.cables = cables(scene, camera, found);
+      found.camera = [camera.matrixWorldInverse, camera.projectionMatrix].map(
+        (m) => m.toArray(),
+      );
     };
   });
   /** Where the corners of the haul ropes are on a picture. */
@@ -476,6 +487,15 @@ export function watchLines() {
     const lines = await look(PASS);
     if (!lines) throw new Error("The map did not draw its lines again");
     return lines;
+  };
+  /** The same picture of the models with a name like `kind`, such as "^tower". */
+  window.liftParts = async (kind) => {
+    parts = new RegExp(kind);
+    try {
+      return await window.liftLines();
+    } finally {
+      parts = null;
+    }
   };
   window.liftLines = async () => {
     if (!hasLifts.has(latest.deref()))

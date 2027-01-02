@@ -489,7 +489,6 @@ export async function world(
     place(
       { project, projectLine, covered, stakes: stakes.boxes(project) },
       orbit.getAzimuthalAngle(),
-      lifts.paths,
       cam.position.distanceTo(orbit.target),
     );
   }
@@ -845,24 +844,33 @@ export async function world(
         .add(new T.Vector3(0, diff.y, Math.hypot(diff.x, diff.z))),
     );
   }
-  function pick(x, y) {
-    pointer.set((2 * x) / w - 1, 1 - (2 * y) / h);
-    ray.setFromCamera(pointer, cam);
-    const r = ray.ray;
-    for (let t = 4; t <= 22000; t += 16) {
-      r.at(t, v);
+  /** Meters along a ray to the ground, or Infinity without any `within` a distance. */
+  function groundAlong(from, way, within = 22000) {
+    const at = (t) => v.copy(from).addScaledVector(way, t);
+    for (let t = 4; t <= within; t += 16) {
+      at(t);
       if (Math.max(Math.abs(v.x), Math.abs(v.z)) > radius) continue;
       if (v.y > height(v.x, v.z)) continue;
       let low = t - 16,
         high = t;
       for (let k = 0; k < 8; k++) {
         const mid = (low + high) * 0.5;
-        r.at(mid, v);
+        at(mid);
         if (v.y > height(v.x, v.z)) low = mid;
         else high = mid;
       }
-      return [v.x, v.z];
+      return high;
     }
+    return Infinity;
+  }
+  function pick(x, y) {
+    pointer.set((2 * x) / w - 1, 1 - (2 * y) / h);
+    ray.setFromCamera(pointer, cam);
+    const { origin, direction } = ray.ray,
+      t = groundAlong(origin, direction);
+    if (t === Infinity) return;
+    v.copy(origin).addScaledVector(direction, t);
+    return [v.x, v.z];
   }
   let disposed = false,
     started = false,
@@ -1135,6 +1143,17 @@ export async function world(
     zoom,
     north,
     pick,
+    /** The lift within `reach` pixels of a place. See `pick` in lift-pick.js. */
+    lift: (x, y, reach) =>
+      lifts.pick({
+        camera: cam,
+        x,
+        y,
+        width: w,
+        height: h,
+        reach,
+        ground: groundAlong,
+      }),
     resize,
     focus,
     highlight,
