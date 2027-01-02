@@ -67,7 +67,66 @@ const dawn = [
 // Skies are laid out in this many units, whatever size they are painted at.
 const WIDTH = 4350,
   HEIGHT = 750;
-const stops = [0, 0.38, 0.78, 1];
+/** The smallest angle that a camera may look down at, in radians. */
+export const FLATTEST = Math.PI * 0.015;
+/** The slope at which most maps open. At other angles the sky only moves. */
+const USUAL = Math.tan((17.2 * Math.PI) / 180);
+/** How far the sky moves aside when the map turns by a quarter. */
+const TURN = 0.2;
+/** The most texels of a painting. */
+const TEXELS = 3e6;
+
+/** The share of the screen above the lower edge of the sky in an opening view. */
+const openSky = (view) => 0.7 - USUAL / view;
+/**
+ * The share of the screen that one height of the plain painting covers. A wide
+ * screen opens with the horizon near its top. A sky small enough to fit there
+ * would leave most of a flat view dark.
+ */
+const scaleOf = (view) => Math.max(0.35, openSky(view));
+/** The height of the screen, one unit in front of the eye. */
+const viewOf = (fov) => 2 * Math.tan((fov * Math.PI) / 360);
+/**
+ * The part of the painting on the screen: its lower left corner and its size. In
+ * both directions 1 is the size of the plain painting, and 0 is its lower left.
+ * The size depends on the screen alone. The place follows the horizon, which
+ * moves with `slope`, the tangent of the angle that the camera looks down at.
+ * `aside` and `up` say how far a card pushes the view to the right and up, as
+ * shares of the screen. `view` is how high the screen of the camera is, one unit
+ * in front of the eye. Skiing down widens it beyond the `fov` of the map.
+ */
+export function skyWindow({ fov, aspect, narrow, slope, turn, ...camera }) {
+  const rest = viewOf(fov),
+    { view = rest, aside = 0, up = 0 } = camera,
+    scale = scaleOf(rest),
+    // Far below the horizon there is only haze, so it can stop there.
+    fallen = Math.min(slope, 3) / view - USUAL / rest + up,
+    foot = Math.max(0.28, openSky(rest)) - fallen,
+    w = (aspect * HEIGHT) / (scale * WIDTH);
+  return {
+    x: orbX / WIDTH - ((narrow ? 0.628 : 0.725) + aside) * w - turn * TURN,
+    y: (foot - 1) / scale,
+    w,
+    h: 1 / scale,
+  };
+}
+/** The most that a card pushes the view aside, as a share of its width. */
+const ASIDE = 0.12;
+/**
+ * What a screen can show of the sky at any turn and tilt, in sizes of the plain
+ * painting: from `left` to `right`, and `up` to the top at the flattest angle.
+ */
+function extent({ fov, aspect, narrow }) {
+  const { x, y, w, h } = skyWindow({
+      ...{ fov, aspect, narrow, turn: 0 },
+      slope: Math.tan(FLATTEST),
+    }),
+    left = Math.floor(10 * (x - TURN - ASIDE * w)) / 10,
+    right = Math.ceil(10 * (x + w + TURN)) / 10;
+  return { left, right, up: y + h + 0.02 };
+}
+// Where the colors of the gradient lie, from the zenith down to the haze.
+const stops = [-0.35, 0.38, 0.78, 1];
 const colorsOf = (i, atmosphere) =>
   atmosphere?.time === "Morning" ? dawn : palettes[i];
 
@@ -85,16 +144,17 @@ const orbs = {
 };
 const orbOf = (i) => orbs[i === 3 ? "night" : i === 1 ? "day" : "low"];
 
-/** Clouds between the sun and the eye. They leave the sun itself clear. */
-function clouds(ctx, r, { w, h, x, y, radius, count, vivid, wet, colors }) {
-  const { body, rim, rain } = colors;
-  // Paint banks from the horizon forward. A long, flat base carries a
-  // cluster of uneven domes. Reuse the silhouette for the sunlit edge.
-  for (let j = 0; j < count; j++) {
-    const depth = j / count,
-      cy = h * (0.86 - 0.8 * depth + (r() - 0.5) * 0.19),
-      size = w * (0.04 + r() * 0.11) * (0.67 + depth),
-      cx = r() * (w + size) - size,
+/**
+ * Clouds between the sun and the eye. They leave the sun itself clear. The plain
+ * painting keeps its clouds, whatever is added above it and beside it.
+ */
+function clouds(ctx, first, look, { left, right, up }) {
+  const { w, h, x, y, radius, count, vivid, wet, colors } = look,
+    { body, rim, rain } = colors;
+  /** One bank with its foot at `cy`. The far ones, with little depth, are small. */
+  function bank(r, depth, cy, place) {
+    const size = w * (0.04 + r() * 0.11) * (0.67 + depth),
+      cx = place(r(), size),
       high = h * (0.034 + 0.116 * depth) * (0.52 + r()),
       peaks = 4 + Math.floor(r() * 5);
     if (
@@ -102,7 +162,7 @@ function clouds(ctx, r, { w, h, x, y, radius, count, vivid, wet, colors }) {
       Math.abs(cx + size * 0.5 - x) < size * 0.46 + radius &&
       Math.abs(cy - y) < radius * 1.08
     )
-      continue;
+      return;
     const lobes = Array.from({ length: peaks }, (_, k) => [
       (k + 0.25 + r() * 0.5) / peaks,
       0.46 + r() * 0.74,
@@ -126,6 +186,8 @@ function clouds(ctx, r, { w, h, x, y, radius, count, vivid, wet, colors }) {
       );
     }
     outline.quadraticCurveTo(cx + size * 0.47, cy + high * 0.13, cx, cy);
+    // No turn of the map brings this one into view.
+    if (cx + size * 1.2 < left * w || cx - size * 0.2 > right * w) return;
     const paint = (ink, alpha, dx, dy, scale) => {
       ctx.save();
       ctx.globalAlpha = alpha;
@@ -141,6 +203,32 @@ function clouds(ctx, r, { w, h, x, y, radius, count, vivid, wet, colors }) {
     paint(rim, 0.22, size * 0.095, high * 0.08, 0.13);
     paint(body, 0.32, -size * 0.12, high * 0.21, 0.052);
   }
+  // Paint banks from the horizon forward. A long, flat base carries a
+  // cluster of uneven domes. Reuse the silhouette for the sunlit edge.
+  const foot = (r, depth) => h * (0.86 - 0.8 * depth + (r() - 0.5) * 0.19);
+  for (let j = 0; j < count; j++)
+    bank(
+      first,
+      j / count,
+      foot(first, j / count),
+      (t, size) => t * (w + size) - size,
+    );
+  const r = random(733),
+    between = (from, to) => (t, size) =>
+      w * (from + t * (to - from)) - size / 2;
+  for (const [from, to] of [
+    [left, 0],
+    [1, right],
+  ]) {
+    const beside = Math.round(count * (to - from));
+    for (let j = 0; j < beside; j++)
+      bank(r, j / beside, foot(r, j / beside), between(from, to));
+  }
+  // Fewer and fewer hang overhead. None reaches the upper edge.
+  const above = Math.round(count * (right - left) * (up - 1) * 0.6),
+    room = Math.max(0, up - 1.3);
+  for (let j = 0; j < above; j++)
+    bank(r, 1, -h * room * ((j + r()) / above) ** 1.4, between(left, right));
 }
 
 /** The color of the sky above the mountains, for a small picture of a day. */
@@ -196,54 +284,85 @@ const STARS = 3400,
       atmosphere.time
     ] ?? 0.45) * HEIGHT;
 
-function paintClouds(canvas, rows, { night, vivid, wet, y }) {
-  canvas.height = rows;
-  canvas.width = Math.round((rows * WIDTH) / HEIGHT);
-  const ctx = canvas.getContext("2d", { alpha: false }),
+/** Size a canvas for a painting, and let its units start where the plain one does. */
+function stretch(canvas, { rows, left, right, up }, options) {
+  canvas.width = Math.round((rows * (right - left) * WIDTH) / HEIGHT);
+  canvas.height = Math.round(rows * up);
+  const ctx = canvas.getContext("2d", { alpha: false, ...options });
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.scale(
+    canvas.width / ((right - left) * WIDTH),
+    canvas.height / (up * HEIGHT),
+  );
+  ctx.translate(-left * WIDTH, (up - 1) * HEIGHT);
+  return ctx;
+}
+/** Let a painting end in nothing, because its last row goes on below it. */
+function fadeOut(ctx, { left, right }) {
+  const fade = ctx.createLinearGradient(0, 0.93 * HEIGHT, 0, 0.995 * HEIGHT);
+  fade.addColorStop(0, "#00000000");
+  fade.addColorStop(1, "#000");
+  ctx.fillStyle = fade;
+  ctx.fillRect(
+    left * WIDTH,
+    0.93 * HEIGHT,
+    (right - left) * WIDTH,
+    0.07 * HEIGHT,
+  );
+}
+function paintClouds(canvas, sheet, { night, vivid, wet, y }) {
+  const ctx = stretch(canvas, sheet),
     r = random(218);
   // Stars and craters come first in the same random series.
   if (night) for (let i = STARS * 4 + 33 * 3; i--;) r();
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, canvas.width, rows);
-  ctx.scale(canvas.width / WIDTH, rows / HEIGHT);
-  clouds(ctx, r, {
+  const look = {
     ...{ w: WIDTH, h: HEIGHT, x: orbX, y, radius: orbRadius },
     ...{ count: wet ? 68 : 51, vivid, wet },
     // Red, green and blue count the three colors. The rest is open sky.
     colors: { body: "#ff0000", rim: "#00ff00", rain: "#0000ff" },
-  });
+  };
+  clouds(ctx, r, look, sheet);
+  fadeOut(ctx, sheet);
 }
 /** Stars, and the craters inside the moon, as one byte per texel. */
-function paintStars(rows) {
+function paintStars(sheet) {
   const canvas = document.createElement("canvas"),
+    ctx = stretch(canvas, sheet, { willReadFrequently: true }),
+    { width, height } = canvas,
+    { left, right, up } = sheet,
     r = random(218),
+    more = random(419),
     y = 0.45 * HEIGHT,
-    scale = rows / HEIGHT,
-    width = Math.round(WIDTH * scale);
-  canvas.width = width;
-  canvas.height = rows;
-  const ctx = canvas.getContext("2d", {
-    alpha: false,
-    willReadFrequently: true,
-  });
-  ctx.fillStyle = "#000";
-  ctx.fillRect(0, 0, width, rows);
-  ctx.scale(scale, scale);
-  scatter(ctx, r, WIDTH, HEIGHT, STARS, 2.4, [255, 255, 255]);
+    white = [255, 255, 255];
+  scatter(ctx, r, WIDTH, HEIGHT, STARS, 2.4, white);
+  // As many again for every further part of the sky, beside it and above it.
+  for (const [x, top, w, h] of [
+    [left, 0, -left, 1],
+    [1, 0, right - 1, 1],
+    [left, 1 - up, right - left, up - 1],
+  ]) {
+    ctx.save();
+    ctx.translate(x * WIDTH, top * HEIGHT);
+    scatter(ctx, more, w * WIDTH, h * HEIGHT, STARS * w * h, 2.4, white);
+    ctx.restore();
+  }
+  fadeOut(ctx, sheet);
   ctx.fillStyle = "#000";
   ctx.beginPath();
   ctx.arc(orbX, y, orbRadius, 0, 7);
   ctx.fill();
   craters(ctx, r, orbX, y, orbRadius, "#ffffff20");
-  const { data } = ctx.getImageData(0, 0, width, rows),
-    out = new Uint8Array(width * rows),
+  const { data } = ctx.getImageData(0, 0, width, height),
+    out = new Uint8Array(width * height),
     sky = palettes[3].slice(0, 4).map((c) => channels(c)[1]),
     bright = STAR[1] / 255;
   canvas.width = canvas.height = 0;
   // A small star is an average over texels, and light averages in linear
   // steps. Store its share of light between the sky of its row and the star.
-  for (let v = 0, at = 0; v < rows; v++) {
-    const t = (v + 0.5) / rows,
+  for (let v = 0, at = 0; v < height; v++) {
+    const down = ((v + 0.5) / height) * up - (up - 1),
+      t = Math.max(stops[0], down),
       k = t < stops[1] ? 0 : t < stops[2] ? 1 : 2,
       part = (t - stops[k]) / (stops[k + 1] - stops[k]),
       dark = sky[k] + (sky[k + 1] - sky[k]) * part,
@@ -253,25 +372,31 @@ function paintStars(rows) {
       const a = data[at * 4] / 255;
       if (!a) continue;
       const inMoon =
-        ((u + 0.5) / scale - orbX) ** 2 + ((v + 0.5) / scale - y) ** 2 <
+        ((left + ((u + 0.5) / width) * (right - left)) * WIDTH - orbX) ** 2 +
+          (down * HEIGHT - y) ** 2 <
         orbRadius ** 2;
       out[at] = Math.round(
         255 * (inMoon ? a : (linear(dark + (bright - dark) * a) - base) / span),
       );
     }
   }
-  return new T.DataTexture(out, width, rows, T.RedFormat);
+  return new T.DataTexture(out, width, height, T.RedFormat);
 }
 
 const vertex = `
- varying vec2 spot;
+ varying vec2 spot,leaf;
  uniform vec4 window;
+ uniform vec3 sheet;
  void main(){
   spot=window.xy+window.zw*(position.xy*.5+.5);
+  // The same place on the clouds and stars, which begin further left.
+  leaf=vec2(spot.x-sheet.x,spot.y)/sheet.yz;
   gl_Position=vec4(position.xy,1.,1.);
  }`;
+const ramp = (i) =>
+  `mix(tones[${i}],tones[${i + 1}],(deep-(${stops[i]}))/${(stops[i + 1] - stops[i]).toFixed(2)})`;
 const fragment = `
- varying vec2 spot;
+ varying vec2 spot,leaf;
  uniform sampler2D clouds,stars;
  uniform vec3 horizon,tones[4],disc,moonShade,starColor,body,rim,rain;
  uniform vec4 glow[3],cover;
@@ -290,21 +415,23 @@ const fragment = `
     (1.-smoothstep(.0,.019,abs(y-.076-arc)-.013*taper))*.48);
  }
  void main(){
-  vec2 uv=clamp(spot,vec2(0.),vec2(1.));
+  vec2 uv=spot;
   float down=1.-uv.y;
-  vec3 c=down<${stops[1]}?mix(tones[0],tones[1],down/${stops[1]}):
-   down<${stops[2]}?mix(tones[1],tones[2],(down-${stops[1]})/${(stops[2] - stops[1]).toFixed(2)}):
-   mix(tones[2],tones[3],(down-${stops[2]})/${(1 - stops[2]).toFixed(2)});
+  // Fine high ice, drawn in tapering strokes at different elevations.
+  // These stay thin in clear weather without requiring a cloud texture.
+  // Work them out first, while a phone has most registers free.
+  vec2 air=vec2(uv.x*5.8,down);
+  float silk=wisps(air*vec2(1.05,6.))+wisps(air*vec2(1.73,13.)+4.7)*.56;
+  silk*=.27*smoothstep(0.,.07,uv.y)*(1.-.65*starry);
+  // Above the painting the color of the zenith goes on, and below it the haze.
+  float deep=clamp(down,${stops[0]},1.);
+  vec3 c=deep<${stops[1]}?${ramp(0)}:deep<${stops[2]}?${ramp(1)}:${ramp(2)};
   vec2 away=vec2(uv.x*${WIDTH}.-${orbX.toFixed(2)},down*${HEIGHT}.-orbY);
   float far=length(away),edge=max(1.,fwidth(spot.y)*${HEIGHT}.);
   float inside=clamp((${orbRadius.toFixed(3)}-far)/edge+.5,0.,1.);
-  float speck=starry>0.?texture2D(stars,uv).r:0.;
+  float speck=min(starry,leaf.y)>0.?texture2D(stars,leaf).r:0.;
   if(speck>0.)c=toScreen(mix(toLinear(c),toLinear(starColor),speck*(1.-inside)));
-  // Fine high ice, drawn in tapering strokes at different elevations.
-  // These stay thin in clear weather without requiring a cloud texture.
-  vec2 air=vec2(uv.x*5.8,down);
-  float silk=wisps(air*vec2(1.05,6.))+wisps(air*vec2(1.73,13.)+4.7)*.56;
-  c=mix(c,rim,.27*silk*(1.-.65*starry));
+  c=mix(c,rim,silk);
   float ring=min(1.,far/${(HEIGHT * 0.74).toFixed(2)});
   vec4 light=ring<.37?mix(glow[0],glow[1],ring/.37):mix(glow[1],glow[2],(ring-.37)/.63);
   float halo=exp(-max(0.,far-${orbRadius.toFixed(3)})*.014);
@@ -313,7 +440,7 @@ const fragment = `
   c+=glow[1].rgb*.052*exp(-abs(away.y)*.009-abs(away.x)*.0014);
   c=mix(c,mix(disc,moonShade,speck)+.12*(1.-starry),inside);
   c=mix(c,cover.rgb,cover.a);
-  vec3 part=texture2D(clouds,uv).rgb;
+  vec3 part=texture2D(clouds,leaf).rgb;
   c=c*max(0.,1.-part.r-part.g-part.b)+part.r*body+part.g*rim+part.b*rain;
   // The last band of sky picks up the same light as the far slopes.
   float bank=smoothstep(.57,1.,down+.016*sin(uv.x*43.)+.012*sin(uv.x*88.));
@@ -326,7 +453,6 @@ const fragment = `
 
 /** The sky of the scene. It fills what the terrain leaves open. */
 export function createSky(scene, largestTexture) {
-  const most = Math.min(HEIGHT, Math.floor((largestTexture * HEIGHT) / WIDTH));
   const nothing = new T.DataTexture(new Uint8Array(4), 1, 1),
     canvas = document.createElement("canvas"),
     held = { clouds: null, stars: null };
@@ -336,6 +462,7 @@ export function createSky(scene, largestTexture) {
     uniforms = {
       horizon: { value: new T.Vector3() },
       window: { value: new T.Vector4() },
+      sheet: { value: new T.Vector3() },
       clouds: { value: nothing },
       stars: { value: nothing },
       tones: { value: Array.from({ length: 4 }, () => new T.Vector3()) },
@@ -380,37 +507,49 @@ export function createSky(scene, largestTexture) {
     });
     held[name] = uniforms[name].value = texture;
   }
-  let shape = "",
-    rows = 0,
-    wanted = most,
+  let screen, // What `fit` was told.
+    wanted, // The sheet that suits this screen.
+    sheet, // The one that clouds and stars are painted on.
+    shape = "", // What decides where the clouds are.
     stale = true,
     last;
   function repaint() {
     const [style, a] = last,
       night = style === 3,
-      cloudy = a.weather !== "Clear",
       look = { night, vivid: style === 1, wet: !!a.wet, y: orbY(a) },
-      key = cloudy ? JSON.stringify(look) : "";
-    // Keep a sharper painting when the map shrinks.
-    if (key !== shape || (cloudy && rows < wanted)) {
-      shape = key;
-      if (cloudy) {
-        rows = wanted;
-        const texture = new T.CanvasTexture(canvas);
-        texture.format = T.RGBFormat;
-        texture.internalFormat = "RGB565";
-        // The GPU has its own copy, so drop the pixels.
-        texture.onUpdate = () => (canvas.width = canvas.height = 0);
-        hold("clouds", texture);
-        paintClouds(canvas, rows, look);
-      } else drop("clouds");
+      key = JSON.stringify(look);
+    // Keep a sharper or wider painting when the map shrinks.
+    if (
+      !(held.clouds || held.stars) ||
+      sheet.left > wanted.left ||
+      ["rows", "right", "up"].some((k) => sheet[k] < wanted[k])
+    ) {
+      drop("clouds");
+      drop("stars");
+      sheet = wanted;
+      const { left, right, up } = sheet;
+      uniforms.sheet.value.set(left, right - left, up);
     }
-    if (night && !held.stars) {
-      const texture = paintStars(most);
+    if (a.weather === "Clear") drop("clouds");
+    else if (!held.clouds || key !== shape) {
+      shape = key;
+      const texture = new T.CanvasTexture(canvas);
+      texture.format = T.RGBFormat;
+      texture.internalFormat = "RGB565";
+      // The GPU has its own copy, so drop the pixels.
+      texture.onUpdate = () => (canvas.width = canvas.height = 0);
+      hold("clouds", texture);
+      paintClouds(canvas, sheet, look);
+    }
+    if (!night) drop("stars");
+    else if (!held.stars) {
+      const texture = paintStars(sheet);
       texture.flipY = true;
+      // A skier can look higher than the map does. The stars go on there.
+      texture.wrapT = T.MirroredRepeatWrapping;
       texture.onUpdate = () => (texture.image = { width: 0, height: 0 });
       hold("stars", texture);
-    } else if (!night) drop("stars");
+    }
   }
   return {
     update(style, a) {
@@ -450,14 +589,31 @@ export function createSky(scene, largestTexture) {
       last = [style, a];
       stale = true;
     },
-    /** Match the painting to a view this many device pixels high. */
-    fit(height) {
-      // The lowest camera angle leaves this share of the view to the sky.
-      wanted = Math.min(most, Math.ceil((0.655 * height) / 16) * 16);
+    /**
+     * Match the painting to a screen: its vertical field of view, its aspect, its
+     * height in device pixels and whether it is `narrow`.
+     */
+    fit(next) {
+      screen = next;
+      const size = extent(screen),
+        { left, right, up } = size,
+        // How wide it is for its `rows`, which are those of the plain painting.
+        wide = ((right - left) * WIDTH) / HEIGHT,
+        rows = Math.min(
+          // One texel for every pixel.
+          Math.ceil((scaleOf(viewOf(screen.fov)) * screen.height) / 16) * 16,
+          Math.sqrt(TEXELS / (wide * up)),
+          largestTexture / wide,
+          largestTexture / up,
+        );
+      wanted = { ...size, rows: Math.floor(rows) };
       stale = true;
     },
-    /** Get ready to draw this part of the painting. */
-    aim(x, y, w, h) {
+    /** Get ready to draw the sky of a camera. See `skyWindow`. */
+    aim(view) {
+      // A page that hides the map has not told its size yet.
+      if (!screen) return;
+      const { x, y, w, h } = skyWindow({ ...screen, ...view });
       uniforms.window.value.set(x, y, w, h);
       if (stale) repaint();
       stale = false;
@@ -467,7 +623,6 @@ export function createSky(scene, largestTexture) {
       // The old textures went with the context.
       held.clouds = held.stars = null;
       uniforms.clouds.value = uniforms.stars.value = nothing;
-      shape = "";
       stale = nothing.needsUpdate = true;
     },
     dispose() {
