@@ -145,9 +145,9 @@ export function* bake() {
     crust = noise(4, 64),
     waves = [
       // How many fit, how high they are, how far they bend, and where they lie.
-      [4, 0.1, 0.34, noise(5, 3, 5), noise(6, 2, 6)],
-      [13, 0.038, 0.5, noise(7, 5, 9), noise(8, 4, 13)],
-      [31, 0.0125, 0.6, noise(9, 9, 17), noise(10, 9, 26)],
+      [4, 0.075, 0.22, noise(5, 3, 5), noise(6, 2, 6)],
+      [13, 0.034, 0.34, noise(7, 5, 9), noise(8, 4, 13)],
+      [31, 0.011, 0.5, noise(9, 9, 17), noise(10, 9, 26)],
     ],
     LEE = 0.2;
   slope(

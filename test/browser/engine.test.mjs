@@ -5246,12 +5246,30 @@ test("the forest floor fades into the snow and is never black, in every texture 
     plain: plainTextures,
   })) {
     const ui = await openPage(t, { width: 900, height: 600, textures });
+    await ui.page.evaluate(() => {
+      window.scenes = [];
+      window.__THREE_DEVTOOLS__ = new EventTarget();
+      window.__THREE_DEVTOOLS__.addEventListener("observe", ({ detail }) => {
+        if (detail.isScene) window.scenes.push(detail);
+      });
+    });
     await mountGround(ui, {
       ground: (x) => 600 + 0.1 * x,
       trees: (x) => (x > 502 ? 2 : 0),
       eye: [0, 150, 15],
     });
     await ui.set({ layers: { trees: true } });
+    // The floor alone, without the trees that stand on it.
+    await ui.page.evaluate(() => {
+      for (const scene of window.scenes)
+        scene.traverse((o) => {
+          if (o.isInstancedMesh || o.geometry?.isInstancedBufferGeometry)
+            if (!o.material.customProgramCacheKey().match(/^(near|far|fine)/))
+              o.layers.disable(0);
+        });
+      map.set({ time: "Midday" });
+    });
+    await ui.frames();
     const { data } = await ui.shot("soft floor " + name),
       light = (x, y) => data[4 * (y * 900 + x) + 1];
     let hard = 0,

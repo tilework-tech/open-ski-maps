@@ -88,10 +88,11 @@ export const grainGLSL = (map, level, streamed) => `
  vec4 grain=mix(EVEN,texture(grainMap,vec3(blown/14.3,0.)),shaped),swell=mix(EVEN,texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.)),shaped);
  // How much of a blotch lies here, where needles gather, how far tracks weave,
  // and the woods beside this place.
- float scrap=.4*grain.a+.4*swell.a+.2*grain.b,weave=swell.a;
+ float scrap=.27*grain.a+.53*swell.a+.2*grain.b,weave=swell.a;
  float beside=textureLod(${map},uv0+(vec2(swell.a,grain.a)-.5)*11./frame.x,${level}.).r;
  // How far drifts turn from a sun that stands low in its own direction.
- vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
+ // Each size goes before its repeats would be close enough together to see.
+ vec2 lean=1.2*(grain.rg-.50196)*(1.-smoothstep(.15,.7,pixel))+1.45*(swell.rg-.50196)*(1.-smoothstep(.45,1.9,pixel));
  float drift=-1.5*dot(lean,downwind(lowSun.xz));
 ${streamed} // What shines toward the eye: wet snow in rain, and else the sun on snow and on
  // single crystals. Each flashes from some sides only, and stands still while the
@@ -145,7 +146,7 @@ export const driftGLSL = `
  float ripple=drift*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
  float worn=.5-.5*smoothstep(.8,2.4,pixel);
  // Almost white snow needs some shade before a slope in the sun can look brighter.
- tone=mix(tone,shade,clamp(.16*sun*worn-ripple*(night?1.:1.+sun),0.,.66));
+ tone=mix(tone,shade,clamp(.16*sun*worn-ripple*(night?1.:1.+.75*sun),0.,.66));
  // Crests in the shade catch the sky, and turn to the color of the sun only where
  // it reaches them. Mixing the two outright would be gray.
  tone+=clamp(ripple*.6,0.,.5)*mix(shade*vec3(.5,.62,.5),(snow-shade)*.5,smoothstep(.05,.7,sun+ripple*.3));
