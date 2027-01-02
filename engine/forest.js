@@ -157,7 +157,7 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
     if (sprays === null) return;
     // Fade the entire view before the distant stands start losing skirts.
     // A shallow overview can still see trees close to the eye.
-    const detail = 1 - T.MathUtils.smoothstep(range, 1350, 1800);
+    const detail = T.MathUtils.clamp((1800 - range) / 640, 0, 1);
     if (!detail && !masked.size) return;
     const perspective = camera?.isPerspectiveCamera,
       reach = perspective ? 490 * camera.projectionMatrix.elements[5] : 1200,
@@ -231,9 +231,10 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
       // Keep the list in order, with the chosen trees in front.
       picks[k] = picks[count];
       picks[count++] = pick;
-      const now =
-          detail *
-          T.MathUtils.smoothstep(amount, held, held + 0.62 * (1 - held)),
+      // A zoom moves distant crowns farther in one step. Avoid concentrating
+      // most of the growth halfway through the transition.
+      const depthRatio = (1 - amount) / (1 - held),
+        now = detail * (1 - depthRatio * depthRatio * (2 - depthRatio)),
         at = counts[kind]++;
       // Two words address the placement texture, one measures growth and
       // one stores the heading in turns. A full revolution wraps to zero.
