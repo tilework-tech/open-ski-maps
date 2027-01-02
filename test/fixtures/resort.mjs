@@ -505,6 +505,62 @@ export function detailed(
 }
 
 /** A park and dedicated pipe on separate measured lines. */
+/** Water of every kind, with all that a pack can tell about it. */
+export function wetland(raw = resort()) {
+  const ring = (x, z, size) => [
+    [x, z],
+    [x + size, z],
+    [x + size, z + size],
+    [x, z + size],
+    [x, z],
+  ];
+  raw.streams.features = [
+    {
+      name: "Big River",
+      kind: "river",
+      width_m: 12.5,
+      path: [
+        [-1900, 1500],
+        [1900, 1500],
+      ],
+    },
+    { kind: "river", lake: true, path: ring(200, 1400, 200) },
+    {
+      kind: "stream",
+      intermittent: true,
+      path: [
+        [300, 300],
+        [300, 900],
+      ],
+    },
+    {
+      kind: "stream",
+      underground: true,
+      path: [
+        [300, 900],
+        [300, 1000],
+      ],
+    },
+    {
+      kind: "ditch",
+      path: [
+        [300, 1000],
+        [300, 1490],
+      ],
+    },
+    {
+      kind: "canal",
+      path: [
+        [-900, 700],
+        [-900, 1490],
+      ],
+    },
+    { kind: "lake", lake: true, path: ring(-600, 600, 180) },
+    { kind: "pond", lake: true, path: ring(700, 700, 60) },
+    { kind: "reservoir", lake: true, path: ring(-1500, -1500, 120) },
+  ];
+  return raw;
+}
 /** As many buildings, and lines of water, as the largest resorts have. */
 export function village() {
   const raw = resort();

@@ -7,6 +7,7 @@ import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
 import { steepRuns } from "./snowpack.js";
+import { seat } from "./streams.js";
 import { coverTexture, litTexture } from "./surface.js";
 import { surface, tileData } from "./tiles.js";
 
@@ -286,12 +287,14 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const relief = reliefPixels(pack),
+  // Everything else here stands on the ground, so fit it to the water first.
+  const seated = seat(pack),
+    relief = reliefPixels(pack),
     land = {
       relief,
       runs: steepRuns(relief, pack),
       ...ground(pack),
-      water: shapeWater(pack),
+      water: shapeWater(pack, seated),
       noise: noisePixels(),
     };
   return (density) => ({
