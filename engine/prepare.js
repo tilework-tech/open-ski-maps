@@ -244,8 +244,8 @@ export function shapeGround(pack) {
         lean = detail && new Int8Array(2 * nx.length);
       if (lean)
         for (let k = 0; k < nx.length; k++) {
-          lean[2 * k] = Math.round(nx[k] * 127);
-          lean[2 * k + 1] = Math.round(nz[k] * 127);
+          lean[2 * k] = nx[k] * 127;
+          lean[2 * k + 1] = nz[k] * 127;
         }
       return { tiles, spacing, rise: drawn.rise, lean };
     },

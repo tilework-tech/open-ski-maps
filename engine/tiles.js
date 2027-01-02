@@ -270,72 +270,62 @@ export function tilesOf(
     index[length++] = up ? number(bi, bj) : number(ci, cj);
     index[length++] = up ? number(ci, cj) : number(bi, bj);
   };
-  /** The triangles around a node, of which a neighbor may have one. */
-  const around = (i, j, di, dj, pi, pj, one, two) => {
-    const k = j * size + i,
-      has = plan[k];
-    if (has & NODE) return;
-    const other = pj * size + pi,
-      first = one && plan[k - other] & NODE,
-      second = two && plan[k + other] & NODE;
-    if (has & TURNED && first && second) {
-      triangle(i - pi, j - pj, i + pi, j + pj, i - di, j - dj);
-      triangle(i - pi, j - pj, i + pi, j + pj, i + di, j + dj);
-      return;
-    }
-    if (first) triangle(i - di, j - dj, i + di, j + dj, i - pi, j - pj);
-    if (second) triangle(i - di, j - dj, i + di, j + dj, i + pi, j + pj);
-  };
-  /** The smallest triangles, two to a square where the mesh is that fine. */
-  const square = (i, j) => {
-    const k = j * size + i,
-      falls = levels[k] & 1,
-      usual = (i + j + 1) & 1;
-    if (falls !== usual) {
-      // Turned. All four corners are in the mesh.
-      if (falls) {
-        triangle(i, j, i + 1, j + 1, i + 1, j);
-        triangle(i, j, i + 1, j + 1, i, j + 1);
-      } else {
-        triangle(i + 1, j, i, j + 1, i, j);
-        triangle(i + 1, j, i, j + 1, i + 1, j + 1);
+  const beyond = (i, j) => i > last || j > last;
+  /**
+   * Draw a triangle with its longest side from `a` to `b` and its square corner
+   * at `c`, or its halves. It can be halved `times` more, and no part of it may
+   * reach beyond the map.
+   */
+  const draw = (ai, aj, bi, bj, ci, cj, times) => {
+    const over = beyond(ai, aj) || beyond(bi, bj) || beyond(ci, cj);
+    let turned;
+    if (times) {
+      const i = (ai + bi) / 2,
+        j = (aj + bj) / 2,
+        has = over ? NODE : plan[j * size + i];
+      if (has & NODE) {
+        draw(ai, aj, ci, cj, i, j, times - 1);
+        draw(ci, cj, bi, bj, i, j, times - 1);
+        return;
       }
-    } else if (usual) {
-      if (plan[k + 1] & NODE) triangle(i, j, i + 1, j + 1, i + 1, j);
-      if (plan[k + size] & NODE) triangle(i, j, i + 1, j + 1, i, j + 1);
+      turned = has & TURNED;
     } else {
-      if (plan[k] & NODE) triangle(i + 1, j, i, j + 1, i, j);
-      if (plan[k + size + 1] & NODE) triangle(i + 1, j, i, j + 1, i + 1, j + 1);
+      if (over) return;
+      turned = plan[Math.min(aj, bj) * size + Math.min(ai, bi)] & TURNED_SQUARE;
     }
+    if (turned) {
+      // The fourth corner, beyond the longest side.
+      // If the mesh has it, both take one half of the turned pair.
+      const di = ai + bi - ci,
+        dj = aj + bj - cj,
+        here = cj * size + ci,
+        there = dj * size + di;
+      if (plan[there] & NODE) {
+        const first = here < there === aj * size + ai < bj * size + bi;
+        if (first) triangle(ci, cj, di, dj, ai, aj);
+        else triangle(ci, cj, di, dj, bi, bj);
+        return;
+      }
+    }
+    triangle(ai, aj, bi, bj, ci, cj);
   };
+  const times = 2 * Math.log2(root);
   for (top = 0; top < last; top += tile)
     for (left = 0; left < last; left += tile) {
       const right = Math.min(last, left + tile),
         bottom = Math.min(last, top + tile);
       numbers.fill(0);
       count = length = 0;
-      // Small blocks one after the other, so that close triangles share corners
-      // that the graphics card still remembers.
       for (let z = top; z < bottom; z += root)
         for (let x = left; x < right; x += root) {
-          const south = z + root >= bottom ? bottom : z + root - 1,
-            east = x + root >= right ? right : x + root - 1;
-          for (let s = 1; 2 * s <= root; s *= 2) {
-            const t = 2 * s;
-            for (let j = z; j <= south; j += t)
-              for (let i = x + s; i <= east; i += t)
-                around(i, j, s, 0, 0, s, j > top, j < bottom);
-            for (let j = z + s; j <= south; j += t)
-              for (let i = x; i <= east; i += t)
-                around(i, j, 0, s, s, 0, i > left, i < right);
-            for (let j = z + s; j <= south; j += t)
-              for (let i = x + s; i <= east; i += t) {
-                const way = ((i - s) / t + (j - s) / t) & 1 ? -s : s;
-                around(i, j, s, way, s, -way, true, true);
-              }
+          const [u, v] = [x + root, z + root];
+          if (((x + z) / root) & 1) {
+            draw(u, z, x, v, x, z, times);
+            draw(u, z, x, v, u, v, times);
+          } else {
+            draw(x, z, u, v, u, z, times);
+            draw(x, z, u, v, x, v, times);
           }
-          for (let j = z; j < Math.min(bottom, z + root); j++)
-            for (let i = x; i < Math.min(right, x + root); i++) square(i, j);
         }
       if (!length) continue;
       const spot = new Uint16Array(2 * count),
