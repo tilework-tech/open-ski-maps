@@ -106,9 +106,9 @@ void main(){
  if(seen<=0.)return;
  // Pixels that the halo takes by its size in meters, and the least that shows.
  float whole=mix(8.,10.,beacon)*projectionMatrix[1][1]*.5*frame.y/at.w;
- float least=mix(10.,12.,beacon)*frame.z*(1.-.3*smoothstep(4000.,11000.,at.w));
+ float least=mix(12.,15.,beacon)*frame.z*(1.-.3*smoothstep(4000.,11000.,at.w));
  float size=max(whole,least),small=1.-smoothstep(.9,1.6,whole/least);
- if(beacon>.5)vInk=vec4(1.,.47,.05,mix(mix(.3,.5,small),1.,step(abs(turn-beat),.5)));
+ if(beacon>.5)vInk=vec4(1.,.47,.05,mix(mix(.3,.6,small),1.,step(abs(turn-beat),.5)));
  else{
   // Lamps shine ahead. From behind, those of the tiller show. From afar, both
   // light up the snow around the machine.
@@ -117,15 +117,16 @@ void main(){
  }
  vInk.a*=seen;
  // How tight the white middle is, how strong the halo, and how much it covers.
- vShape=mix(vec3(220.,.4,.3),vec3(18.,.8,.9),small);
+ vShape=mix(vec3(220.,.4,.3),vec3(16.,.95,.92),small);
  vSpot=corner;
  // Lifts cover it, but the snow and the machine itself do not cut it off. So it is
  // as deep as a plane through the lamp that lies like the snow, but a bit nearer.
+ // From afar it is before the treetops around, which would only fray its rim.
  vec2 across=size/vec2(projectionMatrix[0][0],projectionMatrix[1][1])/(.5*frame.xy);
  vec3 up=mat3(viewMatrix)*instanceMatrix[1].xyz,ray=vec3(here.xy/at.w+corner*across,-1.);
  float reach=across.y*at.w*3.,slant=dot(ray,up);
  float plane=abs(slant)>1e-4?dot(here.xyz,up)/slant:at.w;
- float away=max(clamp(plane,at.w-reach,at.w+reach)-6.-.0015*at.w,4.);
+ float away=max(clamp(plane,at.w-reach,at.w+reach)-6.-.0015*at.w-45.*small,4.);
  gl_Position=vec4(at.xy/at.w+corner*size/(.5*frame.xy),projectionMatrix[3][2]/away-projectionMatrix[2][2],1.);
 }`;
 const haloFragment = `
