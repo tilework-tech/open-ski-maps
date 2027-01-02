@@ -57,9 +57,16 @@ function open(t, { notes = [], person = null, community = true } = {}) {
       state = { ...state, day };
     },
     ...Object.fromEntries(
-      ["more", "compose", "edit", "remove", "report", "account", "author"].map(
-        (name) => [name, ask(name)],
-      ),
+      [
+        "more",
+        "compose",
+        "edit",
+        "remove",
+        "report",
+        "account",
+        "verify",
+        "author",
+      ].map((name) => [name, ask(name)]),
     ),
   };
   const pack = createPack(resort()),
@@ -319,6 +326,24 @@ test("the panel says who is signed in, what goes wrong and that there is more", 
   assert.match(box.textContent, /Loading/);
   assert.doesNotMatch(box.textContent, /yet/);
   assert.equal(button(box, "Show older notes"), undefined);
+});
+
+test("the panel asks for a confirmed email address only while it is missing", (t) => {
+  const { box, button, asked, tell } = open(t),
+    shown = () => {
+      const ask = button(box, "Confirm your email");
+      return !!ask && !ask.closest("#shared > [hidden]");
+    };
+  assert.equal(shown(), false);
+  tell({ person: "ada_skis", unverified: true });
+  assert.equal(shown(), true);
+  // It stays when the list loads or something else goes wrong.
+  tell({ busy: true, message: "No connection." });
+  assert.equal(shown(), true);
+  button(box, "Confirm your email").click();
+  assert.deepEqual(asked, [["verify"]]);
+  tell({ unverified: false });
+  assert.equal(shown(), false);
 });
 
 test("the button counts the shared notes of the day, and leaving the map ends the listening", (t) => {

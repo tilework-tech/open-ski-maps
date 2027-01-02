@@ -6,6 +6,8 @@ import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
 import { crossings, deckSurface } from "./bridges.js";
 import { roads } from "./roads.js";
+import { reflections } from "./water.js";
+import { volumetrics } from "./volumetrics.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
@@ -76,6 +78,12 @@ export async function world(
   // Everything is framed from the side the opening view looks from.
   const [heroX, , heroZ] = cameras[0].eye,
     hero = new T.Vector3(heroX, 0, heroZ).normalize();
+  // Soft light comes from high above the left shoulder of that view, so slopes
+  // that face it show their shape and shadows stay short.
+  const softLight = new T.Vector3(heroX - heroZ, 0, heroZ + heroX)
+    .normalize()
+    .setY(1.25)
+    .multiplyScalar(5000);
   const renderer = new T.WebGLRenderer({
     canvas,
     context,
@@ -188,6 +196,7 @@ export async function world(
   };
   let land, lines, streets; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
+    lightAir = volumetrics(scene, pack, light),
     updateProps = structures(scene, pack);
   await carryOn();
   // Skiers cross streams on bridges, so these belong to the snow.
@@ -261,6 +270,10 @@ export async function world(
   // where the eye is, so it lasts until the eye moves.
   const hides = occluder(pack),
     picture = createPicture(rt),
+    mirror =
+      roomy && !navigator.maxTouchPoints
+        ? reflections(water, rt, picture.portion)
+        : null,
     ground = { depth: rt.depthTexture, portion: picture.portion },
     stakes = createStakes({ surface, hides, ground }),
     marks = createMarks({ surface, ground, radius });
@@ -289,6 +302,7 @@ export async function world(
     const ratio = canvas.width / w;
     rested = resting && !ui.still() ? rested + 1 : 0;
     lifts.lines.look(canvas, ratio, ground);
+    cats.look(canvas, ratio, ground);
     if (resting && picture.kept) picture.recall(renderer);
     else {
       picture.forget();
@@ -297,6 +311,8 @@ export async function world(
     }
     renderer.autoClear = false;
     if (!picture.kept) {
+      if (mirror && state.layers.water && !state.layers.steepness)
+        renderer.render(mirror, cam);
       renderer.render(lines.scene, cam);
       if (marks.visible) renderer.render(marks.scene, cam);
       // The copy takes memory, which only pays while something moves on.
@@ -465,7 +481,7 @@ export async function world(
     renderer.render(scene, cam);
     // Every frame gets its bloom, also while the map moves. Leaving it out of
     // some frames makes night lights flicker.
-    if (hdr && state.style !== 1) bloom.render(renderer, null, rt);
+    if (hdr && state.sky.light !== 1) bloom.render(renderer, null, rt);
     composite();
     overlay();
   }
@@ -519,6 +535,7 @@ export async function world(
       clock,
       orbit.target,
       rest || !state.layers.water ? Infinity : orbit.getDistance(),
+      cam,
     );
     if (fine?.tick(t - lastFrame)) dirty = true;
     const pause = rest ? Infinity : t - lastFrame,
@@ -544,7 +561,7 @@ export async function world(
     // At rest, small steps of what moves wait until they add up to a quarter of a
     // CSS pixel. Nobody sees less, also where that is more than one real pixel.
     const patience = dirty ? undefined : (focal * w) / canvas.width;
-    const moved = cats.tick(clock, cam.position, patience);
+    const moved = cats.tick(clock, cam.position, patience, sight);
     const changed = lifts.tick(clock, cam, patience, sight) || moved;
     // Once the view holds still for a few frames, light the streamed ground that
     // now lies there. Shadows of the forest never depend on the view.
@@ -583,14 +600,17 @@ export async function world(
     target.getContext("2d").drawImage(canvas, 0, 0);
   }
   function update() {
-    const a = state.sky;
-    const fogColor = [0xcb948a, 0xbccddd, 0xaa7aab, 0x27385f][a.style];
+    const a = state.sky,
+      fogColor = [0xcb948a, 0xbccddd, 0xaa7aab, 0x27385f][a.light];
     scene.fog.color.setHex(fogColor);
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     if (started) plant();
-    cats.update(land.groom(state.previous), land.grooming(state));
-    updateProps(state);
+    land.groom(state.previous);
+    cats.update(land.grooming(state), a.light === 3);
+    // What only stands there takes the light that it is drawn in.
+    const shown = { ...state, style: a.light };
+    updateProps(shown);
     highlight();
     light.position.set(
       ...[
@@ -598,10 +618,11 @@ export async function world(
         [4500, 6700, -2250],
         [-5100, 2800, 1400],
         [-5800, 4100, -2350],
-      ][state.style],
+      ][a.light],
     );
     if (a.time === "Morning") light.position.set(5900, 2480, 3290);
-    if (state.auto) {
+    if (a.diffuse) light.position.copy(softLight);
+    else if (state.auto) {
       const source = state.style === 3 ? state.sky.moon : state.sky.sun;
       const alt = (Math.max(14, source.alt) * Math.PI) / 180,
         az = (source.az * Math.PI) / 180;
@@ -614,27 +635,39 @@ export async function world(
         .multiplyScalar(7200);
     }
     keyLight.position.copy(light.position);
-    const night = state.style === 3;
+    const night = a.light === 3;
     ambient.color.setHex(night ? 0x93afff : 0xffeed9);
     keyLight.color.setHex(night ? 0xaccaff : 0xffffff);
-    keyLight.intensity = (night ? 1.45 : 2.1) * (1 - a.cloudiness * 0.39);
+    // Soft light moves from the sun to the whole sky.
+    ambient.intensity = a.diffuse ? 2.5 : 1.9;
+    keyLight.intensity =
+      (night ? 1.45 : a.diffuse ? 1.5 : 2.1) * (1 - a.cloudiness * 0.39);
     stakes.light(keyLight, ambient, transport.fog, night);
     light.intensity =
       Math.PI *
       (1 - a.cloudiness * 0.49) *
-      (night && state.auto ? 0.83 + 0.34 * state.sky.moon.illumination : 1.23);
-    scene.children
-      .find((o) => o.isAmbientLight)
-      .color.setHex(night ? 0x5371b0 : 0xffdfec);
+      (night && state.auto
+        ? 0.83 + 0.34 * a.moon.illumination
+        : a.diffuse
+          ? 0.95
+          : 1.23);
+    const skyLight = scene.children.find((o) => o.isAmbientLight);
+    skyLight.color.setHex(night ? 0x5371b0 : 0xffdfec);
+    skyLight.intensity = a.diffuse ? 2.1 : 1.45;
     light.color.setHex(
-      night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
+      night
+        ? 0xf0f6ff
+        : a.time === "Morning" && !a.diffuse
+          ? 0xffd9b8
+          : 0xffffff,
     );
     land.light();
-    streets.update(state);
+    lightAir(state);
+    streets.update(shown);
     const key = [
       state.auto,
       light.position.x,
-      state.style,
+      a.light,
       state.layers.trees,
       state.layers.places,
     ].join();
@@ -642,9 +675,11 @@ export async function world(
       renderer.shadowMap.needsUpdate = true;
       shadowKey = key;
     }
-    const appearance = [a.time, a.weather, a.cloudiness].join();
+    // Soft light has the sky of a clear midday.
+    const above = a.diffuse ? { ...a, time: "Midday" } : a,
+      appearance = [above.time, a.weather, a.overhead, a.diffuse].join();
     if (appearance !== style) {
-      sky.update(state.style, a);
+      sky.update(a.light, above);
       style = appearance;
     }
     dirty = true;
@@ -974,6 +1009,7 @@ export async function world(
     renderer.setRenderTarget(null);
     renderer.compile(transport, cam);
     renderer.compile(picture.scene, cam);
+    if (mirror) renderer.compile(mirror, cam);
   }
   /** The same for a ground that stands on a stage of its own. */
   function compileGround(stage, { spare, ripples }) {
@@ -988,7 +1024,7 @@ export async function world(
     disposed = true;
     cancelAnimationFrame(frame);
     orbit.dispose();
-    for (const root of [scene, lines?.scene, transport])
+    for (const root of [scene, lines?.scene, transport, mirror])
       root?.traverse((o) => {
         o.geometry?.dispose();
         o.material?.dispose();
@@ -1090,6 +1126,12 @@ export async function world(
     // in another site's frame that is scrolled out of view.
     render(performance.now());
     started = true;
+    if (updateProps.load)
+      later(async () => {
+        if (disposed) return;
+        if ((await updateProps.load({ surface, signal, fetch })) && !disposed)
+          dirty = renderer.shadowMap.needsUpdate = true;
+      });
     if (state.stakes.some((s) => s.shows())) setTimeout(plant);
     prepare();
   }
