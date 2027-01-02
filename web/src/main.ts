@@ -13,6 +13,7 @@ import { SITE, mountainTitle } from './meta'
 import { disconnected, startOffline } from './offline'
 import { savedMaps } from './saved'
 import { searchBox } from './search'
+import { readVillage } from './village'
 import sizes from 'virtual:pack-sizes'
 
 const analytics = startAnalytics({
@@ -362,6 +363,7 @@ async function render() {
             },
           }),
       community,
+      village: sandbox ? undefined : (signal) => readVillage(slug, signal),
       onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
     })
     if (!sandbox)

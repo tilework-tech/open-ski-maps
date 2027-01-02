@@ -226,6 +226,7 @@ test("a pull request that only adds mountains runs the smoke and site tests alon
       "docs/live-feeds.md",
       "e2e/site.spec.ts",
       "infra/live-ops-lambda/index.mjs",
+      "infra/village-lambda/handler.mjs",
       "mountains/index.json",
       "mountains/stevens-pass/pack/lifts.json",
       "pipeline/docs.md",

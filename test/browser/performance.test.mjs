@@ -24,6 +24,7 @@ import { load, slugs } from "../packs.mjs";
 import { writePack } from "../../pipeline/lib/files.mjs";
 import {
   alpine,
+  bumps,
   computed,
   detailed,
   resort,
@@ -1772,6 +1773,297 @@ test("a map opened in daylight has a daylight sky", async (t) => {
   assert.ok(apart(opened, midday) < 8, `${opened} is not ${midday}`);
 });
 
+/**
+ * The invented resort with nothing but ground and sky, and ways to look at it.
+ * The camera starts on the side that faces the sun and the moon.
+ */
+async function skyPage(t, size = { width: 960, height: 600 }) {
+  const ui = await openPage(t, size);
+  await ui.open("testberg");
+  await ui.set({
+    layers: { trails: false, trees: false, lifts: false, places: false },
+  });
+  await ui.page.evaluate(() => {
+    const renderer = renderers.at(-1).deref(),
+      { render } = renderer;
+    for (const el of bench.root().querySelectorAll("*"))
+      el.style.visibility = el === renderer.domElement ? "visible" : "hidden";
+    renderer.render = function (scene, camera) {
+      // How steeply the camera of the map looks down as drawn, the direction
+      // to its right, and where the horizon and the middle of its view are on
+      // the screen, as shares from the top and from the left.
+      if (camera.isPerspectiveCamera) {
+        const e = camera.matrixWorld.elements,
+          p = camera.projectionMatrix.elements,
+          slope = e[9] / Math.hypot(e[8], e[10]);
+        window.drawn = {
+          slope,
+          right: [e[0], e[2]],
+          horizon: (1 - slope * p[5] + p[9]) / 2,
+          middle: (1 - p[8]) / 2,
+        };
+      }
+      return render.call(this, scene, camera);
+    };
+  });
+  const [ex, , ez] = resort().mountain.cameras[0].eye,
+    side = [ex / Math.hypot(ex, ez), ez / Math.hypot(ex, ez)];
+  return {
+    ...ui,
+    side,
+    /** Look along `side`, and return the picture with the slope of the camera. */
+    async view({ target, eye, elevation_m }) {
+      await ui.page.evaluate(
+        ([target, eye, elevation_m]) => {
+          Object.assign(bench.pack.mountain.cameras[0], {
+            target,
+            eye,
+            elevation_m,
+            narrow: { scale: 1 },
+          });
+          map.camera(0);
+        },
+        [target, eye, elevation_m],
+      );
+      return this.picture();
+    },
+    /** What shows once the map rests, with the camera that drew it. */
+    async picture() {
+      await ui.quiet();
+      const { data, width, height } = PNG.sync.read(await ui.page.screenshot()),
+        level = (x, y) => {
+          const i = (y * width + x) * 4;
+          return (data[i] + data[i + 1] + data[i + 2]) / 3;
+        };
+      const drawn = await ui.page.evaluate(() => window.drawn);
+      return { level, width, height, ...drawn };
+    },
+    /**
+     * Look past the mountain at this many degrees, so that only sky shows, after
+     * a walk around it by `turn` degrees.
+     */
+    over(degrees, turn = 0) {
+      const a = (degrees * Math.PI) / 180,
+        b = Math.atan2(...side) + (turn * Math.PI) / 180;
+      return this.view({
+        target: [0, 0],
+        elevation_m: 9000,
+        eye: [
+          1500 * Math.sin(b) * Math.cos(a),
+          1500 * Math.sin(a),
+          1500 * Math.cos(b) * Math.cos(a),
+        ],
+      });
+    },
+  };
+}
+/** The widest bright disc of a picture: its middle, width and height. */
+function disc({ level, width, height }, bright) {
+  let best = { across: 0 };
+  for (let y = 0; y < height; y++)
+    for (let x = 0, run = 0; x <= width; x++)
+      if (x < width && level(x, y) > bright) run++;
+      else {
+        if (run > best.across)
+          best = { across: run, x: x - Math.ceil(run / 2), row: y };
+        run = 0;
+      }
+  let top = best.row,
+    bottom = best.row;
+  while (top > 0 && level(best.x, top - 1) > bright) top--;
+  while (bottom < height - 1 && level(best.x, bottom + 1) > bright) bottom++;
+  return { ...best, down: bottom - top + 1, y: (top + bottom) / 2 };
+}
+/** How far something at the horizon moves on a screen between two pictures. */
+const risen = (from, to) => (from.horizon - to.horizon) * to.height;
+
+for (const [time, bright, device, size, tilts] of [
+  ["Night", 215, "a laptop", { width: 960, height: 600 }, [3, 10, 17, 18]],
+  ["Midday", 238, "a phone", { width: 390, height: 844 }, [3, 10, 17, 23]],
+])
+  test(`the sky keeps its size and follows the horizon when the view tilts on ${device} at ${time}`, async (t) => {
+    const ui = await skyPage(t, size);
+    await ui.set({ time, weather: "Clear" });
+    const seen = [];
+    for (const degrees of tilts) {
+      const picture = await ui.over(degrees);
+      seen.push({ ...picture, ...disc(picture, bright) });
+    }
+    t.diagnostic(
+      JSON.stringify(seen.map((s) => [s.across, s.down, s.x, s.y, s.slope])),
+    );
+    const [low] = seen;
+    assert.ok(low.across > 20, "a disc in the sky");
+    for (const now of seen) {
+      const { across, down, x, y } = now;
+      assert.ok(Math.abs(across / low.across - 1) < 0.07, `${across} px wide`);
+      assert.ok(Math.abs(down / low.down - 1) < 0.07, `${down} px high`);
+      assert.ok(Math.abs(across / down - 1) < 0.07, "it is round");
+      assert.ok(Math.abs(x - low.x) < 2, "it stays on its side");
+      const rose = risen(low, now);
+      assert.ok(Math.abs(low.y - y - rose) < 2, `${low.y - y} is not ${rose}`);
+    }
+    // It leaves over the top edge, and does not wait there.
+    const steep = disc(await ui.over(32), bright);
+    assert.ok(steep.across < low.across / 2, `${steep.across} px are left`);
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("the sky follows the horizon when the ground lifts the eye", async (t) => {
+  const ui = await skyPage(t),
+    [x, z] = ui.side;
+  await ui.set({ time: "Night", weather: "Clear" });
+  const level = await ui.over(5),
+    before = disc(level, 215);
+  // The eye would be deep inside the summit. It ends up on top, and looks
+  // further down at the valley.
+  const lifted = await ui.view({
+      target: [-1700 * x, -1700 * z],
+      elevation_m: 620,
+      eye: [1700 * x, 80, 1700 * z],
+    }),
+    after = disc(lifted, 215);
+  t.diagnostic(JSON.stringify([before, level.slope, after, lifted.slope]));
+  assert.ok(lifted.slope > 0.15, "the ground lifted the eye");
+  assert.ok(Math.abs(after.across / before.across - 1) < 0.07);
+  assert.ok(Math.abs(after.down / before.down - 1) < 0.07, "nothing covers it");
+  const rose = risen(level, lifted);
+  assert.ok(
+    Math.abs(before.y - after.y - rose) < 2,
+    `${before.y - after.y} is not ${rose}`,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the sky stays with the horizon when the view makes room for a card", async (t) => {
+  for (const [device, size] of [
+    ["a phone", { width: 390, height: 844 }],
+    ["a laptop", { width: 960, height: 600 }],
+  ]) {
+    const ui = await skyPage(t, size);
+    await ui.set({ time: "Night", weather: "Clear" });
+    const plain = await ui.over(12),
+      before = disc(plain, 215);
+    // Look at the same sky again with the card of a lift open. Its buttons move
+    // the view to the side or up.
+    await ui.page.evaluate(() => {
+      map.select(bench.features.lift);
+      const press = (button) => bench.root().querySelector(button).click();
+      press('#feature [aria-keyshortcuts="T"]');
+      press("#home");
+    });
+    const card = await ui.picture(),
+      after = disc(card, 215),
+      aside = (card.middle - plain.middle) * card.width;
+    t.diagnostic(JSON.stringify([device, before, after, aside]));
+    assert.ok(Math.abs(card.slope - plain.slope) < 1e-6, "the same view");
+    assert.ok(
+      Math.abs(aside) > 50 || Math.abs(risen(plain, card)) > 50,
+      "the view made room",
+    );
+    assert.ok(Math.abs(after.across / before.across - 1) < 0.07);
+    assert.ok(Math.abs(after.x - before.x - aside) < 2, device + " aside");
+    assert.ok(Math.abs(before.y - after.y - risen(plain, card)) < 2, device);
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
+test("a map that opens without a size shows its sky once it has one", async (t) => {
+  const ui = await openPage(t, { width: 960, height: 600 });
+  await ui.page.evaluate(() => {
+    document.querySelector("#host").style.display = "none";
+  });
+  await ui.open("testberg");
+  await ui.frames(4);
+  await ui.page.evaluate(() => {
+    document.querySelector("#host").style.display = "";
+  });
+  await ui.set({ time: "Night", weather: "Overcast" });
+  await ui.quiet();
+  assert.ok((await ui.memory()).textureBytes > 5e6, "the sky is painted");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the sky moves aside when the view turns, and keeps its size", async (t) => {
+  const ui = await skyPage(t);
+  await ui.set({ time: "Night", weather: "Clear" });
+  const middle = await ui.over(8),
+    moon = disc(middle, 215),
+    moved = [];
+  for (const turn of [-25, 25]) {
+    const view = await ui.over(8, turn),
+      { across, x, y } = disc(view, 215),
+      // Which way something far ahead of the first view went.
+      ahead = middle.right[1] * view.right[0] - middle.right[0] * view.right[1];
+    t.diagnostic(JSON.stringify([turn, across, x - moon.x, y - moon.y, ahead]));
+    assert.ok(Math.abs(across / moon.across - 1) < 0.07);
+    assert.ok(Math.abs(y - moon.y) < 2);
+    assert.ok((x - moon.x) * ahead > 0, "it moves with what is far away");
+    assert.ok(Math.abs(x - moon.x) > 20, "it moves");
+    moved.push(x - moon.x);
+  }
+  assert.ok(Math.abs(moved[0] + moved[1]) < 3, "both ways alike");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the sky has no streaks above the clouds or below the horizon", async (t) => {
+  const ui = await skyPage(t),
+    block = 6;
+  /** How much blocks differ along rows and along columns. Blocks even out the dither. */
+  const grain = ({ level, width }, from, to) => {
+    const rows = [];
+    for (let y = from; y + block <= to; y += block) {
+      const row = [];
+      for (let x = 0; x + block <= width; x += block) {
+        let sum = 0;
+        for (let i = 0; i < block ** 2; i++)
+          sum += level(x + (i % block), y + Math.floor(i / block));
+        row.push(sum / block ** 2);
+      }
+      rows.push(row);
+    }
+    let along = 0,
+      down = 0;
+    const n = (rows.length - 1) * (rows[0].length - 1);
+    for (let j = 1; j < rows.length; j++)
+      for (let i = 1; i < rows[0].length; i++) {
+        along += Math.abs(rows[j][i] - rows[j][i - 1]) / n;
+        down += Math.abs(rows[j][i] - rows[j - 1][i]) / n;
+      }
+    return { along, down };
+  };
+  for (const time of ["Midday", "Night"]) {
+    await ui.set({ time, weather: "Overcast" });
+    const low = grain(await ui.over(3), 0, 120),
+      steep = await ui.over(32),
+      haze = grain(steep, 0, steep.height);
+    t.diagnostic(JSON.stringify([time, low, haze]));
+    assert.ok(low.along > 1, time + " has clouds high up");
+    assert.ok(low.along < 2 * low.down, time + " smears them");
+    assert.ok(haze.along < 0.2, time + " shows clouds below the horizon");
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
+test("stars are dots up to the upper edge of the flattest view", async (t) => {
+  const ui = await skyPage(t);
+  await ui.set({ time: "Night", weather: "Clear" });
+  const { level, width } = await ui.over(3);
+  let lit = 0,
+    tails = 0;
+  for (let y = 20; y < 120; y++)
+    for (let x = 2; x < width - 2; x++) {
+      const here = level(x, y);
+      if (here < 30 + (level(x - 2, y) + level(x + 2, y)) / 2) continue;
+      lit++;
+      if (level(x, y - 14) > here - 20 && level(x, y + 14) > here - 20) tails++;
+    }
+  t.diagnostic(lit + " pixels of stars, " + tails + " in tails");
+  assert.ok(lit > 40, lit + " pixels of stars");
+  assert.ok(tails < lit / 20, tails + " of them in streaks");
+  assert.deepEqual(ui.errors, []);
+});
+
 test("a first frame that fails is reported, and nothing keeps loading", async (t) => {
   const ui = await openPage(t);
   const { message, left } = await ui.page.evaluate(async (slug) => {
@@ -2481,6 +2773,139 @@ test("leaving while fine ground is on its way stops the downloads", async (t) =>
   await ui.page.waitForTimeout(500);
   assert.equal(ended.length, held.length);
   assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("streetlights stand on surveyed ground, each with its light on the road beside it", async (t) => {
+  const raw = detailed(),
+    z = -100;
+  // One street of two roads that run against each other.
+  raw.roads.features = [-400, 400].map((x) => ({
+    ...raw.roads.features[0],
+    path: [
+      [x, z],
+      [10, z],
+    ],
+  }));
+  raw.streams.features = [];
+  const ui = await streamedPage(t, undefined, { raw });
+  await ui.set({
+    layers: { trees: false, lifts: false, places: false, trails: false },
+  });
+  /** Draw without some of the models, and return the camera and the posts. */
+  const hide = (...names) =>
+    ui.page.evaluate((names) => {
+      const r = renderers.at(-1).deref();
+      window.whole ??= r.render;
+      r.render = function (scene, camera) {
+        const gone = [];
+        scene.traverseVisible((o) => names.includes(o.name) && gone.push(o));
+        if (scene.getObjectByName("Lampposts")) window.seen = { scene, camera };
+        for (const o of gone) o.layers.disable(0);
+        window.whole.call(this, scene, camera);
+        for (const o of gone) o.layers.enable(0);
+      };
+      map.camera(0);
+    }, names);
+  /** Look at a place, and say where places near it show on the page. */
+  const aim = async (x) => {
+    await ui.look([x, z], [20, 95, 75]);
+    await ui.quiet();
+    const view = await ui.page.evaluate(() => {
+      const { camera } = window.seen;
+      return camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse)
+        .elements;
+    });
+    return (x, y, z) => {
+      const at = (k) =>
+        view[k] * x + view[4 + k] * y + view[8 + k] * z + view[12 + k];
+      return [
+        (0.5 + at(0) / at(3) / 2) * 1050,
+        (0.5 - at(1) / at(3) / 2) * 720,
+      ];
+    };
+  };
+  const without = async (...names) => {
+    await hide(...names);
+    await ui.frames(4);
+    return (await ui.picture()).data;
+  };
+  await hide();
+  await aim(0);
+  const posts = await ui.page.evaluate(() => {
+    const posts = [];
+    window.seen.scene.traverse((o) => {
+      if (o.name !== "Lampposts") return;
+      const own = o.matrix.clone();
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, own);
+        const [x, , z] = own.premultiply(o.matrixWorld).elements.slice(12);
+        if (Math.abs(x) < 60)
+          posts.push({ x, z, level: bench.pack.height(x, z) });
+      }
+    });
+    return posts;
+  });
+  assert.equal(posts.length, 3);
+  const surveyed = (x, z) => 1.55 * bumps(x, z);
+  assert.ok(
+    posts.some(({ x, z }) => Math.abs(surveyed(x, z)) > 2),
+    "the survey moves some of them by more than 2 m",
+  );
+  for (const { x, z: aside, level } of posts) {
+    const pixel = await aim(x),
+      all = await without(),
+      bare = await without("Lampposts"),
+      ground = level + surveyed(x, aside),
+      [column, foot] = pixel(x, ground, aside),
+      [tip, top] = pixel(x, ground + 5, aside),
+      meter = (foot - top) / 5,
+      rows = [];
+    // Only the pole, and not the lamp beside it.
+    for (
+      let row = Math.round(foot - 9 * meter);
+      row < foot + 5 * meter;
+      row++
+    ) {
+      const on = column + ((tip - column) * (foot - row)) / (foot - top);
+      for (const dx of [-1, 0, 1]) {
+        const k = 4 * (row * 1050 + Math.round(on) + dx);
+        if (Math.abs(all[k] - bare[k]) > 12) rows.push(row);
+      }
+    }
+    assert.ok(rows.length > 3 * meter, "a pole at " + x.toFixed());
+    const over = (foot - Math.max(...rows)) / meter,
+      high = (foot - Math.min(...rows)) / meter;
+    assert.ok(Math.abs(over) < 1, `the foot at ${x.toFixed()} is ${over} m up`);
+    assert.ok(high > 5 && high < 7.5, `${high} m high at ${x.toFixed()}`);
+  }
+
+  await ui.set({ time: "Night" });
+  let lean = 0;
+  for (const { x, z: aside, level } of posts) {
+    const pixel = await aim(x),
+      night = await without("Lampposts", "Streetlights"),
+      side = Math.sign(aside - z);
+    /** How warm the asphalt is at a place on the road. */
+    const [near, far, between] = [
+      [x, z + 2.5 * side],
+      [x, z - 2.5 * side],
+      [x + 29, z],
+    ].map(([x, z]) => {
+      const [column, row] = pixel(x, level + surveyed(x, z), z).map(Math.round);
+      let sum = 0;
+      for (let j = -2; j <= 2; j++)
+        for (let i = -2; i <= 2; i++) {
+          const k = 4 * ((row + j) * 1050 + column + i);
+          sum += night[k] - night[k + 2];
+        }
+      return sum / 25;
+    });
+    assert.ok(near > between + 40, `${near} by the lamp, ${between} between`);
+    lean += near - far;
+  }
+  // The moon lights the slopes of both lanes differently, so look at all of them.
+  assert.ok(lean > 40, `${lean} warmer on the sides of the lamps`);
   assert.deepEqual(ui.errors, []);
 });
 

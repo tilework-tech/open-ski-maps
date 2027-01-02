@@ -7575,7 +7575,9 @@ test("3D sky separates sunrise, daylight, evening, night and storm light", async
   const ui = await openPage(t, { width: 800, height: 500 });
   await ui.page.evaluate(async () => {
     const raw = resort();
-    raw.mountain.cameras[0].eye = [1000, 170, 2500];
+    // The colors differ most halfway up the sky, and this tilt brings that
+    // part to the upper edge.
+    raw.mountain.cameras[0].eye = [1000, 640, 2500];
     window.map = mountSkiMap(document.querySelector("#host"), raw);
     await map.ready;
   });

@@ -1,6 +1,6 @@
 # Hosting
 
-[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function with its daily schedule, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore`, `/feed`, `/account` and `/u/<name>` to `/index.html`, and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
+[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function with its daily schedule, the [group sharing](#group-sharing) function with its table, and the [village places](#village-places) function. `www` redirects to the apex domain. The viewer-request function routes `/explore`, `/feed`, `/account` and `/u/<name>` to `/index.html`, and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
 
 The `deploy` workflow publishes the mountain pages but not this function, which changes only with a stack update (step 2 of [Set up](#set-up)). Until the stack has the routes for `/feed`, `/account` and `/u/<name>`, these pages still work, but answer with status 404.
 
@@ -21,10 +21,11 @@ The [rules and indexes of Firestore](../docs/accounts.md#publish-the-rules) are 
    gh run list --workflow deploy-stack.yml --limit 1
    ```
 
-   The workflow runs only when someone starts it, and only from `main`. It builds both functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has, and a new one starts with its default. Each run also publishes the current code of both functions.
+   The workflow runs only when someone starts it, and only from `main`. It builds the three functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has, and a new one starts with its default. Each run also publishes the current code of the three functions, and then tells the site that [village places](#village-places) are there.
 
    - **First time:** the workflow signs in with a role that the stack creates, so it cannot create the stack. An administrator of the AWS account creates the upload bucket and the stack once, with the parameters `HostedZoneId`, `SiteBucketName`, `GitHubOidcProviderArn` and `GitHubSubjectPrefix` (the prefix from step 1).
-   - **Permissions:** the template gives the role only what the `deploy` workflow needs. An administrator adds the rest as the inline policy `deploy-stack`. It covers the two functions, the daily rule, the viewer-request function and the upload folder. A change to IAM, DNS, the table, the site bucket or the distribution needs more, so an administrator extends the policy first.
+   - **Permissions:** the template gives the role only what the `deploy` workflow needs. An administrator adds the rest as the inline policy `deploy-stack`. It covers the live status and group sharing functions, the daily rule, the viewer-request function and the upload folder. A change to IAM, DNS, the table, the site bucket or the distribution needs more, so an administrator extends the policy first.
+   - **First update with village places:** an administrator extends the `deploy-stack` policy first. It must allow creating the function `open-ski-maps-village` with its URL, permissions, reserved concurrency, log group, IAM role and CloudFront origin access control, and updating the distribution and the deploy role.
    - **After a failure:** CloudFormation rolls the stack back, which can also restore older function code. Run the `deploy` workflow to publish the current code again.
    - **Waiting:** the workflow shares a queue with `deploy`. GitHub keeps only the newest waiting run and cancels the older one, so start it when no `deploy` run is waiting. If a merge cancels it, start it again.
 
@@ -52,7 +53,7 @@ The [rules and indexes of Firestore](../docs/accounts.md#publish-the-rules) are 
 
 ## Deploy
 
-The `deploy` workflow publishes the site and the code of both functions. It runs automatically on pushes to `main`. You can also trigger it manually from `main`:
+The `deploy` workflow publishes the site and the code of the three functions. It runs automatically on pushes to `main`. You can also trigger it manually from `main`:
 
 ```sh
 gh workflow run deploy.yml --ref main
@@ -62,7 +63,7 @@ Files in `assets/` have a hash in their name, and each map pack in `mountains/` 
 
 `sw.js`, the worker for [offline maps](../docs/offline-maps.md), and `shell.json`, its list of files, are part of everything else and need no header of their own. Browsers skip their HTTP cache when they look for a new worker, because the site registers it with `updateViaCache: 'none'`. If you raise `max-age` for these files or stop the invalidation, give `sw.js`, `shell.json` and `index.html` `Cache-Control: no-cache`. Never cache `sw.js` as immutable, because its address stays the same when its content changes.
 
-A deploy also removes files that are not in the build.
+A deploy also removes all other files that are not in the build, except in `ops-history/` and `village-cache/`, which belong to the functions.
 
 ## Live status
 
@@ -93,3 +94,15 @@ CloudFront sends `/api/group/*` to a function that keeps the last position of fr
   ```
 
 - **Stop:** set `ReservedConcurrentExecutions` to 0 and update the stack. Maps then say that group sharing is offline when someone starts or joins a group. Stored positions still expire.
+
+## Village places
+
+CloudFront sends `/api/village/*` to a function that asks OpenStreetMap for the places in town around a mountain. [Village places](../docs/village-places.md) explains what it chooses and answers.
+
+- **Access:** only this distribution can call the function. In AWS, the function can read and write `village-cache/` in the site bucket and its log, and nothing else.
+- **Kept answers:** `village-cache/<slug>.json` holds the last answer for a mountain. The function asks again after 14 days, and the files do not expire. The [deploy workflow](../.github/workflows/deploy.yml) passes `--exclude "village-cache/*"` to `aws s3 sync ... --delete`, so site deploys do not delete them. They hold only public map data, so no rule keeps CloudFront from serving the folder, unlike `ops-history/`.
+- **Load:** queries and headers do not reach the function or the cache key, so they cannot get past the cache. At most 5 copies of the function run at once, because the server of OpenStreetMap data asks for a notice before more than ten requests at once.
+- **Update:** the `deploy` workflow also publishes the `open-ski-maps-village` function code on pushes to `main`. Until the stack has the function, the workflow warns and publishes the rest without it. Any other failure of this step stops the deploy. Template or IAM changes still use step 2 of [Set up](#set-up).
+- **Switch for the site:** maps ask the function only when `/live/village.json` says `{ "ready": true }`. Both workflows write it, as [Before the service exists](../docs/village-places.md#before-the-service-exists) explains.
+- **Check:** `curl -s https://openskimaps.com/api/village/killington`. The answer must have `places`. With `"unavailable": true`, OpenStreetMap was out of reach, so try again after two minutes. The log group is `/aws/lambda/open-ski-maps-village`.
+- **Stop:** set `ReservedConcurrentExecutions` of `VillageFunction` to 0 and update the stack. Maps then say that village places are out of reach, except where a cache still holds an answer.

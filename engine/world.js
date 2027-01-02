@@ -8,7 +8,7 @@ import { crossings, deckSurface } from "./bridges.js";
 import { roads } from "./roads.js";
 import { reflections } from "./water.js";
 import { volumetrics } from "./volumetrics.js";
-import { createSky } from "./sky.js";
+import { createSky, FLATTEST } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
 import { snowcats } from "./snowcats.js";
@@ -105,7 +105,7 @@ export async function world(
     orbit = new OrbitControls(cam, canvas);
   orbit.minDistance = 42;
   orbit.maxDistance = 16500;
-  orbit.maxPolarAngle = Math.PI * 0.485;
+  orbit.maxPolarAngle = Math.PI / 2 - FLATTEST;
   orbit.screenSpacePanning = false;
   orbit.rotateSpeed = 0.54;
   const light = new T.DirectionalLight(0xffffff, Math.PI * 1.23);
@@ -468,24 +468,17 @@ export async function world(
     if (moved) sharpen(pace.share);
     else if (t - movedAt > SETTLED) sharpen(1);
     riders.tick(clock, cam, orbit.getDistance(), true);
-    if (ride) cam.getWorldDirection(v);
-    const pitch = ride ? -Math.asin(v.y) : Math.PI / 2 - orbit.getPolarAngle();
-    const horizon =
-      0.5 - (Math.tan(pitch) * 0.5) / Math.tan((cam.fov * Math.PI) / 360);
-    const f = Math.max(0.28, horizon + 0.2);
-    const span = Math.min(1, ((w / h / f) * 750) / 4350);
-    const delta = Math.sin(
-      (ride ? Math.atan2(-v.x, -v.z) : orbit.getAzimuthalAngle()) -
-        Math.atan2(heroX, heroZ),
-    );
-    sky.aim(
-      0.663 * (1 - span) +
-        delta * (1 - span) * 0.3 -
-        (w < 700 ? -0.035 : 0.062) * span,
-      1 - 1 / f,
-      span,
-      1 / f,
-    );
+    // The ground may have lifted the eye, so ask the camera and not its controls.
+    const facing = cam.getWorldDirection(v),
+      level = Math.hypot(facing.x, facing.z),
+      { elements } = cam.projectionMatrix;
+    sky.aim({
+      slope: -facing.y / level,
+      turn: (facing.z * hero.x - facing.x * hero.z) / level,
+      aside: -elements[8] / 2,
+      up: -elements[9] / 2,
+      view: 2 / elements[5],
+    });
     updateParks(
       cam.position,
       orbit.getDistance(),
@@ -815,7 +808,10 @@ export async function world(
     picture.fit(share);
     picture.forget();
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
-    sky.fit(canvas.height);
+    sky.fit({
+      ...{ fov: cam.fov, aspect: w / h, narrow: w < 700 },
+      height: canvas.height,
+    });
     focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
     land?.fit(ratio, focal);
     dirty = true;

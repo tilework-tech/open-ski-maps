@@ -1,4 +1,4 @@
-// What it costs to shade ground, trees, buildings, water, lifts and air on phones.
+// What it costs to shade ground, trees, buildings, water, lifts, sky and air on phones.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -86,6 +86,11 @@ async function programs(browser, url) {
   });
   await page.goto(`${url}?mountain=${mountain}`);
   await page.waitForFunction(() => window.bench?.ready);
+  // Lodge models arrive late, and link their program only while they are in view.
+  if (await page.evaluate(() => !!window.bench.pack.lodgeUrl))
+    await page.waitForFunction(() =>
+      window.linked.some(([v]) => v.includes("trimColor=color.a")),
+    );
   await page.evaluate(() => window.map.select(window.bench.features.trail));
   await page.waitForTimeout(6000);
   await page.evaluate(() => {
@@ -101,10 +106,6 @@ async function programs(browser, url) {
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
-  if (await page.evaluate(() => !!window.bench.pack.lodgeUrl))
-    await page.waitForFunction(() =>
-      window.linked.some(([v]) => v.includes("trimColor=color.a")),
-    );
   if (process.env.RIDE) {
     await page.evaluate(() => window.map.set({ time: "Night" }));
     await page.locator("#map").focus();
@@ -230,6 +231,7 @@ try {
       else if (fragment.includes("mirrorDepth")) subject = "reflection";
       else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
       else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
+      else if (fragment.includes("float wisps(")) subject = "sky";
       else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
