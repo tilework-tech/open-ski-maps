@@ -39,6 +39,7 @@ import { maskFormat } from "./terrain.js";
 import { MARKS, timeline } from "./timeline.js";
 import { treeline } from "./treeline.js";
 import { createUi } from "./ui.js";
+import { villageLayer } from "./village.js";
 import { roomy, world } from "./world.js";
 
 export { loadPack, packFiles };
@@ -71,6 +72,7 @@ const layerNames = {
   contours: "Contour lines",
   treeline: "Treeline",
   places: "Lodges/POIs",
+  village: "Village",
   water: "Rivers",
   weather: "Weather",
 };
@@ -84,6 +86,8 @@ const defaults = {
   contours: true,
   treeline: false,
   places: true,
+  // The host gets these from elsewhere, which costs a request.
+  village: false,
   water: true,
   weather: true,
   // Backcountry is one view. What it holds shows only while it is on.
@@ -328,6 +332,22 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   $("#map").replaceWith(canvas);
   shareTouches($("main"), canvas);
   let engine, friends, shared;
+  /** Whether the visitor sees the map. Nothing may slow down what comes before. */
+  let open = false;
+  const village =
+    options.village &&
+    villageLayer({
+      pack,
+      load: () => options.village(signal),
+      changed() {
+        if (signal.aborted) return;
+        // Without places to show, the switch would be an empty promise. The
+        // visitor's choice stays for other maps.
+        if (!village.busy && !village.ready) state.layers.village = false;
+        details.townChanged();
+        update(true);
+      },
+    });
 
   // Controls
   const views = cameras.map((view, i) => {
@@ -386,8 +406,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     '<small class="routeTitle">Map layers</small>' +
     Object.entries(layerNames)
       // The flat relief draws no contour lines.
-      .filter(([key]) => gl || key !== "contours")
-      .map(([key, name]) => row(key, name))
+      .filter(
+        ([key]) => (gl || key !== "contours") && (village || key !== "village"),
+      )
+      .map(
+        ([key, name]) =>
+          row(key, name) +
+          (key === "village" ? '<p id="villageNote" role="status"></p>' : ""),
+      )
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop personal note</button>';
   if (options.offline)
@@ -531,6 +557,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     },
     enable(f) {
       const { layers } = state;
+      if (f.type === "village") {
+        layers.village = true;
+        return update();
+      }
       layers.backcountry = true;
       layers[
         f.type === "corridor"
@@ -547,6 +577,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     openLink: options.openLink,
     gl,
     community: options.community,
+    village,
   });
   // Sources and credits are links too, so they follow the host's rule for leaving the page.
   function leave(a) {
@@ -727,10 +758,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     details.project(projectLine, range, w, h);
     if (!gl) me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
-      // Labels make room for friends and stakes, who do not count as labels.
+      // Labels make room for friends and stakes, who do not count as labels. Of
+      // places in town there can be too many for that.
       guests = [
         ...(friends?.place(view, sizeOf, w, h) ?? []),
-        ...(view.stakes ?? []).map(({ x, y, wide }) => [x, y, wide]),
+        ...(view.stakes ?? [])
+          .filter(({ s }) => !s.yields)
+          .map(({ x, y, wide }) => [x, y, wide]),
       ];
     occupied.push(...guests);
     needle.style.transform = "rotate(" + yaw + "rad)";
@@ -1049,6 +1083,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       { previous } = state;
     state.spotlight = layers.groomed && !!combed.length;
     askForecast();
+    if (village) {
+      if (open && layers.village) village.ask();
+      const note = $("#villageNote");
+      // Writing the same again can make a screen reader repeat it.
+      if (note.textContent !== village.message)
+        note.textContent = village.message;
+      note.hidden = !village.message || (village.ready && !layers.village);
+    }
     danger.show(
       layers.backcountry && !state.previous
         ? forecastAt(forecast, new Date())
@@ -1249,6 +1291,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   signal.throwIfAborted();
   load.remove();
   for (const el of behind) el.inert = false;
+  open = true;
+  if (village && state.layers.village) village.ask();
   function resize() {
     if (!ui.width() || !ui.height() || drawn === size()) return;
     drawn = size();

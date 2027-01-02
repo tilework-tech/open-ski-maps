@@ -84,6 +84,22 @@ const parkFeature = {
   checkedAt: "2026-12-20T00:00:00Z",
 };
 
+/** What a host says about a town with these places. */
+const town = (...places) => ({
+  places: places.map(({ at, ...place }, i) => {
+    const [lat, lon] = locate(at);
+    return {
+      id: "n" + i,
+      name: "First Cup",
+      category: "dining",
+      kind: "Cafe",
+      lat,
+      lon,
+      ...place,
+    };
+  }),
+});
+
 async function openPage(t, size = DESKTOP) {
   const { width, height, touch, dpr } = size;
   const page = await browser.newPage({
@@ -173,8 +189,19 @@ async function openPage(t, size = DESKTOP) {
           if (parts.places) raw.lodges = { ...raw.lodges, ...parts.places };
           if (parts.lifts) raw.lifts.features = parts.lifts;
           window.map?.destroy();
+          window.villageVisits = 0;
+          // Each answer serves one visit, and the last one all that follow.
+          const answers = parts.village;
           window.map = mountSkiMap(document.querySelector("#host"), raw, {
             renderer,
+            savedLayers: parts.savedLayers,
+            village:
+              answers &&
+              (async () => {
+                const turn = Math.min(villageVisits++, answers.length - 1);
+                if (!answers[turn]) throw new Error("out of reach");
+                return answers[turn];
+              }),
           });
           await map.ready;
           map.set({
@@ -349,6 +376,12 @@ test("notes, park features, exits and hazards can be told apart", async (t) => {
     "an exit": point("exit"),
     "a hazard": point("hazard"),
     "an old tour": point("tour"),
+    ...Object.fromEntries(
+      ["parking", "transit", "ski", "dining", "essentials"].map((category) => [
+        `${category} in town`,
+        { village: [town({ at: place, category })], layers: { village: true } },
+      ]),
+    ),
   };
   const shots = [];
   for (const [name, parts] of Object.entries(looks)) {
@@ -928,5 +961,289 @@ test("marks change without drawing the ground again, and then the map rests", as
       `${what} drew ${triangles} of ${ground.triangles} triangles`,
     );
   }
+  assert.deepEqual(ui.errors, []);
+});
+
+const mapsLink = 'a[href^="https://www.google.com/maps/search/"]';
+const visits = (ui) => ui.page.evaluate(() => villageVisits);
+async function switchVillage(ui) {
+  await ui.click("Layers");
+  await ui.page.getByRole("switch", { name: "Village" }).click();
+  await ui.click("Layers");
+  await ui.rest();
+}
+
+for (const [device, size] of [
+  ["a computer", DESKTOP],
+  ["a phone", PHONE],
+])
+  test(`places in town load once somebody wants them, and stand on the mountain on ${device}`, async (t) => {
+    const ui = await openPage(t, size),
+      place = [60, 420],
+      [x, y] = onScreen(place, SOUTH, size);
+    await ui.mount({
+      village: [
+        town({ at: place, url: "https://cup.example/", hours: "Mo-Su 07:00" }),
+      ],
+    });
+    assert.equal(await visits(ui), 0, "an open map asks for nothing");
+    const bare = await ui.mountain(`no village on ${device}`);
+    await switchVillage(ui);
+    assert.equal(await visits(ui), 1);
+    const seen = difference(bare, await ui.mountain(`a village on ${device}`));
+    assert.ok(seen.n > 250, `${seen.n} pixels of the mountain changed`);
+    assert.ok(Math.abs(seen.x - x) < 30, `${seen.x} is over ${x}`);
+    assert.ok(seen.y < y && seen.y > y - 90, `${seen.y} stands on ${y}`);
+    await ui.tap(onStake([x, y]));
+    const card = await ui.card();
+    assert.match(card, /cafe[\s\S]*First Cup[\s\S]*Mo-Su 07:00/i);
+    assert.match(card, /OpenStreetMap/);
+    const link = ui.$("#feature " + mapsLink);
+    assert.equal(
+      new URL(await link.getAttribute("href")).searchParams.get("query"),
+      locate(place)
+        .map((v) => +v.toFixed(6))
+        .join(),
+    );
+    assert.equal(await link.getAttribute("target"), "_blank");
+    assert.equal(await link.getAttribute("rel"), "noopener noreferrer");
+    await ui.page.keyboard.press("Escape");
+    await switchVillage(ui);
+    await ui.rest();
+    const gone = difference(bare, await ui.mountain("the village is off"));
+    assert.ok(gone.n < 10, `${gone.n} pixels stay`);
+    await switchVillage(ui);
+    assert.equal(await visits(ui), 1, "the map keeps what it got");
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("the mountain hides a place in town behind it", async (t) => {
+  const ui = await openPage(t),
+    place = [0, -700],
+    layers = { village: true };
+  await ui.mount({ village: [town()], layers });
+  const bare = await ui.whole();
+  await ui.mount({ village: [town({ at: place })], layers });
+  assert.equal(await visits(ui), 1);
+  const { n } = difference(bare, await ui.whole());
+  assert.ok(n < 10, `${n} pixels show through or float over the mountain`);
+  await ui.tap(onStake(onScreen(place, SOUTH, DESKTOP)));
+  assert.doesNotMatch(await ui.card(), /First Cup/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("Find loads the village on request, and a place opens from there", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount({
+    village: [
+      town(
+        { at: [-200, 460], name: "Pho House", kind: "Pub" },
+        { at: [60, 420], kind: "Restaurant" },
+      ),
+    ],
+  });
+  await ui.click("Find");
+  assert.equal(await visits(ui), 0);
+  await ui.page.getByRole("button", { name: /Load village places/ }).click();
+  await ui.$("#results").filter({ hasText: "Pho House" }).waitFor();
+  await ui.$("#search input").fill("restaurant");
+  assert.deepEqual(
+    await ui.$("#results button").allInnerTexts(),
+    ["First Cup\nRestaurant", "Pho House\nPub"],
+    "what is called a restaurant comes before other food",
+  );
+  await ui.$("#results button").filter({ hasText: "First Cup" }).click();
+  assert.equal(await visits(ui), 1);
+  await ui.rest();
+  assert.match(await ui.card(), /First Cup/);
+  await ui.click("Layers");
+  assert.ok(
+    await ui.page.getByRole("switch", { name: "Village" }).isChecked(),
+    "its layer is on, or its stake would be missing",
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("Find says when a village has no places", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount({ village: [town()] });
+  await ui.click("Find");
+  await ui.page.getByRole("button", { name: /Load village places/ }).click();
+  await ui
+    .$("#results")
+    .filter({ hasText: /no places/i })
+    .waitFor();
+  assert.deepEqual(ui.errors, []);
+});
+
+test("of two places at one spot the first stands there, and the other once it is chosen", async (t) => {
+  const ui = await openPage(t),
+    first = { at: [60, 420], name: "First Cup" },
+    second = { at: [64, 420], name: "Second Cup", category: "parking" },
+    layers = { village: true },
+    shoot = async (places, name) => {
+      await ui.mount({ village: [town(...places)], layers });
+      return ui.mountain(name);
+    };
+  const alone = await shoot([first], "one place"),
+    both = await shoot([first, second], "two places at one spot"),
+    { n } = difference(alone, both);
+  assert.ok(n < 10, `${n} pixels of the second place show`);
+  await ui.click("Find");
+  await ui.$("#results button").filter({ hasText: "Second Cup" }).click();
+  await ui.rest();
+  assert.match(await ui.card(), /Second Cup/);
+  await ui.page.keyboard.press("Escape");
+  const chosen = await ui.page.evaluate(() => map.camera("South"));
+  assert.ok(chosen);
+  await ui.rest();
+  const back = difference(both, await ui.mountain("the first place again"));
+  assert.ok(back.n < 10, `${back.n} pixels changed`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map that closes while the village loads leaves nothing behind", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount();
+  await ui.page.evaluate(async () => {
+    map.destroy();
+    let answer;
+    window.map = mountSkiMap(document.querySelector("#host"), resort(), {
+      savedLayers: { village: true },
+      village: () => new Promise((resolve) => (answer = resolve)),
+    });
+    await map.ready;
+    map.destroy();
+    answer({ places: [] });
+    await new Promise((r) => setTimeout(r, 200));
+  });
+  assert.equal(await ui.page.evaluate(() => host.childElementCount), 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a village that is out of reach says so, and the next try can work", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount({ village: [null, town({ at: [60, 420] })] });
+  await ui.click("Layers");
+  const layer = ui.page.getByRole("switch", { name: "Village" }),
+    message = ui.$("#villageNote");
+  await layer.click();
+  await message.filter({ hasText: /again/ }).waitFor();
+  assert.equal(await layer.isChecked(), false);
+  await layer.click();
+  await message.filter({ hasText: /1 place/ }).waitFor();
+  assert.ok(await layer.isChecked());
+  assert.deepEqual(ui.errors, []);
+});
+
+test("who switched the village on sees it on the next mountain too", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount({
+    village: [town({ at: [60, 420] })],
+    savedLayers: { village: true },
+  });
+  assert.equal(await visits(ui), 1);
+  await ui.tap(onStake(onScreen([60, 420], SOUTH, DESKTOP)));
+  assert.match(await ui.card(), /First Cup/);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a host without village places offers none", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount();
+  await ui.click("Layers");
+  assert.equal(
+    await ui.page.getByRole("switch", { name: "Village" }).count(),
+    0,
+  );
+  await ui.click("Find");
+  assert.doesNotMatch(await ui.$("#results").innerText(), /village/i);
+});
+
+test("the flat map shows places in town as buttons", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount({
+    renderer: "2d",
+    village: [town({ at: [60, 420] })],
+    layers: { village: true },
+  });
+  await ui.page.getByRole("button", { name: "First Cup" }).click();
+  assert.match(await ui.card(), /cafe[\s\S]*First Cup/i);
+  assert.equal(await ui.$("#feature " + mapsLink).count(), 1);
+  await switchVillage(ui);
+  assert.equal(
+    await ui.page.getByRole("button", { name: "First Cup" }).count(),
+    0,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+for (const renderer of ["2d", undefined])
+  test(`a village hides neither the summit nor a lodge beside it ${renderer ? "on the flat map" : "in 3D"}`, async (t) => {
+    const ui = await openPage(t),
+      view = { name: "Far", target: [0, 0], eye: [0, 2100, 2100] },
+      shows = (name) =>
+        ui
+          .$("#labels > *")
+          .filter({ hasText: name })
+          .evaluate((el) => el.checkVisibility({ visibilityProperty: true }));
+    await ui.mount({
+      renderer,
+      views: [view],
+      places: {
+        lodges: [{ id: "near", name: "South Lodge", point: [235, 500] }],
+        places: [
+          { id: "top", kind: "peak", name: "High Point", point: [0, 0] },
+        ],
+        buildings: [],
+      },
+      layers: { places: true, village: true },
+      village: [
+        town(
+          { at: [245, 505] },
+          ...Array.from({ length: 12 }, (_, i) => ({
+            at: [-1100 + 200 * i, 800],
+          })),
+        ),
+      ],
+    });
+    for (const name of ["High Point", "South Lodge"])
+      assert.ok(await shows(name), name);
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("the card of every lodge, restaurant and patrol leads to Google Maps, and that of a peak does not", async (t) => {
+  const ui = await openPage(t),
+    place = (kind, name, z) => ({ id: kind, kind, name, point: [200, z] });
+  await ui.mount({
+    places: {
+      lodges: [{ id: "lodge", name: "South Lodge", point: [235, 500] }],
+      places: [
+        place("food", "The Ladle", 600),
+        place("patrol", "Patrol Hut", 700),
+        place("peak", "High Point", 0),
+      ],
+      buildings: [],
+    },
+  });
+  for (const [id, point] of [
+    ["lodge", [235, 500]],
+    ["food", [200, 600]],
+    ["patrol", [200, 700]],
+  ]) {
+    assert.ok(await ui.page.evaluate((id) => map.select(id), id));
+    const url = await ui
+        .$(`:is(#feature, #lodge) ${mapsLink}:visible`)
+        .getAttribute("href"),
+      [lat, lon] = new URL(url).searchParams
+        .get("query")
+        .split(",")
+        .map(Number),
+      [north, east] = locate(point);
+    assert.ok(Math.hypot(lat - north, lon - east) < 1e-5, id);
+  }
+  await ui.page.evaluate(() => map.select("peak"));
+  assert.match(await ui.card(), /High Point/);
+  assert.equal(await ui.$(mapsLink + ":visible").count(), 0);
   assert.deepEqual(ui.errors, []);
 });

@@ -14,7 +14,7 @@ const amenityNames = {
   "shop:ticket": "Tickets",
 };
 
-export function lodgePanel({ panel, link, onClose }) {
+export function lodgePanel({ panel, link, directions, onClose }) {
   const node = (tag, text = "", className = "") => {
     const el = document.createElement(tag);
     el.textContent = text;
@@ -64,6 +64,7 @@ export function lodgePanel({ panel, link, onClose }) {
       official.textContent = "Open official page ↗";
       panel.append(official);
     }
+    panel.append(directions(f));
     panel.scrollTop = 0;
   }
   return { show };

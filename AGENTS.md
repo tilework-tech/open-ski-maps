@@ -28,6 +28,13 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - Names and colors come from other people. Treat them as untrusted.
 - `/api/group/*` runs `infra/group-share-lambda/`. It never answers 403 or 404 either.
 
+## Village places
+
+- [docs/village-places.md](docs/village-places.md) explains the places in town. The layer must stay off at first, and the map must ask for nothing before a visitor wants it.
+- `/api/village/<slug>` runs `infra/village-lambda/`. It never answers 403 or 404 either.
+- Ask only `overpass.private.coffee`, and never `overpass-api.de`, whose operator asks apps to stay away.
+- Names and links come from OpenStreetMap, where anyone can edit them. Treat them as untrusted.
+
 ## Accounts and shared notes
 
 - [docs/accounts.md](docs/accounts.md) explains accounts, the data and the rules. Opening maps, reading notes and joining a group never need an account.

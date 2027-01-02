@@ -345,7 +345,7 @@ export function plainTextures() {
  *
  * `window.liftLines()` does the same for the status lines of lifts in the 3D map,
  * which lifts in front of them hide as well. Its `cables` are the corners of the
- * haul ropes on the same picture, as [x, y] for every lift in one list.
+ * haul ropes on the same picture, as [x, y] in triangle order.
  */
 export function watchLines() {
   const PASS = "Snow lines",
@@ -433,8 +433,8 @@ export function watchLines() {
   });
   /** Where the corners of the haul ropes are on a picture. */
   function cables(scene, camera, { width, height }) {
-    const { array, count } =
-        scene.getObjectByName("Haul ropes").geometry.attributes.position,
+    const { attributes, index } = scene.getObjectByName("Haul ropes").geometry,
+      { array, count } = attributes.position,
       [p, v] = [camera.projectionMatrix, camera.matrixWorldInverse].map(
         (m) => m.elements,
       ),
@@ -442,10 +442,11 @@ export function watchLines() {
         [0, 1, 2, 3].map(
           (i) => m[i] * x + m[i + 4] * y + m[i + 8] * z + m[i + 12] * w,
         );
-    return Array.from({ length: count }, (_, i) => {
+    const projected = Array.from({ length: count }, (_, i) => {
       const [x, y, , w] = by(p, by(v, [...array.slice(i * 3, i * 3 + 3), 1]));
       return [(0.5 + x / w / 2) * width, (0.5 - y / w / 2) * height];
     });
+    return index ? Array.from(index.array, (i) => projected[i]) : projected;
   }
   const frame = window.requestAnimationFrame.bind(window),
     frames = (n) =>
