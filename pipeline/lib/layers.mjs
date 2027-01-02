@@ -139,10 +139,18 @@ const servesFood = (t) =>
   (t.amenity ?? "").split(";").some((v) => FOOD.has(v.trim()));
 // Bus stops, picnic roofs and the like. They give a skier no place to warm up.
 const coldShelter =
-  /public_transport|picnic|gazebo|pavilion|pergola|sun_shelter|field_shelter|lean_to|parking|dugout|bomb|wildlife|shopping_cart|changing_rooms|smoking/;
+  /public_transport|picnic|gazebo|pavilion|pergola|rock_shelter|sun_shelter|field_shelter|lean_to|parking|dugout|bomb|wildlife|shopping_cart|changing_rooms|smoking/;
+const isPatrol = (t) =>
+  t.emergency === "first_aid" ||
+  t.amenity === "ski_patrol" ||
+  /\bski patrol\b|\bfirst aid\b/i.test(t.name ?? "");
 const isHut = (t) =>
-  /^(alpine|wilderness)_hut$/.test(t.tourism ?? "") ||
-  (t.amenity === "shelter" && !coldShelter.test(t.shelter_type ?? ""));
+  !isPatrol(t) &&
+  (/^(alpine|wilderness)_hut$/.test(t.tourism ?? "") ||
+    (t.amenity === "shelter" &&
+      t.highway !== "bus_stop" &&
+      !t.public_transport &&
+      !coldShelter.test(t.shelter_type ?? "")));
 const hosts =
   /hotel|motel|apartment|chalet|guest_house|hostel|house|residential/;
 const sleeps = (t) => hosts.test((t.tourism ?? "") + (t.building ?? ""));
@@ -723,12 +731,16 @@ export function buildLayers({
         distance(l.point, point) < 100 && called.get(l.id).has(plainName(name)),
     );
   const outlined = new Set(footprints.map(({ e }) => e.id));
+  // Of two entries for one place, the one that the config lists by ID goes first.
+  const listedFirst = (list, table) =>
+    list.sort((a, b) => !!table?.[b.e.id] - !!table?.[a.e.id]);
   const sites = [
     ...footprints,
     ...spots
       .filter(({ e, t }) => isHut(t) && !outlined.has(e.id))
       .map(({ e, point }) => ({ e, path: [], point })),
   ];
+  listedFirst(sites, config.lodges);
   for (const { e, path, point } of sites) {
     const t = e.tags,
       keys = [String(e.id), t.name].filter(Boolean),
@@ -749,7 +761,7 @@ export function buildLayers({
       continue;
     }
     if (listed && keys.every((k) => used.lodges.has(k))) continue;
-    if (!path.length && atLodge(t.name ?? "", point)) continue;
+    if (isHut(t) && !named[e.id] && atLodge(t.name ?? "", point)) continue;
     const amenities = [
       ...new Set(
         around()
@@ -772,14 +784,16 @@ export function buildLayers({
       new Set([feature.name, t.name ?? feature.name].map(plainName)),
     );
     walls.set(feature.id, path);
-    if (hut && !listed) huts.add(feature.id);
+    if (isHut(t)) huts.add(feature.id);
   }
 
-  const places = [];
+  const places = [],
+    // What OpenStreetMap calls a place that the config renames.
+    mapped = new Map();
   const taken = (name) => lodges.some((l) => l.name === name);
   function place(id, name, kind, point, more = {}) {
     if (
-      taken(name) ||
+      (kind !== "peak" && taken(name)) ||
       lodges.some((l) => l.id === id) ||
       places.some(
         (p) =>
@@ -794,26 +808,34 @@ export function buildLayers({
       point,
       ...more,
     });
-    if (feature) places.push(omit(feature));
+    if (!feature) return;
+    places.push(omit(feature));
+    mapped.set(feature.id, name);
   }
   const listedPlace = (t, e) =>
     config.places?.[t.name] || config.places?.[e.id];
-  for (const { e, t, point } of spots) {
+  const sameFood = (name, point) =>
+    places.some(
+      (p) =>
+        p.kind === "food" &&
+        distance(p.point, point) < 100 &&
+        [p.name, mapped.get(p.id)].some(
+          (n) => plainName(n) === plainName(name),
+        ),
+    );
+  for (const { e, t, point } of listedFirst(spots, config.places)) {
     const id = String(e.id);
     // An entry may remove what the rules leave out anyway.
     for (const key of [id, t.name])
-      if (config.places?.[key] === null) used.places.add(key);
+      if (config.places?.[key] === null && !lodges.some((l) => l.id === id))
+        used.places.add(key);
     if (
       t.natural === "peak" &&
       t.name &&
       (listedPlace(t, e) || toResort(point) < 600)
     )
       place(id, t.name, "peak", point);
-    else if (
-      t.emergency === "first_aid" ||
-      t.amenity === "ski_patrol" ||
-      /\bski patrol\b|\bfirst aid\b/i.test(t.name ?? "")
-    ) {
+    else if (isPatrol(t)) {
       const lodge = lodges.find((l) => distance(l.point, point) < 60);
       if (toResort(point) < 400)
         place(id, t.name ?? "First aid · Ski patrol", "patrol", point, {
@@ -826,12 +848,7 @@ export function buildLayers({
           welcomes(t) &&
           onMountain(point, t) &&
           !atLodge(t.name, point) &&
-          !places.some(
-            (p) =>
-              p.kind === "food" &&
-              distance(p.point, point) < 100 &&
-              plainName(p.name) === plainName(t.name),
-          )))
+          !sameFood(t.name, point)))
     )
       place(id, t.name, "food", point);
   }

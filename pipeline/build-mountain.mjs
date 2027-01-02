@@ -18,7 +18,7 @@ import { parseArgs } from "node:util";
 import { FORMAT, VERSION, encodeGrid } from "../engine/pack.js";
 import { register } from "./lib/catalog.mjs";
 import { resolveConfig } from "./lib/config.mjs";
-import { credits, weather } from "./lib/credits.mjs";
+import { credits, usaStructures, weather } from "./lib/credits.mjs";
 import { elevationSources, skipSurveys } from "./lib/elevation.mjs";
 import { canopyTiles } from "./lib/canopy.mjs";
 import { keepDetail } from "./lib/detail.mjs";
@@ -193,6 +193,13 @@ async function refreshLodges() {
   const missing = (from, other) =>
     [...from].filter(([id]) => !other.has(id)).map(([id, n]) => `${n} (${id})`);
   pack.lodges = lodges;
+  // Other credits can name the same source in their own words, so compare the text.
+  const others = pack.mountain.attribution.filter(
+    (credit) => credit.text !== usaStructures.text,
+  );
+  pack.mountain.attribution = ids.length
+    ? [others[0], usaStructures, ...others.slice(1)]
+    : others;
   save(pack);
   return {
     slug,

@@ -1109,6 +1109,8 @@ test("a named warming shelter is on the map, and bus, picnic and unnamed shelter
     shelter("Base Area Stop", 30, 640, { shelter_type: "public_transport" }),
     shelter("Meadow Pavilion", 940, -100, { shelter_type: "picnic_shelter" }),
     shelter(undefined, 880, 200),
+    shelter("Boulder Cave", 870, 250, { shelter_type: "rock_shelter" }),
+    shelter("Lot B", 60, 640, { highway: "bus_stop" }),
   ]);
   assert.deepEqual(names(lodges.lodges), ["Glade Hut", "Summit Shelter"]);
   assert.deepEqual(lodges.places, []);
@@ -1171,6 +1173,57 @@ test("the config can remove a hut or restaurant, and keep one that the rules lea
   );
   assert.deepEqual(food(found), ["Main Street Sushi"]);
   assert.deepEqual(names(found.lodges.lodges), ["Glade Warming Hut"]);
+  assert.doesNotMatch(found.warnings.join(), /matches nothing/);
+});
+test("a hut never hides the peak or the patrol post that it is named after", () => {
+  const { lodges } = build([
+    ...hill,
+    spot({ tourism: "alpine_hut", name: "Mount Example" }, 900, 200),
+    spot({ natural: "peak", name: "Mount Example" }, 0, -620),
+    spot({ amenity: "shelter", name: "Ski Patrol Hut" }, 20, 610),
+    spot(
+      { amenity: "shelter", name: "Top Shack", emergency: "first_aid" },
+      20,
+      -610,
+    ),
+  ]);
+  assert.deepEqual(names(lodges.lodges), ["Mount Example"]);
+  assert.deepEqual(lodges.places.map((p) => [p.kind, p.name]).sort(), [
+    ["patrol", "Ski Patrol Hut"],
+    ["patrol", "Top Shack"],
+    ["peak", "Mount Example"],
+  ]);
+});
+test("when two entries map one place, the one that the config names stays", () => {
+  const found = build(
+    [
+      ...hill,
+      way(
+        { building: "yes", tourism: "alpine_hut", name: "Glade Hut" },
+        square(980, 0),
+      ),
+      spot({ tourism: "alpine_hut", name: "Glade Hut" }, 985, 5, 72),
+      spot({ amenity: "cafe", name: "Café Étoile" }, 900, 380, 73),
+      way(
+        {
+          building: "yes",
+          amenity: "restaurant",
+          name: "Cafe Etoile Restaurant",
+        },
+        square(910, 390),
+        74,
+      ),
+    ],
+    {
+      lodges: { 72: { description: "Ring the bell." } },
+      places: { 74: { name: "The Star" } },
+    },
+  );
+  assert.deepEqual(
+    found.lodges.lodges.map((l) => [l.name, l.description]),
+    [["Glade Hut", "Ring the bell."]],
+  );
+  assert.deepEqual(food(found), ["The Star"]);
   assert.doesNotMatch(found.warnings.join(), /matches nothing/);
 });
 test("a mid-mountain lodge that serves food is found by its run", () => {
