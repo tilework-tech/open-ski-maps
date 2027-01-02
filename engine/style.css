@@ -3691,7 +3691,8 @@ a[role="button"] {
   color: #d1d9ee;
   font-size: 11px;
 }
-#status .wait b {
+#status .wait b,
+#status .rest b {
   color: #ffd28b;
 }
 .stamp {

@@ -17,7 +17,12 @@ import { chromium } from "playwright";
 import { PNG } from "pngjs";
 import { build } from "vite";
 import { after, before } from "./hooks.mjs";
-import { installProbe, isError, visitorDot } from "../../bench/probe.js";
+import {
+  installProbe,
+  isError,
+  pinDate,
+  visitorDot,
+} from "../../bench/probe.js";
 import { launchOptions } from "../../bench/serve.mjs";
 import { nws } from "../fixtures/weather.mjs";
 
@@ -49,12 +54,14 @@ const TYPES = {
   ".webmanifest": "application/manifest+json",
 };
 
+/** Noon at the resort today. By night its lifts would be closed, and the weather in the pack is not from the future. */
+const NOON = new Date().setUTCHours(17, 0, 0, 0);
 /** What a resort reports: everything is open but the first trail. */
 function report() {
   const lifts = pack("lifts").features.filter((f) => !f.retired),
     [first, ...rest] = pack("trails").features.filter((f) => !f.retired);
   return {
-    fetchedAt: new Date().toISOString(),
+    fetchedAt: new Date(NOON).toISOString(),
     source: "Testers",
     sourceUrl: "https://example.org/report",
     today: {
@@ -133,12 +140,12 @@ async function skier(t, device = DESKTOP) {
     errors = [],
     outside = [];
   let context,
-    scripts = [installProbe];
+    scripts = [installProbe, { content: `(${pinDate})(${NOON})` }];
   // The services that the site asks in a visitor's browser.
   const services = {
     "https://api.weather.gov/": (url) =>
       nws({
-        now: Date.now(),
+        now: NOON,
         cells: [{ elevation: 1000, temperature: -5, wind: 40, cloud: 95 }],
         stations: [{ elevation: 200, temperature: 0 }],
       })(url),
