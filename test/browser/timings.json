@@ -183,7 +183,13 @@
     "a map that lacks a layer leaves the choice for the maps that have it": 20,
     "a map with roads alone keeps to them and leaves the Backcountry view for other maps": 22,
     "the parts of Backcountry carry over, but never as an empty view": 30,
-    "a search result that opens Backcountry does not open it on the next map": 14
+    "a search result that opens Backcountry does not open it on the next map": 14,
+    "up close, every part of Superstar Express Six opens its card": 48,
+    "up close, every part of Sunrise Village Triple opens its card": 42,
+    "up close, every part of Aerial Tram opens its card": 33,
+    "a finger finds the station, the tower and the cables of a lift up close": 14,
+    "the name of a place still answers on the snow beside a station": 8,
+    "a run beside a lift answers as if there were no lift": 33
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,

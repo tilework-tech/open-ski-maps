@@ -430,7 +430,8 @@ ${driftGLSL}
  }
  
  // Close up, needles and twigs are browner and lie in the shade of the trees.
- vec3 forest=(mix(woodsDark,woodsLight,sun*mix(.4,.76,coarse))+patchy*.52)*mix(vec3(1.3,.93,.8),vec3(.61,.81,.74),coarse);
+ vec3 forest=(mix(woodsDark,woodsLight,sun*mix(.4,.76,coarse))+patchy*.52)*mix(vec3(1.48,1.02,.78),vec3(.61,.81,.74),coarse);
+ forest+=ripple*.32*(1.-coarse);
  tone=mix(tone,forest,timber);
  tone+=patchy*.36;
  if(contoursOn>0.){

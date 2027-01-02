@@ -179,7 +179,7 @@ Trails and routes are now painted on the snow in WebGL. Before, they were drawn 
 The worker needs 20 to 80 ms for the lines of a map, and the page under 8 ms. They arrive about 0.8 s before the page can use them. The shader of the lines is ready in 1 ms, and that of the terrain in about 290 ms. Lines take at most 1.3 MB of buffers and 1.1 MB of textures on the maps measured. No real phone was available.
 
 - Pixel comparisons with older engines now differ on purpose along these lines.
-- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map. It reads the lift lines alone through `window.liftLines()`.
+- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map. It reads the lift lines alone through `window.liftLines()`, and the models of lifts through `window.liftParts(kind)`.
 
 ## Pass 6, 30 December 2026
 

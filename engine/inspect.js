@@ -372,36 +372,25 @@ export function inspection({
     }
     return samples.get(f);
   }
-  /** The cable of a lift, if the map has a model of it. */
-  function sampleLift(f) {
-    const path = cables?.find(({ lift }) => lift === f);
-    if (!path) return sample(f);
-    if (!samples.has(path)) {
-      const points = path.points.map((p) => p.toArray());
-      samples.set(path, mapLine(points, { covered: true }));
-    }
-    return samples.get(path);
-  }
   // Only a pointer asks where the lines of the 3D map are, so find them then.
   let late = [],
-    cables,
     find;
   function settle() {
     for (const f of late) {
-      const line = f.type === "lift" ? sampleLift(f) : sample(f);
+      const line = sample(f);
       find(line);
       projections.set(f, line);
     }
     late = [];
   }
   /** `fill` finds the points of a line on the screen. */
-  function project(fill, paths, range = 5000, w = ui.width(), h = ui.height()) {
+  function project(fill, range = 5000, w = ui.width(), h = ui.height()) {
     distance = range;
     extent = { width: w, height: h };
     projections.clear();
     find = fill;
-    cables = paths;
-    late = [...(state.layers.lifts ? lifts : []), ...shown(pack, state)];
+    // The 3D map finds its lifts by their models.
+    late = [...(state.layers.lifts && !gl ? lifts : []), ...shown(pack, state)];
     if (gl) return;
     const ratio = ui.ratio(),
       across = Math.round(w * ratio),
@@ -807,9 +796,12 @@ export function inspection({
             ),
           )) + "px";
   }
-  function nearest(x, y, hit) {
+  /** How many pixels off a line still counts as on it. */
+  const reach = () => (ui.width() < 600 ? 13 : 8);
+  /** What is under a pointer, with the place on the map and the 3D lift there. */
+  function nearest(x, y, hit, lift) {
     settle();
-    let best = ui.width() < 600 ? 13 : 8,
+    let best = reach(),
       found = null;
     for (const [f, { count, screen, hidden }] of projections) {
       for (let i = 1; i < count; i++) {
@@ -842,7 +834,10 @@ export function inspection({
         }
       }
     }
-    if (hit && state.layers.places) {
+    const over = lift && lift.apart <= best;
+    if (over) found = lift.lift;
+    // The name of a place counts for the ground around it, not for a lift there.
+    if (hit && state.layers.places && !(over && lift.direct)) {
       const place = labels().find(
         (l) => Math.hypot(l.x - hit[0], l.z - hit[1]) < 27,
       );
@@ -872,13 +867,14 @@ export function inspection({
       for (const f of projections.keys())
         if (f.type === "trail" && f.area && contains(hit, f.path)) return f;
   }
-  /** The feature of a stake, or else the place on the map, under a pointer. */
+  /** The feature of a stake, or else the lift and the place, under a pointer. */
   function under(e) {
     const [x, y] = ui.local(e),
       stake = engine().stake?.(x, y, e.pointerType === "touch" ? 14 : 4);
-    return { stake, hit: stake ? null : engine().pick(x, y) };
+    if (stake) return { stake };
+    return { hit: engine().pick(x, y), lift: engine().lift?.(x, y, reach()) };
   }
-  function inspect(e, lock, { stake, hit } = under(e)) {
+  function inspect(e, lock, { stake, hit, lift } = under(e)) {
     const [x, y] = ui.local(e);
     if (stake) {
       spot = null;
@@ -887,7 +883,7 @@ export function inspection({
       show(stake, x, y, lock);
       return;
     }
-    const f = nearest(x, y, hit);
+    const f = nearest(x, y, hit, lift);
     spot = hit;
     mark(hit, x, y);
     canvas.style.cursor = f ? "pointer" : "";
