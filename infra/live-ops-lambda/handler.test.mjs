@@ -292,8 +292,7 @@ test('the summary counts what each resort reported, and estimates acres that it 
         acresTotal: 150,
         acresEstimated: true,
         fetchedAt: '2026-12-28T17:00:00.000Z',
-        // Midnight at the resort. Twelve hours would end at the same time.
-        validUntil: '2026-12-29T05:00:00.000Z',
+        validUntil: '2026-12-28T23:00:00.000Z',
       },
     },
   })
@@ -351,7 +350,7 @@ test('a report about lifts alone says nothing about trails or acres', async () =
     liftsOpen: 1,
     liftsTotal: 1,
     fetchedAt: '2026-12-28T17:00:00.000Z',
-    validUntil: '2026-12-29T05:00:00.000Z',
+    validUntil: '2026-12-28T23:00:00.000Z',
   })
 })
 
@@ -377,30 +376,87 @@ test('the first new report does not hide what others reported earlier today', as
   expect(Object.keys(await rows()).sort()).toEqual(['example', 'other'])
 })
 
-test('a row says until when it holds: twelve hours, or the end of the day at the resort', async () => {
+test('a row holds for six hours, or until the day ends at the resort', async () => {
   for (const [read, until] of [
-    ['2026-12-28T13:00:00Z', '2026-12-29T01:00:00.000Z'],
+    ['2026-12-28T13:00:00Z', '2026-12-28T19:00:00.000Z'],
     ['2026-12-29T03:00:30Z', '2026-12-29T05:00:00.000Z'],
   ]) {
     at(read)
     await ask()
     expect((await rows()).example.validUntil).toBe(until)
+    at(Date.parse(until) - 60000)
+    expect(Object.keys(await rows())).toEqual(['example'])
+    at(Date.parse(until) + 60000)
+    expect(await rows()).toEqual({})
   }
 })
 
-test('the summary drops a status that the map would refuse', async () => {
-  at('2026-12-28T13:00:00Z')
-  await ask()
-  at('2026-12-29T00:50:00Z')
-  expect(Object.keys(await rows())).toEqual(['example'])
-  at('2026-12-29T01:10:00Z') // more than 12 hours later
+test('a row ends when the last open lift closes, by the hours in the report', async () => {
+  Object.assign(options.sources[0].groups[0], { hours: cell(4) })
+  options.maps.example.lifts.push({ id: '2', name: 'Valley' })
+  const until = async (read, summit, valley, status = 'Open') => {
+    const lift = (name, hours) => `<tr><td>${name}</td><td>${status}</td><td></td><td>${hours}</td></tr>`
+    page = { body: `<table>${lift('Summit', summit)}${lift('Valley', valley)}</table>` }
+    at(read)
+    await ask()
+    return (await rows()).example.validUntil
+  }
+  expect(await until('2026-12-28T17:46:00Z', '9am - 3pm', '9am - 4pm')).toBe('2026-12-28T21:00:00.000Z')
+  expect(await until('2026-12-28T18:46:00Z', '9am - 3pm', '')).toBe('2026-12-28T20:00:00.000Z')
+  // A lift that runs past midnight is still open when the six hours end.
+  expect(await until('2026-12-28T19:10:00Z', '9am - 4pm', '5pm - 1am')).toBe('2026-12-29T01:10:00.000Z')
+  // The hours of a closed lift say nothing.
+  expect(await until('2026-12-28T19:46:00Z', '9am - 4pm', '9am - 4pm', 'Closed')).toBe('2026-12-29T01:46:00.000Z')
+  // A resort that still reports an open lift after its hours is taken at its word.
+  expect(await until('2026-12-28T22:00:00Z', '9am - 3pm', '9am - 4pm')).toBe('2026-12-29T04:00:00.000Z')
+  expect(await until('2026-12-29T05:45:00Z', '5pm - 1am', '5pm - 1am')).toBe('2026-12-29T06:00:00.000Z')
+})
+
+test('a row that was saved with a longer life ends just as early', async () => {
+  const row = { liftsOpen: 34, liftsTotal: 38, fetchedAt: '2026-12-28T17:46:00.000Z', validUntil: '2026-12-29T05:00:00.000Z' }
+  await store.writeSummary({ updatedAt: row.fetchedAt, resorts: { example: row } })
+  at('2026-12-28T20:00:00Z')
+  expect((await rows()).example).toEqual({ ...row, validUntil: '2026-12-28T23:46:00.000Z' })
+  at('2026-12-29T03:06:00Z')
   expect(await rows()).toEqual({})
-  at('2026-12-29T03:00:00Z') // 10 in the evening
-  await ask()
+})
+
+test('a report of the day before opens nothing after midnight, and its source is still named', async () => {
+  Object.assign(options.sources[0], { updated: /Updated ([\d-]+)/ })
+  page = report('Open', '<p>Updated 2026-12-28</p>')
   at('2026-12-29T04:50:00Z')
-  expect(Object.keys(await rows())).toEqual(['example'])
-  at('2026-12-29T05:10:00Z') // the next day at the resort
+  await ask()
+  expect((await rows()).example.liftsOpen).toBe(1)
+  at('2026-12-29T05:08:00Z')
+  const { body } = await ask()
+  expect([body.source, body.reportedOn]).toEqual(['Example Mountain', '2026-12-28'])
   expect(await rows()).toEqual({})
+  // Also when it was saved before this rule.
+  const row = { liftsOpen: 7, liftsTotal: 10, reportedOn: '2026-12-28', fetchedAt: '2026-12-29T05:08:00.000Z' }
+  const saved = await store.readSummary()
+  await store.writeSummary({ updatedAt: row.fetchedAt, resorts: { example: { ...row, validUntil: '2026-12-29T17:08:00.000Z' } } }, saved?.version)
+  expect(await rows()).toEqual({})
+  // In the morning the resort reports again.
+  page = report('Open', '<p>Updated 2026-12-29</p>')
+  at('2026-12-29T13:00:00Z')
+  await ask()
+  expect((await rows()).example.liftsOpen).toBe(1)
+})
+
+test('a report of an earlier day is not the history of the day when it was read', async () => {
+  Object.assign(options.sources[0], { updated: /Updated ([\d-]+)/ })
+  page = report('Open', '<p>Updated 2026-12-27</p>')
+  at('2026-12-28T05:08:00Z')
+  await ask()
+  at('2026-12-29T17:00:00Z')
+  page = report('Open', '<p>Updated 2026-12-29</p>')
+  expect((await ask()).body.previousDay).toBe(null)
+  page = report('Closed', '<p>Updated 2026-12-28</p>')
+  at('2026-12-28T17:00:00Z')
+  await ask()
+  at('2026-12-29T17:20:00Z')
+  const { snapshots } = (await ask()).body.previousDay
+  expect(snapshots.map(({ at, lifts }) => [at, lifts['1'].open])).toEqual([['2026-12-28T17:00:00.000Z', false]])
 })
 
 test('a resort that opted out leaves the summary at once', async () => {

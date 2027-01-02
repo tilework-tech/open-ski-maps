@@ -34,7 +34,7 @@ Both are caches in the browser's Cache Storage.
 ## Without a connection
 
 - **Weather and status show their age.** They read "Offline · Saved" with the time when they were read, or only "Saved" while the device says that it has a connection.
-- **The age rules for status still apply.** Status that is more than 12 hours old or from another day at the resort is refused, and the panel says that the saved report is too old to show. Weather has no such limit, so its time matters.
+- **The age rules for status still apply.** Status that was read more than 12 hours ago or on another day at the resort is refused, and the panel says that the saved report is too old to show. A report that was read today but has an earlier date shows its snow, notes and groomed runs with that date, but [no status](live-feeds.md#response). Weather has no such limit, so its time matters.
 - **A mountain that is not saved says so.** The page offers the way back and opens the map when the connection returns.
 - **Group sharing pauses.** The panel says that it needs a connection, and nobody can start or join a group. [Group sharing](group-sharing.md#on-the-map) has the details.
 - **The explorer shows only the coarse relief.** It asks for no sharper tiles until the connection returns.
