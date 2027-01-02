@@ -34,30 +34,51 @@ const shadowGLSL = `
 // height and height above the stone. Roof edges use the last byte for
 // the transition from dark fascia to the rolled lip of the snow.
 const finishGLSL = `
+ float up=dot(normal,viewMatrix[1].xyz);
+ float nv=saturate(dot(normal,geometryViewDir));
+ float alpha=.68;
+ float f0=.035;
+ float occlusion=1.;
  #ifdef GLAZED
    // A single pass shades both the raised timber and the recessed glass.
    // Filter the three lights and their transom down to a single lit pane.
-   vec2 edge=min(pane,1.-pane);
+   vec2 edge=min(pane.xy,1.-pane.xy);
    float rim=min(edge.x,edge.y);
    float aa=max(.002,fwidth(rim)*.5);
    float bar=min(abs(abs(pane.x-.5)-.155),abs(pane.y-.72));
-   float opening=smoothstep(.039-aa,.044+aa,rim)*smoothstep(.011-aa,.018+aa,bar);
-   float recess=.52+.48*smoothstep(.032,.108,rim);
-   vec3 glow=diffuse*vColor.rgb*mix(vec3(.53,.52,.6),vec3(1.41,1.36,1.23),pane.y);
-   outgoingLight=mix(outgoingLight*vec3(.075,.033,.026),glow*recess,opening);
+   float opening=saturate(.5+(min(rim-.041,bar-.014))/(.006+2.*aa));
+   float recess=.44+.56*saturate((rim-.032)*11.36);
+   float sill=saturate(1.31-12.5*abs(pane.y));
+   alpha=mix(.65,.16,opening);
+   occlusion=.65+.35*recess;
+   vec3 glow=diffuse*pane.z*mix(vec3(.53,.52,.6),vec3(1.41,1.36,1.23),pane.y);
+   vec3 frame=outgoingLight*vec3(.095,.046,.032)+spill*sill*pane.z;
+   glow+=skyFill*(.12+.34*pow2(1.-nv));
+   outgoingLight=mix(frame,glow*recess,opening);
  #else
  float dist=length(vViewPosition);
  vec3 site=cameraPosition-vViewPosition*mat3(viewMatrix);
  float cap=0.;
+ float metal=0.;
+ float bounce=1.-max(up,0.);
+ float nearSnow=0.;
+ float warm=0.;
+ #ifdef USE_COLOR_ALPHA
+   float ground=saturate((clearance+.1)*.7);
+   occlusion=.52+.48*ground;
+   nearSnow=saturate(1.-clearance*.143);
+ #endif
  #ifdef WOODWORK
-   vec3 paint=trimColor;
+   vec3 paint=trimColor.rgb;
+   occlusion*=1.-.38*max(0.,max(-up,trimColor.a));
+   warm=max(0.,-trimColor.a)*max(up,0.);
    cap=step(.8,paint.b);
    // Chimney shafts use the same coursing as the plinth.
    if(paint.r>1.){
      float row=site.y*1.7;
      vec2 stone=vec2(site.x+site.z+floor(row)*.53,row);
      float face=fract(dot(floor(stone),vec2(.31,.67)));
-     vec2 joint=smoothstep(vec2(.4),vec2(.5),abs(fract(stone)-.5));
+     vec2 joint=saturate(10.*abs(fract(stone)-.5)-4.);
      paint=vec3(.215,.173,.148)*(.8+.4*face-.49*max(joint.x,joint.y));
    }
    outgoingLight*=paint;
@@ -68,25 +89,31 @@ const finishGLSL = `
    vec2 pixel=max(fwidth(vec2(u,h)),vec2(.002,.02));
    if(eave<.1){
      cap=smoothstep(61.55,62.25,h);
-     outgoingLight*=vec3(.068,.034,.026);
-   }else if(dot(normal,viewMatrix[1].xyz)<-.4){
+     // Dormer cheeks share the fascia height. Their bay byte marks the peak.
+     metal=saturate((62.-h)*.6-wall.g);
+     occlusion-=.4*wall.r;
+     outgoingLight*=mix(vec3(.095,.049,.032),vec3(.078,.092,.108),metal);
+   }else if(up<-.4){
+     occlusion*=.84-.32*saturate(eave*.09);
      outgoingLight*=vec3(.085,.047,.04);
    }else{
      float course=floor(h*1.36);
      vec2 block=vec2(u*3.8+course*.47,h*1.36);
      float fleck=fract(dot(floor(block),vec2(.37,.71)));
-     vec2 mortar=smoothstep(vec2(.43,.38),vec2(.5),abs(fract(block)-.5));
-     float fine=1.-smoothstep(.14,.85,pixel.y);
+     vec2 mortar=saturate((abs(fract(block)-.5)-vec2(.43,.38))*vec2(14.,8.));
+     float fine=saturate(1.2-1.4*max(pixel.y,pixel.x*7.));
      vec3 stone=mix(vec3(.113,.095,.103),vec3(.25,.204,.17),.33+fine*(fleck-.4));
      stone*=1.-.44*fine*max(mortar.x,mortar.y);
      float board=u*10., seam=abs(fract(board)-.5);
      float stain=mod(floor(wall.g+.5),8.)/8.;
      vec3 wood=mix(vec3(.13,.055,.035),vec3(.36,.166,.068),stain);
      float grain=fract(floor(board)*.618);
-     wood*=1.+fine*(grain*.24-.14+.38*smoothstep(.28,.36,seam)-.85*smoothstep(.4,.49,seam));
-     wood*=.64+.36*smoothstep(0.,2.7,eave-h);
-     float ledge=1.-smoothstep(.12,.33+pixel.y,abs(h));
-     outgoingLight*=mix(stone,wood,smoothstep(-.1,.1,h))*(1.-.55*ledge);
+     wood*=1.+fine*(grain*.24-.14+.38*saturate(seam*12.5-3.5)-.85*saturate(seam*11.-4.4));
+     occlusion*=.57+.43*saturate((eave-h-.45)*.47);
+     float siding=saturate(.5+h*5.);
+     alpha-=.12*siding;
+     float ledge=saturate(1.+(.12-abs(h))/(.21+pixel.y));
+     outgoingLight*=mix(stone,wood,siding)*(1.-.55*ledge);
      // Smaller houses share a row of windows across each wall. Keep
      // mullions and recessed reveals in one pass, even at map scale.
      if(wall.g<7.5 && h>0.){
@@ -97,23 +124,53 @@ const finishGLSL = `
        float aa=max(pixel.x,pixel.y/eave)*.5;
        float light=fract(floor(u)*.37+stain);
        vec3 glow=hearth*(.44+.75*pane.y)*(.34+.66*light);
-       float lit=1.-smoothstep(-.025-aa,-.012+aa,frame);
-       lit*=smoothstep(.008,.023+aa,min(p.x,abs(pane.y-.565)));
-       outgoingLight=mix(outgoingLight,vec3(.032,.016,.02),1.-smoothstep(.016-aa,.03+aa,frame));
+       float lit=saturate(.5-(frame+.018)/(.013+2.*aa));
+       lit*=saturate((min(p.x,abs(pane.y-.565))-.008)/(.015+aa));
+       outgoingLight=mix(outgoingLight,vec3(.032,.016,.02),saturate(.5+(.023-frame)/(.014+2.*aa)));
+       occlusion*=.62+.38*saturate(abs(frame)*15.-.3);
+       alpha=mix(alpha,.19,lit);
        outgoingLight=mix(outgoingLight,glow,lit);
+       outgoingLight+=spill*(saturate(1.125-12.5*abs(pane.y-.26)))*step(p.x,.31)*light;
      }
    }
  #endif
+ // Narrow raised seams and fine grain disappear before they alias.
+ vec2 mark=vec2(site.x+site.z*.73,site.y+site.z*.29)*vec2(1.45,8.);
+ vec2 fine=saturate(1.27-1.5*fwidth(mark));
+ float seam=abs(fract(mark.x)-.5);
+ float grain=fract(dot(floor(mark),vec2(.37,.61)))-.5;
+ float relief=grain*.11*fine.y+metal*fine.x*(.42*saturate(14.*seam-5.32)-.7*saturate(20.*seam-9.));
+ outgoingLight*=1.+relief;
+ outgoingLight+=skyFill*bounce*(.14+.23*nearSnow+.18*max(-up,0.));
  float direct=clamp(reflectedLight.directDiffuse.r,0.,1.);
- float sun=.65*smoothstep(.01,.85,direct)+.35*direct;
+ float sun=saturate(direct*1.12);
  // Snow settles in shallow bands across the pitch. The windward
  // side catches less light than a level field of unbroken snow.
  float ripple=sin(site.x*.87+site.z*.23)+sin(site.z*1.9-site.x*.52);
- float drift=smoothstep(-1.,1.,ripple)*.065*(1.-smoothstep(160.,620.,dist));
- vec3 roofTone=mix(roofShade,roofSnow,sun*(.76+.17*dot(normal,viewMatrix[1].xyz)-drift));
+ float drift=saturate(.5+.44*ripple)*.065*saturate((620.-dist)/460.);
+ float grazing=pow2(1.-nv);
+ vec3 roofTone=mix(roofShade,roofSnow,sun*(.76+.17*up-drift));
+ alpha=mix(mix(alpha,.24,metal),.36+drift,cap);
+ f0+=.16*metal*(1.-cap);
  outgoingLight=mix(outgoingLight,.92*pow(roofTone,vec3(2.28)),cap);
+ outgoingLight+=cap*(grazing*skyFill*.68+grain*fine.y*.022*roofTone)+warm*spill;
+ #endif
+ // The white Lambert sun already includes the shadow comparison and N.L / pi.
+ // Reuse it for GGX with the fast correlated Smith visibility term.
+ #if NUM_DIR_LIGHTS > 0
+   vec3 l=directionalLights[0].direction;
+   float nl=saturate(dot(normal,l));
+   float vh2=max(.0001,.5+.5*dot(geometryViewDir,l));
+   float nh2=min(1.,.25*pow2(nl+nv)/vh2);
+   float d=alpha/(1.+(alpha*alpha-1.)*nh2);
+   float visibility=.5/max(.001,mix(2.*nl*nv,nl+nv,alpha));
+   float spec=d*d*visibility*F_Schlick(f0,1.,sqrt(vh2));
+   outgoingLight+=reflectedLight.directDiffuse*(spec*sunGloss);
+ #endif
+ outgoingLight*=occlusion;
+ #ifndef GLAZED
  float air=hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*.6;
- outgoingLight=mix(outgoingLight,roofAir,air+cloudiness*smoothstep(650.,8000.,dist)*.55);
+ outgoingLight=mix(outgoingLight,roofAir,air+cloudiness*saturate((dist-650.)/7350.)*.55);
  #endif
  #include <opaque_fragment>
 `;
@@ -129,6 +186,9 @@ function finishes(scene) {
     hearth: { value: glass.color },
     hazeAmount: { value: 0 },
     cloudiness: { value: 0 },
+    sunGloss: { value: 0 },
+    skyFill: { value: new T.Vector3() },
+    spill: { value: new T.Vector3() },
   };
   function material(vertexColors, kind, finish = finishGLSL) {
     const m = new T.MeshLambertMaterial({ vertexColors, flatShading: true });
@@ -146,13 +206,16 @@ function finishes(scene) {
        #endif
       `,
       );
+      // Derive pane brightness from the instance number in place of 12 RGB bytes.
       if (kind === "GLAZED")
         s.vertexShader =
-          "varying vec2 pane;\n" +
+          "varying vec3 pane;\n" +
           swap(
             s.vertexShader,
             "#include <begin_vertex>",
-            "#include <begin_vertex>\n pane=position.xy+.5;",
+            `#include <begin_vertex>
+             float id=float(gl_InstanceID);
+             pane=vec3(position.xy+.5,mod(id,7.)<.5?.24:mod(id,3.)<.5?.62:1.);`,
           );
       let frag = swap(
         s.fragmentShader,
@@ -165,39 +228,75 @@ function finishes(scene) {
         "#include <color_fragment>",
         "diffuseColor.rgb=vec3(1.);",
       );
+      if (vertexColors) {
+        s.vertexShader =
+          "attribute vec2 gradePair; varying float clearance;\n" +
+          swap(
+            s.vertexShader,
+            "#include <begin_vertex>",
+            kind === "WOODWORK"
+              ? "#include <begin_vertex>\n clearance=floor(gradePair.y*.25)/32.;"
+              : "#include <begin_vertex>\n clearance=gradePair.y/128.-256.;",
+          );
+        frag = "varying float clearance;\n" + frag;
+      }
+      // Negative values light upward-facing sills. Positive values occlude
+      // sheltered corners. Both interpolate to zero at exposed edges.
       if (kind === "WOODWORK") {
         s.uniforms.paints = { value: finishesById.map((c) => new T.Color(c)) };
         s.vertexShader =
           `
           uniform vec3 paints[${finishesById.length}];
-          attribute float shadeId;
-          varying vec3 trimColor;
+          attribute vec2 shadePair;
+          varying vec4 trimColor;
         ` +
           swap(
             s.vertexShader,
             "#include <begin_vertex>",
             vertexColors
-              ? "#include <begin_vertex>\n trimColor=color.a<.1?vec3(2.,0.,0.):color.rgb;"
-              : "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
+              ? `#include <begin_vertex>
+                 trimColor=color.a<.1?vec4(2.,0.,0.,0.):vec4(color.rgb,0.);
+                 trimColor.a=mod(gradePair.y,4.)-1.;`
+              : `#include <begin_vertex>
+                 int shade=int(shadePair.y);
+                 trimColor=vec4(paints[shade&7],float(shade>>3)/16.-1.);`,
           );
-        frag = "varying vec3 trimColor;\n" + frag;
+        frag = "varying vec4 trimColor;\n" + frag;
       }
-      if (kind === "GLAZED") frag = "varying vec2 pane;\n" + frag;
+      if (kind === "GLAZED") frag = "varying vec3 pane;\n" + frag;
       s.fragmentShader =
         `
        uniform vec3 roofSnow,roofShade,roofAir,hearth;
-       uniform float hazeAmount,cloudiness;
+       uniform float hazeAmount,cloudiness,sunGloss;
+       uniform vec3 skyFill,spill;
       ` + swap(frag, "#include <opaque_fragment>", finish);
     };
     return m;
   }
   function update({ style, sky = {} }) {
+    const day = sky.diffuse || style === 1;
     const colors = groundColors(style, sky);
+    uniforms.sunGloss.value = sky.diffuse ? 0 : style === 3 ? 0.16 : 1;
+    uniforms.skyFill.value
+      .fromArray(sky.diffuse ? [0.093, 0.093, 0.093] : [0.12, 0.145, 0.16])
+      .multiplyScalar(day ? 1 : style === 3 ? 0 : 0.56);
+    uniforms.spill.value
+      .set(0.17, 0.062, 0.015)
+      .multiplyScalar(day ? 0 : style === 3 ? 1 : 0.62);
     uniforms.roofSnow.value.fromArray(colors.snow);
-    uniforms.roofShade.value.fromArray(colors.shade);
+    uniforms.roofShade.value.fromArray(
+      sky.diffuse ? [0.91, 0.91, 0.92] : colors.shade,
+    );
     uniforms.roofAir.value.fromArray(colors.haze.map((x) => 0.92 * x ** 2.28));
     uniforms.hazeAmount.value = sky.haze ?? 1;
     uniforms.cloudiness.value = sky.cloudiness ?? 0;
+    glass.color.setRGB(
+      ...(day
+        ? [0.082, 0.196, 0.295]
+        : style === 3
+          ? [2.23, 0.89, 0.23]
+          : [1.35, 0.59, 0.18]),
+    );
   }
   return { material, update, glass };
 }
@@ -206,7 +305,7 @@ function village(group, material) {
   // A village can have thousands of buildings. Fixed arrays hold as many corners
   // as 16 bits can number, and each mesh gets a copy of the part in use.
   const MOST = 1 << 16;
-  let pos, color, indices;
+  let pos, color, indices, grades;
   let points = 0,
     used = 0;
   function finish() {
@@ -222,8 +321,12 @@ function village(group, material) {
       coords[4 * i] = Math.round((pos[3 * i] - bounds.min.x) / scale.x);
       coords[4 * i + 1] = Math.round((pos[3 * i + 1] - bounds.min.y) / scale.y);
       coords[4 * i + 2] = Math.round((pos[3 * i + 2] - bounds.min.z) / scale.z);
+      coords[4 * i + 3] = grades[i];
     }
-    g.setAttribute("position", new T.BufferAttribute(coords, 4));
+    const data = new T.InterleavedBuffer(coords, 4);
+    // Fetch Z again with clearance to keep both attribute widths aligned.
+    g.setAttribute("position", new T.InterleavedBufferAttribute(data, 4, 0));
+    g.setAttribute("gradePair", new T.InterleavedBufferAttribute(data, 2, 2));
     g.setAttribute(
       "color",
       new T.BufferAttribute(color.slice(0, 4 * points), 4, true),
@@ -245,6 +348,7 @@ function village(group, material) {
     color[at + 1] = finish;
     color[at + 2] = Math.min(255, Math.round(2 * high));
     color[at + 3] = Math.max(0, Math.min(255, Math.round(128 + 2 * h)));
+    grades[points] = 65535;
     return points++;
   }
   function triangle(a, b, c) {
@@ -264,6 +368,7 @@ function village(group, material) {
   function build(path, high, height, detail) {
     pos ??= new Float32Array(3 * MOST);
     color ??= new Uint8Array(4 * MOST);
+    grades ??= new Uint16Array(MOST);
     indices ??= new Uint16Array(6 * MOST);
     // Four corners at each point of the outline and wherever the ridge cuts it, and
     // one where it cuts the roof.
@@ -288,13 +393,17 @@ function village(group, material) {
       top = -Infinity,
       sum = 0;
     for (const { a, b, w } of edges) {
-      sum += height(a.x, a.z);
+      a.ground = height(a.x, a.z);
+      sum += a.ground;
       const steps = Math.max(1, Math.ceil(w / 5));
       for (let i = 0; i < steps; i++) {
-        const y = height(
-          a.x + ((b.x - a.x) * i) / steps,
-          a.z + ((b.z - a.z) * i) / steps,
-        );
+        const y =
+          i === 0
+            ? a.ground
+            : height(
+                a.x + ((b.x - a.x) * i) / steps,
+                a.z + ((b.z - a.z) * i) / steps,
+              );
         low = Math.min(low, y);
         top = Math.max(top, y);
       }
@@ -358,6 +467,13 @@ function village(group, material) {
         wood,
         eave - plinth,
       );
+      // The alignment word holds height over the slope in 1/128 m.
+      grades[p.base] = Math.max(0, 32768 + 128 * (low - 6 - p.ground));
+      grades[p.lintel] = T.MathUtils.clamp(
+        32768 + 128 * (y - 0.6 - p.ground),
+        0,
+        65535,
+      );
     }
     function corner(p) {
       wall(p);
@@ -385,6 +501,7 @@ function village(group, material) {
           z: lerp("z"),
           ox: lerp("ox"),
           oz: lerp("oz"),
+          ground: lerp("ground"),
           d: 0,
         };
         cuts.set(key, p);
@@ -439,7 +556,14 @@ function village(group, material) {
     function attic(t, y, out, half, rise, depth) {
       const { a, dx, dz } = front;
       function end(x, level, d) {
-        return point(a.x + dx * x - dz * d, level, a.z + dz * x + dx * d, 60);
+        return point(
+          a.x + dx * x - dz * d,
+          level,
+          a.z + dz * x + dx * d,
+          60,
+          level > y ? 1 : 0,
+          2,
+        );
       }
       const back = out - depth;
       const left = end(t - half, y, out),
@@ -526,19 +650,22 @@ function trimBatches(group, list, shape, material) {
     bounds.makeEmpty();
     let n = 0;
     for (let i = start; i < start + count; i++) {
-      const { matrix, color } = list[i];
+      const { matrix, color, warmth } = list[i];
       const id = finishesById.indexOf(color);
       for (let k = 0; k < base.count; k++) {
         corner.fromBufferAttribute(base, k).applyMatrix4(matrix);
         bounds.expandByPoint(corner);
         corner.toArray(positions, n * 3);
-        data.array[n * 4 + 3] = id;
+        // Low three bits select paint. Spill falls off towards the stair.
+        const back = base.getZ(k) < 0;
+        const shade = warmth ? 16 - (back ? warmth : 0) : back ? 32 : 16;
+        data.array[n * 4 + 3] = id + 8 * shade;
         n++;
       }
     }
     const g = new T.BufferGeometry();
-    g.setAttribute("position", new T.InterleavedBufferAttribute(data, 3, 0));
-    g.setAttribute("shadeId", new T.InterleavedBufferAttribute(data, 1, 3));
+    g.setAttribute("position", new T.InterleavedBufferAttribute(data, 4, 0));
+    g.setAttribute("shadePair", new T.InterleavedBufferAttribute(data, 2, 2));
     g.setIndex(index);
     g.setDrawRange(0, count * pattern.length);
     const mesh = new T.Mesh(g, material);
@@ -600,8 +727,17 @@ function facades(group, height, glass, material) {
           dz * c * width, -dz * s * high, dx * depth, a.z + dz * t + dx * out,
           0, 0, 0, 1
         ); // prettier-ignore
-        if (color) frames.push({ matrix, color });
-        else panes.push(matrix);
+        if (color) {
+          const warmth =
+            entry && y < awning && (color === decking || color === snow)
+              ? T.MathUtils.clamp(
+                  Math.round(16 - 2.4 * (out - depth * 0.5)),
+                  0,
+                  16,
+                )
+              : 0;
+          frames.push({ matrix, color, warmth });
+        } else panes.push(matrix);
       }
       if (detail) {
         const bays = Math.max(1, Math.round(w / 5.8));
@@ -852,13 +988,7 @@ function facades(group, height, glass, material) {
 function windows(group, glass, panes) {
   if (panes.length) {
     const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
-    panes.forEach((matrix, i) => {
-      mesh.setMatrixAt(i, matrix);
-      mesh.setColorAt(
-        i,
-        new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
-      );
-    });
+    panes.forEach((matrix, i) => mesh.setMatrixAt(i, matrix));
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.computeBoundingSphere();
     group.add(mesh);
@@ -929,12 +1059,5 @@ export function structures(scene, pack) {
   function refresh(state) {
     update(state);
     group.visible = state.layers.places;
-    glass.color.setRGB(
-      ...(state.style === 3
-        ? [2.23, 0.89, 0.23]
-        : state.style === 1
-          ? [0.082, 0.196, 0.295]
-          : [1.35, 0.59, 0.18]),
-    );
   }
 }
