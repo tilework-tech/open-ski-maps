@@ -1868,6 +1868,46 @@ a[role="button"] {
 #results:not(:has(button)) {
   padding: 10px 12px;
 }
+#results p {
+  margin: 0;
+  padding: 10px 12px;
+  color: #b9c2da;
+}
+#feature .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 6px;
+}
+#feature .links a {
+  padding: 5px 0;
+}
+#feature .links .credit {
+  flex-basis: 100%;
+  color: #b9c2da;
+  font-size: 10px;
+}
+#markers button.townPin svg {
+  float: left;
+  width: 15px;
+  height: 15px;
+  margin: 1px 6px 0 0;
+}
+#markers button.townPin[data-category="parking"] {
+  background: #143a80;
+}
+#markers button.townPin[data-category="transit"] {
+  background: #3c2374;
+}
+#markers button.townPin[data-category="ski"] {
+  background: #75123c;
+}
+#markers button.townPin[data-category="dining"] {
+  background: #5c2413;
+}
+#markers button.townPin[data-category="essentials"] {
+  background: #1c6b48;
+}
 /* The field shows the focus. A second ring around its label adds nothing. */
 #editor label:has(:focus-visible) {
   outline: none;
@@ -1977,6 +2017,7 @@ a[role="button"] {
   #notes button,
   #placeNote,
   #feature .actions button,
+  #feature .launch :is(button, select),
   #feature .beta button,
   #lodge .beta button {
     min-height: 44px;
@@ -3691,7 +3732,8 @@ a[role="button"] {
   color: #d1d9ee;
   font-size: 11px;
 }
-#status .wait b {
+#status .wait b,
+#status .rest b {
   color: #ffd28b;
 }
 .stamp {
@@ -3778,4 +3820,24 @@ a[role="button"] {
   font: 500 11px "Manrope Variable";
   letter-spacing: 0;
   text-transform: none;
+}
+
+#feature .launch {
+  display: flex;
+  clear: both;
+  gap: 6px;
+  padding: 8px 0;
+}
+#feature .launch button {
+  flex: 1;
+  margin: 0;
+  background: var(--gold);
+  color: #201c30;
+}
+#feature .launch select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: white;
+  background: #302d42;
+  padding: 6px;
 }

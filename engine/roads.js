@@ -3,10 +3,35 @@ import { drawnGround } from "./lines.js";
 import { spanModel, deckSurface } from "./bridges.js";
 import { groundColors } from "./palette.js";
 import { EXAGGERATION } from "./pack.js";
+import {
+  APART,
+  LAMP,
+  placeStreetlights,
+  streetlights,
+} from "./streetlights.js";
+
+/**
+ * The stretch of a road from `start` with a `length`, as the shader reads it: where
+ * it starts, in meters from the first streetlight of its street, and how far it
+ * goes from there, which is less than nothing where the street runs in reverse.
+ * The second number also says on which side the lamps nearest to both ends stand, in
+ * steps of 1024.
+ */
+function stretch({ from, way, sides }, start, length) {
+  const at = from + way * start,
+    reach = way * length,
+    // The shader rounds a little differently halfway between two lamps. Look inside
+    // of the ends, so that it never gives a lamp the side of its neighbor.
+    [a, b] = [at + way * 0.01, at + reach - way * 0.01].map(
+      (v) => way * (sides[Math.round(v / APART)] ?? 0) + 1,
+    );
+  return [at, reach + 512 + 1024 * (a + 3 * b)];
+}
+/** The row of a span that skiers cross, and no road. */
+const DARK = { from: 0, way: 1, sides: [] };
 
 // A panel shares its ends (including their miters) with both neighbors.
-// Along is measured from the same end as the bulbs in structures.js.
-function panels(roads, spans) {
+function panels(roads, spans, rows) {
   const joints = new Map();
   // Split ways meet at their common point. Carry the miter across that
   // point too. Branches at a junction keep their own directions.
@@ -28,7 +53,8 @@ function panels(roads, spans) {
   const cuts = spans.filter((b) => !b.ski);
   for (const { path } of roads) {
     let at = 0;
-    const segments = [];
+    const row = rows.get(path) ?? DARK,
+      segments = [];
     for (let i = 1; i < path.length; i++) {
       const [x, z] = path[i - 1],
         [u, v] = path[i],
@@ -78,9 +104,8 @@ function panels(roads, spans) {
           a.z + ((a.v - a.z) * (j + 1)) / n,
           ...(j ? square : left),
           ...(j === n - 1 ? right : square),
-          start,
-          a.length / n,
-          crossing ? crossing.at : 0,
+          ...stretch(row, start, a.length / n),
+          crossing ? row.from + row.way * crossing.at : 0,
           crossing ? crossing.length / 2 : 0,
         ]);
       }
@@ -204,6 +229,7 @@ const vertex = (pack, fine) => `
  #endif
  varying vec3 place;
  varying vec2 road;
+ varying vec4 lamps;
  varying vec4 sunSpot;
  #include <fog_pars_vertex>
  ${fine?.riseGLSL ?? ""}
@@ -233,7 +259,11 @@ const vertex = (pack, fine) => `
  vec2 across=mix(turn.xy,turn.zw,t);
  #endif
  vec2 at=mix(ends.xy,ends.zw,t)+across*z;
- road=vec2(z,run.x+run.y*t);
+ float sides=floor(run.y/1024.),reach=run.y-1024.*sides-512.;
+ road=vec2(z,run.x+reach*t);
+ // How far along the street the two lamps are, each with its side or 0 for none.
+ vec2 lamp=floor(vec2(run.x,run.x+reach)/${APART}.+.5);
+ lamps=vec4(road.y-${APART}.*lamp.x,mod(sides,3.)-1.,road.y-${APART}.*lamp.y,floor(sides/3.)-1.);
  float y;
  gap=vec2(1.,0.);
  #ifdef SPAN
@@ -268,6 +298,7 @@ const fragment = `
  varying vec2 gap;
  varying vec3 place;
  varying vec2 road;
+ varying vec4 lamps;
  varying vec4 sunSpot;
  #ifdef SPAN
  varying vec4 finish;
@@ -287,8 +318,9 @@ const fragment = `
  float center=1.-smoothstep(.025,.09+aa,side);
  vec3 asphalt=vec3(.28,.312,.365)*(.78+.36*sun+.082*track+.1*center);
  asphalt*=mix(vec3(1.),crust,.37);
- float along=abs(mod(road.y+29.,58.)-29.);
- float glow=night*exp2(-along*along*.008-side*side*.019);
+ vec2 lamp=abs(lamps.x)<abs(lamps.z)?lamps.xy:lamps.zw;
+ float across=road.x-${LAMP.toFixed(2)}*lamp.y;
+ float glow=night*abs(lamp.y)*exp2(-lamp.x*lamp.x*.008-across*across*.019);
  vec3 amber=vec3(1.,.53,.165)*glow;
  vec3 tone=mix(asphalt,crust*(.88+.16*smoothstep(4.1,4.65,side)),edge);
  float alpha=(1.-smoothstep(4.8,5.98,side))*smoothstep(-1.,-.45,abs(gap.x)-gap.y);
@@ -323,7 +355,8 @@ const fragment = `
 `;
 
 export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
-  deckSurface(spans, drawnGround(pack), points);
+  const ground = drawnGround(pack);
+  deckSurface(spans, ground, points);
   if (!spans.length && !pack.roads.length) return { update() {}, dispose() {} };
   const borrowed =
     scene.getObjectByName("Water")?.children[0]?.material.uniforms.levelMap;
@@ -388,7 +421,7 @@ export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
     const mesh = new T.Mesh(g, material);
     mesh.frustumCulled = false;
     mesh.name = name;
-    // After the biased water ribbons, before the bulbs.
+    // After the biased water ribbons, before the streetlights.
     mesh.renderOrder = span ? 5.8 : 5.5;
     mesh.receiveShadow = true;
     mesh.castShadow = span;
@@ -427,7 +460,9 @@ export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
     }
     scene.add(mesh);
   }
-  const strips = panels(pack.roads, spans);
+  const { rows, posts } = placeStreetlights(pack, spans),
+    lights = streetlights(scene, posts, ground, uniforms, fine),
+    strips = panels(pack.roads, spans, rows);
   if (strips.length) {
     const grid = ribbon(fine);
     batch("Plowed roads", grid.g, strips, false, grid);
@@ -435,8 +470,9 @@ export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
   for (const ski of [false, true]) {
     const items = spans
       .filter((b) => b.ski === ski)
-      .map(({ x, z, dx, dz, length, at, grade, tilt }) => {
-        const h = length / 2;
+      .map(({ path, x, z, dx, dz, length, at, grade, tilt }) => {
+        const h = length / 2,
+          row = rows.get(path) ?? DARK;
         return [
           x - h * dx,
           z - h * dz,
@@ -446,8 +482,7 @@ export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
           grade[2],
           grade[3],
           tilt,
-          at - h,
-          length,
+          ...stretch(row, at - h, length),
           grade[0],
           grade[4],
         ];
@@ -457,6 +492,7 @@ export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
   }
   return {
     update({ style, sky }) {
+      lights.update({ style });
       const colors = groundColors(style, sky);
       uniforms.snow.value.fromArray(colors.snow);
       uniforms.shade.value.fromArray(colors.shade);

@@ -31,6 +31,22 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Snow ramps and lift shadows, 2 January 2027
+
+Ramps of graded snow replaced the flat boards between lifts and the ground, and lifts and parks now cast shadows.
+
+| Software rendering, Killington where no other map is named |         Before |      After |
+| ---------------------------------------------------------- | -------------: | ---------: |
+| Median orbit frame, phone, duel.mjs, 6 rounds              |         237 ms |     241 ms |
+| Load to interactive, phone slowed 4×, 5 visits             |        7566 ms |    7589 ms |
+| Load to interactive, desktop, 5 visits                     |        3716 ms |    3615 ms |
+| Peak geometry at Whistler Blackcomb, 22 s a stop           |       15.14 MB |   15.33 MB |
+| Ramps that meet a station, building or lake, all maps      | 1,140 of 4,882 | 0 of 4,666 |
+
+On a phone, the shader of the ramps takes 5.9 cycles (Mali-G57) and has no register fills. The shaders of ground and trees did not change. [phones.mjs](phones.mjs) now lists ramps too. In lod-sweep.mjs, netting and patches of shade fade in over the same distances as the skiers beside them, without a spike. The largest step in the middle of the picture goes from 0.18 to 0.29% on the desktop, and from 0.33 to 0.41% on a phone at Whistler Blackcomb.
+
+The first version looked for ways off the decks while the map loaded, which took 500 ms more on the slowed phone. That now waits for idle time. The shader of the ramps compiles with that of the ground. No real phone was available.
+
 ## A faster start and fewer pixels in a turn, 2 January 2027
 
 On a simulated phone, the page spent more than half of the opening waiting for its workers. They now make the same bytes in less time. Meanwhile the page builds lifts and buildings, and the GPU compiles the shaders. In a turn, a slow device draws the ground with at least 60% of the width and height, and sharp again 100 ms after it stops. At rest, a copy of the finished picture replaces the trail lines and the tone mapping.
@@ -120,7 +136,7 @@ Stakes first compiled behind the loading cover, which made a start in Backcountr
 
 ## Shaders on phones
 
-Run [phones.mjs](phones.mjs) before and after any change to the ground or forest shaders. The report includes the fragment program for each ground pass and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
+Run [phones.mjs](phones.mjs) before and after any change to the ground, forest or sky shaders. The report includes the fragment programs of each ground pass and of the sky, and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
 
 ```sh
 # Debian: build-essential meson ninja-build flex bison pkg-config python3-mako libdrm-dev
@@ -148,6 +164,8 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | Now                |                2460 |        22.1 |              0 |
 
 The shader of the streamed ground went from 22.0 to 23.3 cycles, and still has no fills and 6 waves at once.
+
+The shader of the sky went from 622 to 576 instructions on Adreno, and from 6.2 to 6.3 cycles on Mali. It still has no fills and 16 waves at once, because the wisps come first, while most registers are free.
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 

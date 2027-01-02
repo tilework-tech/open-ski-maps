@@ -7,7 +7,7 @@ const SHARDS = 10
 
 const site = ['desktop', 'mobile'].map((device) => ({
   name: `site on ${device}`,
-  run: `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric"`,
+  run: `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric|drop in, carve"`,
 }))
 const smoke = { name: 'smoke', run: 'npm run test:browser:part -- --smoke' }
 const shards = Array.from({ length: SHARDS }, (_, i) => ({
@@ -22,7 +22,7 @@ const unseen = [
   /^e2e\//,
   /^(pipeline|web)\/docs\.md$/,
   /^[A-Z]+\.md$/,
-  /^infra\/live-ops-lambda\//,
+  /^infra\/(live-ops|village)-lambda\//,
   /^pipeline\/live\/ops\//,
   /^pipeline\/top-250-na\.json$/,
   /^test\/[a-z0-9-]+\.test\.mjs$/,

@@ -1,6 +1,7 @@
 // OpenSkiMountainPack v1: grid storage, loading, and the lookups the renderer
 // needs. No DOM or WebGL here, so Node tools and tests use the same code.
 import { unzlibSync, zlibSync } from "fflate";
+import { isLit } from "./hours.js";
 import { operations } from "./operations.js";
 import { findSummit } from "./summit.js";
 
@@ -142,7 +143,9 @@ export function decodeGrid(bytes, { size, type, planes = 1 }) {
 
 // Packs come from many contributors, so nothing in them is trusted to be a
 // safe link or a number until it has been checked here.
-const link = (url) => (/^https?:\/\//i.test(url ?? "") ? url : undefined);
+/** The address if it leads to a page, and nothing if it could run code. */
+export const link = (url) =>
+  /^https?:\/\//i.test(url ?? "") ? url : undefined;
 function positive(grid, name) {
   for (const key of ["spacing_m", "scale"])
     if (!(Number.isFinite(grid[key]) && grid[key] > 0))
@@ -393,12 +396,16 @@ export function outlinePack(raw) {
     lodges,
     places,
     buildings: raw.lodges.buildings,
+    lodgeUrl:
+      raw.folder && raw.lodges.buildings.some((b) => b.model)
+        ? raw.folder + "lodges.glb"
+        : null,
     water: raw.streams.features,
     roads: raw.roads.features,
     notes: raw.notes,
     navigation,
     weather: usableWeather(raw.weather),
-    ops: operations(raw.operations),
+    ops: operations(raw.operations, { lifts, lit: isLit(mountain, trails) }),
     detail: streamed(raw),
     find: (id) => index.get(String(id)),
     cell,

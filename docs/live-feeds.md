@@ -2,7 +2,7 @@
 
 The status service reports open and closed lifts, trails and terrain parks, park feature counts, lift waits, lift closing times, grooming, open acres and snow depth when the resort supplies them. The answer for a mountain links to the report and gives the time it was checked. A [summary](#summary) counts what is open at every resort, for the explorer's table. The map and the table work without the service. [web/docs.md](../web/docs.md) explains what the website reads.
 
-[On demand](#on-demand) · [Daily visit](#daily-visit) · [Response](#response) · [Closing times](#closing-times) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
+[On demand](#on-demand) · [Daily visit](#daily-visit) · [Response](#response) · [Closing times](#closing-times) · [Time of day](#time-of-day) · [Try sources on a computer](#try-sources-on-a-computer) · [Rules for sources](#rules-for-sources) · [Stop reading a resort](#stop-reading-a-resort) · [Add a source](#add-a-source) · [Coverage](#coverage)
 
 ## On demand
 
@@ -141,9 +141,10 @@ Reports stay out of this repository and out of its licenses.
 ```
 
 - **A missing field was not reported.** The totals count the mapped trails and lifts that the report covers, not all that are mapped. They include those that are scheduled, on hold or partly open, which never count as open.
-- **Rows follow the [rules of the map](../engine/operations.js), but end earlier.** `validUntil` is the earliest of six hours after the reading, midnight at the resort, and the last closing time that the report gives for its open lifts. Closing times that had passed before the reading do not count, because the resort still reported an open lift. After that moment the resort is missing, and a page that stays open drops the row. A report of an earlier day gives no row.
+- **Rows follow the [rules of the map](#time-of-day), but end earlier.** `validUntil` is the earliest of six hours after the reading, midnight at the resort, and the moment when the map closes all trails by these rules, such as the last closing time. While no lift runs by day and some wait to open, a row lasts an hour. After that moment the resort is missing, and a page that stays open drops the row. A report of an earlier day gives no row.
+- **`overnight: true`** says that the lifts have closed for the night. `trailsOpen` and `acresOpen` are then 0, and the table says "Closed overnight". Such a row ends at 08:30 at the latest, because the morning may open what the night has closed.
 - **The limit is shorter than the 12 hours of the map,** because most resorts are read once a day. A map reads the resort again when somebody opens it. The function also applies the limits of six hours and midnight to each saved row when it answers.
-- **Acres** are the resort's own, or an estimate with `acresEstimated`. The estimate adds up the ground under the runs that are reported open. Without an open run there is none.
+- **Acres** are the resort's own, or an estimate with `acresEstimated`. The estimate adds up the ground under the runs that are reported open. Without an open run there is none, unless all trails are closed because no lift runs. Then it is 0.
 - **A request never reads a resort.** The function updates `ops-history/summary.json` whenever it reads one, and rebuilds a missing file from today's snapshots. If the daily visit cannot save the summary, it fails and Lambda repeats it, without reading the resorts again.
 - CloudFront keeps the answer as long as that of a mountain. If the summary cannot be read, the answer is 503.
 
@@ -163,9 +164,34 @@ Reports stay out of this repository and out of its licenses.
 - **Only the hours of the lift itself count.** Hours of the resort, of the ticket window or of "all lifts", and sentences about the day, give no closing time. White Pass counts only for the chairs that it names.
 - **Two sources that disagree give none.** Some Boyne lifts have a comment such as "8AM-3:30PM" beside another `closeTime`.
 - **Planned hours are not a status.** Hoodoo, Mt Seymour, Mt. Spokane and Mt. Ashland write hours in place of "Open", so their lifts have neither. Hours alone do not make a lift `scheduled` either. Jackson Hole gives only opening times.
-- **A closing time is a plan.** A report can still say "Open" after it, because some resorts change the status later or not at all.
+- **A closing time ends the day of a lift.** A report can still say "Open" after it, because some resorts change the status later or not at all. The map then shows the lift as [closed](#time-of-day).
 
 The shared systems of Vail Resorts, Boyne, Mountain Powder (Alterra), Killington, Mountain Capital, Sun Valley and Snowbasin, the PGRI and SnowReport widgets, and the tables for programs all have hours. So do about twenty reports of single resorts. To add them to a source, give `hours` in a group or return it from `read`. [Tests](../test/closing-times.test.mjs) hold an example of each.
+
+### Time of day
+
+Most resorts leave their trails "open" all night, and about half of the wired ones also leave lifts "open". The map and the [summary](#summary) therefore also look at the clock at the resort. [operations.js](../engine/operations.js) alone holds these rules. `/api/ops/<slug>` still gives what the resort wrote, so other readers must look at the clock themselves.
+
+| Lift that the report calls open | Counts as closed |
+| --- | --- |
+| `closes` is later than 02:00 | From that minute on, and before 07:00 |
+| `closes` is from `00:00` to `02:00` | From that minute until 07:00 |
+| No `closes`, read before the typical evening end | From the typical evening end on, and before 07:00 |
+| No `closes`, read later | From 22:00 on, and before 07:00 |
+
+The typical evening end is 17:00, or 21:00 where people ski at night.
+
+- **Without a lift, no trail is open.** When no lift in the report runs, all trails count as closed and the open acres are 0. The panel says "Closed overnight", or "No lifts open" by day. A partly open lift counts as running from 07:00 until the typical evening end.
+- **By day, one closed lift is not enough.** From 08:30 to 16:00, or to 21:00 where people ski at night, the report must cover more than half of the mapped lifts. Burke, Mt. Spokane, Mt Seymour and Montana Snowbowl sometimes report only one closed lift while others run.
+- **A report that names no lift** never closes its trails this way.
+- **Other times:** the map can also show a [picked time or the previous day](../engine/docs.md#things-to-know).
+
+Some reports look wrong at night, but their readers are right (checked 2 January 2027):
+
+- **Park City** leaves its gondolas open overnight, with their hours.
+- **The four Aspen mountains** publish the report of the coming day during the night, with its date and hours.
+- **Camelback** also posts the coming day in advance, even with a time that is later than now. It gives only the hours of the resort, so its lifts have no closing time.
+- **Burke** gives no date and no hours.
 
 ## Try sources on a computer
 

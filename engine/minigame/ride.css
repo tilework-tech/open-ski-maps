@@ -1,0 +1,195 @@
+.ski-root > :not(main, #ride),
+main > :not(#map, #snow),
+main > :not(#map, #snow) *,
+.ski-root > :not(main, #ride) * {
+  visibility: hidden !important;
+}
+#ride {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  touch-action: none;
+  outline: none;
+  background: linear-gradient(
+    0deg,
+    #19163355,
+    transparent 18%,
+    transparent 75%,
+    #1a173149
+  );
+  --panel: linear-gradient(115deg, #151b30ee, #29263ed1);
+  --rim: 1px solid #fff3;
+  font-weight: 700;
+}
+#ride button {
+  color: inherit;
+  border-radius: 10px;
+  gap: 4px;
+  font: inherit;
+  background: #ffffff12;
+  min-height: 38px;
+  padding: 0 12px;
+  touch-action: none;
+}
+#ride button:hover,
+#ride button:focus-visible {
+  background: #ffffff2e;
+}
+#ride button:active {
+  background: var(--gold);
+  color: #201c30;
+}
+#ride .telemetry,
+#ride .switches,
+#ride .hint {
+  position: absolute;
+  background: var(--panel);
+  box-shadow: 0 5px 26px #14122930;
+  backdrop-filter: blur(14px);
+  border: var(--rim);
+  border-radius: 16px;
+}
+#ride .switches {
+  right: var(--pad);
+  top: var(--pad);
+  padding: 5px;
+  display: flex;
+  gap: 4px;
+  font-size: 12px;
+}
+#ride .switches kbd {
+  margin-left: 4px;
+}
+#ride .switches [data-exit] {
+  background: var(--gold);
+  color: #201c30;
+}
+#ride .switches [data-exit] kbd {
+  color: inherit;
+  border-color: #12122355;
+}
+#ride .telemetry {
+  left: var(--pad);
+  bottom: var(--pad);
+  padding: 13px 18px;
+}
+#ride .surface,
+#ride .stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#ride .surface i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #80ede2;
+  box-shadow: 0 0 10px #62ffff95;
+}
+#ride .surface small {
+  font: 10px var(--mono);
+  margin-left: auto;
+  letter-spacing: 1px;
+  opacity: 0.76;
+}
+#ride .speed {
+  background: none;
+  padding: 0;
+  font: 14px var(--mono);
+  color: var(--gold);
+}
+#ride .speed b {
+  font:
+    700 62px/1.1 "Barlow Condensed",
+    sans-serif;
+  color: white;
+  font-variant-numeric: tabular-nums;
+}
+#ride .stats {
+  font: 11px var(--mono);
+  color: #e0dae7;
+  border-top: var(--rim);
+  padding-top: 9px;
+}
+#ride .stats em {
+  font-style: normal;
+}
+#ride .stats b {
+  color: white;
+}
+#ride .stats span + span {
+  border-left: var(--rim);
+  padding-left: 10px;
+}
+#ride .hint {
+  bottom: var(--pad);
+  right: var(--pad);
+  font: 12px var(--mono);
+  padding: 12px 18px;
+}
+#ride .pads {
+  display: none;
+}
+@media (pointer: coarse) {
+  #ride .hint,
+  #ride kbd {
+    display: none;
+  }
+  #ride .pads {
+    display: flex;
+    position: absolute;
+    inset: auto 14px max(22px, env(safe-area-inset-bottom));
+    gap: 6px;
+    align-items: end;
+  }
+  #ride .pads button {
+    background: var(--panel);
+    border: var(--rim);
+    height: 62px;
+    min-width: 48px;
+    width: min(15vw, 80px);
+    font-size: 13px;
+    padding: 0;
+  }
+  #ride .pads button:active {
+    background: var(--gold);
+  }
+  #ride .pads button:nth-child(-n + 2) {
+    font: 36px/1 var(--mono);
+    height: 78px;
+  }
+  #ride .pads button:nth-child(3) {
+    margin-left: auto;
+  }
+  #ride .telemetry {
+    bottom: 122px;
+  }
+}
+@container ski (width < 820px) {
+  #ride .hint,
+  #ride kbd {
+    display: none;
+  }
+  #ride .switches {
+    left: 10px;
+    right: 10px;
+    top: 12px;
+  }
+  #ride .switches button {
+    padding: 0 4px;
+    flex-grow: 1;
+  }
+  #ride .telemetry {
+    padding: 9px 13px;
+  }
+  #ride .speed b {
+    font-size: 38px;
+  }
+}
+@container ski (height < 500px) {
+  #ride .telemetry {
+    top: 72px;
+    bottom: auto;
+    left: 10px;
+  }
+}

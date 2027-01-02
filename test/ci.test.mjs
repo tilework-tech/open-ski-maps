@@ -205,7 +205,7 @@ function heavy(...changed) {
 }
 const site = ["desktop", "mobile"].map(
   (device) =>
-    `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric"`,
+    `npm run test:e2e -- --project=${device} --grep "leaving while|direct links|table numeric|drop in, carve"`,
 );
 
 test("a full run covers all shards and the site on both devices", () => {
@@ -226,6 +226,7 @@ test("a pull request that only adds mountains runs the smoke and site tests alon
       "docs/live-feeds.md",
       "e2e/site.spec.ts",
       "infra/live-ops-lambda/index.mjs",
+      "infra/village-lambda/handler.mjs",
       "mountains/index.json",
       "mountains/stevens-pass/pack/lifts.json",
       "pipeline/docs.md",

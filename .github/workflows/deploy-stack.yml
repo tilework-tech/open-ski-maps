@@ -29,12 +29,14 @@ jobs:
       - run: npx vitest run infra
       - run: node infra/live-ops-lambda/build.mjs
       - run: node infra/group-share-lambda/build.mjs
+      - run: node infra/village-lambda/build.mjs
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: functions
           path: |
             dist-lambda
             dist-group-lambda
+            dist-village-lambda
           if-no-files-found: error
 
   stack:
@@ -71,3 +73,13 @@ jobs:
             --template-file "$RUNNER_TEMP/site.packaged.yaml" --capabilities CAPABILITY_NAMED_IAM \
             --no-fail-on-empty-changeset \
             --tags Project=open-ski-maps Repository=tilework-tech/open-ski-maps ManagedBy=Nori
+      # Maps ask for village places only when this file says that the service is there. Each site deploy
+      # writes it again.
+      - name: Tell the site that the village service is there
+        env:
+          BUCKET: ${{ vars.SITE_BUCKET }}
+          DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+        run: |
+          echo '{ "ready": true }' > "$RUNNER_TEMP/village.json"
+          aws s3 cp "$RUNNER_TEMP/village.json" "s3://$BUCKET/live/village.json" --cache-control "public,max-age=300"
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/live/village.json" > /dev/null

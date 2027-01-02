@@ -6,7 +6,7 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 
 - This repository is public. Never commit keys, account IDs, internal links or personal contact details. Deployment values are GitHub Actions variables, except the AWS role, which is a secret because Actions logs are public.
 - Never invent map data. Every feature needs a real `source`. Do not copy resort data. Do not copy coordinates or ratings from commercial trail apps. Credit every source with its license. `test/credits.test.mjs` fails when a new credit has no license, but it cannot find a source that nobody credited. Keep OpenStreetMap-derived data in separate files marked ODbL, never in the MIT layers.
-- Never show a status that nobody reported. No samples, placeholders or guesses for lifts, trails, waits, grooming or snow depth. Without a report, the map says nothing. When no report lists groomed runs, a card and the map may show typical grooming from OpenStreetMap, always labelled as map data. On a day with a report, a lift or trail that it leaves out is drawn as closed but labelled as not reported. Crowds come only from reported lift waits. Label estimates as estimates.
+- Never show a status that nobody reported. No samples, placeholders or guesses for lifts, trails, waits, grooming or snow depth. Without a report, the map says nothing. Where nobody reports lifts, they stand still outside typical hours, and a map without any report labels that as typical hours. When no report lists groomed runs, a card and the map may show typical grooming from OpenStreetMap, always labelled as map data. On a day with a report, a lift or trail that it leaves out is drawn as closed but labelled as not reported. Crowds come only from reported lift waits. Label estimates as estimates.
 - Run `npm test`, `npm run check:mountains`, `npm run lint` and `npm run build` before you finish.
 - Run `npm run test:accounts` too when you change accounts, shared notes, group sign-in or `firestore.rules`. It needs Java 25.
 - Commit with `NORI_CHAT_RESOLVER=none git commit`, so that no internal link reaches this public repository.
@@ -27,6 +27,13 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - [docs/group-sharing.md](docs/group-sharing.md) explains how friends see each other on a map. Never log or track names, codes or positions, and never add backups of the table.
 - Names and colors come from other people. Treat them as untrusted.
 - `/api/group/*` runs `infra/group-share-lambda/`. It never answers 403 or 404 either.
+
+## Village places
+
+- [docs/village-places.md](docs/village-places.md) explains the places in town. The layer must stay off at first, and the map must ask for nothing before a visitor wants it.
+- `/api/village/<slug>` runs `infra/village-lambda/`. It never answers 403 or 404 either.
+- Ask only `overpass.private.coffee`, and never `overpass-api.de`, whose operator asks apps to stay away.
+- Names and links come from OpenStreetMap, where anyone can edit them. Treat them as untrusted.
 
 ## Accounts and shared notes
 

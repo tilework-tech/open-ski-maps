@@ -39,6 +39,7 @@ import { maskFormat } from "./terrain.js";
 import { MARKS, timeline } from "./timeline.js";
 import { treeline } from "./treeline.js";
 import { createUi } from "./ui.js";
+import { villageLayer } from "./village.js";
 import { roomy, world } from "./world.js";
 
 export { loadPack, packFiles };
@@ -53,6 +54,14 @@ const times = [
   "Alpenglow",
   "Night",
 ];
+/** The minutes after midnight that each of them stands for. */
+const clocks = {
+  Morning: MARKS[0].minutes,
+  Midday: MARKS[1].minutes,
+  "Golden Hour": MARKS[2].minutes,
+  Alpenglow: 990,
+  Night: MARKS[3].minutes,
+};
 const weathers = ["Live", "Clear", "Overcast", "Snow", "Rain", "Fog"];
 const layerNames = {
   trails: "Trails",
@@ -63,6 +72,7 @@ const layerNames = {
   contours: "Contour lines",
   treeline: "Treeline",
   places: "Lodges/POIs",
+  village: "Village",
   water: "Rivers",
   weather: "Weather",
 };
@@ -76,6 +86,8 @@ const defaults = {
   contours: true,
   treeline: false,
   places: true,
+  // The host gets these from elsewhere, which costs a request.
+  village: false,
   water: true,
   weather: true,
   // Backcountry is one view. What it holds shows only while it is on.
@@ -294,6 +306,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     time: "Live",
     weatherChoice: "Live",
     weather: data.today,
+    get weatherCurrent() {
+      return Date.now() - readAt < DAY;
+    },
     snowpack: snowpack(data.today, false),
     sky,
     // The previous day opens at midday.
@@ -317,6 +332,22 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   $("#map").replaceWith(canvas);
   shareTouches($("main"), canvas);
   let engine, friends, shared;
+  /** Whether the visitor sees the map. Nothing may slow down what comes before. */
+  let open = false;
+  const village =
+    options.village &&
+    villageLayer({
+      pack,
+      load: () => options.village(signal),
+      changed() {
+        if (signal.aborted) return;
+        // Without places to show, the switch would be an empty promise. The
+        // visitor's choice stays for other maps.
+        if (!village.busy && !village.ready) state.layers.village = false;
+        details.townChanged();
+        update(true);
+      },
+    });
 
   // Controls
   const views = cameras.map((view, i) => {
@@ -375,8 +406,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     '<small class="routeTitle">Map layers</small>' +
     Object.entries(layerNames)
       // The flat relief draws no contour lines.
-      .filter(([key]) => gl || key !== "contours")
-      .map(([key, name]) => row(key, name))
+      .filter(
+        ([key]) => (gl || key !== "contours") && (village || key !== "village"),
+      )
+      .map(
+        ([key, name]) =>
+          row(key, name) +
+          (key === "village" ? '<p id="villageNote" role="status"></p>' : ""),
+      )
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop personal note</button>';
   if (options.offline)
@@ -486,9 +523,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function statusHelp() {
     const lines = "Mint lift lines are open.";
     $("#statusHelp").textContent = !ops.known(false)
-      ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
+      ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture. Outside typical hours they stand still."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says which it is: closed, scheduled to open, on hold, partly open or not reported. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says which it is: closed, scheduled to open, on hold, partly open or not reported. When no lift runs any more, the trails that the source still calls open are faded. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
         : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
@@ -520,6 +557,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     },
     enable(f) {
       const { layers } = state;
+      if (f.type === "village") {
+        layers.village = true;
+        return update();
+      }
       layers.backcountry = true;
       layers[
         f.type === "corridor"
@@ -536,6 +577,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     openLink: options.openLink,
     gl,
     community: options.community,
+    village,
   });
   // Sources and credits are links too, so they follow the host's rule for leaving the page.
   function leave(a) {
@@ -716,10 +758,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     details.project(projectLine, range, w, h);
     if (!gl) me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
-      // Labels make room for friends and stakes, who do not count as labels.
+      // Labels make room for friends and stakes, who do not count as labels. Of
+      // places in town there can be too many for that.
       guests = [
         ...(friends?.place(view, sizeOf, w, h) ?? []),
-        ...(view.stakes ?? []).map(({ x, y, wide }) => [x, y, wide]),
+        ...(view.stakes ?? [])
+          .filter(({ s }) => !s.yields)
+          .map(({ x, y, wide }) => [x, y, wide]),
       ];
     occupied.push(...guests);
     needle.style.transform = "rotate(" + yaw + "rad)";
@@ -910,7 +955,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function lookBack() {
     state.day = pastDay();
     state.instant = weather.instant(state.day, state.minutes);
-    ops.scrub(state.instant);
+    ops.scrub(state.instant, state.minutes);
     if (shownDay !== state.day) {
       shownDay = state.day;
       const at = (minutes) => weather.instant(state.day, minutes);
@@ -940,6 +985,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     const now = new Date(),
       { previous } = state;
     if (previous) lookBack();
+    ops.at(clocks[state.time] ?? weather.minutes(now), state.time in clocks);
     const w = (state.weather =
       (previous && (weather.reportAt(data, state.instant) ?? data.previous)) ||
       weather.current(data));
@@ -1037,6 +1083,14 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       { previous } = state;
     state.spotlight = layers.groomed && !!combed.length;
     askForecast();
+    if (village) {
+      if (open && layers.village) village.ask();
+      const note = $("#villageNote");
+      // Writing the same again can make a screen reader repeat it.
+      if (note.textContent !== village.message)
+        note.textContent = village.message;
+      note.hidden = !village.message || (village.ready && !layers.village);
+    }
     danger.show(
       layers.backcountry && !state.previous
         ? forecastAt(forecast, new Date())
@@ -1064,6 +1118,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     const closures = ops.known(previous) || standing;
     if (
       !(layers.closed && closures) &&
+      !pack.trails.some((f) => ops.resting(f, previous)) &&
       !(state.spotlight && combed.some((f) => ops.closed(f, previous)))
     )
       $("#fade").hidden = true;
@@ -1236,6 +1291,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   signal.throwIfAborted();
   load.remove();
   for (const el of behind) el.inert = false;
+  open = true;
+  if (village && state.layers.village) village.ask();
   function resize() {
     if (!ui.width() || !ui.height() || drawn === size()) return;
     drawn = size();
@@ -1293,7 +1350,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     lastStatus = status;
     lastHow = how;
     const was = ops.fetchedAt,
-      now = ops.use(status, new Date(), weather.day);
+      now = ops.use(status, new Date(), weather.day, weather.minutes);
     report.answered(
       status === undefined ? "unreachable" : status ? "old" : "none",
       !!how?.saved,
@@ -1307,7 +1364,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const timers = [
     setInterval(() => {
       if (ops.expired(new Date(), weather.day)) showStatus(lastStatus, lastHow);
-      else if (state.auto && !state.previous) conditions(true);
+      else if (state.auto && !state.previous) {
+        const { version } = ops;
+        conditions(true);
+        // A lift may have closed in the meantime.
+        if (ops.version !== version) details.refresh();
+      }
     }, 60000),
   ];
   if (options.liveWeather && mountain.weather) {

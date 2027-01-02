@@ -1,4 +1,4 @@
-// What shading the ground and trees costs on phones, without a phone.
+// What it costs to shade ground, trees, buildings, water, sky and air on phones.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -56,6 +56,11 @@ async function programs(browser, url) {
   });
   await page.goto(`${url}?mountain=${mountain}`);
   await page.waitForFunction(() => window.bench?.ready);
+  // Lodge models arrive late, and link their program only while they are in view.
+  if (await page.evaluate(() => !!window.bench.pack.lodgeUrl))
+    await page.waitForFunction(() =>
+      window.linked.some(([v]) => v.includes("trimColor=color.a")),
+    );
   await page.evaluate(() => window.map.select(window.bench.features.trail));
   await page.waitForTimeout(6000);
   await page.evaluate(() => {
@@ -71,6 +76,20 @@ async function programs(browser, url) {
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
+  if (process.env.RIDE) {
+    await page.evaluate(() => window.map.set({ time: "Night" }));
+    await page.locator("#map").focus();
+    await page.keyboard.press("Shift+s");
+    await page.waitForFunction(() =>
+      window.linked.some((pair) => pair[0].includes("SHADER_NAME Downhill")),
+    );
+    await page.evaluate(
+      () =>
+        new Promise((done) =>
+          requestAnimationFrame(() => requestAnimationFrame(done)),
+        ),
+    );
+  }
   const found = await page.evaluate(() => window.linked);
   await page.close();
   return found;
@@ -150,13 +169,27 @@ try {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
         if (fragment.includes("vec3 steep=warnings")) subject += " steep";
         trees.add(subject);
-      } else continue;
+      } else if (fragment.includes("uniform vec3 roofSnow")) {
+        subject = vertex.includes("#define GLAZED")
+          ? "glass"
+          : vertex.includes("#define WOODWORK")
+            ? vertex.includes("trimColor=color.a")
+              ? "lodge"
+              : "trim"
+            : "village";
+      } else if (vertex.includes("pieceMap"))
+        subject = fragment.includes("flowTime") ? "ripples" : "water";
+      else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
+      else if (fragment.includes("mirrorDepth")) subject = "reflection";
+      else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
+      else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
+      else if (fragment.includes("float wisps(")) subject = "sky";
+      else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
         for (const cost of stats)
           if (
-            subject.startsWith("tree") ||
-            subject.startsWith("bough") ||
+            !["near", "streamed"].includes(subject) ||
             cost.stage.startsWith("FRAG")
           )
             rows.push({ engine, subject, gpu: gpu[0], ...cost });

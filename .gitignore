@@ -5,6 +5,7 @@ __pycache__/
 dist/
 dist-lambda/
 dist-group-lambda/
+dist-village-lambda/
 .env
 .env.*
 !.env.example

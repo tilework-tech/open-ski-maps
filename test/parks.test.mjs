@@ -3,7 +3,7 @@ import "./park-osm.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { Window } from "happy-dom";
-import { Scene, Vector3 } from "three";
+import { Group, Scene, Vector3 } from "three";
 import { hud } from "../engine/hud.js";
 import { notebook } from "../engine/notes.js";
 import { createPack } from "../engine/pack.js";
@@ -170,6 +170,66 @@ test("only nearby live-open park runs and pipes get models, never boundaries or 
   assert.equal(count(), 0);
 });
 
+test("park features cast shadows while they are open, from wherever the map is seen", async () => {
+  const { parks } = await import("../engine/parks.js");
+  const pack = createPack(resort());
+  const line = {
+    type: "trail",
+    park: true,
+    path: [
+      [0, 0],
+      [0, 200],
+    ],
+  };
+  pack.trails = [
+    { ...line, id: "park" },
+    { ...line, id: "pipe", halfpipe: true },
+  ];
+  const casters = new Group();
+  let redrawn = 0;
+  const update = parks(new Scene(), pack, () => 0, {
+    casters,
+    relight: () => redrawn++,
+  });
+  const cast = (range) => {
+    redrawn = 0;
+    update(new Vector3(0, range, 60), range, false);
+    let n = 0;
+    casters.traverse((o) => (n += o.count ?? 0));
+    return n;
+  };
+  assert.equal(cast(120), 0, "nobody said that they are open");
+  const now = new Date();
+  const report = (closedTrails) =>
+    pack.ops.use(
+      {
+        fetchedAt: now.toISOString(),
+        today: {
+          lifts: {},
+          closedTrails,
+          unreportedTrails: [],
+          openParks: ["park", "pipe"].filter(
+            (id) => !closedTrails.includes(id),
+          ),
+        },
+      },
+      now,
+    );
+  report([]);
+  const all = cast(120);
+  assert.ok(all >= 4 && redrawn === 1);
+  // Flying away and back changes no shadow, so none has to be drawn again.
+  for (const range of [900, 4000, 120]) {
+    assert.equal(cast(range), all);
+    assert.equal(redrawn, 0);
+  }
+  report(["pipe"]);
+  assert.equal(cast(120), all - 1);
+  assert.equal(redrawn, 1);
+  report(["park", "pipe"]);
+  assert.equal(cast(120), 0);
+  assert.equal(redrawn, 1);
+});
 test("a park close-up aims along the mapped line, including a two-point halfpipe", async () => {
   const { frameFeature } = await import("../engine/navigation.js");
   const { PerspectiveCamera } = await import("three");

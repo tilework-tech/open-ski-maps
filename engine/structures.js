@@ -2,6 +2,7 @@ import * as T from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { groundColors } from "./palette.js";
 import { swap } from "./shader.js";
+import { expectStreetlights } from "./streetlights.js";
 
 const timber = 0x452c2c,
   cedar = 0x945836,
@@ -129,7 +130,7 @@ function finishes(scene) {
     hazeAmount: { value: 0 },
     cloudiness: { value: 0 },
   };
-  function material(vertexColors, kind) {
+  function material(vertexColors, kind, finish = finishGLSL) {
     const m = new T.MeshLambertMaterial({ vertexColors, flatShading: true });
     if (kind) m.defines = { [kind]: 1 };
     m.onBeforeCompile = (s) => {
@@ -175,7 +176,9 @@ function finishes(scene) {
           swap(
             s.vertexShader,
             "#include <begin_vertex>",
-            "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
+            vertexColors
+              ? "#include <begin_vertex>\n trimColor=color.a<.1?vec3(2.,0.,0.):color.rgb;"
+              : "#include <begin_vertex>\n trimColor=paints[int(shadeId)];",
           );
         frag = "varying vec3 trimColor;\n" + frag;
       }
@@ -184,7 +187,7 @@ function finishes(scene) {
         `
        uniform vec3 roofSnow,roofShade,roofAir,hearth;
        uniform float hazeAmount,cloudiness;
-      ` + swap(frag, "#include <opaque_fragment>", finishGLSL);
+      ` + swap(frag, "#include <opaque_fragment>", finish);
     };
     return m;
   }
@@ -841,95 +844,35 @@ function facades(group, height, glass, material) {
       );
       trimBatches(group, frames, box, material(false, "WOODWORK"));
     }
-    if (panes.length) {
-      const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
-      panes.forEach((matrix, i) => {
-        mesh.setMatrixAt(i, matrix);
-        mesh.setColorAt(
-          i,
-          new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
-        );
-      });
-      mesh.castShadow = mesh.receiveShadow = true;
-      mesh.computeBoundingSphere();
-      group.add(mesh);
-    }
+    windows(group, glass, panes);
   }
   return { decorate, finish };
 }
 
-function streetlights(scene, { roads, radius, height }) {
-  const bulbs = [];
-  for (const { path } of roads) {
-    let next = 0;
-    for (let i = 1; i < path.length; i++) {
-      const [x, z] = path[i - 1],
-        dx = path[i][0] - x,
-        dz = path[i][1] - z,
-        d = Math.hypot(dx, dz);
-      for (; next < d; next += 58) {
-        const a = x + (dx * next) / d,
-          b = z + (dz * next) / d;
-        if (Math.max(Math.abs(a), Math.abs(b)) < radius - 20)
-          bulbs.push(new T.Matrix4().makeTranslation(a, height(a, b) + 5, b));
-      }
-      next -= d;
-    }
+function windows(group, glass, panes) {
+  if (panes.length) {
+    const mesh = new T.InstancedMesh(windowFrame(), glass, panes.length);
+    panes.forEach((matrix, i) => {
+      mesh.setMatrixAt(i, matrix);
+      mesh.setColorAt(
+        i,
+        new T.Color().setScalar(i % 7 === 0 ? 0.24 : i % 3 === 0 ? 0.62 : 1),
+      );
+    });
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.computeBoundingSphere();
+    group.add(mesh);
   }
-  const material = new T.MeshBasicMaterial({
-    transparent: true,
-    depthWrite: false,
-  });
-  material.color.setRGB(4, 1.87, 0.55);
-  // Draw a warm point with a feathered rim. Let it cover a few pixels
-  // at map scale, then ease down to a small bulb in a close view.
-  material.onBeforeCompile = (s) => {
-    s.vertexShader =
-      "varying vec2 bulb;\n" +
-      swap(
-        s.vertexShader,
-        "#include <project_vertex>",
-        `
-      bulb=uv*2.-1.;
-      vec4 mvPosition=modelViewMatrix*instanceMatrix[3];
-      mvPosition.xy+=position.xy*mix(.14,1.,smoothstep(80.,1550.,length(mvPosition.xyz)));
-      gl_Position=projectionMatrix*mvPosition;
-    `,
-      );
-    s.fragmentShader =
-      "varying vec2 bulb;\n" +
-      swap(
-        s.fragmentShader,
-        "#include <opaque_fragment>",
-        `
-      diffuseColor.a*=1.-smoothstep(.38,1.,length(bulb));
-      #include <opaque_fragment>
-    `,
-      );
-  };
-  const lamp = new T.InstancedMesh(
-    new T.PlaneGeometry(11.5, 11.5),
-    material,
-    bulbs.length,
-  );
-  bulbs.forEach((m, i) => lamp.setMatrixAt(i, m));
-  // After water, which would paint over those in front of it.
-  lamp.renderOrder = 6;
-  scene.add(lamp);
-  return lamp;
 }
 
-export function structures(scene, pack) {
-  const group = new T.Group();
-  scene.add(group);
-  const { glass, material, update } = finishes(scene);
+function batch(group, pack, buildings, { material, glass }) {
   const shells = village(group, material(true)),
     { decorate, finish } = facades(group, pack.height, glass, material);
   const labels = [
     ...pack.lodges,
     ...pack.places.filter((l) => l.kind !== "peak"),
   ];
-  for (const { path, height_m = 12, name } of pack.buildings) {
+  for (const { path, height_m = 12, name } of buildings) {
     let x = 0,
       z = 0;
     for (const p of path) {
@@ -947,11 +890,45 @@ export function structures(scene, pack) {
   }
   shells.finish();
   finish();
-  const lamps = streetlights(scene, pack);
-  return (state) => {
+}
+
+export function structures(scene, pack) {
+  const group = new T.Group();
+  scene.add(group);
+  const { glass, material, update } = finishes(scene);
+  const targets = pack.lodgeUrl && pack.buildings.filter((b) => b.model);
+  const finishesForMap = { material, windows, glass, finishGLSL };
+  batch(
+    group,
+    pack,
+    targets ? pack.buildings.filter((b) => !b.model) : pack.buildings,
+    finishesForMap,
+  );
+  if (targets) {
+    const temporary = new T.Group();
+    group.add(temporary);
+    batch(temporary, pack, targets, finishesForMap);
+    refresh.load = async (options) => {
+      try {
+        const { replace } = await import("./lodge-models.js");
+        return await replace(
+          temporary,
+          pack.lodgeUrl,
+          targets,
+          options,
+          finishesForMap,
+        );
+      } catch {
+        // Optional geometry can be missing on a saved map.
+        return false;
+      }
+    };
+  }
+  expectStreetlights(pack);
+  return refresh;
+  function refresh(state) {
     update(state);
     group.visible = state.layers.places;
-    lamps.visible = state.style === 3;
     glass.color.setRGB(
       ...(state.style === 3
         ? [2.23, 0.89, 0.23]
@@ -959,5 +936,5 @@ export function structures(scene, pack) {
           ? [0.082, 0.196, 0.295]
           : [1.35, 0.59, 0.18]),
     );
-  };
+  }
 }

@@ -85,7 +85,8 @@ const GENTLE = 0.4 ** 2;
 /**
  * How well each run holds snow on a day, in the order of the pack. Corduroy on
  * the whole of a run lies there also while it is closed. One that nobody reported on, or that waits to
- * open, holds as much as an open one, because nobody said that it lacks snow.
+ * open, holds as much as an open one, because nobody said that it lacks snow. So
+ * does one that closed for the night.
  */
 export const runHolds = ({ trails, ops }, previous) =>
   Uint8Array.from(trails, (f) => {
@@ -94,7 +95,8 @@ export const runHolds = ({ trails, ops }, previous) =>
     const shut =
       ops.closed(f, previous) &&
       ops.reported(f, previous) &&
-      !ops.state(f, previous);
+      !ops.state(f, previous) &&
+      !ops.resting(f, previous);
     return shut || f.outOfService ? CLOSED : OPEN;
   });
 

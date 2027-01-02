@@ -3,6 +3,7 @@ import vm from 'node:vm'
 import { expect, test } from 'vitest'
 import { parse } from 'yaml'
 import { RUN_MS } from './live-ops-lambda/handler.mjs'
+import { BUDGET_MS as VILLAGE_BUDGET_MS } from './village-lambda/handler.mjs'
 
 // Runs the viewer-request function exactly as it is written in the template.
 const template = parse(readFileSync(new URL('./site.cfn.yaml', import.meta.url), 'utf8'), { logLevel: 'silent' })
@@ -79,7 +80,7 @@ test('live status goes to the function, read-only and cached without queries, so
 
 test('only this distribution can call the functions, and only the daily rule starts a visit', () => {
   const urls = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Url')
-  expect(urls.map((r) => r.Properties.AuthType)).toEqual(['AWS_IAM', 'AWS_IAM'])
+  expect(urls.map((r) => r.Properties.AuthType)).toEqual(['AWS_IAM', 'AWS_IAM', 'AWS_IAM'])
   const permissions = Object.values(Resources).filter((r) => r.Type === 'AWS::Lambda::Permission')
   const [web, others] = [true, false].map((yes) => permissions.filter((p) => (p.Properties.Principal === 'cloudfront.amazonaws.com') === yes))
   for (const { Properties } of urls) {
@@ -87,7 +88,7 @@ test('only this distribution can call the functions, and only the daily rule sta
     // New function URLs need both.
     expect(own.map((p) => p.Properties.Action).sort()).toEqual(['lambda:InvokeFunction', 'lambda:InvokeFunctionUrl'])
   }
-  expect(web).toHaveLength(4)
+  expect(web).toHaveLength(6)
   for (const { Properties } of web) expect(Properties.SourceArn).toMatch(/distribution\/\$\{SiteDistribution\}$/)
   expect(others.map((p) => p.Properties)).toEqual([
     {
@@ -193,4 +194,51 @@ test('a flood of group requests has a ceiling', () => {
   const { ReservedConcurrentExecutions, Timeout } = Resources.GroupShareFunction.Properties
   expect(ReservedConcurrentExecutions).toBe(20)
   expect(Timeout).toBeLessThanOrEqual(10)
+})
+
+// Village places
+
+const village = distribution.CacheBehaviors.find((b) => b.PathPattern === '/api/village/*')
+
+test('village requests keep their path', () => {
+  expect(request('openskimaps.com', '/api/village/killington').uri).toBe('/api/village/killington')
+})
+
+test('village requests go to their function, read-only and cached without queries, so nobody can make it ask OpenStreetMap at will', () => {
+  const origin = distribution.Origins.find((o) => o.Id === village.TargetOriginId)
+  expect([behavior.TargetOriginId, sharing.TargetOriginId]).not.toContain(origin.Id)
+  expect(origin.CustomOriginConfig.OriginProtocolPolicy).toBe('https-only')
+  expect(origin.OriginAccessControlId).toBe('VillageAccessControl.Id')
+  expect(origin.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: 'us-east-1' })
+  const { OriginAccessControlOriginType, SigningBehavior } = Resources.VillageAccessControl.Properties.OriginAccessControlConfig
+  expect([OriginAccessControlOriginType, SigningBehavior]).toEqual(['lambda', 'always'])
+  expect(village.ViewerProtocolPolicy).toBe('redirect-to-https')
+  expect(village.AllowedMethods).toEqual(['GET', 'HEAD'])
+  expect(village.CachePolicyId).toBe('658327ea-f89d-4fab-a63d-7e88639e58f6')
+  expect(village.OriginRequestPolicyId).toBeUndefined()
+})
+
+test('the village function can use its own folder and log, and nothing else', () => {
+  const { Policies, ManagedPolicyArns } = Resources.VillageRole.Properties
+  expect(ManagedPolicyArns).toBeUndefined()
+  const [files, logs, ...rest] = Policies.flatMap((p) => p.PolicyDocument.Statement)
+  expect(rest).toEqual([])
+  expect(files).toEqual({ Effect: 'Allow', Action: ['s3:GetObject', 's3:PutObject'], Resource: '${SiteBucket.Arn}/village-cache/*' })
+  expect(logs.Action).toEqual(['logs:CreateLogStream', 'logs:PutLogEvents'])
+  expect(logs.Resource).toMatch(/:log-group:\/aws\/lambda\/open-ski-maps-village:log-stream:\*$/)
+})
+
+test('the village function never sends many requests to OpenStreetMap at once, and answers before CloudFront gives up', () => {
+  const { ReservedConcurrentExecutions, Timeout } = Resources.VillageFunction.Properties
+  // The server of OpenStreetMap data asks for a notice before more than ten at a time.
+  expect(ReservedConcurrentExecutions).toBeLessThan(10)
+  expect(Timeout * 1000).toBeGreaterThan(VILLAGE_BUDGET_MS + 2000)
+  expect(Timeout).toBeLessThan(30)
+})
+
+test('a deploy can publish the code of every function', () => {
+  const [{ PolicyDocument }] = Resources.DeployRole.Properties.Policies
+  const update = PolicyDocument.Statement.find((s) => s.Action === 'lambda:UpdateFunctionCode')
+  const functions = Object.keys(Resources).filter((name) => Resources[name].Type === 'AWS::Lambda::Function')
+  expect([...update.Resource].sort()).toEqual(functions.map((name) => name + '.Arn').sort())
 })
