@@ -292,7 +292,7 @@ test('the summary counts what each resort reported, and estimates acres that it 
         acresTotal: 150,
         acresEstimated: true,
         fetchedAt: '2026-12-28T17:00:00.000Z',
-        validUntil: '2026-12-28T23:00:00.000Z',
+        validUntil: '2026-12-28T22:00:00.000Z',
       },
     },
   })
@@ -308,7 +308,7 @@ test('a lift on hold and a partly open run keep their state, and are never count
   expect(today.states).toEqual({ 1: 'hold', 11: 'partial' })
   expect(today.lifts).toEqual({})
   expect(today.unreportedTrails).toEqual(['11'])
-  expect((await rows()).example).toMatchObject({ trailsOpen: 1, trailsTotal: 2, liftsOpen: 0, liftsTotal: 1, acresOpen: 100 })
+  expect((await rows()).example).toMatchObject({ trailsOpen: 0, trailsTotal: 2, liftsOpen: 0, liftsTotal: 1, acresOpen: 0 })
   // The next day the map can still show it.
   at('2026-12-29T17:00:00Z')
   const { previousDay } = (await ask()).body
@@ -331,10 +331,10 @@ test('without an open run there is no estimate, because closed runs say little a
 
 test("the resort's own acres and date come before any estimate", async () => {
   Object.assign(options.sources[0], { acres: 'Acres Open', updated: /Updated ([\d-]+)/ })
-  page = report('Closed', '<p>Acres Open 12 / 40</p><p>Updated 2026-12-28</p>')
+  page = report('Open', '<p>Acres Open 12 / 40</p><p>Updated 2026-12-28</p>')
   await ask()
   expect((await rows()).example).toMatchObject({
-    liftsOpen: 0,
+    liftsOpen: 1,
     liftsTotal: 1,
     acresOpen: 12,
     acresTotal: 40,
@@ -350,7 +350,7 @@ test('a report about lifts alone says nothing about trails or acres', async () =
     liftsOpen: 1,
     liftsTotal: 1,
     fetchedAt: '2026-12-28T17:00:00.000Z',
-    validUntil: '2026-12-28T23:00:00.000Z',
+    validUntil: '2026-12-28T22:00:00.000Z',
   })
 })
 
@@ -402,14 +402,97 @@ test('a row ends when the last open lift closes, by the hours in the report', as
     return (await rows()).example.validUntil
   }
   expect(await until('2026-12-28T17:46:00Z', '9am - 3pm', '9am - 4pm')).toBe('2026-12-28T21:00:00.000Z')
-  expect(await until('2026-12-28T18:46:00Z', '9am - 3pm', '')).toBe('2026-12-28T20:00:00.000Z')
+  // Nobody says when the other one closes, so the typical hours hold for it.
+  expect(await until('2026-12-28T18:46:00Z', '9am - 3pm', '')).toBe('2026-12-28T22:00:00.000Z')
   // A lift that runs past midnight is still open when the six hours end.
   expect(await until('2026-12-28T19:10:00Z', '9am - 4pm', '5pm - 1am')).toBe('2026-12-29T01:10:00.000Z')
   // The hours of a closed lift say nothing.
-  expect(await until('2026-12-28T19:46:00Z', '9am - 4pm', '9am - 4pm', 'Closed')).toBe('2026-12-29T01:46:00.000Z')
-  // A resort that still reports an open lift after its hours is taken at its word.
-  expect(await until('2026-12-28T22:00:00Z', '9am - 3pm', '9am - 4pm')).toBe('2026-12-29T04:00:00.000Z')
+  expect(await until('2026-12-28T19:46:00Z', '9am - 4pm', '9am - 4pm', 'Closed')).toBe('2026-12-28T21:00:00.000Z')
   expect(await until('2026-12-29T05:45:00Z', '5pm - 1am', '5pm - 1am')).toBe('2026-12-29T06:00:00.000Z')
+  // Without hours it ends when lifts typically close, and later where people ski at night.
+  expect(await until('2026-12-29T19:46:00Z', '', '')).toBe('2026-12-29T22:00:00.000Z')
+  // In the evening the report is taken at its word until late.
+  expect(await until('2026-12-29T23:46:00Z', '', '')).toBe('2026-12-30T03:00:00.000Z')
+  options.maps.example.lit = true
+  at('2026-12-30T12:00:00Z')
+  expect(await until('2026-12-30T20:46:00Z', '', '')).toBe('2026-12-31T02:00:00.000Z')
+})
+
+const lifts = (hours, ...statuses) =>
+  '<table>' +
+  statuses.map((status, i) => `<tr><td>${['Summit', 'Valley', 'Ridge'][i]}</td><td>${status}</td><td></td><td>${hours}</td></tr>`).join('') +
+  '<tr><td>Easy Way</td><td>Open</td></tr><tr><td>Steep</td><td>Closed</td></tr></table>'
+
+test('at night a resort with its lifts closed has no open trail, whatever its list of trails says', async () => {
+  options.maps.example.lifts.push({ id: '2', name: 'Valley' })
+  for (const [read, statuses] of [
+    ['2026-12-28T08:10:00Z', ['Closed', 'Scheduled']],
+    ['2026-12-29T01:00:00Z', ['On hold', 'Closed']],
+  ]) {
+    page = { body: lifts('', ...statuses) }
+    at(read)
+    const { today } = (await ask()).body
+    expect((await rows()).example).toMatchObject({ overnight: true, trailsOpen: 0, trailsTotal: 2, liftsOpen: 0, liftsTotal: 2, acresOpen: 0, acresTotal: 150 })
+    // The answer for the map holds what the resort wrote.
+    expect(today.closedTrails).toEqual(['11'])
+  }
+})
+
+test('lifts that the resort leaves open at night are closed by their hours and by the clock', async () => {
+  Object.assign(options.sources[0].groups[0], { hours: cell(4) })
+  for (const [read, hours] of [
+    ['2026-12-28T08:10:00Z', '9am - 4pm'],
+    ['2026-12-28T08:30:00Z', ''],
+    ['2026-12-28T22:30:00Z', '9am - 4pm'],
+  ]) {
+    page = { body: lifts(hours, 'Open') }
+    at(read)
+    await ask()
+    expect((await rows()).example, read).toMatchObject({ overnight: true, trailsOpen: 0, liftsOpen: 0, liftsTotal: 1 })
+  }
+})
+
+test('a row of the night ends when lifts typically open', async () => {
+  page = report('Closed')
+  at('2026-12-28T11:10:00Z')
+  await ask()
+  expect((await rows()).example).toMatchObject({ overnight: true, validUntil: '2026-12-28T13:30:00.000Z' })
+})
+
+test('a row ends when its trails would close, also when no open lift says when', async () => {
+  options.maps.example.lifts.push({ id: '2', name: 'Valley' }, { id: '3', name: 'Ridge' })
+  for (const [read, status, until] of [
+    // One closed lift of three closes no trail by day, and does so at night.
+    ['2026-12-28T19:00:00Z', 'Closed', '2026-12-28T21:00:00.000Z'],
+    ['2026-12-29T19:00:00Z', 'Partially open', '2026-12-29T22:00:00.000Z'],
+  ]) {
+    page = { body: lifts('', status) }
+    at(read)
+    await ask()
+    expect((await rows()).example, status).toMatchObject({ trailsOpen: 1, liftsOpen: 0, validUntil: until })
+  }
+})
+
+test('while lifts wait to open, a row without open trails lasts an hour', async () => {
+  page = { body: lifts('', 'Scheduled') }
+  at('2026-12-28T14:00:00Z')
+  await ask()
+  expect((await rows()).example).toMatchObject({ trailsOpen: 0, liftsOpen: 0, validUntil: '2026-12-28T15:00:00.000Z' })
+  expect((await rows()).example.overnight).toBeUndefined()
+})
+
+test('by day, and without a word about lifts, trails keep their own status', async () => {
+  options.maps.example.lifts.push({ id: '2', name: 'Valley' }, { id: '3', name: 'Ridge' })
+  page = { body: lifts('', 'Closed') }
+  await ask()
+  const { example } = await rows()
+  expect(example).toMatchObject({ trailsOpen: 1, liftsOpen: 0, liftsTotal: 1 })
+  expect(example.overnight).toBeUndefined()
+  page = { body: lifts('') }
+  at('2026-12-29T01:00:00Z')
+  await ask()
+  expect((await rows()).example.trailsOpen).toBe(1)
+  expect((await rows()).example.overnight).toBeUndefined()
 })
 
 test('a row that was saved with a longer life ends just as early', async () => {
@@ -424,7 +507,7 @@ test('a row that was saved with a longer life ends just as early', async () => {
 test('a report of the day before opens nothing after midnight, and its source is still named', async () => {
   Object.assign(options.sources[0], { updated: /Updated ([\d-]+)/ })
   page = report('Open', '<p>Updated 2026-12-28</p>')
-  at('2026-12-29T04:50:00Z')
+  at('2026-12-29T02:50:00Z')
   await ask()
   expect((await rows()).example.liftsOpen).toBe(1)
   at('2026-12-29T05:08:00Z')

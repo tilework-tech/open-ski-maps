@@ -55,6 +55,18 @@ const DAY = 86400000;
 /** The date at a resort, as 2026-12-27. */
 export const localDate = (time, timeZone = "America/New_York") =>
   new Intl.DateTimeFormat("en-CA", { timeZone }).format(time);
+/** What clocks at a resort show, in minutes after midnight. */
+export function localMinutes(time, timeZone = "America/New_York") {
+  const [hours, minutes] = new Intl.DateTimeFormat("en-GB", {
+    timeZone,
+    hour: "2-digit",
+    minute: "2-digit",
+  })
+    .format(time)
+    .split(":")
+    .map(Number);
+  return hours * 60 + minutes;
+}
 const midnight = (y, m, d) => {
   const time = Date.UTC(y, m - 1, d);
   return new Date(time).getUTCMonth() === m - 1 ? time : NaN;

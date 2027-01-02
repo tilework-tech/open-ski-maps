@@ -3,9 +3,14 @@
 // and a feature that nobody reported on has no status. On a day with a report,
 // such a feature is drawn as closed, because nobody said that it is open. So is
 // one that is scheduled, on hold or partly open.
+//
+// Most resorts leave their trails "open" all night, and many leave their lifts
+// so too. So the time of day counts as well: a lift closes at its reported time
+// and never runs before dawn, and without a lift no trail is open.
 
 import legacy from "../assets/grooming.json" with { type: "json" };
 import { pathKey } from "./grooming-key.js";
+import { CLOSES, LATE, OPENS, SHUTS } from "./hours.js";
 const blocked = new Set(legacy.blocked);
 /** Live status older than this no longer describes the day. */
 const LONGEST_HOURS = 12;
@@ -18,6 +23,12 @@ const LONGEST_WAIT = 240;
 /** A time of day such as 16:00. */
 const CLOCK = /^(?:[01]\d|2[0-3]):[0-5]\d$/;
 const DAY = 24 * HOUR;
+/** No lift runs before this, in minutes after midnight, whatever its report says. */
+const DAWN = 7 * 60;
+/** After this, a lift without a reported closing time no longer counts as open. */
+const LATEST = 22 * 60;
+/** A lift that closes at 02:00 or earlier does so after midnight. */
+const AFTER_MIDNIGHT = 2 * 60;
 /** The deepest snow anybody measured was about 465 inches. */
 const DEEPEST = 500;
 /** No ski area is larger than this, in acres. */
@@ -53,6 +64,13 @@ function acresOf({ openAcres: open, totalAcres: total }) {
   return real(total) && total >= open && total > 0 ? { open, total } : { open };
 }
 
+/** A clock such as 16:00 in minutes after midnight, or null. */
+function minutesIn(clock) {
+  if (typeof clock !== "string" || !CLOCK.test(clock)) return null;
+  const [hours, minutes] = clock.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
 /** Days between two dates such as 2026-12-27. */
 const daysApart = (from, to) => (Date.parse(to) - Date.parse(from)) / DAY;
 
@@ -68,15 +86,16 @@ function report(day, complete = false) {
   )
     return null;
   const closed = new Set(day.closedTrails),
-    unreported = new Set(day.unreportedTrails);
-  return {
-    lifts: day.lifts,
+    unreported = new Set(day.unreportedTrails),
     // Older reports have none.
-    states: new Map(
+    states = new Map(
       Object.entries(isObject(day.states) ? day.states : {}).filter(
         ([, state]) => STATES.has(state),
       ),
-    ),
+    );
+  return {
+    lifts: day.lifts,
+    states,
     closed,
     openParks: new Set(Array.isArray(day.openParks) ? day.openParks : []),
     parkCounts: isObject(day.parkCounts) ? day.parkCounts : {},
@@ -97,7 +116,7 @@ function report(day, complete = false) {
 }
 
 /** The reports of the day before `now`, oldest first. */
-function past(live, now, day) {
+function past(live, now, day, minutes) {
   const { date, snapshots } = live.previousDay ?? {};
   if (!Array.isArray(snapshots)) return [];
   if (daysApart(date, day(now)) !== 1) return [];
@@ -106,7 +125,9 @@ function past(live, now, day) {
       const at =
           typeof snapshot?.at === "string" ? Date.parse(snapshot.at) : NaN,
         checked = report(snapshot);
-      return checked && at && day(at) === date ? { ...checked, at } : null;
+      return checked && at && day(at) === date
+        ? { ...checked, at, read: minutes(at) }
+        : null;
     })
     .filter(Boolean)
     .sort((a, b) => a.at - b.at);
@@ -126,7 +147,7 @@ const withoutStatus = ({ groomedTrails, resortNotes, snow }) => ({
 });
 
 /** Live status in a safe form, or null when it is malformed or too old. */
-function usable(live, now, day) {
+function usable(live, now, day, minutes) {
   const fetched = Date.parse(live?.fetchedAt),
     age = (now - fetched) / HOUR;
   if (
@@ -144,8 +165,12 @@ function usable(live, now, day) {
     today = report(outdated ? withoutStatus(live.today) : live.today);
   return {
     outdated,
-    today: { ...today, snow: today.snow ?? snowOf(live.snow) },
-    past: past(live, now, day),
+    today: {
+      ...today,
+      snow: today.snow ?? snowOf(live.snow),
+      read: minutes(fetched),
+    },
+    past: past(live, now, day, minutes),
     source: live.source ?? "",
     sourceUrl: link(live.sourceUrl),
     fetchedAt: live.fetchedAt,
@@ -167,16 +192,116 @@ function own(raw) {
   };
 }
 
-export function operations(packed) {
-  const usual = own(packed);
+/**
+ * `lifts` are those of the map, and `lit` says whether people ski there at night.
+ */
+export function operations(packed, { lifts = [], lit = false } = {}) {
+  const usual = own(packed),
+    mapped = new Set(
+      lifts.filter((l) => !l.retired && !l.outOfService).map((l) => l.id),
+    ),
+    /** When the lifts typically close, in minutes after midnight. */
+    evening = (lit ? LATE : CLOSES) * 60;
   let data = usual,
     version = 0,
-    moment = null;
+    moment = null,
+    /** The report of the day before that applies to `moment`. */
+    before = usual.past[0] ?? null;
+  // The time that the map shows, in minutes after midnight, or null when nobody
+  // told. `asked` says that someone picked it, so that the report can be of
+  // another time.
+  const now = { at: null, asked: false },
+    then = { at: null, asked: true };
+  const isDay = (at) => at >= OPENS * 60 && at < SHUTS * 60;
+  /** Whether lifts typically stand still, for a map where nobody reports them. */
+  const isQuiet = ({ at }) => at !== null && (at < OPENS * 60 || at >= evening);
   /** What was reported about today, or by the chosen time of the day before. */
-  function day(previous) {
-    if (!previous) return data.today;
-    const { past } = data;
-    return past.findLast((r) => !(r.at > moment)) ?? past[0] ?? null;
+  const day = (previous) => (previous ? before : data.today);
+  /** A report of the night says nothing about the day, so the day goes first to its own. */
+  function recall() {
+    const byDay =
+        then.at !== null && isDay(then.at)
+          ? data.past.filter(({ read }) => read >= DAWN && read < SHUTS * 60)
+          : [],
+      past = byDay.length ? byDay : data.past;
+    before = past.findLast((r) => !(r.at > moment)) ?? past[0] ?? null;
+  }
+  /** Whether a lift that a report calls open stands still at a time. */
+  function isPast({ closes }, at, read) {
+    const end = minutesIn(closes);
+    if (end !== null && end <= AFTER_MIDNIGHT) return at < DAWN && at >= end;
+    if (at < DAWN) return true;
+    if (end !== null) return at >= end;
+    // A report from before the evening does not know whether the lift still runs,
+    // and neither does one without a time, such as that of a pack.
+    return at >= LATEST || (at >= evening && !(read >= evening));
+  }
+  /**
+   * What the time of day changes about a report: the lifts that have `stopped`,
+   * and whether all trails `rest`, because no lift runs. `told` says whether the
+   * report names any lift at all.
+   */
+  function hush(report, { at, asked }) {
+    const quiet = { stopped: new Set(), rest: null, told: false };
+    if (!report) return quiet;
+    const { lifts, states, read } = report,
+      named = Object.keys(lifts),
+      waiting = [...states].filter(([id]) => mapped.has(id)),
+      running = named.filter((id) => lifts[id].open && !states.has(id));
+    const told = new Set([...named, ...waiting.map(([id]) => id)]).size;
+    quiet.told = told > 0;
+    // For a time that someone picked by day, the report counts as it is, because
+    // it can come from before the lifts opened or from the night.
+    if (asked && at !== null && isDay(at)) return quiet;
+    if (at !== null)
+      for (const id of running)
+        if (isPast(lifts[id], at, read)) quiet.stopped.add(id);
+    const isPartly =
+      waiting.some(([, state]) => state === "partial") &&
+      (at === null || (at >= DAWN && at < evening));
+    if (!told || isPartly || quiet.stopped.size < running.length) return quiet;
+    // By day, a lift that nobody reports may be the one that runs.
+    const isNight =
+      at !== null && (at < OPENS * 60 || at >= (lit ? LATE : SHUTS) * 60);
+    if (!isNight && told * 2 <= mapped.size) return quiet;
+    quiet.rest =
+      quiet.stopped.size || (at !== null && !isDay(at)) ? "night" : "lifts";
+    return quiet;
+  }
+  let silence,
+    summary = "";
+  /** Applies the time again. Returns whether the map may look different. */
+  function settle() {
+    const last = summary;
+    recall();
+    silence = [
+      [data.today, now],
+      [before, then],
+    ].map(([report, clock]) => {
+      const quiet = hush(report, clock);
+      return { ...quiet, still: !quiet.told && isQuiet(clock) };
+    });
+    summary = JSON.stringify(
+      silence.map(({ stopped, rest, still }) => [...stopped, rest, still]),
+    );
+    return summary !== last;
+  }
+  settle();
+  const hushed = (previous) => silence[+!!previous];
+  /**
+   * Whether a feature is closed only because of the time: a lift after its hours,
+   * or a trail without any lift that runs. Its resort counts it as open.
+   */
+  function resting(f, previous) {
+    const { stopped, rest } = hushed(previous);
+    if (f.type === "lift") return !f.retired && stopped.has(f.id);
+    return (
+      !!rest &&
+      !f.retired &&
+      !state(f, previous) &&
+      reported(f, previous) &&
+      !day(previous).closed.has(f.id)
+    );
   }
   /** "scheduled", "hold" or "partial", or null for any other status or none. */
   const state = (f, previous) => day(previous)?.states.get(f.id) ?? null;
@@ -199,7 +324,10 @@ export function operations(packed) {
     if (f.retired || state(f, previous)) return true;
     const now = day(previous);
     if (!reported(f, previous)) return !!now || !!f.outOfService;
-    return f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id);
+    return (
+      (f.type === "lift" ? !now.lifts[f.id].open : now.closed.has(f.id)) ||
+      resting(f, previous)
+    );
   }
   /** Whether the day before has no saved report that tells about a feature. */
   const unrecorded = (f, previous) =>
@@ -273,21 +401,52 @@ export function operations(packed) {
     /**
      * Shows live status. Status that is malformed, too old or missing leaves
      * the map without any, and so does a new day. `dayOf` gives the day of a
-     * time at the resort. Returns whether the map now shows live status.
+     * time at the resort, and `minutesOf` its minutes after midnight. Without
+     * them the time of day changes nothing. Returns whether the map now shows live
+     * status.
      */
-    use(next, now = new Date(), dayOf = () => "") {
-      const checked = usable(next, +now, dayOf);
+    use(next, time = new Date(), dayOf = () => "", minutesOf = () => null) {
+      const checked = usable(next, +time, dayOf, minutesOf);
       data = checked ?? usual;
+      if (!now.asked) now.at = minutesOf(+time);
+      settle();
       version++;
       return !!checked;
     },
-    /** Moves the day before to a time, in ms. Returns whether that changes it. */
-    scrub(time) {
-      const before = day(true);
-      moment = time;
-      const changes = day(true) !== before;
+    /**
+     * Sets the time of today that the map shows, in minutes after midnight at the
+     * resort. `asked` says that someone picked it. Returns whether that changes
+     * anything.
+     */
+    at(minutes, asked = false) {
+      Object.assign(now, { at: minutes, asked });
+      const changes = settle();
       if (changes) version++;
       return changes;
+    },
+    /**
+     * Moves the day before to a time, in ms and in minutes after midnight there.
+     * Returns whether that changes it.
+     */
+    scrub(time, minutes = null) {
+      const last = before;
+      moment = time;
+      then.at = minutes;
+      const changes = settle() || before !== last;
+      if (changes) version++;
+      return changes;
+    },
+    resting,
+    /**
+     * Why everything stands still: "night" when no lift runs any more, "lifts"
+     * when none runs by day, and "typical" when nobody reports about the lifts
+     * and they are usually closed by then. Null when something may run.
+     */
+    rest(previous) {
+      const { rest, still } = hushed(previous);
+      if (rest) return rest;
+      const isOpen = data.today && !data.outdated;
+      return still && !previous && !isOpen ? "typical" : null;
     },
     /** Whether live status is on the map after its day has ended. */
     expired: (now, dayOf) =>
@@ -323,7 +482,10 @@ export function operations(packed) {
     closed,
     unrecorded,
     /** Whether a feature may look open: chairs move, skiers ski, lamps are lit. */
-    running: (f, previous) => !closed(f, previous) && !unrecorded(f, previous),
+    running: (f, previous) =>
+      !hushed(previous).still &&
+      !closed(f, previous) &&
+      !unrecorded(f, previous),
     /** Whether the source says anything about a feature that day. */
     reported,
     state,
@@ -347,7 +509,10 @@ export function operations(packed) {
     /** { base_in, baseMax_in, new24h_in }, each only if reported, or null. */
     snow: (previous) => day(previous)?.snow ?? null,
     /** { open, total } in acres, as the resort reports them, or null. */
-    acres: (previous) => day(previous)?.acres ?? null,
+    acres(previous) {
+      const acres = day(previous)?.acres ?? null;
+      return acres && hushed(previous).rest ? { ...acres, open: 0 } : acres;
+    },
     /** What the resort wrote, as plain text. */
     notes: (previous) => day(previous)?.notes ?? [],
     /** When the report was read that applies to the day before, in ms. */
@@ -370,9 +535,11 @@ export function operations(packed) {
     closes(f, previous) {
       if (f.type !== "lift" || !reported(f, previous) || closed(f, previous))
         return null;
-      const time = day(previous).lifts[f.id].closes;
-      return typeof time === "string" && CLOCK.test(time) ? time : null;
+      const { closes } = day(previous).lifts[f.id];
+      return minutesIn(closes) === null ? null : closes;
     },
-    visible: (f, previous, all) => all || !closed(f, previous),
+    /** A trail that only rests stays on the map, or the night would empty it. */
+    visible: (f, previous, all) =>
+      all || !closed(f, previous) || resting(f, previous),
   };
 }

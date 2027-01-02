@@ -111,7 +111,11 @@ export function coverTexture(pack, kind, createCanvas, sendDensity) {
  * size that the GPU may read. Null when no run has lights.
  */
 export function litTexture(pack, createCanvas, previous) {
-  if (!pack.trails.some((t) => t.lit)) return null;
+  const lit = pack.trails.filter((t) => t.lit);
+  if (!lit.length) return null;
+  // Painting and reading it back takes a phone a while, and after hours all is dark.
+  if (!lit.some((t) => pack.ops.running(t, previous)))
+    return [{ data: new Uint8Array(1), width: 1, height: 1 }];
   const canvas = createCanvas(),
     levels = [];
   for (let size = 2048; size; size >>= 1) {
