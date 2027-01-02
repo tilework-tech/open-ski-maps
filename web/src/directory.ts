@@ -31,9 +31,9 @@ const number = (n: number) => n.toLocaleString('en-US')
 function reported(counts?: OpenCounts): Record<OpenKey, string> {
   const share = (open?: number, total?: number) =>
     open === undefined ? '—' : number(open) + (total === undefined ? '' : ' / ' + number(total))
-  const { trailsOpen, trailsTotal, liftsOpen, liftsTotal, acresOpen, acresEstimated } = counts ?? {}
+  const { trailsOpen, trailsTotal, liftsOpen, liftsTotal, acresOpen, acresEstimated, overnight } = counts ?? {}
   return {
-    trailsOpen: share(trailsOpen, trailsTotal),
+    trailsOpen: overnight && trailsTotal ? 'Closed overnight' : share(trailsOpen, trailsTotal),
     liftsOpen: share(liftsOpen, liftsTotal),
     acresOpen: (acresOpen !== undefined && acresEstimated ? '≈ ' : '') + share(acresOpen),
   }

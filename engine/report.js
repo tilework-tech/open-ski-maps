@@ -14,6 +14,18 @@ const TREELINE = {
   none: "Measured from elevation and canopy height. Trees grow up to the summit, or leave too little open ground below it to tell.",
 };
 
+/** What stands in for the count of open trails while no lift runs. */
+const RESTING = {
+  night: "Closed overnight",
+  lifts: "No lifts open",
+  typical: "Closed overnight",
+};
+const REASON = {
+  night: " · No lift is open, so no trail counts as open.",
+  lifts: " · So no trail counts as open.",
+  typical: " by typical hours, not by a report.",
+};
+
 const CAVEAT =
   "A cue from the weather alone, not a look at the snow. It does not know about grooming, snowmaking or skier traffic.";
 
@@ -313,6 +325,14 @@ export function weatherReport({
         ]
       : [];
   }
+  /** Why nothing is open, or nothing when something may be. */
+  function rest() {
+    const why = ops.rest(state.previous);
+    if (!why) return [];
+    const line = node("div", "rest");
+    line.append(node("b", "", RESTING[why]), REASON[why]);
+    return [line];
+  }
   /** The longest wait that the resort reports for a lift. Never a guess. */
   function longestWait() {
     const waits = pack.lifts
@@ -452,6 +472,7 @@ export function weatherReport({
             weather.label(w.time);
       const seen = hidden ? state.measured : state.sky.weather;
       const [trails] = counts(),
+        resting = RESTING[ops.rest(state.previous)],
         isOld = !live && w.summit;
       // Whatever is not from now says since when. Of two times, the older one.
       const times = [
@@ -459,7 +480,7 @@ export function weatherReport({
         isOld && readAt,
       ].filter(Boolean);
       const line = [
-        trails.told && `${trails.open}/${trails.told} trails`,
+        resting ?? (trails.told && `${trails.open}/${trails.told} trails`),
         // Previous Day shows its time beside the slider. Old weather must not
         // look like the weather of this minute.
         !state.previous &&
@@ -496,7 +517,7 @@ export function weatherReport({
       stats();
       // Above the part that folds away, because the map cannot explain itself.
       $("#unrecorded").hidden = !state.previous || ops.known(true);
-      const parts = [...longestWait(), ...silent(), ...credit()];
+      const parts = [...rest(), ...longestWait(), ...silent(), ...credit()];
       $("#status").hidden = !parts.length;
       fill(
         $("#status"),
