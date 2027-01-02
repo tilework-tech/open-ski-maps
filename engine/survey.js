@@ -535,7 +535,10 @@ export function survey(
       const dx = focus.x - eye.x,
         dz = focus.z - eye.z,
         flat = Math.hypot(dx, dz),
-        ahead = ((400 - flat) * (flat < 400 ? 0.6 : 0.35)) / (flat || 1);
+        // Keep the ground under a rider steady through sharp turns.
+        ahead = observe
+          ? 0
+          : ((400 - flat) * (flat < 400 ? 0.6 : 0.35)) / (flat || 1);
       disc.x = focus.x + dx * ahead;
       disc.y = focus.z + dz * ahead;
       stream.aim(disc.x + radius, disc.y + radius, wanted);

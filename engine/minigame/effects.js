@@ -191,7 +191,7 @@ function plume(root) {
 
 function footprint(root, ground, lamp) {
   const mesh = new T.Mesh(
-    new T.PlaneGeometry(2, 2, lamp ? 14 : 4, lamp ? 26 : 6),
+    new T.PlaneGeometry(2, 2, lamp ? 26 : 4, lamp ? 26 : 6),
     new T.ShaderMaterial({
       transparent: true,
       depthWrite: false,
@@ -207,18 +207,35 @@ function footprint(root, ground, lamp) {
   root.add(mesh);
   const { position, uv } = mesh.geometry.attributes;
   position.setUsage(T.DynamicDrawUsage);
+  if (lamp) uv.setUsage(T.DynamicDrawUsage);
   return (s, dx, dz, night) => {
     mesh.visible = lamp === night;
     if (!mesh.visible) return;
+    if (lamp) {
+      // Keep the same one-metre triangles as the survey. Turn the light
+      // coordinates instead of rotating triangles through the snow.
+      const left = Math.round(s.x + 12 * dx) - 13,
+        top = Math.round(s.z + 12 * dz) - 13;
+      for (let i = 0; i < position.count; i++) {
+        const x = left + (i % 27),
+          z = top + Math.floor(i / 27),
+          a = x - s.x,
+          b = z - s.z;
+        position.setXYZ(i, x, ground(x, z) + 0.04, z);
+        uv.setXY(i, 0.5 + (a * dz - b * dx) / 12, (a * dx + b * dz) / 24);
+      }
+      uv.needsUpdate = position.needsUpdate = true;
+      return;
+    }
     const tall = s.y * EXAGGERATION - ground(s.x, s.z);
     for (let i = 0; i < position.count; i++) {
       const u = uv.getX(i) * 2 - 1,
         v = uv.getY(i) * 2 - 1,
-        side = u * (lamp ? 6 : 0.52),
-        along = lamp ? 12 + v * 12 : 0.46 + v * 1.21 + tall * 0.5,
+        side = u * 0.52,
+        along = 0.46 + v * 1.21 + tall * 0.5,
         x = s.x + along * dx + side * dz,
         z = s.z + along * dz - side * dx;
-      position.setXYZ(i, x, ground(x, z) + (lamp ? 0.085 : 0.032), z);
+      position.setXYZ(i, x, ground(x, z) + 0.032, z);
     }
     position.needsUpdate = true;
   };

@@ -20,7 +20,8 @@ function relief(fine, radius, snow) {
   return (x, z) => {
     const base = snow(x, z),
       d = Math.sqrt((x - disc.x) ** 2 + (z - disc.y) ** 2);
-    if (d >= disc.z) return base;
+    if (d >= disc.z || Math.max(Math.abs(x), Math.abs(z)) >= radius)
+      return base;
     const u = x + radius,
       v = z + radius,
       i = Math.floor(u),

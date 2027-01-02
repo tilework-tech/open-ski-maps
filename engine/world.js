@@ -466,6 +466,7 @@ export async function world(
       state.parkPins,
     );
     near = land.detail(cam, orbit.target, pushed);
+    ride?.draw();
     mark();
     if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
     if (renderer.shadowMap.needsUpdate) shadowNear = near;

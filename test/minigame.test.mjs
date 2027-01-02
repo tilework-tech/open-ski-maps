@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import * as T from "three";
+import { effects } from "../engine/minigame/effects.js";
 import { simulate, surfaceType, trees } from "../engine/minigame/physics.js";
 
 const slope = (x, z) => -z / 2;
@@ -110,4 +112,31 @@ test("a tap shorter than one physics step still launches", () => {
   s.advance(0.001, { jump: true });
   s.advance(0.05, {});
   assert.ok(s.air);
+});
+
+test("the headlamp stays on a narrow crest when the rider turns across the survey grid", () => {
+  const ground = (x, z) => Math.max(0, 1 - Math.abs(x - 8) - Math.abs(z - 9)),
+    scene = new T.Scene(),
+    snow = effects(scene, ground, { position: new T.Vector3(0, 1, 0) }),
+    s = run(() => 0);
+  s.heading = -0.72;
+  snow.frame(s, 1 / 60, true, false);
+  scene.updateMatrixWorld();
+  const ray = new T.Raycaster(new T.Vector3(8, 3, 9), new T.Vector3(0, -1, 0));
+  const lit = ray.intersectObjects(scene.children.filter((o) => o.visible));
+  assert.ok(lit.some(({ point }) => point.y >= 1 && point.y < 1.1));
+});
+
+test("new survey heights support the rider immediately and leave a jump in flight", () => {
+  let rise = 0;
+  const s = run((x, z) => rise - z / 2);
+  rise = 0.4;
+  s.contact();
+  assert.equal(s.y, rise);
+  s.advance(0.1, { jump: true });
+  assert.ok(s.air);
+  const y = s.y;
+  rise = 0.3;
+  s.contact();
+  assert.equal(s.y, y);
 });

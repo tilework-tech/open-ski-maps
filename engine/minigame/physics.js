@@ -49,11 +49,18 @@ export function simulate(
   board = false,
 ) {
   let start, grace, previousNear, pressed, queued;
-  const s = { x, z, board, advance, reset };
+  const s = { x, z, board, advance, reset, contact };
   function gradient() {
     s.gx = height(s.x + 0.5, s.z) - height(s.x - 0.5, s.z);
     s.gz = height(s.x, s.z + 0.5) - height(s.x, s.z - 0.5);
     s.angle = (Math.atan(Math.sqrt(s.gx * s.gx + s.gz * s.gz)) * 180) / Math.PI;
+  }
+  // A streamed height can change between the physics tick and the draw.
+  function contact() {
+    if (s.air || s.edge) return;
+    s.y = height(s.x, s.z);
+    s.drop = Math.max(0, start - s.y);
+    gradient();
   }
   function reset() {
     start = height(x, z);

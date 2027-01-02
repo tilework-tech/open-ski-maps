@@ -25,7 +25,7 @@ export function start(context) {
     if (o.material) o.material.name = "Downhill" + o.material.type;
   });
   scene.add(root);
-  let heading, pitch, range, bank, view;
+  let heading, pitch, range, bank, view, elapsed;
   const focus = new T.Vector3();
   function reset() {
     s.reset();
@@ -101,11 +101,16 @@ export function start(context) {
     frame(dt) {
       dt = document.hidden ? 0 : Math.max(0, Math.min(0.2, dt));
       s.advance(dt, input);
-      pose(s, input, input.first);
       camera(dt);
-      snow.frame(s, dt, state.sky.light === 3, input.first);
+      elapsed = dt;
       sound?.pass(s.whoosh);
-      input.update(dt);
+    },
+    // The current survey window and park instances are ready now.
+    draw() {
+      s.contact();
+      pose(s, input, input.first);
+      snow.frame(s, elapsed, state.sky.light === 3, input.first);
+      input.update(elapsed);
     },
     dispose() {
       sound?.dispose();
