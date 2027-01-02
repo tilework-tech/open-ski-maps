@@ -6,9 +6,9 @@ import { FullScreenQuad } from "three/addons/postprocessing/Pass.js";
 import { createBloom } from "./bloom.js";
 
 /** The light that a lens loses in the corners, and hardly any near the middle. */
-const FALLOFF = 0.16,
-  // Scales the way to a corner so that its fourth power is the fall-off.
-  WIDE = Math.SQRT2 * FALLOFF ** 0.25;
+const LOSS = 0.16,
+  // Scales the way to a corner so that its fourth power is that loss.
+  WIDE = Math.SQRT2 * LOSS ** 0.25;
 
 /**
  * Where the eye stands for the pictures that are averaged at rest, in pixels off

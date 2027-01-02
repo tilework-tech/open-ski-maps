@@ -557,7 +557,7 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
 
 /**
  * A cutout covers whole pixels, and samples only smooth the edges of triangles.
- * Cover as many samples as the needles fill of the pixel.
+ * Cover as many samples as a spray fills of the pixel.
  */
 function feather(shader) {
   shader.fragmentShader = swap(

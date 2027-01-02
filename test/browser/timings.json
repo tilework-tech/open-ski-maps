@@ -299,5 +299,12 @@
     "a slow device draws the ground with fewer pixels in a turn, and sharp at rest": 90,
     "at rest, moving lifts do not draw the trail lines again": 23,
     "contour lines come and go without a shader, a texture, a buffer or a redraw at rest": 10
+  },
+  "picture.test.mjs": {
+    "a small light glows the same wherever it falls among the pixels": 12,
+    "broken pixels do not spread at night": 6,
+    "snow that faces the sun keeps its shades, and the corners fall off gently": 9,
+    "glow fills a fraction of the pixels that the picture has": 8,
+    "close trees have smooth needles at once, and everything is smooth at rest": 40
   }
 }

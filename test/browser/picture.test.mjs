@@ -319,7 +319,7 @@ const likeness = (page, a, b) =>
  * by parts of a pixel.
  */
 async function develop(ui) {
-  const spots = 16,
+  const spots = 9,
     part = (i, base) => {
       let share = 0;
       for (let f = 1 / base; i; i = Math.floor(i / base), f /= base)
