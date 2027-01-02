@@ -65,7 +65,7 @@ npm run dev
 | `node bench/perf-bench.mjs --engines ../old,.` | Compares the speed and memory of two checkouts. See [bench](bench/README.md) |
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
 | `npm run build` | Builds the self-contained site in `dist/` |
-| `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather` to refresh only the weather |
+| `npm run mountain -- <slug>` | Builds a mountain from its `config.json`. Add `--weather`, `--water` or `--lodges` to refresh only that part |
 | `npm run backcountry [-- <slug>...]` | Rechecks existing packs for Backcountry and computes navigation for eligible mountains unless `config.json` sets `"navigation": false` |
 | `npm run detail -- <slug>...` | Adds 1 m ground to built mountains with lidar. The map loads it only close up |
 | `npm run live:weather` | Writes the live weather of every mountain into `.cache/live/weather`. See [live weather](docs/live-weather.md) |

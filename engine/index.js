@@ -53,6 +53,14 @@ const times = [
   "Alpenglow",
   "Night",
 ];
+/** The minutes after midnight that each of them stands for. */
+const clocks = {
+  Morning: MARKS[0].minutes,
+  Midday: MARKS[1].minutes,
+  "Golden Hour": MARKS[2].minutes,
+  Alpenglow: 990,
+  Night: MARKS[3].minutes,
+};
 const weathers = ["Live", "Clear", "Overcast", "Snow", "Rain", "Fog"];
 const layerNames = {
   trails: "Trails",
@@ -486,9 +494,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function statusHelp() {
     const lines = "Mint lift lines are open.";
     $("#statusHelp").textContent = !ops.known(false)
-      ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture."
+      ? "There is no lift and trail report for this map, so all of them are drawn the same way. Moving lifts are only a picture. Outside typical hours they stand still."
       : ops.live
-        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says which it is: closed, scheduled to open, on hold, partly open or not reported. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
+        ? `Lift and trail status comes from ${ops.source} and can change at any time. ${lines} Whatever the source does not report as open is drawn as closed: lifts stand still with a dashed line, trails show only with all trail lines, and parks show no obstacles. The card says which it is: closed, scheduled to open, on hold, partly open or not reported. When no lift runs any more, the trails that the source still calls open are faded. On a Previous Day without a saved report, lines keep their usual look, and mint does not mean open.`
         : `${lines} Dashed ones are closed.`;
   }
   statusHelp();
@@ -910,7 +918,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   function lookBack() {
     state.day = pastDay();
     state.instant = weather.instant(state.day, state.minutes);
-    ops.scrub(state.instant);
+    ops.scrub(state.instant, state.minutes);
     if (shownDay !== state.day) {
       shownDay = state.day;
       const at = (minutes) => weather.instant(state.day, minutes);
@@ -940,6 +948,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     const now = new Date(),
       { previous } = state;
     if (previous) lookBack();
+    ops.at(clocks[state.time] ?? weather.minutes(now), state.time in clocks);
     const w = (state.weather =
       (previous && (weather.reportAt(data, state.instant) ?? data.previous)) ||
       weather.current(data));
@@ -1064,6 +1073,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     const closures = ops.known(previous) || standing;
     if (
       !(layers.closed && closures) &&
+      !pack.trails.some((f) => ops.resting(f, previous)) &&
       !(state.spotlight && combed.some((f) => ops.closed(f, previous)))
     )
       $("#fade").hidden = true;
@@ -1293,7 +1303,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     lastStatus = status;
     lastHow = how;
     const was = ops.fetchedAt,
-      now = ops.use(status, new Date(), weather.day);
+      now = ops.use(status, new Date(), weather.day, weather.minutes);
     report.answered(
       status === undefined ? "unreachable" : status ? "old" : "none",
       !!how?.saved,
@@ -1307,7 +1317,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const timers = [
     setInterval(() => {
       if (ops.expired(new Date(), weather.day)) showStatus(lastStatus, lastHow);
-      else if (state.auto && !state.previous) conditions(true);
+      else if (state.auto && !state.previous) {
+        const { version } = ops;
+        conditions(true);
+        // A lift may have closed in the meantime.
+        if (ops.version !== version) details.refresh();
+      }
     }, 60000),
   ];
   if (options.liveWeather && mountain.weather) {

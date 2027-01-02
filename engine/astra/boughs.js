@@ -15,7 +15,7 @@ export function loadSprays() {
 // and flatter at the tip. Its gradient is (x/r, -dr/dy, z/r).
 function crown([x, y, z]) {
   const r = Math.hypot(x, z);
-  const slope = 0.32 / Math.sqrt(Math.max(0.15, 1 - y));
+  const slope = (0.2 + 0.19 * y) / Math.sqrt(Math.max(0.15, 1 - y));
   return new T.Vector3(x / r, slope, z / r).normalize();
 }
 
@@ -56,10 +56,11 @@ export function boughs(slots, birch) {
     const start = vertices.length / 3;
     for (let i = 0; i < 3; i++) {
       const angle = a + (i * 2 * Math.PI) / 3;
-      vertex(rim(angle, r, y), kind, rim(angle, 1, 0));
+      // Sample the needle ribs as flecks in the bark, with no alpha cut.
+      vertex(rim(angle, r, y), kind, rim(angle, 1, 0), 0.68 + i * 0.07, 0.56);
       indices.push(start + i, start + 3, start + ((i + 1) % 3));
     }
-    vertex(end, kind, [0, 1, 0]);
+    vertex(end, kind, [0, 1, 0], 0.75, 0.95);
   }
   limb(0, 0, [0, 0.98, 0], birch ? 0.032 : 0.046, 0);
 
@@ -69,16 +70,19 @@ export function boughs(slots, birch) {
       const p = rim(a, radius, y + h * v - drop, x * width);
       vertex(p, 1, crown(p), ...at(tile, x, v));
     }
-    pin(-1, 0, r, w);
-    pin(1, 0, r, w, 0.018);
-    pin(1, 1, root, 0.83 * w);
-    pin(-1, 1, root, 0.83 * w);
+    // Narrow the attachment so adjacent sprays do not slice through one
+    // another at the stem. Roll opposite tips out of their common plane.
+    const roll = 0.11 * r * Math.sin(3 * a + 17 * y);
+    pin(-1, 0, r - roll, w);
+    pin(1, 0, r + roll, w, 0.018);
+    pin(1, 1, root, 0.4 * w);
+    pin(-1, 1, root, 0.4 * w);
     indices.push(start, start + 2, start + 1, start, start + 3, start + 2);
   }
   if (birch) {
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 10; i++) {
       const a = i * 2.4,
-        y = 0.26 + i * 0.048,
+        y = 0.26 + i * 0.053,
         r = 0.204 - 0.008 * i;
       limb(a, y, rim(a, r, y + 0.235), 0.017, 2);
       spray(a, y + 0.11, r + 0.055, 0.141, 0.19, 3, r * 0.42);
@@ -86,16 +90,31 @@ export function boughs(slots, birch) {
     }
   } else {
     // Offset whorls overlap across tiers but leave air between adjacent tips.
-    for (let j = 0; j < 7; j++) {
-      const n = 8 - Math.round(j * 0.9),
-        t = j / 6;
+    for (let j = 0; j < 5; j++) {
+      const n = 7 - Math.round(j * 0.8),
+        t = j / 5;
       for (let i = 0; i < n; i++) {
         const a = 2.4 * j + (i * 2 * Math.PI) / n + 0.085 * Math.sin(i * 7 + j),
           r = (0.302 - 0.235 * t) * (1 + 0.135 * Math.sin(i * 4 + j * 7)),
           y = 0.063 + t * 0.72 + 0.022 * Math.sin(13 * a + j),
           w = r * Math.sin(Math.PI / n) * 1.56;
-        spray(a, y, r, w, 0.28 - 0.038 * t, (j + i) % 3, r * 0.22);
+        spray(a, y, r, w, 0.3 - 0.058 * t, (j + i) % 3, r * 0.32);
       }
+    }
+    // At the tip a ring of sprays would split into separate blades in
+    // profile. Wrap the snow around a single leader instead.
+    const start = vertices.length / 3;
+    vertex([0, 1.02, 0], 1, [0, 1, 0], ...at(1, 0, 0.86));
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      const p = rim(a, 0.092, 0.764 + 0.017 * Math.sin(5 * a));
+      vertex(
+        p,
+        1,
+        crown(p),
+        ...at(1, i % 2 ? -0.68 : 0.61, 0.14 + 0.07 * Math.cos(a)),
+      );
+      indices.push(start, start + 1 + ((i + 1) % 6), start + 1 + i);
     }
   }
   // The same skirts, normals and winding as the block they replace. Once
@@ -118,7 +137,7 @@ export function boughs(slots, birch) {
         [a, -1, 0],
         [top, -1, 1],
       ]) {
-        const y = v ? Math.min(1.02, base + 0.36) : base - 0.03;
+        const y = v ? Math.min(0.9, base + 0.36) : base - 0.03;
         vertices.push(...rim(out, v ? 0.35 * r : r, y, x * w * (v ? 0.4 : 1)));
         bends.push(...p, +!t);
         normals.push(...normal);
