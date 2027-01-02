@@ -1,4 +1,4 @@
-// What the shader of the ground costs on phones, without a phone.
+// What shading the ground and trees costs on phones, without a phone.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -6,7 +6,7 @@
 // has none. They are not the compilers that phones ship with, so compare engines
 // with each other. README.md says how to build them.
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -56,11 +56,24 @@ async function programs(browser, url) {
   await page.waitForFunction(() => window.bench?.ready);
   await page.evaluate(() => window.map.select(window.bench.features.trail));
   await page.waitForTimeout(6000);
+  await page.evaluate(() => {
+    const view = window.bench.pack.mountain.cameras[0];
+    Object.assign(view, {
+      target: window.bench.pack.lifts[0]?.path[0] ?? view.target,
+      eye: [60, 52, -70],
+      narrow: { scale: 1 },
+      elevation_m: undefined,
+    });
+    window.map.camera(0);
+  });
+  await page.waitForTimeout(3000);
+  await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
+  await page.waitForTimeout(1200);
   const found = await page.evaluate(() => window.linked);
   await page.close();
   return found;
 }
-/** The line that a compiler prints about a fragment shader, as numbers by name. */
+/** Mali splits vertex work into position and varying programs. */
 function weigh([vertex, fragment], [, folder, driver, env], file) {
   const bare = (text) => text.replace(/^\s*#version.*\n/, "#version 300 es\n");
   writeFileSync(
@@ -87,19 +100,35 @@ function weigh([vertex, fragment], [, folder, driver, env], file) {
       },
     },
   );
-  const text = (stdout + stderr)
-    .split("\n")
-    .findLast((line) => /FRAG/.test(line) && / inst/.test(line));
-  if (!text) throw new Error("The compiler said nothing: " + stderr);
-  const number = (name) =>
-    +(new RegExp(`([\\d.]+) ${name}`).exec(text)?.[1] ?? NaN);
-  return driver === "msm"
-    ? { instructions: number("inst"), "waves at once": number("waves") }
-    : {
-        instructions: number("inst"),
-        cycles: +number("cycles").toFixed(1),
-        "register fills": +/:(\d+) spills/.exec(text)[1],
+  const lines = (stdout + stderr).split("\n");
+  const stages =
+    driver === "msm" ? ["VERT", "FRAG"] : ["POSITION", "VARYING", "FRAGMENT"];
+  return stages.map((stage) => {
+    const text = lines.findLast(
+      (line) =>
+        line.includes(
+          " " + (driver === "msm" ? "" : "MESA_SHADER_") + stage + " shader:",
+        ) && line.includes(" inst"),
+    );
+    if (!text) throw new Error("Missing " + stage + ": " + stderr);
+    const number = (name) =>
+      +(new RegExp(`([\\d.]+) ${name}`).exec(text)?.[1] ?? NaN);
+    const stats = { stage, instructions: number("inst") };
+    if (driver === "msm")
+      return {
+        ...stats,
+        "waves at once": number("waves"),
+        stores: number("stp"),
+        loads: number("ldp"),
       };
+    const [, spills, fills] = /(\d+):(\d+) spills:fills/.exec(text);
+    return {
+      ...stats,
+      cycles: +number("cycles").toFixed(1),
+      spills: +spills,
+      fills: +fills,
+    };
+  });
 }
 
 const site = await serve(await Promise.all(engines.map((dir) => bundle(dir)))),
@@ -108,17 +137,36 @@ const site = await serve(await Promise.all(engines.map((dir) => bundle(dir)))),
   rows = [];
 try {
   for (const [i, engine] of engines.entries()) {
-    const ground = (await programs(browser, `${site.base}${i}/`)).filter(
-      ([, text]) => /vec4 rocks\(/.test(text),
-    );
-    for (const pair of ground)
-      for (const gpu of gpus)
-        rows.push({
-          engine,
-          ground: pair[0].includes("drawnMap") ? "streamed" : "near",
-          gpu: gpu[0],
-          ...weigh(pair, gpu, join(folder, "ground.shader_test")),
-        });
+    const linked = await programs(browser, `${site.base}${i}/`);
+    const trees = new Set();
+    for (const pair of linked) {
+      const [vertex, fragment] = pair;
+      let subject;
+      if (/vec4 rocks\(/.test(fragment))
+        subject = vertex.includes("drawnMap") ? "streamed" : "near";
+      else if (vertex.includes("#define TREE_SHADE")) {
+        subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
+        if (fragment.includes("vec3 steep=warnings")) subject += " steep";
+        trees.add(subject);
+      } else continue;
+      for (const gpu of gpus) {
+        const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
+        for (const cost of stats)
+          if (
+            subject.startsWith("tree") ||
+            subject.startsWith("bough") ||
+            cost.stage.startsWith("FRAG")
+          )
+            rows.push({ engine, subject, gpu: gpu[0], ...cost });
+      }
+    }
+    if (!trees.has("trees"))
+      throw new Error("No tree shaders linked for " + engine);
+    if (
+      existsSync(join(engine, "engine/astra/sprays.webp")) &&
+      !trees.has("boughs")
+    )
+      throw new Error("No close tree shader linked for " + engine);
   }
 } finally {
   await browser.close();

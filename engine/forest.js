@@ -30,8 +30,8 @@ const SIDE = CLUSTER * 3,
 // Boughs cover the trees this close to the eye, and those this close to the
 // focus. They grow out of the cones as a tree comes within reach and while the
 // eye comes down between the two heights, as much with each step of a zoom.
-const FRONT = { reach: 800, from: 2000, to: 800 },
-  MIDDLE = { reach: 600, from: 1800, to: 650 };
+const FRONT = { reach: 465, from: 2000, to: 800 },
+  MIDDLE = { reach: 415, from: 1800, to: 650 };
 // The most trees with boughs at once, far from and close to the focus.
 const SLOTS = [400, 4000];
 const ELEVENTH = 11; // So often a tree is a birch.
@@ -89,7 +89,7 @@ function cones(firstVertex) {
 }
 
 /** Draw the forest that `prepare` planted. `fine` is the streamed ground, if any. */
-export function forest({ places, rows, blocks }, gl, fine) {
+export function forest({ places, rows, blocks, sprays }, gl, fine) {
   // Drivers built on Direct3D shade flat inputs faster from the first vertex.
   function convention() {
     const provoking = gl.getExtension("WEBGL_provoking_vertex");
@@ -115,6 +115,25 @@ export function forest({ places, rows, blocks }, gl, fine) {
         1 + FADE,
         LEAST,
       );
+  const atlas = new T.Texture(sprays);
+  atlas.needsUpdate = !!sprays;
+  const materials = new Map();
+  // Terrain selects the normal or hazard material before each view. Only the
+  // two close batches need UVs and discard. Keep early depth on whole stands.
+  function detailed(base) {
+    if (!materials.has(base)) {
+      const mat = base.clone();
+      mat.defines = { BOUGHS: 1 };
+      mat.customProgramCacheKey = () =>
+        base.customProgramCacheKey() + "-sprays";
+      mat.onBeforeCompile = (s, renderer) => {
+        base.onBeforeCompile(s, renderer);
+        paint(s);
+      };
+      materials.set(base, mat);
+    }
+    return materials.get(base);
+  }
   const hero = new T.Group(),
     species = [false, true].map((birch) => {
       const mesh = new T.Mesh(boughs(SLOTS[1], birch));
@@ -139,6 +158,7 @@ export function forest({ places, rows, blocks }, gl, fine) {
   function select(eye, focus, range, camera) {
     const front = growth(FRONT, range),
       middle = growth(MIDDLE, range);
+    if (sprays === null) return;
     if (!front && !masked.size) return;
     if (camera)
       frustum.setFromProjectionMatrix(
@@ -226,6 +246,8 @@ export function forest({ places, rows, blocks }, gl, fine) {
       if (geometry.instanceCount !== counts[i]) swapped = true;
       geometry.instanceCount = counts[i];
       mesh.visible = counts[i] > 0;
+      if (mesh.visible && sprays)
+        mesh.material = detailed(group.children[0].material);
       if (!moved || !counts[i]) return;
       first.clearUpdateRanges();
       first.addUpdateRange(0, 4 * counts[i]);
@@ -247,8 +269,7 @@ export function forest({ places, rows, blocks }, gl, fine) {
       masked.add(first);
     }
   }
-  const shrink = TIERS[0].far.radius / TIERS[0].radius,
-    [third, , lower, upper] = TIERS.map(({ base }) => base);
+  const shrink = TIERS[0].far.radius / TIERS[0].radius;
   const ramp = ([from, to], at) =>
     `clamp((${at}-${from.toFixed(1)})/${(to - from).toFixed(1)},0.,1.)`;
   // Replace the standard placement with the lookup above. Shadows have no detail
@@ -270,7 +291,12 @@ export function forest({ places, rows, blocks }, gl, fine) {
  int id=int(first.x+member.x);
  vec4 spot=texelFetch(treePlaces,ivec2(id%${ROW},id/${ROW}),0);
  ${fine ? "spot.y+=rise(spot.xz);" : ""}
- bool detailed=stand.w<0.,birch=(id%${ELEVENTH})==0;
+ #ifdef BOUGHS
+ const bool detailed=true;
+ #else
+ const bool detailed=false;
+ #endif
+ bool birch=(id%${ELEVENTH})==0;
  // Turn the cluster's heading by this tree's share of it.
  vec2 turn=detailed?first.zw:vec2(first.z*member.y-first.w*member.z,first.w*member.y+first.z*member.z);
  // How much of the detail is gone.
@@ -293,14 +319,27 @@ export function forest({ places, rows, blocks }, gl, fine) {
  #endif
  if(birch&&!detailed){shape=slender(shape,normal);rough=slender(rough,lean);}
  vec3 branch=mix(shape,rough,plain);
- if(!birch&&id%3==0)branch.xz*=.74;
+ if(!birch){
+   float form=float(id%3);
+   float width=form==0.?.74:1.;
+   #ifdef BOUGHS
+   float profile=form==0.?.68+.24*branch.y:form==1.?1.09:.89-.24*branch.y;
+   width=mix(profile,width,plain);
+   branch.x+=.055*branch.y*(1.-plain)*(float(id%13)/6.-1.);
+   #endif
+   branch.xz*=width;
+ }
  `,
     );
     code = swap(
       code,
       "#include <beginnormal_vertex>",
       `
+ #ifdef BOUGHS
+ vec3 tilt=normal;
+ #else
  vec3 tilt=mix(normal,lean,plain);
+ #endif
  vec3 objectNormal=vec3(turn.x*tilt.x+turn.y*tilt.z,tilt.y,turn.x*tilt.z-turn.y*tilt.x);
  `,
     );
@@ -311,15 +350,11 @@ export function forest({ places, rows, blocks }, gl, fine) {
  #ifdef TREE_SHADE
  // Every skirt goes from dark needles to a snow cap, independently of height.
  float shade=position.y==0.?-1.:(position.y>.72?1.17:.28);
- // The boughs start in the colors of the skirt at their height, and without a
- // cap of their own.
- if(detailed&&member.y<2.5){
-   float low=branch.y<${upper.toFixed(3)}?${lower.toFixed(3)}:branch.y<${third.toFixed(3)}?${upper.toFixed(3)}:${third.toFixed(3)};
-   float skirt=mix(.28,1.,clamp((branch.y-low)/.45,0.,1.));
-   foliage=vec4(member.z<0.?member.z:mix(member.z,skirt,plain),0.,0.,member.z>1.?1.-plain:0.);
- }
- else foliage=vec4(shade,0.,0.,-1.);
- foliage.yz=vec2(float(birch),float(id%7)/7.);
+ foliage=vec4(shade,float(birch),float(id%7)/7.,-1.);
+ #ifdef BOUGHS
+ spray=vec4(uv,member.y,first.y);
+ if(member.y==1.)foliage.x=position.y;
+ #endif
  #endif
  vec3 transformed=vec3(turn.x*branch.x+turn.y*branch.z,branch.y,turn.x*branch.z-turn.y*branch.x)*spot.w+spot.xyz;
  `,
@@ -336,10 +371,29 @@ export function forest({ places, rows, blocks }, gl, fine) {
   function shade(shader) {
     place(shader);
     shader.vertexShader = "#define TREE_SHADE\n" + shader.vertexShader;
-    const flat =
-      "varying vec4 foliage;\nflat varying vec3 vNormal;\nflat varying vec4 shadowLift;\n";
+    const close = shader.defines?.BOUGHS;
+    const qualifier = close ? "" : "flat ";
+    const varyings = `varying vec4 foliage;
+      ${close ? "varying vec4 spray;" : ""}
+      ${qualifier}varying vec3 vNormal;
+      ${qualifier}varying vec4 shadowLift;
+    `;
+    if (close) {
+      shader.uniforms.sprays = { value: atlas };
+      shader.fragmentShader =
+        "uniform sampler2D sprays;\n" +
+        swap(
+          shader.fragmentShader,
+          "#include <normal_fragment_maps>",
+          `
+        vec4 pigment=texture2D(sprays,spray.xy);
+        bool needles=abs(spray.z-1.)<.5;
+        if(needles && pigment.a<.47) discard;
+      `,
+        );
+    }
     shader.vertexShader = swap(
-      swap(shader.vertexShader, "#include <normal_pars_vertex>", flat),
+      swap(shader.vertexShader, "#include <normal_pars_vertex>", varyings),
       "#include <shadowmap_vertex>",
       `
  #if defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>0
@@ -349,7 +403,7 @@ export function forest({ places, rows, blocks }, gl, fine) {
  `,
     );
     shader.fragmentShader = swap(
-      swap(shader.fragmentShader, "#include <normal_pars_fragment>", flat),
+      swap(shader.fragmentShader, "#include <normal_pars_fragment>", varyings),
       "vDirectionalShadowCoord[ i ]",
       "vDirectionalShadowCoord[ i ]+shadowLift",
     );
@@ -431,8 +485,36 @@ export function forest({ places, rows, blocks }, gl, fine) {
     /** Set the vertex convention again after the GPU context comes back. */
     restore: convention,
     dispose() {
+      atlas.dispose();
+      for (const mat of materials.values()) mat.dispose();
       texture.dispose();
       shadow.dispose();
     },
   };
+}
+
+// Apply the same fog, trail tint, snow palette and shadow as the plain tree.
+
+function paint(shader) {
+  shader.fragmentShader = swap(
+    shader.fragmentShader,
+    "tone+=smoothstep(.7,1.02,level)*.06;",
+    `
+    float load=foliage.z;
+    vec3 closeColor=woodsDark*.68;
+    if(needles){
+      float rim=1.-abs(dot(normal,normalize(vViewPosition)));
+      vec3 green=mix(woodsDark,woodsLight,.16+sun*.68);
+      green*=.73+.65*pigment.g+.14*load;
+      green+=woodsLight*(.15*rim+sun*.09);
+      vec3 snowLight=mix(shade,snow,.035+.965*sun);
+      float cover=smoothstep(.46,.98,pigment.r+.16*load-.06);
+      closeColor=mix(green,snowLight,cover)*(.28+.76*pigment.b)*mix(.68,1.,smoothstep(0.,.24,foliage.x));
+    } else if(spray.z<2.5 && foliage.y>.5) {
+      closeColor=mix(shade,snow,sun)*.76;
+    }
+    tone=mix(tone,closeColor,spray.w);
+    tone+=smoothstep(.7,1.02,level)*.06;
+    `,
+  );
 }

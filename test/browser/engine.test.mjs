@@ -5672,7 +5672,8 @@ test("a dense stand draws each tree exactly once through bough transitions", asy
       8,
     ]);
     const gl = renderer.getContext();
-    const grove = forest(arrange(trees), gl);
+    const { loadSprays } = await import("/engine/astra/boughs.js");
+    const grove = forest({ ...arrange(trees), sprays: await loadSprays() }, gl);
     const camera = new T.OrthographicCamera(-half, half, half, -half, 1, 5000);
     camera.up.set(0, 0, -1);
     const scene = new T.Scene();
@@ -5686,9 +5687,12 @@ test("a dense stand draws each tree exactly once through bough transitions", asy
       );
       grove.shade(shader);
     };
-    scene.overrideMaterial = material;
+    const close = material.clone();
+    close.defines = { BOUGHS: 1 };
+    close.onBeforeCompile = material.onBeforeCompile;
     const pixels = new Uint8Array(size * size * 4);
     function crowns(batch) {
+      scene.overrideMaterial = batch === grove.hero ? close : material;
       const visible = grove.hero.visible;
       grove.group.visible = batch === grove.group;
       grove.hero.visible = batch === grove.hero;
