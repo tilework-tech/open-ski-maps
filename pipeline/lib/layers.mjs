@@ -750,6 +750,9 @@ export function buildLayers({
         name: e.tags.name,
         height_m: lodgeAt(point) ? 22 : undefined,
         path: simplify(path, 0.7),
+        model: config.lodgeModels?.includes(String(e.id))
+          ? String(e.id)
+          : undefined,
       }),
     );
 

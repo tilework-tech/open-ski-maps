@@ -14,6 +14,8 @@ export const worker = (build) =>
 /** Whether a map or the explorer can use a file of the build without a connection. */
 function useful({ type, fileName, moduleIds = [], names = [], originalFileNames = [] }) {
   if (!fileName.startsWith('assets/') || fileName.endsWith('.map')) return false
+  // Only maps with an optional GLB need its decoder. A saved map keeps its shells.
+  if (type === 'chunk' && moduleIds.some((id) => id.endsWith('/engine/lodge-models.js'))) return false
   // Analytics, accounts and the relief of Mapterhorn need a connection anyway.
   if (type === 'chunk') return !moduleIds.some((id) => /\/(posthog-js-lite|@firebase)\//.test(id))
   if (/\.worker-[\w-]+\.js$/.test(fileName)) return false
