@@ -63,15 +63,15 @@ Adreno still runs 6 waves at once. The texture unit of the Mali goes from 6.0 to
 
 | Medians, phone layout                |  Before |   After |
 | ------------------------------------ | ------: | ------: |
-| Until ready, opening.mjs, Snowbird   | 2508 ms | 2467 ms |
-| Until ready, opening.mjs, Alyeska    | 2613 ms | 2497 ms |
-| Until ready, opening.mjs, Killington | 3137 ms | 3328 ms |
-| The same, second run                 | 3971 ms | 3640 ms |
-| Orbit frame, duel.mjs                |  422 ms |  400 ms |
-| The same, engines in the other order |  424 ms |  381 ms |
+| Until ready, opening.mjs, Killington | 3397 ms | 3328 ms |
+| Until ready, opening.mjs, Snowbird   | 2228 ms | 2417 ms |
+| Until ready, opening.mjs, Alyeska    | 2828 ms | 2725 ms |
+| Orbit frame, duel.mjs                |  317 ms |  317 ms |
+| The same, engines in the other order |  451 ms |  381 ms |
 
-- The two runs at Killington disagree, so the differences in opening are noise.
-- In still.mjs, in both orders, the overview, snow and corduroy take about as long as before. A picture full of rock takes 9 to 14% longer.
+- The differences are noise. An earlier run of each had Killington 191 ms slower, Snowbird 41 ms faster and Alyeska 116 ms faster.
+- In still.mjs, snow and corduroy take about as long as before. The overview took up to a third longer for whichever version opened first, and otherwise as long as before. A picture full of rock took from 2% less to 14% more.
+- On lod-sweep.mjs, the worst step is 1.46% of the picture on a cliff (1.49% before) and 0.99% on a groomed run (the same before).
 - The light in the shade takes the worker 18 to 25 ms here. Its RMS error is 0.023 against a march in 180 directions on test ground. The worker saves time elsewhere and makes the same bytes: it looks at each place around a false spike once, and allocates less.
 - GPU textures at Killington under clouds go from 55.5 to 55.7 MB, so the limit in [performance.test.mjs](../test/browser/performance.test.mjs) went from 55.6 to 55.8 MB.
 - No real phone was available.
