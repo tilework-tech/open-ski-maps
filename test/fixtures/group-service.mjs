@@ -65,28 +65,44 @@ export function memoryTable({ page = 7 } = {}) {
   };
 }
 
+/** The ID token of an invented account, as `groupService` knows them. */
+export const idTokenOf = (uid) => "signed-in-" + uid;
+
 /**
  * Calls the function with the event that a function URL gives it.
- * @param {{ now?: () => Date, table?: ReturnType<typeof memoryTable> }} [options]
+ * @param {{ now?: () => Date, table?: ReturnType<typeof memoryTable>, whoIs?: (token?: string) => Promise<string | null> }} [options]
  */
-export function groupService({ now = () => new Date(), table } = {}) {
+export function groupService({
+  now = () => new Date(),
+  table,
+  whoIs = async (token) => token?.match(/^signed-in-(\w+)$/)?.[1] ?? null,
+} = {}) {
   const db = table ?? memoryTable(),
     logged = [];
   const handler = createHandler({
     store: roomStore(db, "rooms"),
+    whoIs,
     now,
     log: (line) => logged.push(line),
   });
   /**
    * @param {string} method
    * @param {string} path
-   * @param {{ body?: unknown, token?: string, headers?: Record<string, string> }} [request]
+   * @param {{ body?: unknown, token?: string, idToken?: string, headers?: Record<string, string> }} [request]
    */
-  async function call(method, path, { body, token, headers = {} } = {}) {
+  async function call(
+    method,
+    path,
+    { body, token, idToken, headers = {} } = {},
+  ) {
     const answer = await handler({
       rawPath: path,
       requestContext: { http: { method } },
-      headers: { ...(token && { "x-member-token": token }), ...headers },
+      headers: {
+        ...(token && { "x-member-token": token }),
+        ...(idToken && { "x-id-token": idToken }),
+        ...headers,
+      },
       ...(body !== undefined && {
         body: typeof body === "string" ? body : JSON.stringify(body),
       }),
@@ -99,7 +115,15 @@ export function groupService({ now = () => new Date(), table } = {}) {
       json: JSON.parse(answer.body),
     };
   }
-  return { call, handler, logged, db };
+  /** The code of a group that somebody with an account started. */
+  async function invite(slug = "testberg") {
+    const { json } = await call("POST", "/api/group/rooms", {
+      idToken: idTokenOf("host"),
+      body: { slug, memberId: "host-12345678" },
+    });
+    return json.roomId;
+  }
+  return { call, invite, handler, logged, db };
 }
 
 const sha256 = (text) => createHash("sha256").update(text).digest("hex");
@@ -134,7 +158,8 @@ export function distribution(service) {
       const { statusCode, ...answer } = await service.handler({
         rawPath: path,
         requestContext: { http: { method } },
-        headers,
+        // The signature of the distribution replaces this one.
+        headers: { ...headers, authorization: "AWS4-HMAC-SHA256" },
         body,
         isBase64Encoded: false,
       });

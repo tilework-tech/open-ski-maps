@@ -8,6 +8,7 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - Never invent map data. Every feature needs a real `source`. Do not copy resort data. Do not copy coordinates or ratings from commercial trail apps. Credit every source with its license. `test/credits.test.mjs` fails when a new credit has no license, but it cannot find a source that nobody credited. Keep OpenStreetMap-derived data in separate files marked ODbL, never in the MIT layers.
 - Never show a status that nobody reported. No samples, placeholders or guesses for lifts, trails, waits, grooming or snow depth. Without a report, the map says nothing. When no report lists groomed runs, a card and the map may show typical grooming from OpenStreetMap, always labelled as map data. On a day with a report, a lift or trail that it leaves out is drawn as closed but labelled as not reported. Crowds come only from reported lift waits. Label estimates as estimates.
 - Run `npm test`, `npm run check:mountains`, `npm run lint` and `npm run build` before you finish.
+- Run `npm run test:accounts` too when you change accounts, shared notes, group sign-in or `firestore.rules`. It needs Java 25.
 - Commit with `NORI_CHAT_RESOLVER=none git commit`, so that no internal link reaches this public repository.
 - The `deploy` workflow publishes every push to `main`. Never sync files to the bucket from a computer.
 
@@ -26,6 +27,15 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 - [docs/group-sharing.md](docs/group-sharing.md) explains how friends see each other on a map. Never log or track names, codes or positions, and never add backups of the table.
 - Names and colors come from other people. Treat them as untrusted.
 - `/api/group/*` runs `infra/group-share-lambda/`. It never answers 403 or 404 either.
+
+## Accounts and shared notes
+
+- [docs/accounts.md](docs/accounts.md) explains accounts, the data and the rules. Opening maps, reading notes and joining a group never need an account.
+- Load the Firebase SDK only through a dynamic import, and never in the first load of a map.
+- Usernames and notes come from other people. Treat them as untrusted text, and never as HTML.
+- Change `firestore.rules` together with `test/accounts/rules.test.ts`. No workflow publishes the rules or the indexes.
+- The Firebase settings come only from the `VITE_FIREBASE_*` variables. Never write their values in this repository.
+- Never send usernames or account IDs to analytics.
 
 ## Offline maps
 
@@ -52,7 +62,7 @@ Public, MIT-licensed 3D ski maps. [README.md](README.md) lists folders and comma
 ## Analytics
 
 - `web/src/analytics.ts` sends events only from `openskimaps.com` and `www.openskimaps.com`, and only when the build has `VITE_POSTHOG_KEY`. Keep both conditions.
-- Events carry no personal data. Page addresses keep only `utm_*` parameters, referrers keep only their origin, and the IP address is replaced.
+- Events carry no personal data. Page addresses keep only `utm_*` parameters, `/u/<name>` becomes `/u`, referrers keep only their origin, and the IP address is replaced.
 - Events without a connection are dropped. Never store them or send them later.
 - Add an event by putting `data-cta` on a link, or by calling `track`.
 - In the browser console, `openSkiAnalytics.enable()` prints events. `disable()` stops, and `status()` reports the setting. It never changes what is sent.

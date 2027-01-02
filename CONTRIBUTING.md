@@ -92,4 +92,4 @@ Follow [Add a mountain](README.md#add-a-mountain). The builder adds the mountain
 
 ## Change code
 
-Run `npm test` and `npm run build` before you open a pull request. Add a test when you change behavior. [AGENTS.md](AGENTS.md) lists the rules that are easy to miss.
+Run `npm test` and `npm run build` before you open a pull request. If you change accounts, shared notes or `firestore.rules`, also run [`npm run test:accounts`](docs/accounts.md#test). Add a test when you change behavior. [AGENTS.md](AGENTS.md) lists the rules that are easy to miss.

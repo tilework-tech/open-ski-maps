@@ -29,6 +29,7 @@ import {
   routeGroup,
   routeStyles,
 } from "./routes.js";
+import { communityPanel } from "./community.js";
 import { offlineControl } from "./offline.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
@@ -198,7 +199,7 @@ export function mountSkiMap(container, source, options = {}) {
   return {
     ready,
     destroy,
-    /** Pin a trail, lift, lodge, place or off-map feature by its pack ID. */
+    /** Pin a trail, lift, lodge, place or off-map feature by its pack ID, or a shared note by its own. */
     select: (id) => map?.select(id) ?? false,
     /** Fly to a camera view by index or name. */
     camera: (view) => map?.camera(view) ?? false,
@@ -315,7 +316,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     canvas.setAttribute(name, value);
   $("#map").replaceWith(canvas);
   shareTouches($("main"), canvas);
-  let engine, friends;
+  let engine, friends, shared;
 
   // Controls
   const views = cameras.map((view, i) => {
@@ -504,7 +505,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
 
   ui.dayOf = weather.day;
   // The notes of the day change with a note, and the card of a deleted pin goes.
-  ui.notesChanged = (gone) => conditions(!gone);
+  ui.notesChanged = (gone) => {
+    conditions(!gone);
+    shared?.update();
+  };
   const details = inspection({
     state,
     pack,
@@ -531,6 +535,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     engine: () => engine,
     openLink: options.openLink,
     gl,
+    community: options.community,
   });
   // Sources and credits are links too, so they follow the host's rule for leaving the page.
   function leave(a) {
@@ -828,6 +833,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     info: "notes",
     find: "search",
     ...(options.group && { people: "company" }),
+    ...(options.community && { community: "shared" }),
   };
   function close(except) {
     for (const [id, panel] of Object.entries(menus)) {
@@ -972,6 +978,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const b of $$(".veil"))
       b.textContent = state.layers.weather ? "Hide weather" : "Show weather";
     report.render(w, data, live, readAt);
+    shared?.follow(previous ? state.day : weather.day(now));
     $("#astro").textContent = ["sun", "moon"]
       .map(
         (k, i) =>
@@ -1266,6 +1273,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (options.group.state().phase === "invited") close("people");
   }
 
+  if (options.community) {
+    shared = communityPanel({
+      community: options.community,
+      pack,
+      ui,
+      details,
+      close,
+      today: () => weather.day(new Date()),
+      yesterday: () =>
+        weather.day(weather.instant(weather.day(new Date()), -720)),
+    });
+    shared.follow(state.previous ? state.day : weather.day(new Date()));
+  }
+
   let lastStatus, lastHow;
   function showStatus(status, how) {
     lastStatus = status;
@@ -1325,7 +1346,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   return {
     select(id) {
       const f = pack.find(id);
-      return !!f && details.open(f);
+      return f ? details.open(f) : !!shared?.focus(id);
     },
     camera(view) {
       const i =

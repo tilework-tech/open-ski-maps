@@ -87,6 +87,17 @@ test('addresses are reported without private query values, fragments, or the ref
   expect(JSON.stringify(sent)).not.toMatch(/a%40b|secret|inbox/)
 })
 
+test('the page of a person is reported without their name, and a linked note without its ID', async () => {
+  visit('https://openskimaps.com/u/ada_skis')
+  const analytics = await openPage()
+  await vi.waitFor(() => expect(sent).toHaveLength(1))
+  visit('https://openskimaps.com/m/killington?note=secret-note')
+  analytics.track('cta_clicked', { cta: 'hero' })
+  await vi.waitFor(() => expect(sent).toHaveLength(2))
+  expect(sent.map((e) => e.properties.$current_url)).toEqual(['https://openskimaps.com/u', 'https://openskimaps.com/m/killington'])
+  expect(JSON.stringify(sent)).not.toMatch(/ada_skis|secret/)
+})
+
 test('events carry a placeholder instead of the visitor IP address', async () => {
   visit('https://openskimaps.com/')
   await openPage()

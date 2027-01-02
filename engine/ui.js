@@ -73,6 +73,10 @@ export function createUi(container, css, signal) {
         (!active || active === document.body) && (hovered || fillsWindow())
       );
     },
+    /** Whether the control that had the keyboard is gone. */
+    adrift: () =>
+      !shadow.activeElement &&
+      [null, document.body, host].includes(document.activeElement),
     still: () => motion.matches,
     // Events from inside a shadow root report the host as their target.
     typing: (event) =>

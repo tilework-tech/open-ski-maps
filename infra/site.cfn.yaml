@@ -34,6 +34,11 @@ Parameters:
     Type: String
     Default: github-actions-open-ski-maps-deploy
 
+  FirebaseProjectId:
+    Type: String
+    Default: open-ski-maps
+    Description: The Firebase project whose accounts can start a group.
+
 Conditions:
   HasRepository: !Not [!Equals [!Ref GitHubSubjectPrefix, '']]
 
@@ -120,7 +125,7 @@ Resources:
       Name: open-ski-maps-viewer-request
       AutoPublish: true
       FunctionConfig:
-        Comment: Redirects www and routes explorer and mountain deep links.
+        Comment: Redirects www and routes the addresses of the app and its mountains.
         Runtime: cloudfront-js-2.0
       FunctionCode: |
         function query(parameters) {
@@ -138,8 +143,8 @@ Resources:
           var host = request.headers.host ? request.headers.host.value : '';
           if (host.indexOf('www.') !== 0) {
             // The build writes a page for each mountain. Without one, the error page is the app.
-            var page = request.uri.match(/^[/](explore|m[/][a-z0-9-]+)[/]?$/);
-            if (page) request.uri = page[1] === 'explore' ? '/index.html' : '/' + page[1] + '/index.html';
+            var page = request.uri.match(/^[/](explore|feed|account|u[/][a-z0-9_]+|m[/][a-z0-9-]+)[/]?$/);
+            if (page) request.uri = page[1].indexOf('m/') === 0 ? '/' + page[1] + '/index.html' : '/index.html';
             return request;
           }
           return {
@@ -408,6 +413,7 @@ Resources:
       Environment:
         Variables:
           TABLE: !Ref GroupLocationsTable
+          FIREBASE_PROJECT_ID: !Ref FirebaseProjectId
 
   GroupShareUrl:
     Type: AWS::Lambda::Url

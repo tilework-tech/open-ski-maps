@@ -2,6 +2,7 @@ export interface SkiMap {
   /** Resolves to the decoded pack, or rejects after showing the reason. */
   ready: Promise<{ mountain: { slug: string; name: string } }>;
   destroy(): void;
+  /** Opens a feature by its pack ID, or a shared note that is loaded by its own. */
   select(id: string): boolean;
   camera(view: number | string): boolean;
   set(change: {
@@ -56,6 +57,63 @@ export interface Group {
   /** Hands out the link. "shown" means that the visitor has to copy it. */
   share(): Promise<"shared" | "copied" | "shown">;
 }
+/** A note that somebody shared about this mountain. Names and texts come from other people, so they are untrusted. */
+export interface SharedNote {
+  id: string;
+  /** The username, without the @. */
+  author: string;
+  body: string;
+  /** In words, such as "Powder". */
+  category: string;
+  /** The day on the mountain, like 2027-01-02. */
+  day: string;
+  /** In ms. */
+  createdAt: number;
+  edited: boolean;
+  /** Whether the visitor wrote it, and can change it. */
+  mine: boolean;
+  targetType: "mountain" | "trail" | "lift" | "lodge" | "pin";
+  /** The pack ID of the feature, if it is about one. */
+  targetId?: string;
+  targetName?: string;
+  /** Latitude and longitude of a pin. */
+  coordinates?: [number, number];
+}
+export type NoteTarget = Pick<
+  SharedNote,
+  "targetType" | "targetId" | "targetName" | "coordinates"
+>;
+export interface CommunityState {
+  /** The day whose notes show, or null for all days. */
+  day: string | null;
+  /** The newest first. */
+  notes: SharedNote[];
+  busy: boolean;
+  /** Whether there are older notes to ask for. */
+  more: boolean;
+  /** What the visitor should know, in plain words. */
+  message: string;
+  /** The username of the visitor, if they are signed in. */
+  person: string | null;
+}
+/** Notes that everybody can read. The host stores them and opens the forms, and the map shows them. */
+export interface Community {
+  state(): CommunityState;
+  /** Calls back after every change, until the function that it returns is called. */
+  subscribe(listener: () => void): () => void;
+  /** Shows the notes of a day at the mountain, or with null of all days. */
+  show(day: string | null): void;
+  more(): void;
+  /** Opens the form for a new note about `target` on `day`. This and the next three end when the form closes. */
+  compose(target: NoteTarget, day: string): void | Promise<void>;
+  edit(id: string): void | Promise<void>;
+  remove(id: string): void | Promise<void>;
+  report(id: string): void | Promise<void>;
+  /** Opens the visitor's account, or asks them to sign in. */
+  account(): void;
+  /** Opens the page of an author. */
+  author(name: string): void;
+}
 export interface OfflineState {
   phase: "none" | "saving" | "saved";
   /** How far the download is, from 0 to 1. */
@@ -91,6 +149,8 @@ export interface SkiMapOptions {
   onWeather?(report: object): void;
   /** Adds a button that shares the visitor's position with friends. */
   group?: Group;
+  /** Adds the notes that people share about this mountain. */
+  community?: Community;
   mountains?: { slug: string; name: string; state: string }[];
   onMountain?(slug: string): void;
   home?: string;

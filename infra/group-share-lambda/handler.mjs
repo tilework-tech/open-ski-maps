@@ -1,6 +1,6 @@
-// Answers /api/group/*: friends who share a link see each other's position on a map. There are no
-// accounts. Whoever has the code of a room can see it, and only the holder of a member's token can
-// move or remove that member's pin. docs/group-sharing.md describes the requests.
+// Answers /api/group/*: friends who share a link see each other's position on a map. Only people with
+// an account start a room. Whoever has its code can see it and join without one, and only the holder of
+// a member's token can move or remove that member's pin. docs/group-sharing.md describes the requests.
 import { createHash, randomBytes } from 'node:crypto'
 
 const MINUTE = 60 * 1000
@@ -95,14 +95,15 @@ function positionOf(body) {
   return { person, age: age_s * 1000 }
 }
 
+const hashOf = (text) => createHash('sha256').update(text).digest('hex')
 function tokenHash(event) {
   const token = event.headers?.['x-member-token'] ?? ''
   if (!TOKEN.test(token)) throw new Refusal(401, 'The token is missing or malformed')
-  return createHash('sha256').update(token).digest('hex')
+  return hashOf(token)
 }
 
-/** `store` keeps the rooms, see store.mjs. */
-export function createHandler({ store, now = () => new Date(), log = console.error }) {
+/** `store` keeps the rooms, see store.mjs. `whoIs` reads an ID token, see identity.mjs. */
+export function createHandler({ store, whoIs, now = () => new Date(), log = console.error }) {
   const newRoom = () => Array.from(randomBytes(10), (byte) => LETTERS[byte % 32]).join('')
   const stranger = () => new Refusal(401, 'This pin belongs to somebody else')
 
@@ -113,13 +114,24 @@ export function createHandler({ store, now = () => new Date(), log = console.err
     return { room, members: members.filter((m) => time - m.updatedAt < ACTIVE_MS), pins: members }
   }
 
+  /** The account of the sender, as a hash, because the table need not know people. */
+  async function account(event) {
+    // The signature of the distribution replaces the Authorization header.
+    const uid = await whoIs(event.headers?.['x-id-token'])
+    if (!uid) throw new Refusal(401, 'Sign in first')
+    return hashOf(uid)
+  }
+
   async function start(event, time) {
+    const owner = await account(event)
     const body = bodyOf(event)
-    only(body, ['slug'])
-    const { slug = null } = body
+    only(body, ['slug', 'memberId'])
+    const { slug = null, memberId } = body
     insist(slug === null || (typeof slug === 'string' && SLUG.test(slug)), 'The mountain is not valid')
+    insist(typeof memberId === 'string' && MEMBER.test(memberId), 'The member is not valid')
     const roomId = newRoom()
-    await store.saveRoom({ roomId, slug, expires: time + KEEP_MS })
+    // The pin of the owner moves only for the owner's account.
+    await store.saveRoom({ roomId, slug, owner, ownerPin: memberId, expires: time + KEEP_MS })
     return reply(201, { roomId, slug })
   }
 
@@ -137,6 +149,7 @@ export function createHandler({ store, now = () => new Date(), log = console.err
     const hash = tokenHash(event)
     const { person, age } = positionOf(bodyOf(event))
     const { room, members, pins } = await open(roomId, time)
+    if (memberId === room.ownerPin && (await account(event)) !== room.owner) throw stranger()
     const others = members.filter((m) => m.memberId !== memberId)
     const isNew = !pins.some((m) => m.memberId === memberId)
     // Two people who join in the same instant can both take the last place. That does no harm.
@@ -145,7 +158,11 @@ export function createHandler({ store, now = () => new Date(), log = console.err
     const saved = await store.saveMember({ roomId, memberId, ...person, updatedAt, tokenHash: hash, expires: time + KEEP_MS })
     if (!saved) throw stranger()
     // The room must last as long as its people. Once in twelve hours is enough to say so.
-    if (room.expires - time < KEEP_MS / 2) await store.saveRoom({ roomId, slug: room.slug, expires: time + KEEP_MS }, { again: true })
+    if (room.expires - time < KEEP_MS / 2) {
+      const { slug, owner, ownerPin } = room
+      // A room from before there were accounts has no owner.
+      await store.saveRoom({ roomId, slug, ...(owner && { owner, ownerPin }), expires: time + KEEP_MS }, { again: true })
+    }
     return reply(200, { memberId, updatedAt: new Date(updatedAt).toISOString() })
   }
 

@@ -79,7 +79,7 @@ test('without a signal, every address of the app opens the page that was kept', 
   const app = install('one', host, memoryCaches())
   await app.start()
   host.signal = 'none'
-  for (const path of ['/', '/explore', '/explore/', '/m/stowe', '/m/stowe?utm_source=x', '/index.html'])
+  for (const path of ['/', '/explore', '/explore/', '/m/stowe', '/m/stowe?utm_source=x', '/feed', '/account', '/u/ada_skis', '/index.html'])
     expect(await text(await app.ask(path, visit)), path).toBe('page one')
   expect(await text(await app.ask('/assets/app-1.js'))).toBe('one')
 })
