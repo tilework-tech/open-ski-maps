@@ -433,7 +433,7 @@ export function createSky(scene, largestTexture) {
       rgb(uniforms.rim.value, a.wet && style !== 3 ? "#8ba1b8" : p[4]);
       uniforms.orbY.value = orbY(a);
       uniforms.starry.value = +(style === 3);
-      const { cloudiness, weather, wet, veil } = a;
+      const { overhead, weather, wet, veil } = a;
       rgb(
         uniforms.cover.value,
         style === 3
@@ -446,7 +446,7 @@ export function createSky(scene, largestTexture) {
       ).w =
         weather === "Clear"
           ? 0
-          : Math.min(0.94, cloudiness * (style === 1 ? 1.2 : 0.83));
+          : Math.min(0.94, overhead * (style === 1 ? 1.2 : 0.83));
       last = [style, a];
       stale = true;
     },

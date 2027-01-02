@@ -3,6 +3,11 @@ import { paintCover } from "./cover.js";
 import { clamp } from "./pack.js";
 import { plainGround, tintsAt } from "./sidecountry.js";
 
+/** The darkest and the lightest ground in soft light, without the weather. */
+const SOFT = [
+  [84, 122, 152],
+  [250, 252, 248],
+];
 /** North-up relief on a 2D canvas, for browsers without WebGL 2. */
 export function software(canvas, state, place, pack, ui) {
   const { radius, size: n, dem: h, demScale, flags, height } = pack,
@@ -50,16 +55,14 @@ export function software(canvas, state, place, pack, ui) {
     }
     if (state.layers.water) lines(wet, "#42bff5", 1.5);
     if (state.layers.places) lines(pack.buildings, "#ffe599", 2);
-    if (state.style === 3) {
-      lines(pack.roads, "#ffb462", 2);
-      // The trail colors are drawn over this glow.
-      if (state.layers.trails)
-        lines(
-          lit.filter((t) => pack.ops.running(t, state.previous)),
-          "#ffdd8d",
-          7,
-        );
-    }
+    if (state.sky.light === 3) lines(pack.roads, "#ffb462", 2);
+    // The trail colors are drawn over this glow.
+    if (state.style === 3 && state.layers.trails)
+      lines(
+        lit.filter((t) => pack.ops.running(t, state.previous)),
+        "#ffdd8d",
+        7,
+      );
     ctx.restore();
     const across = (x) => w / 2 + (x - cx) * scale,
       down = (z) => hh / 2 + (z - cz) * scale;
@@ -77,6 +80,7 @@ export function software(canvas, state, place, pack, ui) {
     );
   }
   function update() {
+    const { light: kind, diffuse } = state.sky;
     b.drawImage(cover, 0, 0, n, n);
     const image = b.getImageData(0, 0, n, n),
       d = image.data;
@@ -89,7 +93,7 @@ export function software(canvas, state, place, pack, ui) {
         [64, 87, 119],
         [26, 45, 66],
         [121, 153, 169],
-      ][state.style],
+      ][kind],
       high = [
         [255, 198, 130],
         [255, 254, 243],
@@ -99,12 +103,13 @@ export function software(canvas, state, place, pack, ui) {
         [224, 233, 255],
         [149, 177, 196],
         [233, 248, 255],
-      ][state.style];
-    if (state.sky.time === "Morning")
+      ][kind];
+    if (diffuse) [low, high] = SOFT;
+    else if (state.sky.time === "Morning")
       [low, high] = [low, high].map((color) =>
         color.map((v, j) => v * [1.09, 0.92, 0.87][j]),
       );
-    if (pack.navigation && state.shows("zones"))
+    if (pack.navigation && state.shows("zones") && !diffuse)
       [low, high] = [low, high].map((color) => plainGround(color, state));
     const contour = state.layers.treeline ? state.treeline : null,
       /** How many cells away the treeline is. */
@@ -148,14 +153,12 @@ export function software(canvas, state, place, pack, ui) {
               const base =
                 a + (high[j] - a) * light * v * (1 - state.sky.wet * 0.22);
               const over =
-                state.sky.cloudiness * 0.3 +
+                state.sky.overhead * 0.25 +
                 state.sky.veil *
                   0.54 *
                   clamp((h[i] * demScale - pack.base) / pack.vertical - 0.12);
               // Clouds and fog lie over the trees, but never over a warning.
-              const sky = (state.style === 3 ? [57, 73, 108] : [182, 200, 215])[
-                j
-              ];
+              const sky = (kind === 3 ? [57, 73, 108] : [182, 200, 215])[j];
               return tint(
                 tint(base, trees, j) * (1 - over) + over * sky,
                 zone,

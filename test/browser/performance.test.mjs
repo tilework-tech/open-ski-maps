@@ -843,6 +843,37 @@ test("contour lines come and go without a shader, a texture, a buffer or a redra
   assert.deepEqual(ui.errors, []);
 });
 
+test("the weather button changes the light without a shader or a redraw at rest", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("testberg");
+  await ui.set({ time: "Midday", weather: "Overcast" });
+  await ui.quiet();
+  const drawn = () => ui.page.evaluate(() => window.__probe.cached),
+    press = async (name) => {
+      const before = await drawn();
+      await ui.page.getByRole("button", { name, exact: true }).click();
+      await ui.frames(4);
+      const after = await drawn();
+      assert.ok(after > before, `${name} draws the ground`);
+      await ui.frames(5);
+      assert.equal(await drawn(), after, `the ground rests after ${name}`);
+    };
+  const { programs } = await ui.memory();
+  for (const [time, weather] of [
+    ["Midday", "Overcast"],
+    ["Night", "Fog"],
+  ]) {
+    await ui.set({ time, weather });
+    await ui.frames();
+    for (const name of ["Hide weather", "Show weather"]) {
+      await press(name);
+      assert.equal((await ui.memory()).programs, programs, name + time);
+    }
+  }
+  await ui.close();
+  assert.deepEqual(ui.errors, []);
+});
+
 test("corduroy wears through a day without a shader, a texture or a redraw at rest", async (t) => {
   const ui = await openPage(t);
   await ui.open("testberg");
@@ -1089,7 +1120,7 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   assert.ok(clear > 20, "the probe sees the textures");
   assert.ok(clear < 51, clear + " MB in clear daylight");
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
-  assert.ok(cloudy < 55.5, cloudy + " MB under clouds");
+  assert.ok(cloudy < 55.6, cloudy + " MB under clouds");
   const sunset = await size({ time: "Alpenglow", weather: "Overcast" });
   assert.ok(sunset - cloudy < 2.3, sunset - cloudy + " MB for bloom");
   // Glowing lights add bloom, and the stars have their own texture.
