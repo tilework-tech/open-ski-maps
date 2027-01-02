@@ -30,6 +30,7 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
                                                        |-- forecast-card.js  avalanche forecast, from avalanche.js
                                                        |-- timeline.js  slider for Previous Day
                                                        |-- people.js    group panel, pins of friends
+                                                       |-- community.js  panel, pins and cards of shared notes
                                                        |-- offline.js   Save offline, in Layers
 ```
 
@@ -41,14 +42,14 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
 
 - **API:** `mountSkiMap(container, source, options)` returns at once. The container needs a height. `source` is a pack folder URL, its `mountain.json` URL, or a pack object with grids as bytes or base64. [index.d.ts](index.d.ts) has the types.
 
-  | Returned                      | Effect                                                                             |
-  | ----------------------------- | ---------------------------------------------------------------------------------- |
-  | `ready`                       | Resolves to the decoded pack, or rejects after showing the reason in the container |
-  | `destroy()`                   | Removes the map and frees its graphics memory, also while loading                  |
-  | `select(id)`                  | Pins a feature by pack ID. Returns whether the map has it and offers it            |
-  | `camera(view)`                | Flies to a view by index or name. Returns whether it exists                        |
-  | `set(change)`                 | Changes `previous`, `minutes` or `layers`. Unknown names are ignored               |
-  | `operations(live, { saved })` | Shows live lift and trail status, or none. Returns whether status is live          |
+  | Returned                      | Effect                                                                                          |
+  | ----------------------------- | ----------------------------------------------------------------------------------------------- |
+  | `ready`                       | Resolves to the decoded pack, or rejects after showing the reason in the container              |
+  | `destroy()`                   | Removes the map and frees its graphics memory, also while loading                               |
+  | `select(id)`                  | Pins a feature by pack ID, or opens a loaded shared note by its ID. Returns whether it is there |
+  | `camera(view)`                | Flies to a view by index or name. Returns whether it exists                                     |
+  | `set(change)`                 | Changes `previous`, `minutes` or `layers`. Unknown names are ignored                            |
+  | `operations(live, { saved })` | Shows live lift and trail status, or none. Returns whether status is live                       |
 
   `saved` says that the host kept the status from an earlier request. `minutes` is the time on the previous day, counted from midnight. `set` also takes `time` and `weather`, which replace the real light and sky. They are only for tests and pictures, and visitors have no control for them.
 
@@ -63,6 +64,7 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
   | `avalanche`                  | Shows the regional avalanche forecast in Backcountry, where a US avalanche center issues one. Off by default                                                   |
   | `onInterest({ slug, name })` | Called once when the visitor votes for live lift and trail status. The vote fetches nothing. Without it, the map offers no vote                                |
   | `group`                      | A `Group` from [index.d.ts](index.d.ts). Adds the button, the panel and the pins of [group sharing](../docs/group-sharing.md). Without it, the map offers none |
+  | `community`                  | A `Community` from [index.d.ts](index.d.ts). Adds the panel, pins and cards of [shared notes](../docs/accounts.md). Without it, the map offers none            |
   | `offline`                    | An `OfflineCopy` from [index.d.ts](index.d.ts). Adds the Save offline controls to Layers. Without it, the map offers none                                      |
   | `savedWeather`               | `{ value, at }`: weather that the host kept, and when it was read, in ms. Ignored when incomplete or older than the pack's                                     |
   | `onWeather(report)`          | Called with each new weather report, for a host that keeps it                                                                                                  |
@@ -89,6 +91,9 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
 - **Snow cue:** [cue.js](cue.js) suggests what the surface may be like, from the last 24 hours of weather alone. It gives its reasons, and says nothing when readings are missing. [Live weather](../docs/live-weather.md#snow-cue) lists the rules.
 - **Feature types:** `createPack` adds a runtime `type` to every feature: `trail`, `lift`, `offmap`, `lodge`, `place`, `corridor` or `cutback`. Pack files do not store it. [notes.js](notes.js) adds `pin` for dropped notes, and [people.js](people.js) adds `person` for friends. Cards, search, status and notes all branch on `type`, while `kind` is the subtype from the pack.
 - **Group sharing:** the host owns `group`, with its requests, GPS and storage. [people.js](people.js) subscribes to it and draws. The panel asks for a name, shows the link and lists the friends. While the state says `offline`, the button to start or join is disabled. Each friend keeps one object, so an open card follows the person. While there are friends, `update` also runs every 10 seconds, because ages grow without news. It never touches a card about anything else. The card says what the friend is near. [whereabouts.js](whereabouts.js) finds a named run or lift within 400 m, or else a named area within 1 km, and otherwise the card says nothing about it.
+- **Shared notes:** the host owns `community`, with its requests, forms and accounts, in the same way as `group`. [community.js](community.js) subscribes to it and draws. The panel lists the notes of a day, the newest first, together with the personal ones, which a label marks as private. It follows the day of the map, and its own buttons choose another day without moving the map. The cards of lifts, trails and lodges list the notes about them and offer a new one. `compose` tells the host what a note is about, and the host opens the form.
+- **Pins of shared notes** use the same stake as curated notes. `sharedPins` in [community.js](community.js) plants them. Notes about one lift, run or lodge share one pin there, with the text of the newest and the number of the others, and a tap opens the card of the feature. A note on a place of its own has its own pin and card. A note about the whole mountain, about a feature that this pack lacks or about a place off the map has no pin, and only the panel lists it.
+- **The Notes button replaces a tool button.** With `community`, **Drop personal note** is hidden among the tools, and the panel offers it instead.
 - **State:** `draw` in [index.js](index.js) owns one mutable `state` object (day, chosen moment, weather, layers, current view). Controls change it and call `update` or `conditions`, and the active renderer reads it. Both renderers offer almost the same methods, so the controls rarely need to know which one is running.
 - **Layers that follow the visitor.** `want` in [index.js](index.js) applies each choice of the visitor and reports it through `onLayers`. Choices come from the switches in Layers, the Backcountry button and its bar, and Hide weather. A change by a camera view, by `set` or by opening a search result is not a choice, so it is not reported. The engine does not store the choices, so an embed without these options always starts the same way. Saved parts of Backcountry can come from a map with other parts. If they leave the view empty here, this map's parts start at their defaults, unless the visitor had switched off every part and the bar still offers more. A switch of one part reports all parts of the map, because it may not have opened with the saved ones. A map with roads alone has no Backcountry button, so the view follows its roads and is not reported. A map that cannot show a choice never reports it, so it waits for one that can.
 - **Page isolation:** [ui.js](ui.js) creates a shadow root whose frame is a size container. [style.css](style.css) uses container queries, and `ui.local`, `ui.box`, `ui.width` and `ui.height` give positions relative to the map. Window sizes and raw `clientX` values are wrong for an embedded map.
@@ -225,6 +230,8 @@ mountains/<slug>/pack --> readFiles --> worker.js --> prepare.js   grids, summit
 - **The first camera sets the hero side.** The place of the sun in the sky, the default lodge view and the area buttons all take their direction from `cameras[0].eye`. Changing that camera moves all of them. A lodge's own `view` overrides its framing.
 - **Shared lift endpoints are separated automatically.** When two lifts end at nearly the same point, each terminal slides along its own line to leave room for both bullwheels. Carpets and rope tows stay in place. Packs need no manual offset.
 - **Friends are untrusted.** Their names come from other people and reach the page only through `textContent` or an attribute. A color must look like `#12ab9f`, or the pin gets a default one.
+- **Shared notes are untrusted too.** Usernames, texts and the names of features come from other people, and reach the page only as text. [A test](../test/community.test.mjs) checks this. The info panel says that nobody checked the notes.
+- **The panel keeps its place.** `update` in [community.js](community.js) draws the list again only when it says something else, and `sync` in [inspect.js](inspect.js) plants the pins again only when they changed. News that changes nothing therefore costs no frame, and the keyboard stays where it was.
 - **Friends are page elements, not part of the 3D scene.** Unlike stakes, they use no graphics memory, and both renderers place them through the same `place` call. Pins within 34 pixels of each other become one with a count, which opens the list. Trail and lift labels make room for pins.
 - **A ridge dims a friend and does not hide them,** unlike a stake or a name. Only the 3D renderer knows what terrain covers, so the 2D relief never dims a pin.
 - **The position decides whether a friend is on this map,** not the `slug` that they have open. Anyone outside the terrain is only listed.

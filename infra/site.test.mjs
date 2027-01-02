@@ -36,14 +36,14 @@ test('the apex domain is served without a redirect', () => {
   expect(result.statusCode).toBeUndefined()
 })
 
-test('the explorer gets the app shell, and a mountain gets its own page', () => {
-  for (const path of ['/explore', '/explore/']) expect(request('openskimaps.com', path).uri).toBe('/index.html')
+test('the pages of the app get its shell, and a mountain gets its own page', () => {
+  for (const path of ['/explore', '/explore/', '/feed', '/feed/', '/account', '/u/ada_skis', '/u/ada_skis/']) expect(request('openskimaps.com', path).uri).toBe('/index.html')
   const catalog = JSON.parse(readFileSync(new URL('../mountains/index.json', import.meta.url)))
   for (const { slug, aliases = [] } of catalog)
     for (const name of [slug, ...aliases])
       for (const path of ['/m/' + name, `/m/${name}/`])
         expect(request('openskimaps.com', path).uri).toBe(`/m/${name}/index.html`)
-  for (const path of ['/m/not-a-file.js', '/m/killington/index.html', '/sitemap.xml', '/robots.txt'])
+  for (const path of ['/m/not-a-file.js', '/m/killington/index.html', '/u', '/u/a/b', '/feed.js', '/sitemap.xml', '/robots.txt'])
     expect(request('openskimaps.com', path).uri).toBe(path)
 })
 

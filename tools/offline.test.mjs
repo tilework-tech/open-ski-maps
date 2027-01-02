@@ -15,11 +15,14 @@ const write = (name, body) => {
 beforeAll(() => {
   root = mkdtempSync(join(tmpdir(), 'offline-'))
   write('index.html', '<!doctype html><html><head><script type="module" src="/main.js"></script></head><body></body></html>')
-  write('main.js', 'import { relief } from "./relief.js"; console.log(relief); import("./viewer.js"); import("./tracker.js"); new Worker(new URL("./relief.worker.js", import.meta.url), { type: "module" })')
+  write('main.js', 'import { relief } from "./relief.js"; console.log(relief); import("./viewer.js"); import("./tracker.js"); import("./accounts.js"); new Worker(new URL("./relief.worker.js", import.meta.url), { type: "module" })')
   write('viewer.js', 'export const viewer = "the viewer"; console.log(viewer)')
   write('tracker.js', 'import { send } from "posthog-js-lite"; send()')
   write('node_modules/posthog-js-lite/index.js', 'export const send = () => console.log("tracker")')
   write('node_modules/posthog-js-lite/package.json', '{"name":"posthog-js-lite","type":"module","main":"index.js"}')
+  write('accounts.js', 'import { signIn } from "@firebase/auth"; signIn()')
+  write('node_modules/@firebase/auth/index.js', 'export const signIn = () => console.log("accounts")')
+  write('node_modules/@firebase/auth/package.json', '{"name":"@firebase/auth","type":"module","main":"index.js"}')
   for (const level of [2, 3]) write(`basemap/${level}-0-1.webp`, 'x'.repeat(5000 + level))
   write('relief.js', 'export const relief = import.meta.glob("./basemap/*.webp", { eager: true, query: "?url", import: "default" })')
   write('relief.worker.js', 'postMessage("relief")')
@@ -44,8 +47,9 @@ test('the worker keeps the page and the scripts that a map needs, and no others'
   const kept = named(files)
   expect(kept.some((name) => /viewer/.test(name))).toBe(true)
   expect(kept.some((name) => /index-.*\.js/.test(name))).toBe(true)
-  // Analytics and the relief service need a signal anyway.
-  expect(kept.some((name) => /tracker|worker/.test(name))).toBe(false)
+  // Analytics, accounts and the relief service need a signal anyway.
+  expect(Object.keys(files).some((name) => /accounts/.test(name))).toBe(true)
+  expect(kept.some((name) => /tracker|accounts|worker/.test(name))).toBe(false)
   expect(files['index.html']).toContain('rel="manifest"')
 })
 test('the explorer without a connection asks for the relief that is kept, and no finer one', async () => {

@@ -20,6 +20,8 @@ const NO_SIGNAL = 'No signal. Trying again…'
 const REFUSED = 'Your position could not be shared. You still see the others.'
 const NO_CONNECTION = 'Group sharing needs a connection. My location works without one.'
 const NO_NAME = 'Please enter a name.'
+const SIGN_IN_AGAIN = 'Sign in again to share your position. You still see the others.'
+const NO_ACCOUNT = 'Starting a group needs an account, and nobody is signed in.'
 const STILL_THERE = 'You left, but without signal your last position can stay visible for up to 30 minutes.'
 /** What the visitor should know about the GPS. Until it works, nobody sees them. */
 const GPS = {
@@ -36,8 +38,17 @@ interface Saved {
   member?: string
   token?: string
   color?: string
+  /** Whether this browser started the group. Its pin then moves only for the account behind it. */
+  owner?: boolean
 }
-type Identity = Required<Saved>
+type Identity = Required<Omit<Saved, 'owner'>> & Pick<Saved, 'owner'>
+/** The account of the visitor. Only whoever starts a group needs one. */
+interface Account {
+  /** Whether somebody is signed in, after asking for it if nobody is. */
+  require(): Promise<boolean>
+  /** An ID token, or undefined when nobody is signed in. */
+  token(): Promise<string | undefined>
+}
 interface Answered {
   now: string
   members: (Omit<GroupMember, 'seen'> & { updatedAt: string })[]
@@ -51,6 +62,15 @@ class Refused extends Error {
     this.status = status
   }
 }
+/** Gives up on work that no signal can end. */
+function inTime<T>(work: Promise<T>) {
+  const late = AbortSignal.timeout(PATIENCE)
+  return new Promise<T>((resolve, reject) => {
+    if (late.aborted) reject(late.reason)
+    late.addEventListener('abort', () => reject(late.reason))
+    work.then(resolve, reject)
+  })
+}
 const refusal = (error: unknown) => (error instanceof Refused ? error.status : undefined)
 
 const hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
@@ -61,15 +81,18 @@ const isName = (name: string) => !!name.replace(/[\p{C}<>]/gu, '').trim()
 interface Sent {
   body?: object
   token?: string
+  idToken?: string
   signal?: AbortSignal
   /** Finishes even when the page closes. */
   keepalive?: boolean
 }
-async function request(method: string, path: string, { body, token, signal, keepalive }: Sent = {}) {
+async function request(method: string, path: string, { body, token, idToken, signal, keepalive }: Sent = {}) {
   const text = body && JSON.stringify(body)
   const headers: Record<string, string> = {}
   if (text) headers['content-type'] = 'application/json'
   if (token) headers['x-member-token'] = token
+  // The signature of CloudFront replaces the Authorization header.
+  if (idToken) headers['x-id-token'] = idToken
   // CloudFront signs the request for the function, but only the sender can hash the body.
   if (method !== 'GET') headers['x-amz-content-sha256'] = hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text ?? '')))
   const late = AbortSignal.timeout(PATIENCE)
@@ -110,9 +133,9 @@ export const invitation = () => location.hash.match(/^#group=[0-9A-HJKMNP-TV-Z]{
  * A group of friends on one map. It asks for nothing until the visitor starts or joins a group, and
  * then sends the position of this phone and reads those of the others until they leave or the
  * signal aborts. A page that is in the background does neither. Undefined where the browser has no
- * GPS or the page is not secure.
+ * GPS or the page is not secure. Without `account` the site has no accounts, and nobody can start a group.
  */
-export function createGroup({ slug, signal }: { slug: string; signal: AbortSignal }): Group | undefined {
+export function createGroup({ slug, signal, account }: { slug: string; signal: AbortSignal; account?: Account }): Group | undefined {
   if (!navigator.geolocation || !globalThis.crypto?.subtle) return undefined
 
   const listeners = new Set<() => void>()
@@ -180,6 +203,7 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
     const { latitude, longitude, accuracy, heading } = fix.coords
     await request('PUT', `/${mine.room}/members/${mine.member}`, {
       token: mine.token,
+      idToken: mine.owner && account ? await inTime(account.token()) : undefined,
       signal,
       body: {
         name: mine.name,
@@ -229,6 +253,7 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
       const [mute, blind] = [sent, members].map((r) => (r.status === 'rejected' ? (refusal(r.reason) ?? 0) : null))
       if (mute === 410 || blind === 410) return stop(ENDED)
       if (mute === 409) trouble = FULL
+      else if (mute === 401 && mine.owner) trouble = SIGN_IN_AGAIN
       else if (mute === 400 || mute === 401) trouble = REFUSED
       else trouble = mute === null && blind === null ? '' : NO_SIGNAL
       warn(members.status === 'fulfilled' ? { members: members.value } : {})
@@ -278,24 +303,36 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
   }
 
   /** Runs one question of the visitor. `back` is where a failure leads. */
-  async function ask(typed: string, back: 'idle' | 'invited', enter: () => Promise<{ room: string; members: GroupMember[] }>) {
+  async function ask(
+    typed: string,
+    back: 'idle' | 'invited',
+    enter: (member: string) => Promise<{ room: string; members: GroupMember[]; owner?: boolean }>,
+  ) {
     const name = typed.trim(),
       mine = ++decision
     if (disconnected()) return tell({ message: NO_CONNECTION })
     if (!isName(name)) return tell({ message: NO_NAME })
+    if (back === 'idle' && account) {
+      // The dialog explains itself, and closing it is an answer.
+      const signedIn = await account.require().catch(() => undefined)
+      if (signal.aborted || mine !== decision) return
+      if (!signedIn) return tell({ message: signedIn === undefined ? OFFLINE : '' })
+    }
     remember({ ...recall(), name })
     tell({ phase: 'joining', name, message: '' })
     try {
-      const { room, members } = await enter()
+      const member = randomId(8)
+      const { room, members, owner } = await enter(member)
       if (signal.aborted || mine !== decision) return
       const taken = members.map((m) => m.color)
       const color = COLORS.find((c) => !taken.includes(c)) ?? COLORS[members.length % COLORS.length]
-      const identity = { room, name, color, member: randomId(8), token: randomId(24) }
+      const identity = { room, name, color, member, token: randomId(24), ...(owner && { owner }) }
       remember(identity)
       share(identity, members)
     } catch (error) {
       if (signal.aborted || mine !== decision) return
       if (refusal(error) === 410) stop(ENDED)
+      else if (refusal(error) === 401) tell({ phase: back, message: NO_ACCOUNT })
       else tell({ phase: back, message: OFFLINE })
     }
   }
@@ -336,9 +373,10 @@ export function createGroup({ slug, signal }: { slug: string; signal: AbortSigna
       return () => void listeners.delete(listener)
     },
     start: (name) =>
-      ask(name, 'idle', async () => {
-        const { roomId } = await request('POST', '', { body: { slug }, signal })
-        return { room: roomId, members: [] }
+      ask(name, 'idle', async (memberId) => {
+        const idToken = account && (await inTime(account.token()))
+        const { roomId } = await request('POST', '', { body: { slug, memberId }, idToken, signal })
+        return { room: roomId, members: [], owner: true }
       }),
     join: (name) => ask(name, 'invited', async () => ({ room: code(), members: await read(code()) })),
     decline: () => stop(),

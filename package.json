@@ -27,6 +27,9 @@
     "test:browser": "node --test --test-concurrency=1 test/browser/engine.test.mjs test/browser/group.test.mjs test/browser/markers.test.mjs test/browser/offline.test.mjs test/browser/performance.test.mjs",
     "test:browser:part": "node test/browser/run.mjs",
     "test:e2e": "playwright test",
+    "test:accounts": "npx --yes firebase-tools@16.0.1 emulators:exec --only auth,firestore --project demo-open-ski-maps \"npm run test:accounts:service && npm run test:accounts:site\"",
+    "test:accounts:service": "vitest run --config vitest.accounts.config.ts",
+    "test:accounts:site": "playwright test --config playwright.accounts.config.ts",
     "check:mountains": "node tools/check-mountains.mjs && node pipeline/check-packs.mjs",
     "lint": "prettier --check engine pipeline test bench '!**/raster/**'",
     "format": "prettier --write engine pipeline test bench '!**/raster/**'",
@@ -38,11 +41,13 @@
     "@fontsource/barlow-condensed": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.1",
     "fflate": "^0.8.4",
+    "firebase": "^13.5.1",
     "posthog-js-lite": "^4.14.9",
     "suncalc": "^1.9.0",
     "three": "^0.180.0"
   },
   "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@napi-rs/canvas": "^1.2.1",
     "@playwright/test": "^1.66.1",
     "@types/node": "^24.19.5",

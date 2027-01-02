@@ -45,7 +45,9 @@ const kind = (f) =>
       ? (f.personal ? "Personal" : "Community") + " pin · " + f.feature
       : f.personal
         ? "Personal note"
-        : "Map note",
+        : f.shared
+          ? "Shared note"
+          : "Map note",
     lodge: "Lodge",
     lift: "Lift",
     trail: f.halfpipe
@@ -90,6 +92,7 @@ export function inspection({
   gl,
   enable,
   reveal,
+  community,
 }) {
   const { $, signal } = ui,
     { ops, trails, lifts, places, lodges, navigation } = pack,
@@ -128,16 +131,31 @@ export function inspection({
       engine().update();
       if (f.type === "lodge") panel.scrollTop = panel.scrollHeight;
     },
+    community,
   });
   const exits = offmap.filter((f) => f.approximate || f.featured);
-  let markers = [];
+  let markers = [],
+    /** What the pins say, and the shared notes on the open card. */
+    planted = "",
+    told = "",
+    /** The open card is drawn again, so the camera stays where it is. */
+    redrawing = false;
   /** What a marker says, and a line below that if there is one. */
   const words = (f) => [
     f.feature || title(f),
-    f.feature ? f.freshness : f.accessLabel,
+    f.feature
+      ? f.freshness
+      : f.shared
+        ? "@" + f.author + (f.more ? ` +${f.more}` : "")
+        : f.accessLabel,
   ];
+  const marksNow = () =>
+    JSON.stringify(
+      book.pins().map(({ id, name, author, more }) => [id, name, author, more]),
+    );
   function rebuildMarkers() {
     const pins = book.pins();
+    planted = marksNow();
     state.parkPins = pins.filter((p) => p.feature);
     // The 3D map has them as stakes in its snow.
     if (gl) {
@@ -247,20 +265,24 @@ export function inspection({
     }
     return occupied;
   }
-  function dropMode(on) {
+  /** With `shared`, the pin is for a note that everybody can read. */
+  function dropMode(on, shared = false) {
     if (on) engine()?.expectStake?.();
-    state.dropping = on;
+    state.dropping = on && (shared ? "shared" : "personal");
     $("#dropHint").hidden = !on;
     $("#drop").setAttribute("aria-pressed", String(on));
     ui.root.classList.toggle("dropping", on);
-    $("#dropHint span").textContent = "Tap terrain to place a personal note";
+    $("#dropHint span").textContent = shared
+      ? "Tap terrain to pin a shared note"
+      : "Tap terrain to place a personal note";
   }
-  $("#placeNote").onclick = $("#drop").onclick = () => {
-    const active = !state.dropping;
+  function startPin(shared) {
+    const active = state.dropping !== (shared ? "shared" : "personal");
     close();
     clear();
-    dropMode(active);
-  };
+    dropMode(active, shared);
+  }
+  $("#placeNote").onclick = $("#drop").onclick = () => startPin(false);
   $("#dropHint button").onclick = () => dropMode(false);
 
   function link(f, marker = false) {
@@ -489,6 +511,8 @@ export function inspection({
     return line;
   }
   function show(f, x, y, lock = false) {
+    // The pin of a note about a lift or a run leads to its card.
+    if (f?.about && lock) f = f.about;
     pinned = lock;
     place = [x, y];
     if (lock) {
@@ -497,6 +521,7 @@ export function inspection({
       for (const b of ui.$$("#areas button")) b.removeAttribute("aria-pressed");
     }
     card.classList.toggle("locked", lock);
+    if (community && f?.type) told = JSON.stringify(book.sharedAbout(f));
     select(f);
     card.replaceChildren();
     delete card.dataset.statusSource;
@@ -513,7 +538,7 @@ export function inspection({
     if (lock && f.type === "lodge") {
       lodge.show(f, state, feet(elevation(f.x, f.z)));
       book.attach(panel, f);
-      engine().lodge(f);
+      if (!redrawing) engine().lodge(f);
       return;
     }
     if (lock) {
@@ -570,7 +595,7 @@ export function inspection({
               .filter(Boolean)
               .join(" · ");
       row("small", kind(f) + " · " + label);
-      row("h3", title(f));
+      row("h3", f.shared ? "@" + f.author : title(f));
       if (f.kind === "track")
         row(
           "p",
@@ -917,8 +942,14 @@ export function inspection({
       if (state.dropping) {
         const hit = engine().pick(...ui.local(e));
         if (hit) {
+          const shared = state.dropping === "shared";
           dropMode(false);
-          book.drop(hit);
+          if (shared)
+            community.compose(
+              { targetType: "pin", coordinates: pack.locate(...hit) },
+              community.state().day ?? ui.dayOf(new Date()),
+            );
+          else book.drop(hit);
         } else
           $("#dropHint span").textContent = "Choose a point on the terrain";
       } else {
@@ -943,6 +974,7 @@ export function inspection({
     results = $("#results");
   /** Fly to a feature and pin its card, switching on its layer if needed. */
   function open(f) {
+    if (f.about) f = f.about;
     if (["offmap", "corridor"].includes(f.type) && !state.offered) return false;
     close();
     if (
@@ -964,7 +996,8 @@ export function inspection({
       ...labels().filter((l) => l.kind !== "patrol"),
       ...lifts,
       ...trails.filter((t) => t.name || t.park),
-      ...book.pins(),
+      // A note about a lift or a run is found with that.
+      ...book.pins().filter((p) => !p.about),
       ...offmap.filter((f) => visible(f) || query),
     ].filter((f) =>
       [
@@ -997,6 +1030,18 @@ export function inspection({
     if (!items.length) results.textContent = "No matches";
   }
   search.oninput = list;
+  /** Draws the open card anew. The keyboard gets its place back. */
+  function again(f) {
+    const host = f.type === "lodge" ? panel : card,
+      buttons = () => [...host.querySelectorAll("button")],
+      held = buttons().findIndex((b) => b.matches(":focus")),
+      { scrollTop } = host;
+    redrawing = true;
+    show(f, ...place, pinned);
+    redrawing = false;
+    host.scrollTop = scrollTop;
+    buttons()[held]?.focus({ preventScroll: true });
+  }
   return {
     clear,
     open,
@@ -1014,22 +1059,38 @@ export function inspection({
     groomedWhen,
     /** Draw the card of a trail, lift or friend again after a change. */
     refresh() {
-      if (!["trail", "lift", "person"].includes(current?.type)) return;
-      // The card is built anew, so the keyboard needs its place back.
-      const held = [...card.querySelectorAll("button")].findIndex((b) =>
-        b.matches(":focus"),
-      );
-      show(current, ...place, pinned);
-      card.querySelectorAll("button")[held]?.focus();
+      if (["trail", "lift", "person"].includes(current?.type)) again(current);
     },
     /** What the open card is about. */
     showing: () => current,
     /** Notes from one day. `show` opens what a note is about, if it is there. */
     notesFrom: (day) =>
-      book.written(day).map(({ target, ...note }) => ({
-        ...note,
+      book.written(day).map(({ target, title, body, scope }) => ({
+        title,
+        body,
+        scope,
         show: target && (() => open(target)),
       })),
+    written: book.written,
+    notePin: (id) => book.pins().find((p) => p.id === id),
+    drop: () => startPin(false),
+    pin: () => startPin(true),
+    /** Brings pins and the open card up to date after the shared notes changed. */
+    sync() {
+      if (marksNow() !== planted) {
+        rebuildMarkers();
+        engine()?.update();
+      }
+      if (!pinned || !current) return;
+      const said = JSON.stringify(book.sharedAbout(current));
+      if (said === told) return;
+      if (current.shared && said === "[]") return clear();
+      again(
+        current.type === "pin"
+          ? book.pins().find((p) => p.id === current.id)
+          : current,
+      );
+    },
     find() {
       search.value = "";
       list();
