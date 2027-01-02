@@ -15,7 +15,10 @@ const hill = (x, z) =>
  * `ground` gives the height of a place in meters, and `trees` its canopy class:
  * 0 open, 1 patchy or 2 dense.
  */
-export function resort(change = {}, { ground = hill, trees = () => 2 } = {}) {
+export function resort(
+  change = {},
+  { ground = hill, trees = () => 2, modeled = false } = {},
+) {
   const dem = new Uint16Array(SIZE * SIZE),
     hazards = new Uint8Array(2 * SIZE * SIZE);
   for (let j = 0; j < SIZE; j++)
@@ -335,6 +338,7 @@ export function resort(change = {}, { ground = hill, trees = () => 2 } = {}) {
       buildings: [
         {
           name: "Base Lodge",
+          ...(modeled ? { model: "base" } : {}),
           height_m: 22,
           path: line(
             [880, 920],

@@ -70,7 +70,7 @@ export function packs({ mountains = fileURLToPath(new URL('../mountains', import
   }
   function bundled(slug) {
     // Streamed ground needs an address, and an artifact has none.
-    const { grids, tiles: _, ...layers } = readPack(folder(slug)),
+    const { grids, tiles: _, lodgeModels: _models, ...layers } = readPack(folder(slug)),
       stored = {},
       inline = {}
     for (const [grid, bytes] of Object.entries(grids))
