@@ -31,7 +31,7 @@ export function paintCover(pack, canvas) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const image = ctx.createImageData(n, n),
     pixels = new Uint32Array(image.data.buffer),
-    shades = DENSITY.map((v) => (0xff000000 | v) >>> 0),
+    shades = Uint32Array.from(DENSITY, (v) => 0xff000000 | v),
     trees = woods(pack);
   for (let i = 0; i < pixels.length; i++) pixels[i] = shades[trees[i]];
   ctx.putImageData(image, 0, 0);

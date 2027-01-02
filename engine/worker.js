@@ -24,19 +24,19 @@ const parts = {
     answer(made);
   },
   terrain({ raw, link }) {
-    const finish = prepareTerrain(raw);
+    // The page can go on with the heights while this shapes the ground.
+    const finish = prepareTerrain(raw, (early) => self.postMessage({ early }));
     link.onmessageerror = () => {
       throw new Error("The forest density got lost");
     };
     link.onmessage = ({ data }) => {
-      const made = finish(data),
-        // The answer takes the grid away. Lay the lines out while the page goes
-        // on without them.
-        dem = made.grids.dem.slice();
-      answer(made);
+      const { grids, land } = finish(data);
+      // The page has the grids already. Lay the lines out while it goes on
+      // without them.
+      answer({ grids: {}, land });
       let lines = null; // Then the page tries, and can say what is wrong.
       try {
-        lines = prepareLines(raw, { dem });
+        lines = prepareLines(raw, grids);
       } finally {
         answer({ lines });
       }

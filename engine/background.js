@@ -7,7 +7,9 @@ import Preparer from "./worker.js?worker&inline";
  * Start two workers for one map while its files load. The returned function
  * takes a pack with compressed grids and resolves to what `prepare` makes. The
  * page does the work itself if it may not have workers. `land.lines` can be a
- * promise, because the lines follow a little later.
+ * promise, because the lines follow a little later. `early` gets the grids of the
+ * terrain as soon as they are there, which is long before the rest. They are not in
+ * the result then.
  */
 export function preparer(signal) {
   const workers = [];
@@ -35,12 +37,16 @@ export function preparer(signal) {
     fail();
   }
   /** What the workers made, or null when they could not. */
-  async function away(raw, want) {
+  async function away(raw, want, early) {
     let leave, later, drop;
+    const shared = {};
     const ask = (worker, message, moved) =>
       new Promise((resolve, reject) => {
-        worker.onmessage = ({ data }) =>
-          "lines" in data ? later(data.lines) : resolve(data);
+        worker.onmessage = ({ data }) => {
+          if ("lines" in data) later(data.lines);
+          else if (data.early) early?.(Object.assign(shared, data.early));
+          else resolve(data);
+        };
         // A damaged pack ends up here too. The page then finds the same fault
         // and reports it.
         worker.onerror = (e) => {
@@ -102,7 +108,7 @@ export function preparer(signal) {
       if (made?.land) {
         made.land.lines = lines.then((laid) => {
           leaveOff();
-          return laid ?? prepareLines(raw, made.grids);
+          return laid ?? prepareLines(raw, shared);
         });
         made.land.lines.catch(() => {});
       } else leaveOff();
@@ -112,9 +118,9 @@ export function preparer(signal) {
       signal.removeEventListener("abort", leave);
     }
   }
-  return async (raw, want) => {
+  return async (raw, want, early) => {
     signal.throwIfAborted();
-    const made = failed ? null : await away(raw, want);
+    const made = failed ? null : await away(raw, want, early);
     return made ?? prepare(raw, want, () => document.createElement("canvas"));
   };
 }

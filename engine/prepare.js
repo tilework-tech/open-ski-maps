@@ -36,14 +36,12 @@ export function reliefPixels({ flags, dem, demScale, size, spacing }) {
     ny[k] /= long;
     nz[k] /= long;
   }
-  const bits = (change) =>
-    STEPS +
-    1 +
-    Math.round(
-      STEPS *
-        Math.sign(change) *
-        Math.sqrt(Math.min(1, Math.abs(change) / BUMP)),
-    );
+  // As Math.round does, a half goes up on both sides of 0.
+  const bits = (change) => {
+    const size = change < 0 ? -change : change,
+      root = size < BUMP ? STEPS * Math.sqrt(size / BUMP) : STEPS;
+    return STEPS + 1 + Math.floor((change < 0 ? -root : root) + 0.5);
+  };
   for (let j = 0, k = 0; j < size; j++) {
     const north = j ? -size : 0,
       south = j < size - 1 ? size : 0;
@@ -77,17 +75,21 @@ export function reliefPixels({ flags, dem, demScale, size, spacing }) {
   return out;
 }
 
-/** Pick a place for every tree, in random order. */
+/** Pick a place for every tree, in random order: x, y, z and size for each. */
 function plant({ radius, height }, densities) {
   const cells = Math.sqrt(densities.length),
     extent = 2 * radius,
     perMeter = cells / extent,
     rand = random(),
-    points = [];
-  // Staggered strata cover the entire frame, including the outer valleys.
-  const stride = 19;
-  for (let row = 0; row < Math.floor(extent / stride); row++) {
-    for (let col = 0; col < Math.floor(extent / stride); col++) {
+    // Staggered strata cover the entire frame, including the outer valleys.
+    stride = 19,
+    strata = Math.floor(extent / stride),
+    // Hundreds of thousands of trees in arrays of their own would take longer to
+    // clean up than to plant.
+    trees = new Float64Array(strata * strata * 4);
+  let count = 0;
+  for (let row = 0; row < strata; row++) {
+    for (let col = 0; col < strata; col++) {
       const x = -radius + (col + 0.1 + rand() * 0.8) * stride,
         z = -radius + (row + 0.1 + rand() * 0.8) * stride;
       const density =
@@ -103,14 +105,23 @@ function plant({ radius, height }, densities) {
       const clump = Math.sin(x * 0.036) * Math.cos(z * 0.028);
       if (rand() > (dense ? 0.88 + 0.16 * clump : 0.48)) continue;
       const s = (dense ? 25 : 21) + (dense ? 21 : 14) * rand() + clump * 4;
-      points.push([x, height(x, z) - 4, z, s]);
+      const at = 4 * count++;
+      trees[at] = x;
+      trees[at + 1] = height(x, z) - 4;
+      trees[at + 2] = z;
+      trees[at + 3] = s;
     }
   }
-  for (let j = points.length - 1; j > 0; j--) {
-    const k = Math.floor(rand() * (j + 1));
-    [points[j], points[k]] = [points[k], points[j]];
+  for (let j = count - 1; j > 0; j--) {
+    const a = 4 * j,
+      b = 4 * Math.floor(rand() * (j + 1));
+    for (let k = 0; k < 4; k++) {
+      const kept = trees[a + k];
+      trees[a + k] = trees[b + k];
+      trees[b + k] = kept;
+    }
   }
-  return points;
+  return trees.subarray(0, 4 * count);
 }
 
 // Shared by the forest shader. Instances are clusters of trees, and a texture
@@ -124,8 +135,8 @@ const middle = 0.5,
   foot = [0.31 * Math.cos(Math.PI * 0.8), 0.31 * Math.sin(Math.PI * 0.8)],
   reach = Math.hypot((foot[0] - 0.31) / 2, middle, foot[1]);
 
-/** Smallest growing sphere around trees, with double precision. */
-function enclose(trees) {
+/** Smallest growing sphere around the trees in `list`, with double precision. */
+function enclose(trees, list) {
   let x = 0,
     y = 0,
     z = 0,
@@ -142,11 +153,18 @@ function enclose(trees) {
     z += (dz * more) / d;
     r += more;
   };
-  for (const [a, low, c, s] of trees) {
-    const b = low + middle * s,
+  for (let i = 0; i < list.length; i++) {
+    const at = 4 * list[i],
+      a = trees[at],
+      c = trees[at + 2],
+      s = trees[at + 3],
+      b = trees[at + 1] + middle * s,
       size = reach * s;
     if (r < 0) {
-      [x, y, z, r] = [a, b, c, size];
+      x = a;
+      y = b;
+      z = c;
+      r = size;
       continue;
     }
     // The far and near side of this tree, seen from the middle so far.
@@ -159,42 +177,58 @@ function enclose(trees) {
       r = Math.max(r, size);
       continue;
     }
-    const [u, v, w] = [(dx * size) / d, (dy * size) / d, (dz * size) / d];
+    const u = (dx * size) / d,
+      v = (dy * size) / d,
+      w = (dz * size) / d;
     include(a + u, b + v, c + w);
     include(a - u, b - v, c - w);
   }
   return [x, y, z, r];
 }
-/** Group trees, each [x, y, z, size], into blocks for the renderer. */
+/**
+ * Group trees into blocks for the renderer. Each is x, y, z and size, in one array
+ * for all or in a small one of its own.
+ */
 export function arrange(points, block = 1000) {
-  const blocks = new Map();
-  for (const point of points) {
+  const trees = ArrayBuffer.isView(points)
+      ? points
+      : Float64Array.from(points.flat()),
+    count = trees.length / 4,
+    // Blocks in the order in which their first tree comes, and that of each tree.
+    sizes = new Map(),
+    home = new Float64Array(count);
+  for (let i = 0; i < count; i++) {
     const k =
-      Math.floor(point[0] / block) + 4096 * Math.floor(point[2] / block);
-    if (!blocks.has(k)) blocks.set(k, []);
-    blocks.get(k).push(point);
+      Math.floor(trees[4 * i] / block) +
+      4096 * Math.floor(trees[4 * i + 2] / block);
+    home[i] = k;
+    sizes.set(k, (sizes.get(k) ?? 0) + 1);
+  }
+  const blocks = new Map(),
+    filled = new Map();
+  for (const [k, size] of sizes) blocks.set(k, new Uint32Array(size));
+  for (let i = 0; i < count; i++) {
+    const k = home[i],
+      n = filled.get(k) ?? 0;
+    blocks.get(k)[n] = i;
+    filled.set(k, n + 1);
   }
   let slots = 0;
-  for (const trees of blocks.values())
-    slots += Math.ceil(trees.length / CLUSTER);
+  for (const list of blocks.values()) slots += Math.ceil(list.length / CLUSTER);
   const rows = Math.max(1, Math.ceil((slots * CLUSTER) / ROW)),
     places = new Float32Array(rows * ROW * 4);
   let slot = 0;
   return {
     places,
     rows,
-    blocks: Array.from(blocks.values(), (trees) => {
-      const count = Math.ceil(trees.length / CLUSTER),
+    blocks: Array.from(blocks.values(), (list) => {
+      const count = Math.ceil(list.length / CLUSTER),
         first = new Float32Array(count * 4),
-        [x, y, z, radius] = enclose(trees),
+        [x, y, z, radius] = enclose(trees, list),
         stand = [x, y, z];
       let at = slot * CLUSTER * 4;
-      for (const tree of trees) {
-        places[at++] = tree[0];
-        places[at++] = tree[1];
-        places[at++] = tree[2];
-        places[at++] = tree[3];
-      }
+      for (let i = 0; i < list.length; i++)
+        for (let k = 0; k < 4; k++) places[at++] = trees[4 * list[i] + k];
       for (let i = 0; i < count; i++)
         first.set(
           [
@@ -206,7 +240,7 @@ export function arrange(points, block = 1000) {
           i * 4,
         );
       slot += count;
-      return { first, stand, radius, trees: trees.length };
+      return { first, stand, radius, trees: list.length };
     }),
   };
 }
@@ -277,8 +311,11 @@ export function prepareMask(raw, want, createCanvas, sendDensity) {
   const { density, ...land } = masks(pack, want, createCanvas, sendDensity);
   return { density, made: { grids, land } };
 }
-/** The second part. Returns a function that finishes it with the density. */
-export function prepareTerrain(raw) {
+/**
+ * The second part. Returns a function that finishes it with the density. `share`
+ * gets the grids as soon as they are decoded.
+ */
+export function prepareTerrain(raw, share) {
   const { pack, fill } = outlinePack(raw),
     names = Object.keys(raw.mountain.terrain),
     grids = decodeGrids(
@@ -286,6 +323,7 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
+  share?.(grids);
   const relief = reliefPixels(pack),
     land = {
       relief,
@@ -320,6 +358,45 @@ export function prepare(raw, want, createCanvas) {
     all = join(made, finish(density));
   all.land.lines = prepareLines(raw, all.grids);
   return all;
+}
+/**
+ * What `prepare` makes, for a map with no more than a tile of each ground, a tree
+ * and a brook. It needs no grids, and compiles to every shader of the real one.
+ * Nothing of it may be drawn, because its pixels are missing.
+ */
+export function rehearsal(pack, kind) {
+  const { spacing, trails, water, mountain } = pack,
+    { canopy, far } = mountain.terrain,
+    flat = (spacing) => ({
+      tiles: tileData({ n: 2, spacing, elevation: () => 0, tile: [2, 2] }),
+      spacing,
+    }),
+    brook = [
+      [0, 0],
+      [0, 100],
+    ];
+  return {
+    cover: {
+      kind: canopy.size % 4 ? "plain" : kind,
+      size: canopy.size,
+      data: new Uint8Array(16),
+      half: canopy.size % 4 || kind === "plain" ? null : new Uint16Array(4),
+    },
+    lights: trails.some((t) => t.lit)
+      ? [{ data: new Uint8Array(1), width: 1, height: 1 }]
+      : null,
+    relief: new Uint16Array(1),
+    runs: { holds: [], part: null },
+    near: flat(STRIDE * spacing),
+    far: flat(far.spacing_m),
+    water: shapeWater({
+      water: water.length ? [{ path: brook }] : [],
+      height: () => 0,
+      radius: pack.radius,
+    }),
+    noise: new Uint8Array(1),
+    forest: arrange([[0, 0, 0, 1]]),
+  };
 }
 /** What can move to another thread without a copy, which empties it here. */
 export function buffersOf(made) {

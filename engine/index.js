@@ -151,13 +151,19 @@ export function mountSkiMap(container, source, options = {}) {
         });
       }
       const raw = await files,
-        { pack, fill } = outlinePack(raw),
-        preparing = prepare(raw, gl && { mask: maskFormat(gl) }).then(
-          ({ grids, land }) => {
-            fill(grids);
-            return land;
-          },
-        );
+        { pack, fill } = outlinePack(raw);
+      let known;
+      const early = new Promise((r) => (known = r)),
+        preparing = prepare(raw, gl && { mask: maskFormat(gl) }, (grids) => {
+          fill(grids);
+          known();
+        }).then(({ grids, land }) => {
+          fill(grids);
+          return land;
+        });
+      // The heights come long before the rest, unless the page does the work.
+      preparing.heights = Promise.race([early, preparing]);
+      preparing.heights.catch(() => {});
       // The controls are built under the loading cover in the meantime.
       preparing.catch(() => {});
       map = await draw(pack, preparing, { canvas, gl }, ui, options, cleanups);
@@ -1147,34 +1153,39 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   borrow(cameras[0]);
   offerDays();
   conditions();
-  const [land] = await Promise.all([preparing, document.fonts.ready]);
+  await Promise.all([
+    preparing.heights,
+    document.fonts.ready,
+    gl && idle(gl, signal),
+  ]);
   signal.throwIfAborted();
-  // Now the terrain is known.
+  // Now the heights are known.
   buildLabels();
-  const forest = treeline(pack);
-  report.heights(forest);
-  if (forest.found === "line") {
-    state.treeline = forest.elevation_m;
-    $('#options input[data-layer="treeline"]').before(
-      " · ≈" + feet(forest.elevation_m),
-    );
-  }
-  update(true);
-  if (gl) {
-    [land.lines] = await Promise.all([land.lines, idle(gl, signal)]);
-    // The context can have gone while the lines were on their way.
-    if (gl.isContextLost()) await idle(gl, signal);
-  }
-  engine = (gl ? world : software)(
-    canvas,
-    gl ?? state,
-    ...(gl ? [state] : []),
-    place,
-    pack,
-    ui,
-    land,
-    options,
-  );
+  // As its own argument, or the page would hold on to all that the GPU has.
+  const ground = (async (preparing) => {
+    const land = await preparing,
+      forest = treeline(pack);
+    report.heights(forest);
+    if (forest.found === "line") {
+      state.treeline = forest.elevation_m;
+      $('#options input[data-layer="treeline"]').before(
+        " · ≈" + feet(forest.elevation_m),
+      );
+    }
+    update(true);
+    if (gl) {
+      land.lines = await land.lines;
+      // The context can have gone in the meantime.
+      if (gl.isContextLost()) await idle(gl, signal);
+    }
+    signal.throwIfAborted();
+    return land;
+  })(preparing);
+  // The map may fail before it comes to this.
+  ground.catch(() => {});
+  engine = gl
+    ? await world(canvas, gl, state, place, pack, ui, ground, options)
+    : software(canvas, state, place, pack, ui, await ground);
   cleanups.push(() => engine.dispose());
   read(...(cameras[0].readout ?? cameras[0].target));
   await engine.start?.();
