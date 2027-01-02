@@ -128,8 +128,8 @@ const stand = (frame, { x, y, z }, cos, sin, wide, tall) =>
 
 /**
  * Returns the `pick` of the lifts that `createLifts` has laid out. `support`,
- * `served`, `moving` and `cables` are its own lists, and `decks` and `slope` the
- * parts that draw the landings at the base and the top, and their ramps.
+ * `served`, `moving` and `cables` are its own lists, and `decks` the parts that
+ * draw the landings at the base and the top. `ramps` gives the shape of each ramp.
  */
 export function picker({
   group,
@@ -139,7 +139,7 @@ export function picker({
   moving,
   cables,
   decks,
-  slope,
+  ramps,
   scale,
 }) {
   const frame = new T.Matrix4(),
@@ -160,9 +160,10 @@ export function picker({
       around: new T.Sphere().setFromPoints(path.points),
     }));
     const of = new Map(still.map((part) => [part.path, part]));
-    const add = (path, model, matrix) =>
+    const add = (path, model, matrix, loose = false) =>
       of.get(path).solids.push({
         model,
+        loose,
         matrix,
         center: new T.Vector3().setFromMatrixPosition(matrix),
         size: matrix.getMaxScaleOnAxis(),
@@ -170,11 +171,22 @@ export function picker({
     for (const { path, pool, p, cos, sin, sy } of support)
       add(path, pool, stand(new T.Matrix4(), p, cos, sin, scale, sy));
     for (const { path, pads } of served)
-      for (const { top, floor, cos, sin, ramp } of pads) {
+      for (const { top, floor, cos, sin } of pads) {
         const frame = stand(new T.Matrix4(), floor, cos, sin, scale, scale);
         add(path, { distant: decks[+top] }, frame);
-        add(path, { distant: slope }, ramp);
       }
+    for (const { path, geometry } of ramps()) {
+      // Every model has its origin in it, which tells how large it looks.
+      geometry.computeBoundingSphere();
+      const { x, y, z } = geometry.boundingSphere.center;
+      geometry.translate(-x, -y, -z);
+      add(
+        path,
+        { distant: { mesh: { geometry } } },
+        new T.Matrix4().makeTranslation(x, y, z),
+        true, // Runs cross this snow, and their lines can lie on top of it.
+      );
+    }
     const along = new T.Vector3(),
       turn = new T.Quaternion();
     for (const { a, b, path } of cables) {
@@ -265,7 +277,7 @@ export function picker({
       );
     }
     /** Whether the pointer is on a model, or else how far off its closest box is. */
-    function solid(path, { triangles, boxes }, matrix, radius) {
+    function solid(path, { triangles, boxes }, matrix, radius, loose) {
       local.copy(caster.ray);
       inverse.copy(matrix).invert();
       local.origin.applyMatrix4(inverse);
@@ -285,10 +297,15 @@ export function picker({
           enter = Math.min(enter, point.applyMatrix4(matrix).distanceTo(eye));
       if (inside || enter < Infinity) {
         const away = surface(triangles, local),
-          on = (radius * focal) / away > LARGE;
-        if (away < Infinity) return offer(path, on ? 0 : LOOSE, away, true);
-        if (enter < Infinity) return offer(path, LOOSE, enter, true);
+          on = (radius * focal) / away > LARGE,
+          // Any run in reach wins over a ramp of snow.
+          gap = loose ? reach : LOOSE;
+        if (away < Infinity)
+          return offer(path, on && !loose ? 0 : gap, away, true);
+        if (enter < Infinity) return offer(path, gap, enter, true);
       }
+      // The snow beside a ramp is just snow.
+      if (loose) return;
       for (const box of boxes) {
         // An eye between the legs of a station is in its box, and not beside it.
         if (box.containsPoint(local.origin)) continue;
@@ -347,10 +364,10 @@ export function picker({
     }
     for (const { path, ropes, solids, around } of still) {
       if (!within(around.center, around.radius)) continue;
-      for (const { model, matrix, center, size } of solids) {
+      for (const { model, matrix, center, size, loose } of solids) {
         const made = shape(model),
           radius = made.reach * size;
-        if (within(center, radius)) solid(path, made, matrix, radius);
+        if (within(center, radius)) solid(path, made, matrix, radius, loose);
       }
       for (const { a, b, radius } of ropes) rope(path, a, b, radius);
       // The status shows between the two cables, where it is far enough away.

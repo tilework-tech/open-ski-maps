@@ -322,7 +322,8 @@ function carriers(archetype, seats, look, near) {
   const shapes = [];
   lifts.group.traverse((obj) => {
     if (!obj.isInstancedMesh || !obj.count) return;
-    if (/tower|terminal|rope|plates|Grip assembly|door/i.test(obj.name)) return;
+    if (/tower|terminal|rope|plates|shade|fence|Grip|door/i.test(obj.name))
+      return;
     const { position } = obj.geometry.attributes;
     shapes.push(
       Array.from({ length: position.count }, (_, i) =>
@@ -453,12 +454,11 @@ function seen(distance, f = lift("quad", 4)) {
   });
   return counts;
 }
-test("the platforms of a station and their ramps are there from any distance", () => {
+test("the platforms of a station are there from any distance", () => {
   for (const distance of [100, 290, 310, 900, 4000, 12000]) {
     const counts = seen(distance);
     assert.ok(counts.get("terminal base") >= 1, distance + " m");
     assert.ok(counts.get("terminal top") >= 1, distance + " m");
-    assert.equal(counts.get("terminal ramp"), 2, distance + " m");
   }
 });
 test("two models of a part only overlap while one fades into the other", () => {

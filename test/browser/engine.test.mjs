@@ -545,6 +545,12 @@ async function oneRun(t, path, [target, eye], { lift = [], setup } = {}) {
 }
 const green = ({ data }, i) =>
   data[i] < 40 && Math.abs(data[i + 1] - 162) < 20 && data[i + 2] < 120;
+/** Sunlit snow that is piled up at a lift looks much like the snow behind it. */
+const touched = (a, b, i) =>
+  [0, 1, 2].some((k) => Math.abs(a.data[i + k] - b.data[i + k]) > 2);
+/** Whether a pixel is snow in the shade, which is a light blue at midday. */
+const shaded = ({ data }, i) =>
+  data[i + 2] > 170 && data[i + 2] - data[i] > 10 && data[i + 1] > 110;
 const clearlyOther = (a, b, i) =>
   [0, 1, 2].some((k) => Math.abs(a.data[i + k] - b.data[i + k]) > 24);
 
@@ -623,10 +629,11 @@ for (const [what, layer, path, look, lift] of [
       kept = 0;
     for (let i = 0; i < line.data.length; i += 4) {
       if (!green(line, i)) continue;
-      if (clearlyOther(thing, bare, i)) {
+      // Shade on the snow hides nothing.
+      if (clearlyOther(thing, bare, i) && !shaded(thing, i)) {
         crossing++;
         if (green(both, i) && !green(thing, i)) over++;
-      } else {
+      } else if (!touched(thing, bare, i)) {
         free++;
         if (green(both, i)) kept++;
       }
@@ -1138,6 +1145,11 @@ async function closeLifts(t, slug, setup = sizes.desktop) {
           eye,
           narrow: { scale: 1 },
         },
+      );
+      // Ramps of snow come in idle time, and hide what lies behind them.
+      await page.evaluate(
+        () =>
+          new Promise((r) => requestIdleCallback(() => requestIdleCallback(r))),
       );
       await ui.frames();
     },
@@ -6471,6 +6483,103 @@ test("the shadow of a building falls on close snow with soft edges, not in block
     }
   assert.ok(dark > count * 0.05 && dark < count * 0.98, "an edge: " + dark);
   assert.ok(steps < 10, steps + " hard steps");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a lift throws its shadow on the snow, and turning the map draws none again", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  await ui.page.evaluate(async () => {
+    // Everything drawn into a square of this size is a shadow.
+    const { viewport } = WebGL2RenderingContext.prototype;
+    window.shadowPasses = 0;
+    WebGL2RenderingContext.prototype.viewport = function (x, y, w, h) {
+      if (w === 2048 && h === 2048) window.shadowPasses++;
+      return viewport.call(this, x, y, w, h);
+    };
+    const raw = resort({}, { ground: () => 500, trees: () => 0 });
+    raw.lodges.lodges = raw.lodges.places = raw.lodges.buildings = [];
+    raw.trails.features = [];
+    raw.streams.features = [];
+    raw.roads.features = [];
+    raw.lifts.features = [
+      {
+        ...raw.lifts.features[0],
+        archetype: "quad",
+        seats: 4,
+        path: [
+          [0, 0],
+          [0, 160],
+          [0, 320],
+          [0, 480],
+        ],
+      },
+    ];
+    // Straight down on a tower.
+    raw.mountain.cameras[0] = {
+      name: "Tower",
+      target: [0, 160],
+      eye: [0, 210, 1],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Midday", weather: "Clear" });
+  });
+  await groundOnly(ui.page);
+  await ui.shaped();
+  await ui.frames();
+  /** Dark snow on the side that lies away from the sun, and on the other. */
+  const shade = async (what) => {
+    await ui.frames();
+    const { data, width, height } = await ui.shot(what);
+    const dark = { west: 0, east: 0 };
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const at = 4 * (y * width + x),
+          // Blue shade, and neither white snow nor the gray of steel.
+          [r, g, b] = data.subarray(at, at + 3);
+        if (b - r > 38 && g > 90) dark[x < width / 2 ? "west" : "east"]++;
+      }
+    return dark;
+  };
+  const shown = await shade("lift shadow");
+  await ui.set({ layers: { lifts: false } });
+  const hidden = await shade("no lift shadow");
+  assert.ok(
+    shown.west - hidden.west > 900,
+    `a shadow in the west: ${shown.west} and ${hidden.west}`,
+  );
+  assert.ok(shown.west > 2 * shown.east, "none toward the sun: " + shown.east);
+  await ui.set({ layers: { lifts: true } });
+  await ui.frames();
+  const passes = () => ui.page.evaluate(() => window.shadowPasses);
+  const before = await passes();
+  assert.ok(before > 0);
+  const box = await ui.$("#map").boundingBox();
+  await ui.page.mouse.move(box.x + 450, box.y + 300);
+  await ui.page.mouse.down();
+  for (let i = 1; i <= 8; i++)
+    await ui.page.mouse.move(box.x + 450 + 30 * i, box.y + 300 + 4 * i);
+  await ui.page.mouse.up();
+  await ui.frames();
+  assert.equal(await passes(), before);
+  // Shadows come back with a graphics context that the browser dropped.
+  await ui.page.evaluate(async () => {
+    map.camera(0);
+    const gl = document
+        .querySelector("#host")
+        .firstElementChild.shadowRoot.querySelector("#map")
+        .getContext("webgl2"),
+      drop = gl.getExtension("WEBGL_lose_context");
+    drop.loseContext();
+    await new Promise((r) => setTimeout(r, 300));
+    drop.restoreContext();
+    await new Promise((r) => setTimeout(r, 1500));
+  });
+  const again = await shade("lift shadow after a lost context");
+  assert.ok(
+    again.west > 0.8 * shown.west,
+    `the shadow is back: ${again.west} of ${shown.west}`,
+  );
   assert.deepEqual(ui.errors, []);
 });
 

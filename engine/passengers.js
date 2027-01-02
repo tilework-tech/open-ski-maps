@@ -11,86 +11,68 @@ const coats = [0xff4529, 0xffad16, 0x0dbcb2, 0x245bee, 0xf72b67, 0x9ecb22].map(
 export const PERSON = 3.24;
 /** Passengers shrink away between these distances from the eye, in meters. */
 export const PEOPLE = [250, 340];
-// The ramp ends this far from the pad, and people have slowed down by CALM.
-const FOOT = 46,
-  CALM = 34;
+// People have slowed down this far from the end of the cable, or at the foot of a
+// short ramp.
+const CALM = 34;
 // Where people wait for a chair and for a cabin, in meters from the load line.
 const STRIPE = 5,
   DOOR = 1;
 // How far to the side people step out of a cabin, in meters.
 const ASIDE = 5.9;
-// People leave the line this far from the load line, in meters.
-const LINE = 64;
+// People leave the line this far behind the foot of the ramp, in meters.
+const LINE = 18;
 
 // The carrier origin is on the cable. Pad heights put the hip on the cushion
 // and the foot of a walking passenger on the cabin sill.
 const drop = (cabin) => (cabin ? 12.93 : 11.82);
-const point = new T.Vector3();
-function local(out, { p, cos, sin }, x, y, z) {
-  return out.set(p.x + x * cos + z * sin, p.y + y, p.z - x * sin + z * cos);
-}
-export function platforms(line, snow) {
+const point = new T.Vector3(),
+  spot = {};
+/**
+ * Both ends of a line, for `approaches` in approach.js. `cos` and `sin` give the
+ * direction of the carriers there, which is uphill.
+ */
+export function platforms(line) {
   const { segments, path } = line,
     end = path.points.length - 1;
   line.summit = segments[end].start;
   line.pads = [0, end].map((i, index) => {
     const top = !!index,
-      segment = segments[top ? end - 1 : 0],
-      { cos, sin } = segment;
-    const p = segments[i].a;
-    const pad = { p, cos, sin, top };
-    const direction = top ? 1 : -1;
-    // The uphill lane is on the right even when the queue approaches from the left.
-    pad.shift = !top && path.lift.queue === "left" ? -22.8 : 0;
-    const foot = local(new T.Vector3(), pad, direction * FOOT, 0, pad.shift);
-    foot.y = snow(foot.x, foot.z) + 0.12;
-    pad.foot = foot;
-    pad.level = p.y - drop(path.lift.archetype === "gondola");
-    return pad;
+      { cos, sin } = segments[top ? end - 1 : 0],
+      p = segments[i].a;
+    return {
+      p,
+      cos,
+      sin,
+      top,
+      level: p.y - drop(path.lift.archetype === "gondola"),
+    };
   });
-  // People leave a cabin by its side, and glide off in that lane.
-  const { foot, cos, sin } = line.pads[1],
-    lane = path.lift.archetype === "gondola" ? ASIDE : 0,
-    middle = path.points[end];
-  line.start = {
-    x: foot.x + sin * lane,
-    y: foot.y,
-    z: foot.z + cos * lane,
-    dx: cos,
-    dz: -sin,
-    lane,
-    // Where the foot is from the middle of the terminal.
-    back: FOOT,
-    aside: (foot.x - middle.x) * sin + (foot.z - middle.z) * cos + lane,
-  };
 }
-
-// Ramp and passenger sample the same plane. Each end is level through the
-// safety stripe, then joins the snow outside the terminal railing.
-export function rampPose(pad, matrix) {
-  const dh = pad.foot.y - pad.level;
-  const { cos, sin, top, shift } = pad;
-  const center = local(point, pad, top ? 33 : -33, 0, shift / 2);
-  center.y = (pad.level + pad.foot.y) / 2;
-  // Shear the ramp across a left entrance so the upper edge stays flush.
-  matrix.set(
-    26 * cos - shift * sin,
-    0,
-    15 * sin,
-    center.x,
-    top ? dh : -dh,
-    1,
-    0,
-    center.y,
-    -26 * sin - shift * cos,
-    0,
-    15 * cos,
-    center.z,
-    0,
-    0,
-    0,
-    1,
-  );
+/** Give both pads their way to the snow, and say where skiers start down. */
+export function connect(line, ways, snow) {
+  const { pads, path } = line;
+  for (const [i, pad] of pads.entries()) {
+    const way = (pad.way = ways[i]),
+      { x, z } = way.place(way.foot, 0, spot);
+    pad.foot = new T.Vector3(x, snow(x, z) + 0.12, z);
+  }
+  // People leave a cabin by its side, and glide off in that lane.
+  const { way, foot, cos, sin } = pads[1],
+    lane = path.lift.archetype === "gondola" ? ASIDE : 0,
+    middle = path.points.at(-1),
+    { x, z, dx, dz } = way.place(way.foot, lane, spot);
+  line.start = {
+    x,
+    y: foot.y,
+    z,
+    dx,
+    dz,
+    lane,
+    axis: { dx: cos, dz: -sin },
+    // Where that is from the middle of the terminal.
+    back: (x - middle.x) * cos - (z - middle.z) * sin,
+    aside: (x - middle.x) * sin + (z - middle.z) * cos,
+  };
 }
 
 /**
@@ -106,22 +88,26 @@ function whim(i, j) {
 const pace = (seconds, whim) =>
   seconds + ((whim - 0.5) * 0.24 * seconds * seconds) / (seconds + 8);
 /** How people slow down from the speed of the cable to that of a glide. */
-function unloading(speed) {
+function unloading(speed, foot) {
   const calm = Math.min(speed, GLIDE),
-    brake = (speed * speed - calm * calm) / (2 * CALM),
-    until = (2 * CALM) / (speed + calm);
+    slow = Math.min(CALM, foot),
+    brake = (speed * speed - calm * calm) / (2 * slow),
+    until = (2 * slow) / (speed + calm);
   return {
-    seconds: until + (FOOT - CALM) / calm,
+    seconds: until + (foot - slow) / calm,
     reach: (t) =>
-      t < until ? speed * t - (brake * t * t) / 2 : CALM + calm * (t - until),
+      t < until ? speed * t - (brake * t * t) / 2 : slow + calm * (t - until),
   };
 }
 /** Meters from the waiting spot, `seconds` before the carrier comes. */
 const queued = (seconds, walk) =>
   walk * (seconds < 1 ? (seconds * seconds) / 2 : seconds - 0.5);
 
-/** `near` gives the size of a passenger at a place, from 0 to 1. */
-export function passengers(group, snow, near) {
+/**
+ * `near` gives the size of a passenger at a place, from 0 to 1, and `shade` puts a
+ * patch of shade under one.
+ */
+export function passengers(group, near, shade) {
   const people = figures(group, "Passenger", 112);
   const frame = new T.Matrix4(),
     size = new T.Vector3(),
@@ -191,28 +177,38 @@ export function passengers(group, snow, near) {
       draw(i, j, yaw, 0, lerp(PERSON, 3.05, seated), seated, 0);
     }
   }
-  /** Someone on a pad, `x` meters uphill of its end of the cable. */
-  function stand(pad, i, j, x, side, phase, cabin, scale = 1) {
-    const offset = pad.top ? 1 : -1,
-      out = x * offset,
-      over = Math.max(0, out - 20),
-      ramp = Math.min(over / 26, 1);
-    local(point, pad, x, 0, side + pad.shift * ramp);
-    point.y =
-      out > FOOT
-        ? snow(point.x, point.z) + 0.12
-        : lerp(pad.level, pad.foot.y, ramp);
-    const slope = smooth(over, 0, 3) * (1 - smooth(over, 23, 26));
-    let yaw = Math.atan2(pad.sin, pad.cos) + Math.atan2(pad.shift, 26) * slope;
-    if (cabin) yaw -= ((offset * Math.PI) / 2) * (1 - smooth(phase, -4, 2));
-    const pitch =
-      Math.atan2(offset * (pad.foot.y - pad.level), Math.hypot(26, pad.shift)) *
-      slope;
+  /**
+   * Someone on a pad or its ramp, `out` meters from the end of the cable along the
+   * way to the snow, and facing the way they go.
+   */
+  function stand(pad, i, j, out, side, phase, cabin, scale = 1) {
+    const { way, top } = pad,
+      { edge, foot, rise } = way,
+      heading = top ? 1 : -1;
+    // Without a ramp there is nowhere to go from the deck.
+    if (!rise && out > edge) return;
+    // People close up where the ramp is narrow.
+    side *= lerp(
+      1,
+      way.slim,
+      smooth(out, edge - 6, edge) * (1 - smooth(out, foot - 7, foot)),
+    );
+    // How the snow falls or climbs over the length of the skis.
+    const over = (d) => {
+      const { x, z } = way.place(out + d, side, spot);
+      return rise(out + d, x, z);
+    };
+    const climb = out > edge ? (over(1.6) - over(-1.6)) / 3.2 : 0;
+    const { x, z, dx, dz } = way.place(out, side, spot);
+    point.set(x, rise ? rise(out, x, z) : pad.level, z);
+    let yaw = Math.atan2(-heading * dz, heading * dx);
+    if (cabin) yaw -= ((heading * Math.PI) / 2) * (1 - smooth(phase, -4, 2));
+    if (shade && scale > 0.3) shade(point, dx, dz, climb, scale);
     draw(
       i,
       j,
       yaw,
-      pitch,
+      Math.atan(heading * climb),
       PERSON * scale,
       cabin ? 0 : 1 - smooth(phase, -11, -6),
       cabin ? smooth(out, 10, 20) : 1,
@@ -220,9 +216,10 @@ export function passengers(group, snow, near) {
   }
   /** Everyone who walks up to a carrier at the base, in order of the line. */
   function arrive(line) {
-    const { at, offset, speed, path, n: carriers } = line,
+    const { at, offset, speed, n: carriers } = line,
       pad = line.pads[0],
-      lane = path.lift.queue === "left" ? -1 : 1;
+      { foot, side: lane } = pad.way,
+      end = foot + (pad.way.rise ? LINE : 0);
     // A short line turns its chairs around before the slowest walk is over.
     const longest = Math.min(18, (at.cycle - 12) / speed);
     for (let i = 0; i < carriers; i++) {
@@ -240,18 +237,18 @@ export function passengers(group, snow, near) {
           caught = cabin ? smooth(-phase, -6, 4) : smooth(-phase, 2.5, 10),
           x = lerp(cabin ? DOOR : STRIPE, d, caught) - queued(wait, walk),
           out = -x;
-        if (out >= LINE) continue;
+        if (out >= end) continue;
         stand(
           pad,
           i,
           j,
-          x,
+          out,
           // They file out between the fences of the line, then spread out.
-          across(cabin, seat(n, j) * (1 - 0.7 * smooth(out, FOOT - 12, FOOT))) +
-            lane * 6 * smooth(out, FOOT, LINE),
+          across(cabin, seat(n, j) * (1 - 0.7 * smooth(out, foot - 12, foot))) +
+            lane * 6 * smooth(out, foot, end),
           phase,
           cabin,
-          (1 - smooth(out, LINE - 12, LINE)) *
+          (1 - smooth(out, end - 12, end)) *
             smooth(longest + d / speed, 0, 2.5),
         );
       }
@@ -260,7 +257,10 @@ export function passengers(group, snow, near) {
   /** Everyone between the end of the cable and the foot of the ramp. */
   function leave(line) {
     const { at, offset, speed, summit, n: carriers } = line,
-      { seconds, reach } = (line.unloading ??= unloading(speed));
+      { seconds, reach } = (line.unloading ??= unloading(
+        speed,
+        line.pads[1].way.foot,
+      ));
     for (let i = 0; i < carriers; i++) {
       const d = at(offset, i) - summit,
         cabin = line.cabin(i);
@@ -304,7 +304,10 @@ export function passengers(group, snow, near) {
    */
   function departed(line, ways, ahead, from, until, visit) {
     const { at, offset, speed, summit } = line,
-      { seconds } = (line.unloading ??= unloading(speed)),
+      { seconds } = (line.unloading ??= unloading(
+        speed,
+        line.pads[1].way.foot,
+      )),
       riders = (line.crowd ??= crowd(line)),
       { cycle } = at,
       now = (offset + ahead * speed) % cycle,
