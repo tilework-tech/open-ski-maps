@@ -14,8 +14,8 @@ export const worker = (build) =>
 /** Whether a map or the explorer can use a file of the build without a connection. */
 function useful({ type, fileName, moduleIds = [], names = [], originalFileNames = [] }) {
   if (!fileName.startsWith('assets/') || fileName.endsWith('.map')) return false
-  // Analytics and the relief of Mapterhorn need a connection anyway.
-  if (type === 'chunk') return !moduleIds.some((id) => id.includes('/posthog-js-lite/'))
+  // Analytics, accounts and the relief of Mapterhorn need a connection anyway.
+  if (type === 'chunk') return !moduleIds.some((id) => /\/(posthog-js-lite|@firebase)\//.test(id))
   if (/\.worker-[\w-]+\.js$/.test(fileName)) return false
   // The coarse relief of the whole world. `OFFLINE` in web/src/tiles.ts names the same levels.
   const tile = [...originalFileNames, ...names].join().match(/\b(\d)-\d+-\d+\.webp/)

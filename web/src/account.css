@@ -1,0 +1,453 @@
+/* The sign-in dialog, the forms for notes, and the pages that need them. They load with their scripts. */
+.sheet,
+#page {
+  font:
+    500 15px/1.5 'Manrope Variable',
+    sans-serif;
+  color: #fff8e9;
+}
+.sheet {
+  margin: auto;
+  padding: 26px;
+  width: min(94vw, 430px);
+  max-height: min(94dvh, 820px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  background: #212037;
+  box-shadow: 0 24px 80px #0a0a18b3;
+}
+.sheet::backdrop {
+  background: #080817b8;
+  backdrop-filter: blur(6px);
+}
+.sheet h2 {
+  margin: 0 40px 6px 0;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  outline: none;
+}
+.sheet .dismiss {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 26px;
+}
+:where(.sheet, #page) :is(p, h1, h2, h3, fieldset) {
+  margin: 0;
+}
+:where(.sheet, #page) :is(button, input, select, textarea) {
+  font: inherit;
+  color: inherit;
+}
+.sheet button,
+#site #page button {
+  min-height: 44px;
+  padding: 9px 16px;
+  border: 1px solid #ffffff30;
+  border-radius: 11px;
+  background: #ffffff0a;
+  font-weight: 700;
+  cursor: pointer;
+}
+.sheet button:hover,
+#site #page button:hover {
+  background: #ffffff1c;
+}
+.sheet button.main,
+#site #page button.main {
+  border-color: transparent;
+  background: #ff9860;
+  color: #211828;
+  font-weight: 800;
+}
+.sheet button.main:hover,
+#site #page button.main:hover {
+  background: #ffb57d;
+}
+.sheet button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+form[aria-busy='true'] button[type='submit'] {
+  opacity: 0.55;
+}
+:where(.sheet, #page) :focus-visible {
+  outline: 3px solid #ffca87;
+  outline-offset: 2px;
+}
+.sheet :is(.why, .about, .small) {
+  color: #c9c8d6;
+}
+.sheet .small {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.sheet .tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin: 16px 0 14px;
+  padding: 4px;
+  border: 1px solid var(--stroke);
+  border-radius: 13px;
+  background: #17172b;
+}
+.sheet .tabs button {
+  border: 0;
+  background: none;
+  color: #c4c3d2;
+}
+.sheet .tabs button[aria-pressed='true'] {
+  background: #37354b;
+  color: white;
+}
+.sheet .google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  width: 100%;
+  border-color: transparent;
+  background: white;
+  color: #1f1f2e;
+}
+.sheet .google:hover {
+  background: #e9e9f2;
+}
+.sheet .or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 2px;
+  color: #aaaabd;
+  font-size: 13px;
+}
+.sheet .or::before,
+.sheet .or::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--stroke);
+}
+.sheet button.quiet {
+  display: block;
+  margin: 8px auto 0;
+  border: 0;
+  background: none;
+  color: #ffb888;
+}
+.sheet form .main:only-of-type {
+  width: 100%;
+  margin-top: 14px;
+}
+.sheet form > label,
+#page form > label,
+#page .filters label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.sheet label > small,
+#page label > small {
+  display: block;
+  margin-top: 4px;
+  color: #aaaabd;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.sheet :is(input:not([type='radio']), select, textarea),
+#site #page :is(input:not([type='radio']), select, textarea) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin-top: 5px;
+  padding: 10px 13px;
+  border: 1px solid #ffffff38;
+  border-radius: 10px;
+  background: #131325;
+  /* iOS zooms the page into smaller text. */
+  font-size: 16px;
+  font-weight: 500;
+}
+:where(.sheet, #page) textarea {
+  resize: vertical;
+}
+#site #page [aria-invalid='true'] {
+  border-color: #ffb3bd;
+}
+.trouble {
+  color: #ffb3bd;
+  font-size: 14px;
+  font-weight: 650;
+}
+.trouble:not(:empty),
+.sheet .news:not(:empty) {
+  margin-top: 12px;
+}
+:is(.trouble, .news):empty {
+  display: none;
+}
+.sheet .news {
+  color: #a8ecd0;
+}
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 0;
+  border: 0;
+}
+.kinds legend {
+  margin-bottom: 7px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+.kinds label {
+  position: relative;
+  cursor: pointer;
+}
+.kinds input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kinds span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid #ffffff30;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.kinds input:checked + span {
+  border-color: #ff9a66;
+  background: #ff935426;
+  color: #ffb888;
+}
+.kinds input:focus-visible + span {
+  outline: 3px solid #ffca87;
+  outline-offset: 2px;
+}
+.sheet label > .count,
+#page label > .count {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sheet .row,
+#page .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.note-form .row.row {
+  justify-content: flex-end;
+}
+.sheet form > label.reason {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 44px;
+  margin: 0;
+  cursor: pointer;
+}
+.sheet .reason input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: #ff9860;
+}
+
+/* Pages */
+#site #page {
+  width: min(91%, 760px);
+  padding: 34px 0 20px;
+}
+#site #page h1 {
+  margin: 0 0 6px;
+  font-size: clamp(32px, 5vw, 46px);
+  letter-spacing: -0.045em;
+  word-spacing: normal;
+  overflow-wrap: anywhere;
+}
+#site #page h2 {
+  margin: 34px 0 12px;
+  font-size: 25px;
+}
+#page .lead {
+  margin-bottom: 18px;
+  color: #c9c8d6;
+}
+#page .news {
+  margin: 14px 0;
+  color: #c9c8d6;
+}
+#page .filters {
+  display: grid;
+  grid-template-columns: 1.3fr 1.2fr 1fr 1fr;
+  gap: 0 10px;
+  margin: 6px 0 20px;
+  padding: 2px 16px 16px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: #1c1c2e;
+}
+#page .filters label {
+  display: block;
+  color: #c9c8d6;
+  font-size: 13px;
+}
+#page .filters button {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 12px;
+}
+#page .post {
+  margin-bottom: 12px;
+  padding: 17px 18px 15px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: #1c1c2e;
+  overflow-wrap: anywhere;
+}
+#page .post header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: #aaaabd;
+  font-size: 13px;
+}
+#page .post header time {
+  margin-left: auto;
+}
+#site #page .by,
+#site #page .handle {
+  color: #ffb888;
+  font-weight: 800;
+}
+#page .kind {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: #ffffff14;
+  color: #d9d7e4;
+  font-size: 12px;
+  font-weight: 750;
+}
+#page .kind.hazard {
+  background: #ffcd7e24;
+  color: #ffd79b;
+}
+#page .kind.powder {
+  background: #7ad7ff24;
+  color: #a9e4ff;
+}
+#page .kind.park {
+  background: #c9a2ff24;
+  color: #d9c0ff;
+}
+#page .kind.vibe {
+  background: #8fe3c01f;
+  color: #a8ecd0;
+}
+#site #page .where {
+  justify-content: flex-start;
+  margin-top: 9px;
+  font-size: 17px;
+  font-weight: 800;
+}
+#site #page a:hover {
+  color: #ffca87;
+}
+#page .text {
+  margin: 4px 0 7px;
+  color: #e9e6f2;
+  font-size: 16px;
+  white-space: pre-line;
+}
+#page .post small {
+  color: #aaaabd;
+  font-size: 13px;
+}
+#page .post .row {
+  align-items: center;
+}
+#page .post .row a {
+  min-height: 44px;
+  margin-right: auto;
+  color: #ffb888;
+  font-weight: 750;
+}
+.sheet button.sure,
+#site #page button.sure {
+  margin-left: auto;
+  background: #ffb3bd;
+  color: #3a1220;
+}
+#site #page .older {
+  width: 100%;
+  margin-top: 4px;
+}
+#page .settings-box {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: #1c1c2e;
+}
+#page details {
+  margin-top: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--stroke);
+}
+#page summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 750;
+  cursor: pointer;
+}
+#page summary::after {
+  content: 'Change';
+  margin-left: auto;
+  color: #ffb888;
+  font-size: 14px;
+}
+#page details[open] summary::after {
+  content: 'Close';
+}
+#page details[open] {
+  padding-bottom: 16px;
+}
+#site #page details button {
+  margin-top: 12px;
+}
+#site #page .out {
+  margin-top: 16px;
+}
+@media (max-width: 720px) {
+  #site #page {
+    padding-top: 22px;
+  }
+  #page .filters {
+    grid-template-columns: 1fr 1fr;
+    padding-inline: 12px;
+  }
+  .sheet {
+    padding: 22px 18px;
+  }
+}

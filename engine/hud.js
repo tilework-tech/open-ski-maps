@@ -1,3 +1,4 @@
+import { communityButton, communityMarkup } from "./community.js";
 import { features } from "./notes.js";
 import { groupButton, groupPanel } from "./people.js";
 
@@ -42,7 +43,7 @@ function brand(mountain, { mountains, home }) {
       </div>
     </div>`;
 }
-function about(mountain, exaggeration, { avalanche }) {
+function about(mountain, exaggeration, { avalanche, community }) {
   const { terrain, attribution, generated } = mountain,
     { hazards, dem } = terrain;
   const date = new Date(generated.osm ?? generated.at).toLocaleDateString(
@@ -121,7 +122,7 @@ function about(mountain, exaggeration, { avalanche }) {
       </p>`
           : ""
       }
-      <p>OpenStreetMap supplies park and halfpipe locations. The resort reports status and any counts. At close zoom, open parks show illustrative obstacles. Community pins mark the positions people chose and can go out of date. Notes and pins that you add stay on this device and are not published.</p>
+      <p>OpenStreetMap supplies park and halfpipe locations. The resort reports status and any counts. At close zoom, open parks show illustrative obstacles. Community pins mark the positions people chose and can go out of date. Personal notes and pins stay on this device and are not published.${community ? " Shared notes are public. People wrote them, and nobody checked them." : ""}</p>
       <p id="weatherHelp">
         Weather is our estimate for the summit and base, from government
         forecasts and nearby stations adjusted for height. Valley cold, summit
@@ -288,6 +289,7 @@ export function hud(mountain, options, exaggeration) {
     <section id="cameras" hidden></section>
     <section id="options" hidden></section>
     ${options.group ? groupPanel : ""}
+    ${options.community ? communityMarkup : ""}
     <div id="dropHint" hidden>
       <span>Tap terrain to place a personal note</span><button>Cancel</button>
     </div>
@@ -347,8 +349,12 @@ export function hud(mountain, options, exaggeration) {
     </dialog>
     <div id="tools">
       ${options.group ? groupButton : ""}
+      ${options.community ? communityButton : ""}
       <button
-        id="drop"
+        id="drop"${
+          // The panel of the notes has this button too.
+          options.community ? " hidden" : ""
+        }
         data-icon="drop"
         aria-label="Drop personal note"
         title="Drop personal note"

@@ -14,15 +14,17 @@ Weather is live, estimated for the summit and base from the [US and Canadian wea
 
 Use **Find** to search for a terrain park or halfpipe. The card shows the resort’s report when available. Zoom in on an open park to see illustrative obstacles along the mapped run. Their positions and number can differ from the actual setup.
 
-Friends can share a link and see each other live on a map, without accounts, once the group function is deployed. See [group sharing](docs/group-sharing.md).
+Friends can share a link and see each other live on a map, once the group function is deployed. Starting a group needs a free account, and joining needs none. See [group sharing](docs/group-sharing.md).
 
-For days without a signal, open a mountain and choose **Layers**, then **Save offline**. Its 3D map and your location then work without a connection, and the last weather and lift status show when they were read. See [offline maps](docs/offline-maps.md).
+With an account, you can also share public notes about a mountain and a day. Everyone can read them on the map and at `/feed`. Maps never need an account. See [accounts and shared notes](docs/accounts.md).
+
+For days without a signal, open a mountain and choose **Layers**, then **Save offline**, which needs a free account. Its 3D map and your location then work without a connection, and the last weather and lift status show when they were read. See [offline maps](docs/offline-maps.md).
 
 ## Add what you know
 
 You do not need to write code. To correct a run, lift, lodge or view, edit `mountains/<slug>/config.json`. To warn others about access or a closure, use **Add personal note** on the map. The note stays on your device and is not published. You can edit or delete it there at any time. To share one, add it to `mountains/<slug>/notes.json` in a pull request. [CONTRIBUTING.md](CONTRIBUTING.md) explains corrections and notes, and the MIT layers for your own GPS tracks.
 
-To pin an obstacle, choose **Drop personal note**, tap its location and select **Terrain park feature**. Choose the type and mark it **Still here** or **Reshaped**. You can update that report from the pin. It stays on your device.
+To pin an obstacle, choose **Drop personal note** in **Notes** or **Layers**, tap its location and select **Terrain park feature**. Choose the type and mark it **Still here** or **Reshaped**. You can update that report from the pin. It stays on your device.
 
 ## Add a mountain
 
@@ -58,6 +60,7 @@ npm run dev
 | `npm run check:mountains` | Validates every pack and contributed layer |
 | `npm run test:e2e` | The site in desktop and mobile Chromium. Set `CHROME` to a local Chrome, and `SITE_URL` to test a running build |
 | `npm run test:browser` | The engine in Chrome on every mountain and four screen types, notes and the visitor on the mountain, group sharing, and the built site without a connection. `ONLY=stowe,burke` picks the mountains for the engine and performance tests, which still open a few others |
+| `npm run test:accounts` | Accounts, shared notes and the rules of the database, over the Firebase emulators. It needs Java 25. See [accounts](docs/accounts.md#test) |
 | `npm run test:browser:part -- --shard=2/10` | One of the parts that CI runs side by side. When a run prints tests without a time, add them to [timings.json](test/browser/timings.json) to keep the parts equal. `--smoke` runs the few tests that CI uses for changes to maps and reports, as [ci-matrix.mjs](tools/ci-matrix.mjs) decides |
 | `node bench/perf-bench.mjs --engines ../old,.` | Compares the speed and memory of two checkouts. See [bench](bench/README.md) |
 | `npm run test:raster` | Terrain analysis. Run it inside the Python environment |
@@ -82,6 +85,7 @@ npm run dev
 | [mountains](mountains) | Per mountain: `config.json` and `notes.json` from people, `pack/` from the builder |
 | [assets/lifts](assets/lifts) | Lift models as GLB files, and the code that generates them |
 | [infra](infra) | AWS hosting for the website |
+| [firestore.rules](firestore.rules) | What the browser may read and write in the database of accounts and shared notes |
 | [tools](tools) | Vite plugins for packs and offline use, importer, data checks, and the generators of the regional map, the skyline and the app icons |
 
 ## Analytics

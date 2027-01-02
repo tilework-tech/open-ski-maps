@@ -19,10 +19,12 @@ const LIVE_HOSTS = ['openskimaps.com', 'www.openskimaps.com']
 const CAMPAIGN_PARAMETERS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']
 const DEBUG_KEY = 'openskimaps.analytics.debug'
 
+/** The page of a person has their name in its address. */
+const cleanPath = (path: string) => path.replace(/^\/u\/.*/, '/u')
 function cleanPageUrl(value: unknown): string {
   const url = new URL(String(value))
   const query = new URLSearchParams([...url.searchParams].filter(([name]) => CAMPAIGN_PARAMETERS.includes(name)))
-  return url.origin + url.pathname + (query.size ? `?${query}` : '')
+  return url.origin + cleanPath(url.pathname) + (query.size ? `?${query}` : '')
 }
 
 const originOf = (value: unknown): string => (URL.canParse(String(value)) ? new URL(String(value)).origin : '')
@@ -97,6 +99,7 @@ export function startAnalytics({ key, host }: { key?: string; host?: string }) {
         if (!event?.properties) return event
         const { properties } = event
         properties.$current_url = cleanPageUrl(properties.$current_url)
+        if (properties.$pathname) properties.$pathname = cleanPath(String(properties.$pathname))
         properties.$referrer = originOf(properties.$referrer)
         // PostHog fills in the visitor's IP address when an event has none.
         properties.$ip = '0.0.0.0'

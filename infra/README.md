@@ -1,8 +1,10 @@
 # Hosting
 
-[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function with its daily schedule, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore` to `/index.html` and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
+[site.cfn.yaml](site.cfn.yaml) creates a private S3 bucket, a CloudFront distribution, a TLS certificate, DNS records, a role that lets the `deploy` workflow publish from `main`, the [live status](#live-status) function with its daily schedule, and the [group sharing](#group-sharing) function with its table. `www` redirects to the apex domain. The viewer-request function routes `/explore`, `/feed`, `/account` and `/u/<name>` to `/index.html`, and `/m/<slug>` to `/m/<slug>/index.html`, with the original query. Missing pages, missing assets and unrelated paths get the app as the error page, with status 404.
 
-The `deploy` workflow publishes the mountain pages but not this function, which changes only with a stack update (step 2 of [Set up](#set-up)).
+The `deploy` workflow publishes the mountain pages but not this function, which changes only with a stack update (step 2 of [Set up](#set-up)). Until the stack has the routes for `/feed`, `/account` and `/u/<name>`, these pages still work, but answer with status 404.
+
+The [rules and indexes of Firestore](../docs/accounts.md#publish-the-rules) are not part of this stack, and no workflow publishes them.
 
 ## Set up
 
@@ -19,7 +21,7 @@ The `deploy` workflow publishes the mountain pages but not this function, which 
    gh run list --workflow deploy-stack.yml --limit 1
    ```
 
-   The workflow runs only when someone starts it, and only from `main`. It builds both functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has. Each run also publishes the current code of both functions.
+   The workflow runs only when someone starts it, and only from `main`. It builds both functions, uploads them to the private bucket `openskimaps-com-deploy-artifacts-<account ID>` and deploys [site.cfn.yaml](site.cfn.yaml) in `us-east-1`. Parameters keep the values that the stack has, and a new one starts with its default. Each run also publishes the current code of both functions.
 
    - **First time:** the workflow signs in with a role that the stack creates, so it cannot create the stack. An administrator of the AWS account creates the upload bucket and the stack once, with the parameters `HostedZoneId`, `SiteBucketName`, `GitHubOidcProviderArn` and `GitHubSubjectPrefix` (the prefix from step 1).
    - **Permissions:** the template gives the role only what the `deploy` workflow needs. An administrator adds the rest as the inline policy `deploy-stack`. It covers the two functions, the daily rule, the viewer-request function and the upload folder. A change to IAM, DNS, the table, the site bucket or the distribution needs more, so an administrator extends the policy first.
@@ -34,6 +36,12 @@ The `deploy` workflow publishes the mountain pages but not this function, which 
    | `CLOUDFRONT_DISTRIBUTION_ID` | `DistributionId` |
    | `VITE_POSTHOG_KEY` | PostHog public project key. Without it, the site sends no analytics. |
    | `VITE_POSTHOG_HOST` | `https://us.i.posthog.com` |
+   | `VITE_FIREBASE_PROJECT_ID` | ID of the Firebase project. All four Firebase values come from the settings of its web app. |
+   | `VITE_FIREBASE_API_KEY` | Web API key |
+   | `VITE_FIREBASE_AUTH_DOMAIN` | Domain for the Google window |
+   | `VITE_FIREBASE_APP_ID` | ID of the web app |
+
+   Without all four Firebase variables, the build has [no accounts and no shared notes](../docs/accounts.md#settings), and nobody can start a group. The workflow warns about each missing one.
 
 4. Add the stack output `DeployRoleArn` as the GitHub Actions repository secret `AWS_DEPLOY_ROLE_ARN`, never as a variable. It contains the AWS account ID, and the Actions logs of this repository are public. GitHub hides only secrets in them.
 
@@ -71,13 +79,14 @@ CloudFront sends `/api/ops/*` to a function that reads one resort's report on de
 
 CloudFront sends `/api/group/*` to a function that keeps the last position of friends who share a link. [Group sharing](../docs/group-sharing.md) explains the requests and the privacy rules.
 
-- **Access:** only this distribution can call the function. The function can read and write its own table and its log, and nothing else.
+- **Access:** only this distribution can call the function. In AWS, the function can read and write its own table and its log, and nothing else. It also reads Google's public keys, to check who is signed in.
+- **Accounts:** only people with an [account](../docs/accounts.md) can start a group. The parameter `FirebaseProjectId` names the project and must match `VITE_FIREBASE_PROJECT_ID`. The function has the same default as the template, so the `deploy` workflow alone is enough to require sign-in. Another project needs a stack update with that parameter.
 - **Load:** nothing is cached, so every request reaches the function. At most 20 copies of it run at once. The table is billed by request.
 - **Update:** the `deploy` workflow also publishes the `open-ski-maps-group-share` function code on pushes to `main`. It updates a function that the stack already has, and fails without one. Template or IAM changes still use step 2 of [Set up](#set-up).
-- **Check:** this starts an empty group, which expires after a day. The answer has a `roomId`. The log group is `/aws/lambda/open-ski-maps-group-share`.
+- **Check:** this asks for a group without signing in. The answer must be status 401 with "Sign in first", and nothing is stored. The log group is `/aws/lambda/open-ski-maps-group-share`.
 
   ```sh
-  curl -s -X POST -H 'content-type: application/json' \
+  curl -s -w '\n%{http_code}\n' -X POST -H 'content-type: application/json' \
     -H "x-amz-content-sha256: $(printf '{}' | sha256sum | cut -d' ' -f1)" \
     -d '{}' https://openskimaps.com/api/group/rooms
   ```
