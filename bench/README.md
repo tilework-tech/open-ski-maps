@@ -55,8 +55,8 @@ Shade now gets light from the sky and from sunlit snow around it. Snow has a she
 | --------------------------------- | -----: | ----: |
 | Mali-G57 cycles, near             |   22.2 |  22.3 |
 | Mali-G57 cycles, streamed         |   23.5 |  23.6 |
-| Adreno 630 instructions, near     |   2476 |  2549 |
-| Adreno 630 instructions, streamed |   2510 |  2664 |
+| Adreno 630 instructions, near     |   2476 |  2539 |
+| Adreno 630 instructions, streamed |   2510 |  2669 |
 | Register spills and fills         |      0 |     0 |
 
 Adreno still runs 6 waves at once. The texture unit of the Mali goes from 6.0 to 6.75 cycles, and arithmetic (FMA) stays the limit. What is the same for every pixel moved to uniforms, and the broad patches of the near ground come from a texture.

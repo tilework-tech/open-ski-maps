@@ -79,7 +79,7 @@ export const grainParsGLSL = `
 `;
 // How rough close snow is as a mirror, and how much of the light ice mirrors when
 // seen straight on.
-const ROUGH = 0.62,
+const ROUGH = 0.52,
   ICE = 0.018;
 /**
  * Reads both sizes. Small shapes fade by themselves before a pixel holds them.
@@ -164,7 +164,7 @@ export const driftGLSL = `
  tone+=clamp(ripple*.6,0.,.5)*mix(shade*vec3(.5,.62,.5),(snow-shade)*.5,smoothstep(.05,.7,sun+ripple*.3));
  if(rainAmount==0.){
   // What is mirrored does not enter the snow, so it replaces light and adds none.
-  tone=mix(tone,haze,(1.-timber)*.25*graze*max(0.,1.-shine));
+  tone=mix(tone,max(tone,haze),(1.-timber)*.25*graze*max(0.,1.-shine));
   tone+=(1.-timber)*shine*max(0.,1.+groomed*4.*pattern)*(1.2*snow-.25*tone);
  }
 `;
