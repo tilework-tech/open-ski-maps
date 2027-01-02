@@ -59,6 +59,8 @@ const sizes = {
   relief: { width: 1100, height: 800, options: { renderer: "2d" } },
 };
 // SMOOTH=1 draws smooth edges in every test, as on a graphics card.
+// The picture then gets smoother for 8 frames after a change, so tests that compare
+// exact pictures right away fail with it.
 // ONLY=stowe,burke checks some mountains. Every one takes about an hour.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
 const mountains = {

@@ -33,6 +33,8 @@ import {
 } from "../fixtures/resort.mjs";
 
 // SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
+// The picture then gets smoother for 8 frames after a change, so tests that compare
+// exact pictures right away fail with it.
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
 /**
