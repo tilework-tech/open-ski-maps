@@ -23,6 +23,17 @@ import { swap } from "./shader.js";
 import { createPicture } from "./picture.js";
 import { pacer } from "./pace.js";
 
+/** Let the browser answer the visitor between two long steps. */
+const breathe = () =>
+  new Promise((done) => {
+    // Timers of a tab in the background would take a second.
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => {
+      port1.close();
+      done();
+    };
+    port2.postMessage(null);
+  });
 /** The ground is drawn sharp when the view rested for this long, in ms. */
 const SETTLED = 100;
 /** After this many pictures with the same ground, a copy of it earns its memory. */
@@ -128,6 +139,21 @@ export async function world(
     state.unbindTexture();
   }
   depthOnly();
+  // A context that is lost and comes back while the map is built forgets all of it.
+  let forgot = false;
+  const forget = () => {
+    forgot = true;
+    // It has to be asked for its texture formats again.
+    maskFormat(context);
+    depthOnly();
+  };
+  canvas.addEventListener("webglcontextrestored", forget, { signal });
+  // Models are shared by all lifts, also by those of a map that leaves now.
+  signal.addEventListener("abort", disposeModels, { once: true });
+  const carryOn = async () => {
+    await breathe();
+    signal.throwIfAborted();
+  };
   light.castShadow = true;
   Object.assign(light.shadow.camera, {
     left: -3150,
@@ -158,6 +184,7 @@ export async function world(
   let land, lines; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
+  await carryOn();
   const snow = drawnGround(pack),
     transport = new T.Scene(),
     slopes = descents(pack, snow, state),
@@ -171,6 +198,7 @@ export async function world(
       },
       { snow, exits: slopes.exits },
     );
+  await carryOn();
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
@@ -973,19 +1001,11 @@ export async function world(
       stand.dispose();
     };
   }
-  // A context that is lost and comes back while the map waits forgets all of it.
-  let forgot = false;
-  const forget = () => {
-    forgot = true;
-    // It has to be asked for its texture formats again.
-    maskFormat(context);
-    depthOnly();
-  };
-  canvas.addEventListener("webglcontextrestored", forget, { signal });
   try {
     // Targets get their size before the GPU hears of them.
     resize();
     compile();
+    await carryOn();
     const rehearsed = rehearse();
     const prepared = await landing;
     land = landscape(scene, pack, prepared, context, light, means);
