@@ -121,7 +121,7 @@ void main(){
  vSpot=corner;
  // Lifts cover it, but the snow and the machine itself do not cut it off. So it is
  // as deep as a plane through the lamp that lies like the snow, but a bit nearer.
- // From afar it is before the treetops around, which would only fray its rim.
+ // From afar it is before the trees around, which would only fray its rim.
  vec2 across=size/vec2(projectionMatrix[0][0],projectionMatrix[1][1])/(.5*frame.xy);
  vec3 up=mat3(viewMatrix)*instanceMatrix[1].xyz,ray=vec3(here.xy/at.w+corner*across,-1.);
  float reach=across.y*at.w*3.,slant=dot(ray,up);
