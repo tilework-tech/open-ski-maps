@@ -78,7 +78,7 @@ test("an overview saves triangles per tree without losing a stand or thinning th
   assert.ok(far.counts.every((n) => n > 0));
 });
 
-test("a dense forest needs less than 1.25 bytes of instance data per tree", () => {
+test("a dense forest needs less than half a byte of instance data per tree", () => {
   const attributes = new Set(
     wood.group.children.flatMap(({ geometry }) =>
       Object.values(geometry.attributes).filter(
@@ -88,7 +88,7 @@ test("a dense forest needs less than 1.25 bytes of instance data per tree", () =
   );
   const bytes = sum([...attributes].map((a) => a.array.byteLength));
   assert.ok(
-    bytes < points.length * 1.25,
+    bytes < points.length * 0.5,
     bytes + " B for " + points.length + " trees",
   );
 });
@@ -180,7 +180,7 @@ test("nearby trees leave room for the rest of a large map", () => {
         .map((a) => a.array),
     ),
   );
-  assert.ok(sum([...arrays].map((a) => a.byteLength)) < 160000);
+  assert.ok(sum([...arrays].map((a) => a.byteLength)) < 100000);
   for (const g of meshes)
     assert.ok((g.index ?? g.attributes.position).count / 3 <= 180);
 });

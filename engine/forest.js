@@ -89,7 +89,7 @@ function cones(firstVertex) {
 }
 
 /** Draw the forest that `prepare` planted. `fine` is the streamed ground, if any. */
-export function forest({ places, rows, blocks, sprays }, gl, fine) {
+export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
   // Drivers built on Direct3D shade flat inputs faster from the first vertex.
   function convention() {
     const provoking = gl.getExtension("WEBGL_provoking_vertex");
@@ -135,9 +135,16 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
     }
     return materials.get(base);
   }
-  const hero = new T.Group(),
+  // Bound each batch by the blocks that the two search circles can touch.
+  // Every ELEVENTH tree in a block is a birch, even when the block is padded.
+  const largest = blocks.reduce((n, b) => Math.max(n, b.trees), 0),
+    span = ({ reach }) => Math.ceil((2 * reach) / blockSize) + 1,
+    touched = Math.min(blocks.length, span(FRONT) ** 2 + span(MIDDLE) ** 2),
+    hero = new T.Group(),
     species = [false, true].map((birch) => {
-      const mesh = new T.Mesh(boughs(SLOTS[1], birch));
+      const perBlock = birch ? Math.ceil(largest / ELEVENTH) : largest,
+        slots = Math.min(SLOTS[1], touched * perBlock),
+        mesh = new T.Mesh(boughs(slots, birch));
       mesh.name = "Snow boughs";
       mesh.visible = false;
       mesh.frustumCulled = false;
@@ -187,8 +194,8 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
         (!middle || bounds.distanceToPoint(focus) > MIDDLE.reach)
       )
         continue;
-      const { first } = geometry.attributes,
-        start = first.getX(0);
+      const { hidden } = geometry.attributes,
+        start = userData.start;
       for (let j = 0; j < userData.trees; j++) {
         const id = start + j,
           // Vary the reach by tree to avoid a visible ring.
@@ -204,7 +211,8 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
         crown.radius = size * 0.65 + 5;
         if (camera && !frustum.intersectsSphere(crown)) continue;
         const pick = (picks[n++] ??= {});
-        pick.first = first;
+        pick.hidden = hidden;
+        pick.id = id;
         pick.j = j;
         pick.amount = amount;
         levels[Math.min(511, Math.floor(amount * 512))]++;
@@ -226,13 +234,12 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
       swapped = false;
     for (let k = 0; k < n && count < SLOTS[1]; k++) {
       const pick = picks[k],
-        { first, j, amount } = pick;
+        { id, j, amount } = pick;
       if (amount <= held) continue;
       // Keep the list in order, with the chosen trees in front.
       picks[k] = picks[count];
       picks[count++] = pick;
-      const id = first.getX(0) + j,
-        kind = +(id % ELEVENTH === 0),
+      const kind = +(id % ELEVENTH === 0),
         now = (amount - held) / (1 - held),
         ids = species[kind].geometry.attributes.first,
         at = counts[kind]++;
@@ -257,17 +264,17 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
     if (!swapped) return;
     // One bit per cone in its 16-tree cluster. Only blocks that gained
     // or lost boughs need to send their small instance buffers again.
-    for (const first of masked) {
-      for (let k = 0; k < first.count; k++) first.setY(k, 0);
-      first.needsUpdate = true;
+    for (const hidden of masked) {
+      hidden.array.fill(0);
+      hidden.needsUpdate = true;
     }
     masked.clear();
     for (let k = 0; k < count; k++) {
-      const { first, j } = picks[k],
+      const { hidden, j } = picks[k],
         cluster = Math.floor(j / CLUSTER);
-      first.setY(cluster, first.getY(cluster) | (1 << (j % CLUSTER)));
-      first.needsUpdate = true;
-      masked.add(first);
+      hidden.array[cluster] |= 1 << (j % CLUSTER);
+      hidden.needsUpdate = true;
+      masked.add(hidden);
     }
   }
   const shrink = TIERS[0].far.radius / TIERS[0].radius;
@@ -289,6 +296,9 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
    return p.y>.1&&p.y<.7?vec3(p.x*${BIRCH.width},p.y+${BIRCH.raise}+${BIRCH.vary}*n.z,p.z*${BIRCH.width}):p;
  }
  void main() {
+ #ifndef BOUGHS
+ vec4 first=vec4(blockStart+float(gl_InstanceID*${CLUSTER}),hidden,heading);
+ #endif
  int id=int(first.x+member.x);
  vec4 spot=texelFetch(treePlaces,ivec2(id%${ROW},id/${ROW}),0);
  ${fine ? "spot.y+=rise(spot.xz);" : ""}
@@ -361,7 +371,18 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
  `,
     );
     shader.vertexShader =
-      "uniform highp sampler2D treePlaces;\nuniform vec4 treeView;\nattribute vec4 first;\nattribute vec4 stand;\nattribute vec4 bend;\nattribute vec3 member,lean;\n" +
+      `uniform highp sampler2D treePlaces;
+      uniform vec4 treeView;
+      #ifdef BOUGHS
+        attribute vec4 first;
+      #else
+        attribute float blockStart,hidden;
+        attribute vec2 heading;
+      #endif
+      attribute vec4 stand;
+      attribute vec4 bend;
+      attribute vec3 member,lean;
+      ` +
       (fine?.riseGLSL ?? "") +
       code;
   }
@@ -414,16 +435,37 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
   shadow.onBeforeCompile = place;
   shadow.customProgramCacheKey = () => "tree-shadow";
   const group = new T.Group();
-  for (const { first, stand, radius, trees } of blocks) {
+  // All blocks start at the same heading. One rotation table serves every
+  // block, so each cluster only needs its 16-bit visibility mask.
+  const longest = Math.ceil(largest / CLUSTER);
+  const turns = new Float32Array(longest * 2);
+  for (let i = 0; i < longest; i++) {
+    turns[2 * i] = Math.cos(i * CLUSTER * TURN);
+    turns[2 * i + 1] = Math.sin(i * CLUSTER * TURN);
+  }
+  const headings = new T.InstancedBufferAttribute(turns, 2);
+  for (const { start, stand, radius, trees } of blocks) {
     const g = new T.InstancedBufferGeometry(),
-      count = first.length / 4,
+      count = Math.ceil(trees / CLUSTER),
       stands = new Float32Array([...stand, trees]);
     g.setIndex(tree.index);
     for (const name of ["position", "normal", "bend", "lean", "member"])
       g.setAttribute(name, tree.attributes[name]);
+    g.setAttribute("heading", headings);
     g.setAttribute(
-      "first",
-      new T.InstancedBufferAttribute(first, 4).setUsage(T.DynamicDrawUsage),
+      "blockStart",
+      new T.InstancedBufferAttribute(
+        new Float32Array([start]),
+        1,
+        false,
+        count,
+      ),
+    );
+    g.setAttribute(
+      "hidden",
+      new T.InstancedBufferAttribute(new Uint16Array(count), 1).setUsage(
+        T.DynamicDrawUsage,
+      ),
     );
     g.setAttribute(
       "stand",
@@ -435,6 +477,7 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
     mesh.customDepthMaterial = shadow;
     mesh.castShadow = mesh.receiveShadow = true;
     mesh.userData.trees = trees;
+    mesh.userData.start = start;
     let drawn;
     mesh.onBeforeShadow = () => {
       drawn = [g.instanceCount, g.drawRange.start, g.drawRange.count];
