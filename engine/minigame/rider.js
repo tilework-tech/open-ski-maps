@@ -44,8 +44,8 @@ function sculpt(parent, material, build) {
   g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
   g.setAttribute(
     "color",
-    new T.Uint8BufferAttribute(
-      rgb.map((v) => Math.round(v * 255)),
+    new T.BufferAttribute(
+      Uint8Array.from(rgb, (v) => Math.round(v * 255)),
       3,
       true,
     ),
@@ -55,8 +55,8 @@ function sculpt(parent, material, build) {
   const normals = g.attributes.normal.array;
   g.setAttribute(
     "normal",
-    new T.Int8BufferAttribute(
-      normals.map((v) => Math.round(127 * v)),
+    new T.BufferAttribute(
+      Int8Array.from(normals, (v) => Math.round(127 * v)),
       3,
       true,
     ),

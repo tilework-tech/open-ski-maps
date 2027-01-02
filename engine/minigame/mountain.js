@@ -1,5 +1,4 @@
 import { EXAGGERATION as scale, DETAIL, clamp } from "../pack.js";
-import { drawnNodes } from "../lines.js";
 import { CENTI } from "../survey-tile.js";
 import { endpoints } from "../navigation.js";
 import { trees, surfaceType } from "./physics.js";
@@ -92,10 +91,10 @@ function park(jumps) {
 }
 
 // Reuse a numeric probe across the simulation and terrain call boundary.
-// Fetch all four corners at one call site to keep their heights unboxed.
+// Decode the four corners as in drawnNodes. Keeping this in the lazy chunk
+// avoids another export on the map entry and keeps numeric heights unboxed.
 function baseSampler(pack) {
-  const { size, radius, spacing } = pack,
-    { level, falls } = drawnNodes(pack);
+  const { size, radius, spacing, datum, demScale } = pack;
   const corners = new Float64Array(4);
   return (p) => {
     const u = Math.max(0, Math.min(size - 1 - 1e-9, (p[0] + radius) / spacing)),
@@ -104,8 +103,16 @@ function baseSampler(pack) {
       j = Math.floor(v),
       a = u - i,
       b = v - j;
-    for (let k = 0; k < 4; k++) corners[k] = level(i + (k & 1), j + (k >> 1));
-    p[2] = falls(i, j)
+    const { drawn, dem } = pack,
+      start = j * size + i;
+    for (let k = 0; k < 4; k++) {
+      const index = start + (k & 1) + (k >> 1) * size;
+      corners[k] = drawn
+        ? (drawn.levels[index] >> 1) * drawn.rise[0] + drawn.rise[1]
+        : (dem[index] * demScale - datum) * scale;
+    }
+    const falls = drawn ? drawn.levels[start] & 1 : (i + j + 1) & 1;
+    p[2] = falls
       ? corners[0] * (1 - Math.max(a, b)) +
         corners[3] * Math.min(a, b) +
         (a > b ? corners[1] : corners[2]) * Math.abs(a - b)

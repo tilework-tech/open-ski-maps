@@ -314,3 +314,20 @@ test("a ski bridge follows the four deck bays and its cross slope only inside th
   assert.ok(Math.abs(ground(5, 2) - (h + 2 + 0.16 + 0.21)) < 1e-6);
   assert.equal(ground(5, 6), drawnGround(invented)(5, 6));
 });
+
+test("the rider follows both packed terrain diagonals when the rendered mesh arrives", () => {
+  const pack = { size: 3, spacing: 1, radius: 1, mountain: { elevation: {} } };
+  const terrain = mountain({
+    pack,
+    scene: new T.Scene(),
+    land: { forest: { blocks: [] } },
+  });
+  pack.drawn = {
+    levels: new Uint16Array([11, 20, 24, 8, 13, 60, 78, 16, 28]),
+    rise: [0.25, -8],
+  };
+  const expected = drawnGround(pack);
+  for (const x of [-1.1, -0.75, -0.33, 0.06, 0.63, 1.1])
+    for (const z of [-1, -0.52, 0.34, 0.83, 1])
+      assert.ok(Math.abs(terrain.ground(x, z) - expected(x, z)) < 1e-9);
+});
