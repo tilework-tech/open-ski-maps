@@ -3,19 +3,15 @@ import { PEOPLE, connect, passengers, platforms } from "./passengers.js";
 import { SWAY, corral } from "./corral.js";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
-import {
-  constant,
-  details,
-  geometry,
-  liftMaterial,
-  numberPlates,
-} from "./astra/models.js";
+import { constant, details, geometry, numberPlates } from "./astra/models.js";
 import { show } from "./instances.js";
 import { distance } from "./navigation.js";
 import { liftLines } from "./liftlines.js";
 import { OPEN, picker } from "./lift-pick.js";
 import { rampGeometry } from "./ramps.js";
-import { ropes } from "./ropes.js";
+import { trim } from "./lift-trim.js";
+import { haulRopes } from "./lift-cables.js";
+import { hardware, liftLight, crevices } from "./lift-light.js";
 import { caster, disc, patches, tint } from "./shades.js";
 
 // The map exaggerates lift dimensions and speed to read at resort scale.
@@ -28,7 +24,8 @@ const white = new T.Color(0xffffff);
 // the middle one, and that into the distant one. Large parts keep their detail
 // longest.
 const STATION = [
-    [760, 1000],
+    // Finish the hardware and deck fades before the close station appears.
+    [575, 850],
     [1400, 1800],
   ],
   LANDING = [
@@ -537,11 +534,12 @@ export function createLifts(
           shadow(p.x, p.y, p.z, dx, dz, 2.6 * size, 1.25 * size, climb, 0),
       )
     : null;
-  const { mesh: lines, style } = ropes(cables);
+  const lighting = liftLight();
+  const { mesh: lines, style } = haulRopes(cables, lighting);
   if (cables.length) group.add(lines);
   const status = liftLines(paths);
   if (paths.length) group.add(status.group);
-  const material = liftMaterial();
+  const material = hardware(lighting);
   // Towers and stations only change with the camera or a status. Carriers move.
   const fixed = [],
     carriers = [shade],
@@ -553,7 +551,7 @@ export function createLifts(
         ["base", "top"].map((end) =>
           instanced(
             group,
-            geometry("landing-" + end, tier),
+            crevices(geometry("landing-" + end, tier), "landing-" + end),
             material,
             served.length,
             "terminal " + end,
@@ -621,6 +619,8 @@ export function createLifts(
   /** Build an instance pool. A sign with no lettering has no mesh. */
   function detail(part, tier = part.tier ?? "near") {
     const shape = geometry(part.kind, tier, part.look);
+    if (tier === "near") trim(shape, part.kind);
+    crevices(shape, part.kind);
     const suffix = tier === "near" ? " detail" : tier === "mid" ? " mid" : "";
     part.mesh =
       shape &&
@@ -631,6 +631,7 @@ export function createLifts(
       part.meshes.push(part.mesh);
       fresh.add(part.mesh);
       part.joints = shape.userData.joints.map(({ name, origin, shape }) => {
+        crevices(shape, name);
         const mesh = instanced(
           group,
           shape,
@@ -674,6 +675,30 @@ export function createLifts(
     dirty = true;
   const viewer = new T.Vector3(Infinity, Infinity, Infinity);
 
+  let visualNight = false;
+  function paint() {
+    for (const path of paths) {
+      path.tint.setHex(
+        path.selected
+          ? 0xfff2cd
+          : path.closed
+            ? 0x787e8e
+            : visualNight
+              ? 0x96b1de
+              : 0xffffff,
+      );
+      path.cable.setHex(
+        path.selected
+          ? 0xffb631
+          : path.closed
+            ? 0x525466
+            : visualNight
+              ? blue
+              : 0x241c36,
+      );
+      style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
+    }
+  }
   function update({
     visible = true,
     night = false,
@@ -691,34 +716,17 @@ export function createLifts(
       path.closed = !!closed?.(path.lift);
       path.stopped = path.closed && !path.lift.retired;
       path.minutes = wait?.(path.lift);
-      path.open = !path.closed && !path.lift.retired && !!reported?.(path.lift);
+      path.running = !path.closed && !path.lift.retired;
+      path.open = path.running && !!reported?.(path.lift);
       path.hour = night ? 21 : hour;
-      path.tint.setHex(
-        path.selected
-          ? 0xfff2cd
-          : path.closed
-            ? 0x787e8e
-            : night
-              ? 0x96b1de
-              : 0xffffff,
-      );
-      path.cable.setHex(
-        path.selected
-          ? 0xffb631
-          : path.closed
-            ? 0x525466
-            : night
-              ? blue
-              : 0x241c36,
-      );
     }
     dark = night;
     for (const line of served) {
       line.path.empty = undefined;
       line.found = false;
     }
+    paint();
     for (const path of paths) {
-      style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
       status.style(path, {
         shut: shut?.(path.lift),
         chosen: path.selected,
@@ -728,7 +736,7 @@ export function createLifts(
 
   // Write a heading, a scale and a position straight into the instance matrix.
   // `gone` is for `dissolve` in models.js.
-  function put(mesh, p, cos, sin, wide, tall, tint, gone = 0) {
+  function put(mesh, p, cos, sin, wide, tall, tint, gone = 0, running = false) {
     const m = mesh.instanceMatrix.array,
       at = mesh.count * 16;
     m[at] = m[at + 10] = cos * wide;
@@ -736,7 +744,8 @@ export function createLifts(
     m[at + 8] = sin * wide;
     m[at + 1] = m[at + 4] = m[at + 6] = 0;
     m[at + 3] = gone;
-    m[at + 7] = m[at + 9] = m[at + 11] = 0;
+    m[at + 7] = +running;
+    m[at + 9] = m[at + 11] = 0;
     m[at + 5] = tall;
     m[at + 12] = p.x;
     m[at + 13] = p.y;
@@ -757,6 +766,7 @@ export function createLifts(
     door,
     slope,
     spin,
+    running = false,
   ) {
     localFrame.identity();
     if (name === "Bullwheel") localFrame.makeRotationY(spin);
@@ -769,6 +779,7 @@ export function createLifts(
     }
     jointFrame.multiplyMatrices(base, localFrame);
     jointFrame.elements[3] = gone;
+    jointFrame.elements[7] = +running;
     mesh.setMatrixAt(mesh.count, jointFrame);
     mesh.setColorAt(mesh.count++, tint);
   }
@@ -869,7 +880,13 @@ export function createLifts(
     );
   }
   /** Where the light comes from, and the color and depth of shade in it. */
-  function sun({ x, y, z }, look) {
+  function sun(position, look) {
+    const { x, y, z } = position;
+    const night = lighting.set(position, look);
+    if (visualNight !== night) {
+      visualNight = night;
+      paint();
+    }
     const flat = Math.hypot(x, z) || 1,
       slant = flat / Math.max(y, 0.2 * flat);
     ray.x = x / Math.max(y, 0.2 * flat);
@@ -935,7 +952,7 @@ export function createLifts(
       .setPosition(pos);
     for (const [part, gone] of drawn)
       for (const j of part.joints ?? [])
-        joint(j, base, gone, path.tint, raised, door, slope, 0);
+        joint(j, base, gone, path.tint, raised, door, slope, 0, path.running);
   }
   /** Draw a model. Returns its parts, each with what is gone of it. */
   function place(model, p, cos, sin, sy, path, number, size = 1) {
@@ -946,7 +963,18 @@ export function createLifts(
       drawn = [];
     function show(part, gone) {
       const mesh = part.mesh === undefined ? detail(part) : part.mesh;
-      if (mesh) put(mesh, p, cos, sin, wide, tall, path.tint, gone);
+      if (mesh)
+        put(
+          mesh,
+          p,
+          cos,
+          sin,
+          wide,
+          tall,
+          path.tint,
+          gone,
+          path.running && part.meshes === carriers,
+        );
       if (part.plates)
         put(
           part.plates,
