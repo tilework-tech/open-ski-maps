@@ -1012,10 +1012,12 @@ const oneLift = async (t, setup) => {
 };
 /** How far a pixel is from the closest haul rope. */
 const fromCables = (cables) => {
-  // Each piece of rope has eight corners, and the first and last are opposite.
+  // Follow the edges the renderer draws, including bends shared by two spans.
   const pieces = [];
-  for (let i = 0; i < cables.length; i += 8)
-    pieces.push([cables[i], cables[i + 7]]);
+  for (let i = 0; i < cables.length; i += 3) {
+    const [a, b, c] = cables.slice(i, i + 3);
+    pieces.push([a, b], [b, c], [c, a]);
+  }
   return ([x, y]) =>
     Math.min(
       ...pieces.map(([[a, b], [c, d]]) => {

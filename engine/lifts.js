@@ -24,7 +24,8 @@ const white = new T.Color(0xffffff);
 // the middle one, and that into the distant one. Large parts keep their detail
 // longest.
 const STATION = [
-    [760, 1000],
+    // Finish the hardware and deck fades before the close station appears.
+    [575, 850],
     [1400, 1800],
   ],
   LANDING = [
