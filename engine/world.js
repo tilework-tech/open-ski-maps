@@ -669,7 +669,7 @@ export async function world(
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
     sky.fit(canvas.height);
     focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
-    land.fit(ratio, focal);
+    land?.fit(ratio, focal);
     dirty = true;
   }
   let frame,
@@ -971,9 +971,15 @@ export async function world(
       stand.dispose();
     };
   }
-  // A context that is lost and comes back while the map waits forgets this.
-  const forget = () => depthOnly();
+  // A context that is lost and comes back while the map waits forgets all of it.
+  let forgot = false;
+  const forget = () => {
+    forgot = true;
+    depthOnly();
+  };
   canvas.addEventListener("webglcontextrestored", forget, { signal });
+  // Targets get their size before the GPU hears of them.
+  resize();
   compile();
   const rehearsed = rehearse();
   try {
@@ -983,11 +989,11 @@ export async function world(
     transport.add(land.ripples);
     lines = snowLines(pack, prepared.lines, fine);
     compile();
+    // The GPU must not be asked to delete what it already forgot.
+    if (!forgot) rehearsed();
   } catch (error) {
     dispose();
     throw error;
-  } finally {
-    rehearsed();
   }
   canvas.removeEventListener("webglcontextrestored", forget);
   resize();

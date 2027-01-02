@@ -1164,6 +1164,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     document.fonts.ready,
     gl && idle(gl, signal),
   ]);
+  // The context can have gone while the heights were on their way.
+  if (gl?.isContextLost()) await idle(gl, signal);
   signal.throwIfAborted();
   // Now the heights are known.
   buildLabels();

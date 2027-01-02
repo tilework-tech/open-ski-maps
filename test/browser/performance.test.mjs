@@ -444,9 +444,12 @@ test("opening a large map keeps the page busy only briefly", async (t) => {
   assert.ok(best < OPENING_WORK, "work " + best.toFixed(2));
 });
 
-test("the page gets ahead while a worker still paints the ground", async (t) => {
-  // The worker asks for its canvas to paint the forest, which takes long on a
-  // phone. Here it waits until the test lets it go on.
+/**
+ * Open a map whose worker stops when it asks for the canvas to paint the forest,
+ * which takes long on a phone. Resolves once the page did all that it can without
+ * the worker. `go` lets that go on, and `opened` is the count of shaders by then.
+ */
+async function openSlowly(t) {
   let go;
   const held = new Promise((r) => (go = r)),
     ui = await openPage(t, undefined, {
@@ -484,20 +487,57 @@ test("the page gets ahead while a worker still paints the ground", async (t) => 
       .then(() => window.__probe.programs);
     window.opening.catch(() => {});
   }, pick("bolton-valley"));
-  const linked = () => ui.page.evaluate(() => window.__probe.programs);
   let early = 0;
   for (let i = 0, same = 0; i < 120 && same < 6; i++) {
     await ui.page.waitForTimeout(250);
-    const now = await linked();
+    const now = await ui.page.evaluate(() => window.__probe.programs);
     same = now && now === early ? same + 1 : 0;
     early = now;
   }
+  return {
+    ui,
+    early,
+    go,
+    opened: () => ui.page.evaluate(() => window.opening),
+  };
+}
+
+test("the page gets ahead while a worker still paints the ground", async (t) => {
+  const { ui, early, go, opened } = await openSlowly(t);
   go();
-  const all = await ui.page.evaluate(() => window.opening);
+  const all = await opened();
   t.diagnostic(`${early} of ${all} shaders`);
   // Phones need long for shaders, above all for those of the ground.
   assert.ok(early > 0.8 * all, `${early} of ${all} shaders on their way`);
   assert.deepEqual(ui.errors, []);
+});
+
+test("a graphics context that is lost while a worker paints only delays the map", async (t) => {
+  const { ui, go, opened } = await openSlowly(t);
+  await ui.page.evaluate(async () => {
+    const gl = window.renderers.at(-1).deref().getContext(),
+      lose = gl.getExtension("WEBGL_lose_context"),
+      event = (name) =>
+        new Promise((r) => gl.canvas.addEventListener(name, r, { once: true }));
+    const gone = event("webglcontextlost"),
+      back = event("webglcontextrestored");
+    lose.loseContext();
+    await gone;
+    await new Promise((r) => setTimeout(r, 50));
+    lose.restoreContext();
+    await back;
+  });
+  go();
+  await opened();
+  await ui.quiet();
+  const { draws, textures } = await ui.page.evaluate(() => ({
+    draws: window.__probe.draws,
+    textures: window.__probe.memory().textureBytes,
+  }));
+  assert.ok(draws > 20);
+  assert.ok(textures > 20e6, "the ground reached the new context");
+  assert.deepEqual(ui.errors, []);
+  await ui.close();
 });
 
 /**
@@ -1266,32 +1306,39 @@ test("a graphics context that is lost during loading only delays the map", async
     await ui.page.evaluate(
       async ([pause, slug]) => {
         window.lost = null;
+        const { prototype } = WebGL2RenderingContext,
+          { fenceSync } = prototype,
+          later = window.setTimeout,
+          lose = (canvas, extension) => {
+            canvas.addEventListener("webglcontextlost", () =>
+              later(() => extension.restoreContext(), pause),
+            );
+            extension.loseContext();
+          };
+        // Lose it once the map waits for the GPU, or while files still load. The
+        // map can come to that in one go, so be there before it starts.
+        if (!pause)
+          prototype.fenceSync = function (...args) {
+            prototype.fenceSync = fenceSync;
+            const { canvas } = this,
+              back = new Promise((r) =>
+                canvas.addEventListener("webglcontextrestored", r),
+              ),
+              extension = this.getExtension("WEBGL_lose_context");
+            // Let the map look again only when the context is back already.
+            window.setTimeout = (f, ...rest) =>
+              later(() => back.then(() => f()), ...rest);
+            queueMicrotask(() => lose(canvas, extension));
+            return fenceSync.apply(this, args);
+          };
         const opening = window.bench.open(slug);
-        while (!window.lost) await new Promise((r) => setTimeout(r, 1));
-        const canvas = window.lost.canvas,
-          lose = window.lost.getExtension("WEBGL_lose_context");
-        // Lose it once the map waits for the GPU, or while files still load.
-        const { fenceSync } = WebGL2RenderingContext.prototype,
-          later = window.setTimeout;
-        if (!pause) {
-          const back = new Promise((r) =>
-            canvas.addEventListener("webglcontextrestored", r),
+        if (pause) {
+          while (!window.lost) await new Promise((r) => setTimeout(r, 1));
+          lose(
+            window.lost.canvas,
+            window.lost.getExtension("WEBGL_lose_context"),
           );
-          await new Promise((r) => {
-            WebGL2RenderingContext.prototype.fenceSync = function (...args) {
-              r();
-              // Let the map look again only when the context is back already.
-              window.setTimeout = (f, ...rest) =>
-                later(() => back.then(() => f()), ...rest);
-              return fenceSync.apply(this, args);
-            };
-          });
         }
-        WebGL2RenderingContext.prototype.fenceSync = fenceSync;
-        canvas.addEventListener("webglcontextlost", () =>
-          later(() => lose.restoreContext(), pause),
-        );
-        lose.loseContext();
         await opening;
         window.setTimeout = later;
       },
