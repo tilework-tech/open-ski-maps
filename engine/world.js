@@ -248,6 +248,7 @@ export function world(
     const ratio = canvas.width / w;
     lines.look(cam.position, canvas, ratio, remoteness(orbit.getDistance()));
     lifts.lines.look(canvas, ratio, rt.depthTexture);
+    cats.look(canvas, ratio, rt.depthTexture);
     renderer.autoClear = false;
     renderer.render(lines.scene, cam);
     if (marks.visible) renderer.render(marks.scene, cam);
@@ -463,7 +464,12 @@ export function world(
       if (frac >= 1) flight = null;
     }
     if (dirty) settle();
-    const moved = cats.tick(clock, cam.position, dirty ? undefined : focal);
+    const moved = cats.tick(
+      clock,
+      cam.position,
+      dirty ? undefined : focal,
+      sight,
+    );
     const changed =
       lifts.tick(clock, cam, dirty ? undefined : focal, sight) || moved;
     // Once the view holds still for a few frames, light the streamed ground that
@@ -504,7 +510,8 @@ export function world(
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     if (started) plant();
-    cats.update(land.groom(state.previous), land.grooming(state));
+    land.groom(state.previous);
+    cats.update(land.grooming(state), state.style === 3);
     updateProps(state);
     highlight();
     light.position.set(

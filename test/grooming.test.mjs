@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { conditions } from "../engine/conditions.js";
+import { corduroy } from "../engine/grooming.js";
 import { createPack } from "../engine/pack.js";
+import { snowcats } from "../engine/snowcats.js";
 import { structures } from "../engine/structures.js";
 import { resort } from "./fixtures/resort.mjs";
 import { load } from "./packs.mjs";
@@ -91,39 +93,36 @@ test("lodge ridge rises above the eaves and glazed walls brighten after dark", (
   assert.ok(light(3) > day * 2);
 });
 
-test("groomer follows the slope, reverses, rests with its clock and leaves at midday", async () => {
-  const { snowcats } = await import("../engine/snowcats.js");
+/** Where the machines of a scene stand, as [x, z]. */
+function machines(scene) {
+  let bodies;
+  scene.traverseVisible((o) => {
+    if (o.isInstancedMesh && !(bodies?.geometry.index.count > 999)) bodies = o;
+  });
+  const at = new T.Matrix4();
+  return Array.from({ length: bodies?.count ?? 0 }, (_, i) => {
+    bodies.getMatrixAt(i, at);
+    return [at.elements[12], at.elements[14]];
+  });
+}
+/** A straight run that starts at x, z. */
+const run = (x, z, length, turn = 0) => ({
+  path: [
+    [x, z],
+    [x + length * Math.cos(turn), z + length * Math.sin(turn)],
+  ],
+});
+
+test("groomer follows the slope, reverses, rests with its clock and leaves at midday", () => {
   const scene = new T.Scene(),
     fleet = snowcats(scene, (x) => x * 0.25);
-  fleet.update(
-    [
-      {
-        path: [
-          [0, 0],
-          [100, 0],
-        ],
-      },
-    ],
-    true,
-  );
+  fleet.update([run(0, 0, 100)]);
   const center = (t) => {
     fleet.tick(t);
     return new T.Box3().setFromObject(scene).getCenter(new T.Vector3());
   };
-  const peak = () => {
-    let brightest = 0;
-    scene.traverseVisible((o) => {
-      if (o.isMesh) brightest = Math.max(brightest, o.material.color.r);
-    });
-    return brightest;
-  };
   const a = center(0),
-    flash = peak(),
     b = center(2000);
-  assert.ok(peak() < flash);
-  const low = peak();
-  center(2000);
-  assert.equal(peak(), low);
   assert.ok(b.distanceTo(a) > 1 && b.distanceTo(a) < 12);
   assert.ok((a.y - b.y) * (a.x - b.x) > 0);
   assert.deepEqual(center(2000), b);
@@ -135,25 +134,175 @@ test("groomer follows the slope, reverses, rests with its clock and leaves at mi
     samples.some((x, i) => x > samples[i - 1]) &&
       samples.some((x, i) => x < samples[i - 1]),
   );
-  fleet.update([], true);
-  assert.equal(fleet.visible, false);
-  fleet.update(
-    [
-      {
-        path: [
-          [0, 0],
-          [100, 0],
-        ],
-      },
-    ],
-    false,
-  );
+  fleet.update([]);
   assert.equal(fleet.visible, false);
   let seen = 0;
   scene.traverseVisible((o) => {
     if (o.isMesh) seen++;
   });
   assert.equal(seen, 0);
+});
+
+test("a large mountain gets more machines than a hill, and every part of it has some", () => {
+  const scene = new T.Scene(),
+    fleet = snowcats(scene, (x, z) => 0.3 * z);
+  const count = (runs) => {
+    fleet.update(runs);
+    fleet.tick(0);
+    return machines(scene);
+  };
+  assert.equal(count([run(0, 0, 400, 1)]).length, 1);
+  const hill = [0, 1, 2, 3, 4, 5].map((i) => run(100 * i, 0, 350, 1.5));
+  assert.ok(count(hill).length <= 4, "no crowd on a hill");
+  // Most runs, and the longest, lie in one corner of a large mountain.
+  const large = [];
+  for (const [x, z, runs] of [
+    [-3000, -3000, 30],
+    [3000, -3000, 6],
+    [-3000, 3000, 6],
+    [3000, 3000, 6],
+  ])
+    for (let i = 0; i < runs; i++)
+      large.push(run(x + 90 * i, z, runs > 6 ? 1400 : 900, 1.5));
+  const places = count(large);
+  assert.ok(places.length >= 8 && places.length <= 12, places.length + "");
+  assert.equal(new Set(places.map(String)).size, places.length);
+  const corners = new Set(places.map(([x, z]) => `${x > 0}, ${z > 0}`));
+  assert.equal(corners.size, 4);
+});
+
+test("machines go to slopes that one can see, and not to a longer road through the woods", () => {
+  const scene = new T.Scene(),
+    fleet = snowcats(scene, (x, z) => 0.3 * z + 0.02 * x),
+    roads = Array.from({ length: 12 }, (_, i) => run(0, -200 * i, 4000)),
+    slopes = Array.from({ length: 12 }, (_, i) => run(300 * i, 500, 800, 1.5));
+  fleet.update([...roads, ...slopes]);
+  fleet.tick(0);
+  const places = machines(scene);
+  assert.ok(places.length >= 8);
+  for (const [x, z] of places) assert.ok(z > 500, `a machine at ${x}, ${z}`);
+});
+
+test("machines out of view ask for no picture, and those in view do when they move or flash", () => {
+  const scene = new T.Scene(),
+    fleet = snowcats(scene, () => 0),
+    eye = new T.Vector3(0, 400, 1500);
+  const look = (x, z) => {
+    const cam = new T.PerspectiveCamera(36, 1.5, 4, 34000);
+    cam.position.copy(eye);
+    cam.lookAt(x, 0, z);
+    cam.updateMatrixWorld();
+    return new T.Frustum().setFromProjectionMatrix(
+      cam.projectionMatrix.clone().multiply(cam.matrixWorldInverse),
+    );
+  };
+  fleet.update([run(-200, 0, 400)], true);
+  const towards = look(0, 0),
+    away = look(0, 3000),
+    /** How many pictures ten seconds at rest take. */
+    pictures = (sight, focal) => {
+      let n = 0;
+      fleet.tick(0, eye, undefined, sight);
+      for (let t = 16; t < 10000; t += 16)
+        if (fleet.tick(t, eye, focal, sight)) n++;
+      return n;
+    };
+  assert.equal(pictures(away, 1400), 0);
+  const some = pictures(towards, 1400);
+  assert.ok(some > 10, "close enough to see it move: " + some);
+  // From afar only the beacon changes.
+  const few = pictures(towards, 20);
+  assert.ok(few > 5 && few < 25, "flashes alone: " + few);
+  // A resting clock needs no picture at all.
+  fleet.tick(9984, eye, undefined, towards);
+  assert.equal(fleet.tick(9984, eye, 1400, towards), false);
+});
+
+test("before the lights go out, machines work only where nobody skis under them", () => {
+  const raw = resort({ operations: undefined });
+  const trail = (id, lit, path) => ({
+    ...raw.trails.features[0],
+    id,
+    lit,
+    grooming: "classic",
+    path,
+  });
+  raw.trails.features = [
+    trail("lit", true, [
+      [0, 0],
+      [0, 1000],
+    ]),
+    trail("dark", false, [
+      [600, 0],
+      [600, 900],
+    ]),
+    // It ends at the foot of the lit run.
+    trail("joins", false, [
+      [-700, 300],
+      [0, 1000],
+    ]),
+    trail("beside", false, [
+      [15, 200],
+      [15, 800],
+    ]),
+  ];
+  raw.lifts.features = [];
+  raw.mountain.nightSkiing = { available: true, source: "fixture" };
+  const at = (pack, hour, auto = true, grooming = true) => {
+    const snow = corduroy(pack);
+    snow.update(false);
+    return snow.working({ auto, sky: { grooming, localHour: hour } });
+  };
+  const pack = createPack(raw),
+    evening = at(pack, 19.5);
+  assert.equal(evening.length, 2);
+  for (const { path } of evening)
+    for (const [x, z] of path)
+      assert.ok(Math.abs(x) > 30, `a machine may come to ${x}, ${z}`);
+  // Most of a run that only ends at the lights can be groomed.
+  const [[a, b], [c, d]] = evening
+    .map(({ path }) => [path[0], path.at(-1)])
+    .find(([from]) => from[0] < 0);
+  assert.ok(Math.hypot(a - c, b - d) > 800);
+  // All runs are free late at night, in the picture of a night, and by day none.
+  assert.equal(at(pack, 21.5).length, 4);
+  assert.equal(at(pack, 3).length, 4);
+  assert.equal(at(pack, 19.5, false).length, 4);
+  assert.equal(at(pack, 13, true, false).length, 0);
+  // Nobody skis on a lit run that is closed today.
+  pack.ops.use({
+    fetchedAt: new Date().toISOString(),
+    today: { lifts: {}, closedTrails: ["lit"] },
+  });
+  assert.equal(at(pack, 19.5).length, 4);
+  // Lights that no run is known to have could be anywhere.
+  for (const t of raw.trails.features) delete t.lit;
+  assert.equal(at(createPack(raw), 19.5).length, 0);
+});
+
+test("machines turn back before the station of a lift on their run", () => {
+  const raw = resort({ operations: undefined });
+  raw.mountain.nightSkiing = { available: false, source: "fixture" };
+  const [station] = raw.lifts.features.find(({ id }) => id === "cabin").path,
+    [x, z] = station;
+  raw.trails.features = [
+    {
+      ...raw.trails.features[0],
+      grooming: "classic",
+      path: [
+        [x, z - 900],
+        [x, z + 20],
+      ],
+    },
+  ];
+  const snow = corduroy(createPack(raw));
+  snow.update(false);
+  const [{ path }] = snow.working({
+    auto: true,
+    sky: { grooming: true, localHour: 23 },
+  });
+  for (const [, at] of path) assert.ok(z - at > 35, `${z - at} m away`);
+  assert.ok(path.at(-1)[1] - path[0][1] > 700, "most of the run is left");
 });
 
 test("skiers wear corduroy down through the day, and machines bring it back at night", async () => {

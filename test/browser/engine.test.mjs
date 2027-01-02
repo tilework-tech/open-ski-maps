@@ -5425,6 +5425,134 @@ test("machines wait until the last skiers under the lights are down", async (t) 
   assert.deepEqual(ui.errors, []);
 });
 
+/** How many pixels have the warm light of a machine, which no snow has at night. */
+const warmth = ({ data }, from = 0) => {
+  let n = 0;
+  for (let i = 4 * from; i < data.length; i += 4)
+    if (data[i] > 90 && data[i] > data[i + 2] + 30) n++;
+  return n;
+};
+/**
+ * Mounts a slope with one groomed run down its middle, far from the middle of
+ * the map, and nothing else. Each camera looks from that many meters away.
+ */
+async function mountMachine(ui, distances, { ground, time = "Night" } = {}) {
+  await ui.page.evaluate(
+    async ([distances, ground, time]) => {
+      const raw = resort(
+        { operations: undefined },
+        {
+          ground: (0, eval)(`(${ground ?? "(x) => 600 + 0.25 * x"})`),
+          trees: () => 0,
+        },
+      );
+      for (const list of [raw.lifts, raw.roads, raw.streams])
+        list.features = [];
+      raw.lodges.lodges = raw.lodges.places = raw.lodges.buildings = [];
+      raw.trails.features = [
+        {
+          ...raw.trails.features[0],
+          grooming: "classic",
+          path: [
+            [1000, 1400],
+            [1700, 1400],
+          ],
+        },
+      ];
+      raw.mountain.nightSkiing = { available: false, source: "fixture" };
+      // A machine starts at about a third of its run, and heads for larger x.
+      raw.mountain.cameras = distances.map((d) => ({
+        name: d + " m",
+        target: [1265, 1400],
+        eye: [0.5 * d, 0.5 * d, 0.7 * d],
+      }));
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({ time, weather: "Clear", layers: { trails: false } });
+    },
+    [distances, ground?.toString(), time],
+  );
+  await groundOnly(ui.page);
+  await ui.shaped();
+  return async (camera, name) => {
+    await ui.page.evaluate((camera) => map.camera(camera), camera);
+    await ui.frames();
+    await ui.frames();
+    return ui.shot(name);
+  };
+}
+
+for (const [device, size] of Object.entries({
+  desktop: { width: 1200, height: 800 },
+  phone: { width: 390, height: 844, dpr: 2, touch: true },
+}))
+  test(`machines shine at night from close up to an overview, wherever the map has its middle, on ${device}`, async (t) => {
+    for (const [time, date] of [
+      ["Night", Date.UTC(2026, 11, 27, 17)],
+      // Half past midnight at the resort.
+      ["Live", Date.UTC(2026, 11, 28, 5, 30)],
+    ]) {
+      const ui = await openPage(t, { ...size, date }),
+        shot = await mountMachine(ui, [90, 900, 4000], { time }),
+        seen = [];
+      for (const [i, name] of ["close", "medium", "overview"].entries())
+        seen.push(warmth(await shot(i, `machine ${device} ${time} ${name}`)));
+      t.diagnostic(JSON.stringify({ time, seen }));
+      const [close, medium, overview] = seen,
+        pixels = size.width * size.height * (size.dpr ?? 1) ** 2;
+      assert.ok(close > 0.01 * pixels, `${time}: ${close} close up`);
+      assert.ok(medium > 150, `${time}: ${medium} at 900 m`);
+      assert.ok(overview > 25, `${time}: ${overview} at 4 km`);
+      // It is a light on the mountain, and not a cloud over it.
+      assert.ok(overview < 0.002 * pixels, `${time}: ${overview} at 4 km`);
+      assert.deepEqual(ui.errors, []);
+    }
+  });
+
+test("the light of a machine lies on uneven snow as on even snow", async (t) => {
+  const size = { width: 900, height: 600 },
+    lit = [];
+  for (const [name, ground] of Object.entries({
+    even: (x) => 600 + 0.25 * x,
+    // Waves of 4 m in height across the run.
+    waves: (x) => 600 + 0.25 * x + 2 * Math.sin(x / 9),
+  })) {
+    const ui = await openPage(t, size),
+      shot = await mountMachine(ui, [150], { ground });
+    lit.push(warmth(await shot(0, "light on " + name)));
+    assert.deepEqual(ui.errors, []);
+  }
+  t.diagnostic(JSON.stringify(lit));
+  const [even, waves] = lit;
+  assert.ok(even > 4000, even + " lit pixels");
+  // The far side of a wave faces away from the lamps, so it stays darker.
+  assert.ok(waves > 0.6 * even, `${waves} of ${even} on waves`);
+});
+
+test("a hill between the eye and a machine hides its lights", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    // A wall of 300 m stands beside the run, towards the eye.
+    shot = await mountMachine(ui, [1600], {
+      ground: (x, z) => 600 + 300 * Math.max(0, 1 - Math.abs(z - 1750) / 120),
+    });
+  assert.equal(warmth(await shot(0, "machine behind a hill")), 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the beacon of a machine flashes while the map rests", async (t) => {
+  const ui = await openPage(t, { width: 600, height: 400, motion: true }),
+    shot = await mountMachine(ui, [900]),
+    seen = [];
+  const end = Date.now() + 60000;
+  // Pictures come at any time, so wait for one of each kind.
+  while (Math.max(...seen) < 1.3 * Math.min(...seen) || seen.length < 2) {
+    assert.ok(Date.now() < end, "no flash: " + seen);
+    seen.push(warmth(await shot(0, "beacon")));
+    await ui.page.waitForTimeout(170);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
 test("contour lines shape the overview and leave a close slope alone", async (t) => {
   const line = async (eye) => {
     const ui = await openPage(t, { width: 900, height: 600 });

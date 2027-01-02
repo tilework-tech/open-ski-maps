@@ -17,6 +17,9 @@ const MARGIN = 6;
 // A machine crosses whatever meets its run. This far to each side of the line,
 // corduroy stays whole.
 const LANE = 12;
+// Machines stay at least this far from lift stations and from people who ski at
+// night, in meters.
+const APART = 40;
 // Each cell holds whole 1/32 m of distance, and in its five low bits how much
 // corduroy there is.
 const METER = 32,
@@ -49,6 +52,37 @@ function simplify(path, slack) {
     }
   }
   return path.filter((_, k) => keep.has(k));
+}
+/** Visits places along a line, at most `step` meters apart. */
+function stroll(path, step, visit) {
+  path.forEach(([x, z], k) => {
+    const [a, b] = path[k - 1] ?? [x, z],
+      steps = Math.ceil(Math.hypot(x - a, z - b) / step) || 1;
+    for (let s = k ? 1 : steps; s <= steps; s++)
+      visit(a + ((x - a) * s) / steps, b + ((z - b) * s) / steps);
+  });
+}
+/**
+ * The longest part of each run that keeps some distance to all `places`, which
+ * are lines or single points. Runs without such a part are left out.
+ */
+function clearOf(places, runs) {
+  const key = (x, z) => Math.floor(x / APART) + "," + Math.floor(z / APART),
+    taken = new Set();
+  for (const path of places)
+    stroll(path, APART / 2, (x, z) => {
+      for (const dx of [-APART, 0, APART])
+        for (const dz of [-APART, 0, APART]) taken.add(key(x + dx, z + dz));
+    });
+  return runs.flatMap((run) => {
+    let best = [],
+      part = [];
+    stroll(run.path, APART / 2, (x, z) => {
+      if (taken.has(key(x, z))) part = [];
+      else if (part.push([x, z]) > best.length) best = part;
+    });
+    return best.length > 1 ? [{ ...run, path: simplify(best, 0.5) }] : [];
+  });
 }
 /** Rounds the bends of a mapped line, like a machine that turns on snow. */
 function rounded(path) {
@@ -388,13 +422,17 @@ export function corduroy(pack) {
     outside = pack.offmap.filter((f) => f.kind !== "track"),
     skied = { value: 0 },
     tint = { value: new T.Vector3() },
-    lit =
-      pack.mountain.nightSkiing?.available === true ||
-      pack.trails.some((t) => t.lit);
+    lights = pack.trails.filter((t) => t.lit),
+    lit = pack.mountain.nightSkiing?.available === true || lights.length > 0,
+    stations = pack.lifts.flatMap(({ path }) => [[path[0]], [path.at(-1)]]),
+    nobody = [];
   ribs.value.needsUpdate = true;
   let day,
     report,
     runs = [],
+    open, // Those with room for machines, and of these
+    early, // those that stay dark while people ski at night.
+    version,
     excluded = [],
     ready = false;
   const enabled = { value: false };
@@ -417,20 +455,38 @@ export function corduroy(pack) {
         snow.map((v, i) => much * (1.38 - (1.1 * shade[i]) / v)),
       );
     },
-    /** Whether machines work then. They wait until nobody skis under lights. */
-    working: ({ auto, sky }) =>
-      sky.grooming &&
-      !(lit && auto && sky.localHour > 12 && sky.localHour < LATE),
+    /**
+     * The runs that machines may be on then. While people ski under lights, they
+     * keep to the dark ones. Where nobody knows which runs have lights, they wait.
+     */
+    working({ auto, sky }) {
+      if (!sky.grooming) return nobody;
+      open ??= clearOf(stations, runs);
+      if (!(lit && auto && sky.localHour > 12 && sky.localHour < LATE))
+        return open;
+      if (!lights.length) return nobody;
+      if (!early || version !== pack.ops.version) {
+        version = pack.ops.version;
+        // Nobody skis on a run that is reported closed.
+        const busy = lights.filter((t) => !pack.ops.closed(t, day));
+        early = clearOf(
+          busy.map(({ path }) => path),
+          open.filter(({ trail }) => !busy.includes(trail)),
+        );
+      }
+      return early;
+    },
     update(previous) {
       const list = pack.ops.groomingList(previous);
       if (day === previous && report === list) return runs;
       day = previous;
       report = list;
       runs = [];
+      open = early = undefined;
       excluded = [...outside];
       for (const t of pack.trails) {
         const path = pack.ops.groomedPath(t, previous);
-        if (path) runs.push({ path });
+        if (path) runs.push({ path, trail: t });
         else excluded.push(t);
       }
       ready = false;

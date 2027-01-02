@@ -129,23 +129,22 @@ for (const kind of ["jump", "rail", "box", "pipe"])
 test("a groomer banks across a side slope so both tracks meet the snow", () => {
   const scene = new T.Scene(),
     fleet = snowcats(scene, (_, z) => 0.3 * z);
-  fleet.update(
-    [
-      {
-        path: [
-          [0, 0],
-          [200, 0],
-        ],
-      },
-    ],
-    true,
-  );
+  fleet.update([
+    {
+      path: [
+        [0, 0],
+        [200, 0],
+      ],
+    },
+  ]);
   fleet.tick(0);
   const clearance = [Infinity, Infinity],
     p = new T.Vector3(),
     m = new T.Matrix4();
   scene.traverseVisible((o) => {
-    if (!o.isMesh) return;
+    // Lights and shade on the snow have no tracks.
+    if (!o.isMesh || !o.geometry.attributes.normal?.array.length) return;
+    if (o.geometry.index.count < 999) return;
     o.getMatrixAt(0, m);
     const a = o.geometry.attributes.position;
     for (let i = 0; i < a.count; i++) {
