@@ -1159,13 +1159,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   borrow(cameras[0]);
   offerDays();
   conditions();
-  await Promise.all([
-    preparing.heights,
-    document.fonts.ready,
-    gl && idle(gl, signal),
-  ]);
-  // The context can have gone while the heights were on their way.
-  if (gl?.isContextLost()) await idle(gl, signal);
+  await Promise.all([preparing.heights, document.fonts.ready]);
   signal.throwIfAborted();
   // Now the heights are known.
   buildLabels();
@@ -1191,6 +1185,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   })(preparing);
   // The map may fail before it comes to this.
   ground.catch(() => {});
+  if (gl) await idle(gl, signal);
   engine = gl
     ? await world(canvas, gl, state, place, pack, ui, ground, options)
     : software(canvas, state, place, pack, ui, await ground);

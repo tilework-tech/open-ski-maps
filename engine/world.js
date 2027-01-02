@@ -81,6 +81,8 @@ export async function world(
   });
   // Reading compile logs blocks the main thread until the GPU catches up.
   renderer.debug.checkShaderErrors = !!import.meta.env?.DEV;
+  // The first texture would ask for this, and wait for a GPU that is busy by then.
+  renderer.capabilities.getMaxAnisotropy();
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -889,6 +891,24 @@ export async function world(
   }
   const compiling = () => renderer.info.programs.some((p) => !p.isReady());
   /**
+   * Wait for every shader. Reading a program's inputs would hold up the page until
+   * the GPU has caught up, so let it catch up first.
+   */
+  async function caughtUp() {
+    const pause = () => new Promise((r) => setTimeout(r, 8)),
+      gl = context;
+    while (!disposed && compiling()) await pause();
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (
+      !disposed &&
+      !gl.isContextLost() &&
+      gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED
+    )
+      await pause();
+    if (!disposed) gl.deleteSync(fence);
+  }
+  /**
    * Plant the stakes that the map has now. They rise once their shaders are on
    * the GPU, so that neither the start of a map nor any picture waits for them.
    */
@@ -904,20 +924,8 @@ export async function world(
     if (raised || !stakes.planted.length) return;
     raised = true;
     expectStake();
-    const pause = () => new Promise((r) => setTimeout(r, 8)),
-      gl = context;
-    while (!disposed && compiling()) await pause();
-    // Reading a program's inputs would hold up the page until the GPU has caught
-    // up, so let it catch up first.
-    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    gl.flush();
-    while (
-      !disposed &&
-      gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED
-    )
-      await pause();
+    await caughtUp();
     if (disposed) return;
-    gl.deleteSync(fence);
     readInputs();
     transport.add(stakes.group);
     repaint = true;
@@ -944,16 +952,22 @@ export async function world(
     bloom.blendMaterial,
   ])
     passes.add(new T.Mesh(quad, material));
-  /** Have the GPU compile whatever is there. What it has already costs nothing. */
+  /** Have the GPU compile all that needs no ground. */
   function compile() {
     renderer.setRenderTarget(rt);
     renderer.compile(scene, cam);
-    if (land?.spare) renderer.compile(land.spare, cam, scene);
     renderer.compile(passes, cam);
     renderer.setRenderTarget(null);
-    if (lines) renderer.compile(lines.scene, cam);
     renderer.compile(transport, cam);
     renderer.compile(picture.scene, cam);
+  }
+  /** The same for a ground that stands on a stage of its own. */
+  function compileGround(stage, { spare, ripples }) {
+    renderer.setRenderTarget(rt);
+    for (const root of [stage, spare])
+      if (root) renderer.compile(root, cam, scene);
+    renderer.setRenderTarget(null);
+    renderer.compile(ripples, cam, transport);
   }
   /** What the renderer and the page hold for this map. */
   function dispose() {
@@ -988,10 +1002,7 @@ export async function world(
         light,
         { ...means, add() {}, wake() {} },
       );
-    renderer.setRenderTarget(rt);
-    for (const root of [stage, stand.spare]) renderer.compile(root, cam, scene);
-    renderer.setRenderTarget(null);
-    renderer.compile(stand.ripples, cam, transport);
+    compileGround(stage, stand);
     return () => {
       for (const root of [stage, stand.ripples])
         root.traverse((o) => {
@@ -1008,11 +1019,16 @@ export async function world(
     await carryOn();
     const rehearsed = rehearse();
     const prepared = await landing;
-    land = landscape(scene, pack, prepared, context, light, means);
+    const stage = new T.Scene();
+    land = landscape(stage, pack, prepared, context, light, means);
     ({ fine } = land);
-    transport.add(land.ripples);
     lines = snowLines(pack, prepared.lines, fine);
-    compile();
+    compileGround(stage, land);
+    renderer.compile(lines.scene, cam);
+    // A context that came back has none of the shaders from before.
+    if (forgot) compile();
+    scene.add(...stage.children);
+    transport.add(land.ripples);
     // The GPU must not be asked to delete what it already forgot.
     if (!forgot) rehearsed();
   } catch (error) {
@@ -1028,7 +1044,7 @@ export async function world(
    * complete when the loading cover goes. Close-up lifts follow in idle time.
    */
   async function start() {
-    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    await caughtUp();
     if (disposed) return;
     // That waits for the GPU, so do it behind the cover and not when the weather
     // or a layer first needs a program.

@@ -49,7 +49,7 @@ const hasLights = (pack) =>
 const GROUND_STEPS = 3800,
   OTHER_STEPS = 1300;
 /** The most script for opening a map, compared to a fixed amount of arithmetic. */
-const OPENING_WORK = 6;
+const OPENING_WORK = 1.8;
 
 /**
  * What a fragment shader costs, from the SPIR-V that Chrome makes of it here:
@@ -416,12 +416,11 @@ test("shaders stay small enough for the compilers and registers of phones", asyn
 test("opening a large map keeps the page busy only briefly", async (t) => {
   const ui = await openPage(t);
   await ui.page.evaluate(() => {
-    // How long this computer takes for a fixed amount of plain arithmetic.
+    // A fixed amount of plain arithmetic, which shows how fast this computer is.
     window.pace = () => {
-      const start = performance.now();
       let sum = 0;
       for (let i = 1; i < 3e7; i++) sum += Math.sqrt(i) / (i % 7 || 1);
-      return performance.now() - start + (sum < 0);
+      return sum;
     };
     window.pace();
   });
@@ -430,13 +429,16 @@ test("opening a large map keeps the page busy only briefly", async (t) => {
       (await cdp.send("Performance.getMetrics")).metrics.find(
         (m) => m.name === "TaskDuration",
       ).value * 1000;
-  await cdp.send("Performance.enable");
+  // In time of the processor. The page works while the workers do, so on a computer
+  // with few processors, its tasks also wait for them.
+  await cdp.send("Performance.enable", { timeDomain: "threadTicks" });
   const shares = [];
   for (let i = 0; i < 5; i++) {
-    const pace = await ui.page.evaluate(() => window.pace()),
-      before = await busy();
+    const start = await busy();
+    await ui.page.evaluate(() => window.pace());
+    const before = await busy();
     await ui.open("village");
-    shares.push(((await busy()) - before) / pace);
+    shares.push(((await busy()) - before) / (before - start));
     await ui.close();
   }
   const best = Math.min(...shares);
