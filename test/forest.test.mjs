@@ -246,3 +246,51 @@ test("a birch branch supports the snow even when viewed edge on", () => {
     );
   }
 });
+
+test("equal-depth trees keep boughs across the full width of a desktop view", () => {
+  const camera = new T.PerspectiveCamera(36, 1, 1, 5000),
+    center = new T.Vector3(0, 15, 0);
+  camera.position.set(0, 615, 450);
+  camera.lookAt(center);
+  camera.updateMatrixWorld();
+  for (const [width, height] of [
+    [1440, 900],
+    [1920, 1080],
+    [2560, 1080],
+  ]) {
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+    const edge = 0.94 * camera.aspect * 750 * Math.tan(Math.PI / 10);
+    const grove = forest(arrange([-edge, 0, edge].map((x) => [x, 0, 0, 30])), {
+      getExtension: () => null,
+    });
+    grove.thin(camera.position, center, 0, camera);
+    assert.equal(
+      sum(grove.hero.children.map((mesh) => mesh.geometry.instanceCount)),
+      3,
+      width + " px, left, center and right crowns",
+    );
+    grove.dispose();
+  }
+});
+
+test("a shallow overview clears foreground boughs before the underlying stands thin", () => {
+  const camera = new T.PerspectiveCamera(36, 16 / 9, 1, 8000);
+  const grove = forest(arrange([[0, 0, -450, 30]]), {
+    getExtension: () => null,
+  });
+  camera.position.y = 30;
+  camera.updateMatrixWorld();
+  for (const [range, expected] of [
+    [800, 1],
+    [5000, 0],
+    [800, 1],
+  ]) {
+    grove.thin(camera.position, new T.Vector3(0, 30, -range), 0, camera);
+    assert.equal(
+      sum(grove.hero.children.map((mesh) => mesh.geometry.instanceCount)),
+      expected,
+    );
+  }
+  grove.dispose();
+});

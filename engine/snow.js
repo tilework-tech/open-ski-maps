@@ -89,7 +89,7 @@ export const grainGLSL = (map, level, streamed) => `
  vec4 grain=mix(EVEN,texture(grainMap,vec3(blown/14.3,0.)),shaped),swell=mix(EVEN,texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.)),shaped);
  // How much of a blotch lies here, where needles gather, how far tracks weave,
  // and the woods beside this place.
- float scrap=.27*grain.a+.53*swell.a+.2*grain.b,weave=swell.a;
+ float scrap=.33*grain.a+.31*swell.a+.36*grain.b,weave=swell.a;
  float beside=textureLod(${map},uv0+(vec2(swell.a,grain.a)-.5)*11./frame.x,${level}.).r;
  // How far drifts turn from a sun that stands low in its own direction.
  // Each size goes before its repeats would be close enough together to see.
@@ -131,9 +131,10 @@ export const woodsGLSL = (map, level, texel) => `
   timber=max(smoothstep(mix(.55,.72,coarse),1.,wood)*dense,.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood));
   // Close up, trees throw a pool of cool shade on the snow that fades out beside
   // them, and needles gather softly in it.
-  float pool=smoothstep(.08,.9,wood)*dense;
-  tone=mix(tone,shade*vec3(.66,.72,.8),.8*pool*(1.-coarse));
-  timber=mix(.8*pool*smoothstep(-.3,.34,wood-.45-scrap),timber,coarse);
+  float pool=smoothstep(.06,.94,wood)*dense;
+  float dapple=pool*(1.-coarse)*(.96-.58*scrap-.22*sun);
+  tone=mix(tone,shade*vec3(.58,.66,.78),dapple);
+  timber=mix(.66*pool*smoothstep(-.15,.17,wood-.55-scrap-.42*drift),timber,coarse);
  }
 `;
 
@@ -143,7 +144,7 @@ export const woodsGLSL = (map, level, texel) => `
  * they lie on, as if the sun stood low in the same direction.
  */
 export const driftGLSL = `
- float ripple=drift*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
+ float ripple=drift*(1.-.22*smoothstep(.1,.6,stand))*(1.-groomed);
  float worn=.5-.5*smoothstep(.8,2.4,pixel);
  // Almost white snow needs some shade before a slope in the sun can look brighter.
  tone=mix(tone,shade,clamp(.16*sun*worn-ripple*(night?1.:1.+.75*sun),0.,.66));
