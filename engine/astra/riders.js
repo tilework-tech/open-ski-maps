@@ -1,7 +1,7 @@
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { compact } from "../compact.js";
-import { upload } from "../instances.js";
+import { matrices, paintAt } from "../instances.js";
 import { swap } from "../shader.js";
 
 const ink = 0x131d34,
@@ -206,15 +206,24 @@ export function figures(scene, name, limit, downhill = false) {
     matrix = new T.Matrix4(),
     axis = new T.Vector3(0, 1, 0),
     joint = new T.Vector3(),
+    end = new T.Vector3(),
     delta = new T.Vector3();
+  function put(mesh, base, color) {
+    part.updateMatrix();
+    mesh.setMatrixAt(mesh.count, matrix.multiplyMatrices(base, part.matrix));
+    paintAt(mesh, mesh.count++, color);
+  }
+  function link(base, color) {
+    delta.subVectors(end, joint);
+    part.position.copy(joint).addScaledVector(delta, 0.5);
+    part.scale.set(1, delta.length(), 1);
+    part.quaternion.setFromUnitVectors(axis, delta.normalize());
+    put(legs, base, color);
+    joint.copy(end);
+  }
   /** `kit` and `grip` scale the skis or board and the poles, which come and go. */
   function draw(base, board, color, turn = 0, sit = 0, kit = 1, grip = 1) {
     if (torsos[0].count + torsos[1].count >= limit) return;
-    function put(mesh) {
-      part.updateMatrix();
-      mesh.setMatrixAt(mesh.count, matrix.multiplyMatrices(base, part.matrix));
-      mesh.setColorAt(mesh.count++, color);
-    }
     const bend = Math.abs(turn),
       lean = -0.39 * turn;
     // Keep skis against the slope and balance the upper body against gravity.
@@ -228,21 +237,21 @@ export function figures(scene, name, limit, downhill = false) {
       -0.19 - 0.17 * bend + 0.14 * sit + balance,
     );
     part.scale.setScalar(1);
-    put(torsos[+(board && sit < 0.5)]);
+    put(torsos[+(board && sit < 0.5)], base, color);
     part.rotation.set(0, 0, 0);
     const forward = 0.53 * sit;
     part.position.set(forward, 0, 0);
     if (kit > 0) {
       part.scale.setScalar(kit);
       part.rotation.set(0, board ? 0.19 * sit : 0, 0.095 * sit);
-      put(gear[+board]);
+      put(gear[+board], base, color);
       part.scale.setScalar(1);
     }
     if (poles && !board && grip > 0) {
       part.scale.setScalar(grip);
       part.position.set(0.078 + 0.13 * bend, hip - 0.34, side);
       part.rotation.set(lean, 0, 0.035 + balance);
-      put(poles);
+      put(poles, base, color);
       part.scale.setScalar(1);
     }
     if (spray && bend > 0.48) {
@@ -251,39 +260,40 @@ export function figures(scene, name, limit, downhill = false) {
       const width = T.MathUtils.smoothstep(bend, 0.48, 0.95);
       part.scale.set(1, width, width);
       if (turn < 0) part.rotation.y = -0.78;
-      put(spray);
+      put(spray, base, color);
     }
     for (const s of sides) {
       const spread = board ? 1 - sit : 0;
       joint.set(forward + spread * s * 0.275, 0.119, s * 0.14 * (1 - spread));
-      function link(x, y, z) {
-        delta.set(x, y, z).sub(joint);
-        part.position.copy(joint).addScaledVector(delta, 0.5);
-        part.scale.set(1, delta.length(), 1);
-        part.quaternion.setFromUnitVectors(axis, delta.normalize());
-        put(legs);
-        joint.set(x, y, z);
-      }
-      link(
+      end.set(
         0.165 + 0.081 * bend + 0.27 * sit + spread * s * 0.242,
         0.473 + 0.233 * sit - 0.05 * bend,
         s * 0.14 + side * 0.39,
       );
-      link(-0.061 + spread * s * 0.112, hip, side + s * 0.109 * (1 - spread));
+      link(base, color);
+      end.set(
+        -0.061 + spread * s * 0.112,
+        hip,
+        side + s * 0.109 * (1 - spread),
+      );
+      link(base, color);
     }
   }
   function clear() {
-    for (const mesh of meshes) {
+    for (let i = 0; i < meshes.length; i++) {
+      const mesh = meshes[i];
       mesh.count = 0;
       mesh.visible = false;
     }
   }
   function finish() {
-    for (const mesh of meshes)
+    for (let i = 0; i < meshes.length; i++) {
+      const mesh = meshes[i];
       if (mesh.count) {
         mesh.visible = true;
-        upload(mesh);
+        matrices(mesh);
       }
+    }
   }
   return { draw, clear, finish, meshes };
 }

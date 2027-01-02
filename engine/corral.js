@@ -1,7 +1,7 @@
 import * as T from "three";
 import { prop } from "./astra/prop.js";
 import { ACROSS, APART, BERM, GAP, RAMP } from "./approach.js";
-import { show } from "./instances.js";
+import { show, paintAt } from "./instances.js";
 import { disc, patches } from "./shades.js";
 
 // Local +X is uphill. Match the riders' taper, helmet and visor, with
@@ -262,7 +262,7 @@ export function corral(group, paths, snow, fresh, ramps = 0) {
             (snow(x + alongX, z + alongZ) - snow(x - alongX, z - alongZ))) /
           4;
         jackets.setMatrixAt(count, dummy.matrix);
-        jackets.setColorAt(count, jacketColors[(i * 5 + lane) % 7]);
+        paintAt(jackets, count, jacketColors[(i * 5 + lane) % 7]);
         closest = Math.min(closest, camera.distanceToSquared(dummy.position));
         count++;
       }

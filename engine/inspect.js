@@ -821,17 +821,18 @@ export function inspection({
         card.append(status);
       }
       if (lock) {
-        if (f.type === "trail" && (!state.layers.trails || !drawn(f, state))) {
+        const hiddenRun = f.type === "trail" && !drawn(f, state);
+        if (f.type === "trail" && (!state.layers.trails || hiddenRun)) {
           const revealLine = node(
             "button",
-            !shut
+            !hiddenRun
               ? "Show trails"
               : sure && !waiting
                 ? "Show closed runs"
                 : "Show this run",
           );
           revealLine.onclick = () => {
-            reveal(shut);
+            reveal(hiddenRun);
             show(f, x, y, true);
           };
           card.append(revealLine);
