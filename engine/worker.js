@@ -25,7 +25,9 @@ const parts = {
   },
   terrain({ raw, link }) {
     // The page can go on with the heights while this shapes the ground.
-    const finish = prepareTerrain(raw, (early) => self.postMessage({ early }));
+    const finish = prepareTerrain(raw, (early, water) =>
+      self.postMessage({ early, water }),
+    );
     link.onmessageerror = () => {
       throw new Error("The forest density got lost");
     };

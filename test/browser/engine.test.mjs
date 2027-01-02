@@ -5598,7 +5598,7 @@ for (const size of ["desktop", "phone"]) {
     await report({ groomedTrails: ["t1"] }, { reportedOn: "2026-12-26" });
     assert.match(await card("t1"), /groomed on Dec 26 resort report/i);
     assert.doesNotMatch(await card("t1"), /not listed/i);
-    assert.match(await card("t2"), /not listed as groomed on Dec 26/i);
+    assert.match(await card("t2"), /grooming not reported/i);
     for (const id of ["t1", "t2"])
       assert.doesNotMatch(await card(id), /groomed today/i);
 
@@ -6310,4 +6310,58 @@ test("3D sky separates sunrise, daylight, evening, night and storm light", async
     assert.ok(storm[2] - storm[0] < noon[2] - noon[0], weather);
   }
   assert.deepEqual(ui.errors, []);
+});
+
+test("roof snow changes from daylight to pink alpenglow and blue night", async (t) => {
+  const ui = await openPage(t, { width: 640, height: 480 });
+  await ui.page.evaluate(async () => {
+    const raw = resort();
+    raw.lodges.lodges = raw.lodges.places = [];
+    raw.lodges.buildings = [
+      {
+        height_m: 12,
+        path: [
+          [400, 390],
+          [440, 390],
+          [440, 450],
+          [400, 450],
+          [400, 390],
+        ],
+      },
+    ];
+    raw.mountain.cameras[0] = {
+      name: "Roof",
+      target: [420, 420],
+      eye: [0, 90, 1],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({
+      weather: "Clear",
+      layers: { lifts: false, trees: false, trails: false },
+    });
+  });
+  await groundOnly(ui.page);
+  await ui.shaped();
+  const tint = async (time) => {
+    await ui.page.evaluate((time) => map.set({ time }), time);
+    await ui.frames();
+    const { data, width } = await ui.shot("roof " + time);
+    // Look at the west pitch, facing the setting sun.
+    let red = 0;
+    for (let y = 210; y < 270; y++)
+      for (let x = 220; x < 260; x++) {
+        const at = 4 * (y * width + x);
+        red += data[at] - data[at + 2];
+      }
+    return red / 2400;
+  };
+  const day = await tint("Midday"),
+    dusk = await tint("Alpenglow"),
+    night = await tint("Night");
+  assert.deepEqual(ui.errors, []);
+  assert.ok(
+    night < 0 && dusk > day + 30 && night < dusk - 50,
+    JSON.stringify({ day, dusk, night }),
+  );
 });

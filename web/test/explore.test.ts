@@ -35,11 +35,11 @@ afterEach(() => {
   vi.resetModules()
 })
 
-/** The whole page at /explore, driven by what a visitor sees and presses. */
-async function explore() {
+/** The whole page, driven by what a visitor sees and presses. */
+async function explore(address = '/explore') {
   document.head.innerHTML = html.match(/<link rel="canonical"[^>]*>/)![0]
   document.body.innerHTML = html.match(/<body>([\s\S]*)<\/body>/)![1]
-  history.replaceState(null, '', '/explore')
+  history.replaceState(null, '', address)
   const map = document.querySelector<HTMLElement>('#atlas')!
   Object.defineProperty(map, 'clientWidth', { value: 1266 })
   Object.defineProperty(map, 'clientHeight', { value: 648 })
@@ -72,7 +72,7 @@ async function explore() {
         })
         .sort(),
     rows: () => [...document.querySelectorAll('tbody tr')].filter(shown).map((row) => row.querySelector('td')!.textContent!),
-    count: () => parseInt(document.querySelector('#live-count')!.textContent!),
+    count: () => document.querySelector('#live-count')!.textContent,
     type(text: string) {
       input.focus()
       input.value = text
@@ -95,6 +95,21 @@ function withCatalog(codes: string[], invented: [string, string, number[]][] = [
   vi.doMock('../../mountains/index.json', () => ({ default: [...real, ...more] }))
   return real
 }
+test('the homepage counts mountains and regions, and counts matches only once a visitor narrows them', async () => {
+  const page = await explore('/')
+  const regions = new Set(catalog.map((m) => m.region)).size
+  const stats = [...document.querySelectorAll('#stats span')].map((node) => node.textContent)
+  expect(stats).toEqual([`${catalog.length} mountains`, `${regions} regions`])
+  expect(page.count()).toBe('')
+  expect(document.querySelector('#site')!.textContent).not.toMatch(/live 3D maps?/i)
+  page.choose('New England')
+  expect(page.count()).toBe(inRegions(...NEW_ENGLAND).length + ' mountains')
+  page.choose('All regions')
+  expect(page.count()).toBe('')
+  // A search that leaves every mountain narrows nothing.
+  page.type('-')
+  expect(page.count()).toBe('')
+})
 test('the explorer starts with one short row of broad regions, and no states', async () => {
   withCatalog(['BC', 'QC', 'OR', 'UT', 'OH', 'NY', 'ME'])
   const page = await explore()
@@ -110,19 +125,18 @@ test('the explorer starts with one short row of broad regions, and no states', a
   ])
   expect(page.states()).toEqual([])
   expect(page.pressed()).toEqual(['All regions'])
-  expect(page.count()).toBe(7)
 })
 test('a broad region narrows the map and opens its states, and a state narrows it further', async () => {
   const page = await explore()
   page.choose('New England')
   expect(page.states()).toEqual(['All New England', 'Vermont', 'New Hampshire', 'Maine', 'Massachusetts', 'Connecticut', 'Rhode Island'])
   expect(page.pins()).toEqual(inRegions(...NEW_ENGLAND))
-  expect(page.count()).toBe(inRegions(...NEW_ENGLAND).length)
+  expect(page.count()).toBe(inRegions(...NEW_ENGLAND).length + ' mountains')
   expect(page.pressed()).toEqual(['New England', 'All New England'])
 
   page.choose('Vermont')
   expect(page.pins()).toEqual(inRegions('VT'))
-  expect(page.count()).toBe(inRegions('VT').length)
+  expect(page.count()).toBe(inRegions('VT').length + ' mountains')
   expect(page.pressed()).toEqual(['New England', 'Vermont'])
   expect(page.states()).toContain('Maine')
 
@@ -205,7 +219,7 @@ test('typing narrows the pins and lists mountains, and Enter opens the first one
   const page = await explore()
   page.type('Mt Baker')
   expect(page.pins()).toEqual(['Mt. Baker'])
-  expect(page.count()).toBe(1)
+  expect(page.count()).toBe('1 mountain')
   expect(page.options()).toHaveLength(1)
   const { liveOps } = catalog.find((m) => m.slug === 'mt-baker')!
   for (const text of ['Mt. Baker', 'Washington', liveOps ? 'Live data' : 'Map only']) expect(page.options()[0].textContent).toContain(text)
@@ -300,7 +314,7 @@ test('Escape and the clear button both bring every mountain back', async () => {
     expect(page.options()).toEqual([])
     expect(page.input.getAttribute('aria-expanded')).toBe('false')
     expect(page.pins()).toEqual(all)
-    expect(page.count()).toBe(all.length)
+    expect(page.count()).toBe('')
   }
 })
 test('the Enter that ends a word in an input method opens nothing', async () => {

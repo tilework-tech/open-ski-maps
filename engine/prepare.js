@@ -305,7 +305,7 @@ export function prepareMask(raw, want, createCanvas, sendDensity) {
 }
 /**
  * The second part. Returns a function that finishes it with the density. `share`
- * gets the grids as soon as the ground has its final heights.
+ * gets the grids and the water as soon as the ground has its final heights.
  */
 export function prepareTerrain(raw, share) {
   const { pack, fill } = outlinePack(raw),
@@ -316,14 +316,14 @@ export function prepareTerrain(raw, share) {
     );
   fill(grids);
   // Everything else here stands on the ground, so fit it to the water first.
-  const seated = seat(pack);
-  share?.(grids);
+  const water = shapeWater(pack, seat(pack));
+  share?.(grids, water);
   const relief = reliefPixels(pack),
     land = {
       relief,
       runs: steepRuns(relief, pack),
       ...ground(pack),
-      water: shapeWater(pack, seated),
+      water,
       noise: noisePixels(),
     };
   return (density) => ({

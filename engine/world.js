@@ -4,6 +4,8 @@ import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js"
 import { rehearsal } from "./prepare.js";
 import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
+import { crossings, deckSurface } from "./bridges.js";
+import { roads } from "./roads.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
@@ -53,9 +55,9 @@ function onProcessor(gl) {
 /**
  * The WebGL scene: terrain, forest, buildings, lifts and the camera.
  *
- * It starts once `pack` has its heights. `landing` is the promise of the rest
- * from `prepare`, which takes long on a phone. Until then, this builds all that
- * stands on the ground and has the GPU compile the shaders.
+ * It starts once `pack` has its heights and its `water` has a shape. `landing` is
+ * the promise of the rest from `prepare`, which takes long on a phone. Until then,
+ * this builds all that stands on the ground and has the GPU compile the shaders.
  */
 export async function world(
   canvas,
@@ -64,6 +66,7 @@ export async function world(
   place,
   pack,
   ui,
+  water,
   landing,
   { fetch } = {},
 ) {
@@ -183,11 +186,13 @@ export async function world(
       renderer.setRenderTarget(null);
     },
   };
-  let land, lines; // They wait for the workers.
+  let land, lines, streets; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   await carryOn();
-  const snow = drawnGround(pack),
+  // Skiers cross streams on bridges, so these belong to the snow.
+  const spans = crossings(pack, water),
+    snow = deckSurface(spans, drawnGround(pack), []),
     transport = new T.Scene(),
     slopes = descents(pack, snow, state),
     lifts = createLifts(
@@ -626,6 +631,7 @@ export async function world(
       night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
     );
     land.light();
+    streets.update(state);
     const key = [
       state.auto,
       light.position.x,
@@ -982,7 +988,17 @@ export async function world(
         if (o.isInstancedMesh) o.dispose();
       });
     disposeModels();
-    for (const item of [land, rt, bloom, picture, sky, lines, stakes, marks])
+    for (const item of [
+      land,
+      streets,
+      rt,
+      bloom,
+      picture,
+      sky,
+      lines,
+      stakes,
+      marks,
+    ])
       item?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
@@ -1022,6 +1038,8 @@ export async function world(
     const stage = new T.Scene();
     land = landscape(stage, pack, prepared, context, light, means);
     ({ fine } = land);
+    const { points } = prepared.lines;
+    streets = roads(stage, pack, { spans, points }, light, fine, orbit);
     lines = snowLines(pack, prepared.lines, fine);
     compileGround(stage, land);
     renderer.compile(lines.scene, cam);

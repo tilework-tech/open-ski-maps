@@ -7,8 +7,8 @@ import Preparer from "./worker.js?worker&inline";
  * Start two workers for one map while its files load. The returned function
  * takes a pack with compressed grids and resolves to what `prepare` makes. The
  * page does the work itself if it may not have workers. `land.lines` can be a
- * promise, because the lines follow a little later. `early` gets the grids of the
- * terrain as soon as they are there, which is long before the rest. They are not in
+ * promise, because the lines follow a little later. `early` gets the grids and the
+ * water of the terrain as soon as they are there, which is long before the rest. They are not in
  * the result then.
  */
 export function preparer(signal) {
@@ -44,7 +44,8 @@ export function preparer(signal) {
       new Promise((resolve, reject) => {
         worker.onmessage = ({ data }) => {
           if ("lines" in data) later(data.lines);
-          else if (data.early) early?.(Object.assign(shared, data.early));
+          else if (data.early)
+            early?.(Object.assign(shared, data.early), data.water);
           else resolve(data);
         };
         // A damaged pack ends up here too. The page then finds the same fault

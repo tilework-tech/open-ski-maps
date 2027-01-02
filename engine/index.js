@@ -156,17 +156,22 @@ export function mountSkiMap(container, source, options = {}) {
         { pack, fill } = outlinePack(raw);
       let known;
       const early = new Promise((r) => (known = r)),
-        preparing = prepare(raw, gl && { mask: maskFormat(gl) }, (grids) => {
-          fill(grids);
-          known();
-        }).then(async ({ grids, land }) => {
+        preparing = prepare(
+          raw,
+          gl && { mask: maskFormat(gl) },
+          (grids, water) => {
+            fill(grids);
+            known(water);
+          },
+        ).then(async ({ grids, land }) => {
           fill(grids);
           if (gl) land.forest.sprays = await sprays;
           return land;
         });
-      // The heights come long before the rest, unless the page does the work.
-      preparing.heights = Promise.race([early, preparing]);
-      preparing.heights.catch(() => {});
+      // The heights and the water come long before the rest, unless the page does
+      // the work.
+      preparing.water = Promise.race([early, preparing.then((l) => l.water)]);
+      preparing.water.catch(() => {});
       // The controls are built under the loading cover in the meantime.
       preparing.catch(() => {});
       map = await draw(pack, preparing, { canvas, gl }, ui, options, cleanups);
@@ -1159,7 +1164,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   borrow(cameras[0]);
   offerDays();
   conditions();
-  await Promise.all([preparing.heights, document.fonts.ready]);
+  const [water] = await Promise.all([preparing.water, document.fonts.ready]);
   signal.throwIfAborted();
   // Now the heights are known.
   buildLabels();
@@ -1187,7 +1192,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   ground.catch(() => {});
   if (gl) await idle(gl, signal);
   engine = gl
-    ? await world(canvas, gl, state, place, pack, ui, ground, options)
+    ? await world(canvas, gl, state, place, pack, ui, water, ground, options)
     : software(canvas, state, place, pack, ui, await ground);
   cleanups.push(() => engine.dispose());
   read(...(cameras[0].readout ?? cameras[0].target));

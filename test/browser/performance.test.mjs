@@ -2368,3 +2368,106 @@ test("fine ground comes back after the graphics context was lost", async (t) => 
   assert.ok(changed(before, await ui.picture()) < 0.01);
   assert.deepEqual(ui.errors, []);
 });
+
+for (const slug of ["breckenridge", "whistler-blackcomb", "vail", "killington"])
+  test(
+    "plowed roads and crossings draw in daylight and at night on " + slug,
+    async (t) => {
+      const ui = await openPage(t, { width: 390, height: 844, dpr: 2 });
+      await ui.open(slug);
+      await ui.page.evaluate(() => {
+        const r = renderers.at(-1).deref(),
+          render = r.render;
+        window.surfaces = new Map();
+        window.roadTriangles = new Map();
+        r.render = function (scene, ...args) {
+          for (const name of ["Plowed roads", "Road bridges", "Ski bridges"]) {
+            const o = scene.getObjectByName(name);
+            if (!o?.receiveShadow || surfaces.has(name)) continue;
+            if (name !== "Plowed roads" && !o.castShadow) continue;
+            surfaces.set(name, o);
+            const start = o.onBeforeRender;
+            let before;
+            o.onBeforeRender = function (...args) {
+              start.apply(this, args);
+              before = __probe.triangles;
+            };
+            o.onAfterRender = function () {
+              roadTriangles.set(name, __probe.triangles - before);
+            };
+          }
+          return render.call(this, scene, ...args);
+        };
+      });
+      for (const time of ["Midday", "Night"]) {
+        await ui.set({ time, weather: "Clear" });
+        await ui.frames(4);
+        const seen = await ui.page.evaluate(() => [...surfaces.keys()]);
+        for (const name of [
+          "Plowed roads",
+          "Road bridges",
+          ...(slug === "breckenridge" ? [] : ["Ski bridges"]),
+        ])
+          assert.ok(seen.includes(name), time + " " + name);
+        if (time === "Midday" && slug === "killington") {
+          const n = await ui.page.evaluate(() =>
+            [...roadTriangles.values()].reduce((sum, count) => sum + count, 0),
+          );
+          assert.ok(
+            n > 0 && n < 8000,
+            n + " asphalt and span triangles in the overview",
+          );
+        }
+        // A submitted batch can be entirely under the snow. Compare the
+        // same view with and without each surface, keeping the bulbs.
+        if (slug === "whistler-blackcomb") {
+          const names =
+            time === "Night"
+              ? ["Plowed roads"]
+              : ["Road bridges", "Ski bridges"];
+          for (const name of names) {
+            const picture = async (visible) => {
+              await ui.page.evaluate(
+                ([name, visible]) => {
+                  const ski = name === "Ski bridges",
+                    village = name === "Plowed roads";
+                  surfaces.get(name).visible = visible;
+                  Object.assign(bench.pack.mountain.cameras[0], {
+                    target: ski
+                      ? [-1807, -3493]
+                      : village
+                        ? [-1860, -3750]
+                        : [-1784, -3635],
+                    eye: ski
+                      ? [32, 24, -17]
+                      : village
+                        ? [90, 210, 220]
+                        : [13, 23, 35],
+                    elevation_m: undefined,
+                    narrow: { scale: 1 },
+                  });
+                  map.set({ layers: { trails: false } });
+                  map.camera(0);
+                },
+                [name, visible],
+              );
+              await ui.quiet();
+              return PNG.sync.read(await ui.page.locator("#map").screenshot());
+            };
+            const difference = changed(
+              await picture(false),
+              await picture(true),
+            );
+            assert.ok(difference > 0.003, name + " changed " + difference);
+          }
+        }
+      }
+      await ui.quiet();
+      const calls = await ui.page.evaluate(() => __probe.draws);
+      await ui.frames(10);
+      assert.equal(await ui.page.evaluate(() => __probe.draws), calls);
+      await ui.close();
+      assert.equal((await ui.memory()).bufferBytes, 0);
+      assert.deepEqual(ui.errors, []);
+    },
+  );

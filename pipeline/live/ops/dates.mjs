@@ -63,6 +63,10 @@ const midnight = (y, m, d) => {
 /** A moment in universal time, such as 2026-12-30T00:40:00Z. */
 const MOMENT = /\b20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z/g;
 
+/** A day in words, alone or after a time, as in "3:21 pm today". */
+const RELATIVE =
+  /^\s*(?:\d{1,2}:\d\d\s*[ap]\.?m\.?,?\s+)?(today|yesterday)\.?\s*$/i;
+
 /**
  * The first date in a text and its age in whole days, as { date, age }, or null when
  * there is none. A date without a year is the latest one that has passed, and
@@ -71,6 +75,12 @@ const MOMENT = /\b20\d\d-\d\d-\d\dT\d\d:\d\d(?::\d\d(?:\.\d+)?)?Z/g;
 export function reportDate(text, now, { dayFirst = false, timeZone } = {}) {
   // Late in the day it is already tomorrow in universal time.
   text = text.replace(MOMENT, (at) => localDate(new Date(at), timeZone));
+  const [, relative] = text.match(RELATIVE) ?? [];
+  if (relative) {
+    const age = /^today$/i.test(relative) ? 0 : 1,
+      time = Date.parse(localDate(now, timeZone)) - age * DAY;
+    return { date: new Date(time).toISOString().slice(0, 10), age };
+  }
   const [first] = patterns
     .flatMap(([pattern, read]) => {
       const found = text.match(pattern);

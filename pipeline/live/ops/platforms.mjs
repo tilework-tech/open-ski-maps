@@ -330,9 +330,11 @@ export function aspen(slug, name, folder, mountain, more) {
   };
 }
 
-/** The dashboard of Killington and Pico. */
+/**
+ * The dashboard of Killington and Pico. Its only date belongs to the snow report,
+ * which can stay unchanged for days while lifts and trails change.
+ */
 export const dashboard = {
-  updated: /Updated (\w+ \d+, 20\d\d)/,
   groups: [
     {
       kind: "lift",
@@ -356,7 +358,7 @@ export const dashboard = {
       status: attribute("[data-trail-status]", "data-trail-status"),
     },
   ],
-  snow: { fresh: "24 Hour" },
+  snow: { fresh: "24 Hour", updated: /Updated (\w+ \d+, 20\d\d)/ },
 };
 
 /** A report widget with one icon for the status and one for grooming. */
