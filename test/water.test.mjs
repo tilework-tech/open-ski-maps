@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { groundColors } from "../engine/palette.js";
-import { DirectionalLight } from "three";
+import { DirectionalLight, PerspectiveCamera } from "three";
 import { BUNDLE, PIECE, downhill, shapeWater } from "../engine/channels.js";
 import { contains } from "../engine/geometry.js";
 import { createPack } from "../engine/pack.js";
@@ -206,4 +206,37 @@ test("morning casts a warmer horizon than noon but keeps the ridges distinct", (
     morning = groundColors(1, { time: "Morning" });
   assert.ok(morning.haze[0] > noon.haze[0] && morning.haze[2] < noon.haze[2]);
   assert.ok(morning.haze[0] > morning.distant[0] + 0.25);
+});
+
+test("a pond behind the camera does not wake the picture", () => {
+  const raw = resort({}, { ground: () => 500 });
+  raw.streams.features = [
+    {
+      lake: true,
+      kind: "pond",
+      path: [
+        [-40, 45],
+        [40, 45],
+        [40, 90],
+        [-40, 90],
+      ],
+    },
+  ];
+  const pack = createPack(raw),
+    surface = water(pack, shapeWater(pack), {
+      uniforms: {},
+      sun: new DirectionalLight(),
+      pars: "",
+      air: "",
+    });
+  const camera = new PerspectiveCamera(50, 1, 1, 2000);
+  camera.position.set(0, pack.height(0, 0) + 30, 0);
+  const look = (z, time) => {
+    camera.lookAt(0, pack.height(0, 0), z);
+    camera.updateMatrixWorld();
+    return surface.tick(time, { x: 0, z: 0 }, 80, camera);
+  };
+  assert.equal(look(-60, 1000), false);
+  assert.equal(look(60, 2000), true);
+  surface.dispose();
 });

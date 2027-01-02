@@ -6,6 +6,8 @@ import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
 import { crossings, deckSurface } from "./bridges.js";
 import { roads } from "./roads.js";
+import { reflections } from "./water.js";
+import { volumetrics } from "./volumetrics.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
@@ -194,6 +196,7 @@ export async function world(
   };
   let land, lines, streets; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
+    lightAir = volumetrics(scene, pack, light),
     updateProps = structures(scene, pack);
   await carryOn();
   // Skiers cross streams on bridges, so these belong to the snow.
@@ -267,6 +270,10 @@ export async function world(
   // where the eye is, so it lasts until the eye moves.
   const hides = occluder(pack),
     picture = createPicture(rt),
+    mirror =
+      roomy && !navigator.maxTouchPoints
+        ? reflections(water, rt, picture.portion)
+        : null,
     ground = { depth: rt.depthTexture, portion: picture.portion },
     stakes = createStakes({ surface, hides, ground }),
     marks = createMarks({ surface, ground, radius });
@@ -295,6 +302,7 @@ export async function world(
     const ratio = canvas.width / w;
     rested = resting && !ui.still() ? rested + 1 : 0;
     lifts.lines.look(canvas, ratio, ground);
+    cats.look(canvas, ratio, ground);
     if (resting && picture.kept) picture.recall(renderer);
     else {
       picture.forget();
@@ -302,9 +310,13 @@ export async function world(
       lines.look(cam.position, canvas, ratio, remoteness(orbit.getDistance()));
     }
     renderer.autoClear = false;
-    if (!ride && !picture.kept) {
-      renderer.render(lines.scene, cam);
-      if (marks.visible) renderer.render(marks.scene, cam);
+    if (!picture.kept) {
+      if (mirror && state.layers.water && !state.layers.steepness)
+        renderer.render(mirror, cam);
+      if (!ride) {
+        renderer.render(lines.scene, cam);
+        if (marks.visible) renderer.render(marks.scene, cam);
+      }
       // The copy takes memory, which only pays while something moves on.
       if (rested > KEPT && roomy && share === 1) picture.keep(renderer);
     }
@@ -573,6 +585,7 @@ export async function world(
       clock,
       orbit.target,
       rest || !state.layers.water ? Infinity : orbit.getDistance(),
+      cam,
     );
     if (fine?.tick(t - lastFrame)) dirty = true;
     const pause = rest ? Infinity : t - lastFrame,
@@ -598,7 +611,7 @@ export async function world(
     // At rest, small steps of what moves wait until they add up to a quarter of a
     // CSS pixel. Nobody sees less, also where that is more than one real pixel.
     const patience = dirty ? undefined : (focal * w) / canvas.width;
-    const moved = cats.tick(clock, cam.position, patience);
+    const moved = cats.tick(clock, cam.position, patience, sight);
     const changed = lifts.tick(clock, cam, patience, sight) || moved;
     // Once the view holds still for a few frames, light the streamed ground that
     // now lies there. Shadows of the forest never depend on the view.
@@ -643,7 +656,8 @@ export async function world(
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     if (started) plant();
-    cats.update(land.groom(state.previous), land.grooming(state));
+    land.groom(state.previous);
+    cats.update(land.grooming(state), a.light === 3);
     // What only stands there takes the light that it is drawn in.
     const shown = { ...state, style: a.light };
     updateProps(shown);
@@ -698,6 +712,7 @@ export async function world(
           : 0xffffff,
     );
     land.light();
+    lightAir(state);
     streets.update(shown);
     const key = [
       state.auto,
@@ -1058,6 +1073,7 @@ export async function world(
     renderer.setRenderTarget(null);
     renderer.compile(transport, cam);
     renderer.compile(picture.scene, cam);
+    if (mirror) renderer.compile(mirror, cam);
   }
   /** The same for a ground that stands on a stage of its own. */
   function compileGround(stage, { spare, ripples }) {
@@ -1073,7 +1089,7 @@ export async function world(
     ride?.dispose();
     cancelAnimationFrame(frame);
     orbit.dispose();
-    for (const root of [scene, lines?.scene, transport])
+    for (const root of [scene, lines?.scene, transport, mirror])
       root?.traverse((o) => {
         o.geometry?.dispose();
         o.material?.dispose();
