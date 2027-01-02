@@ -327,8 +327,10 @@ export async function world(
     if (!picture.kept) {
       if (mirror && state.layers.water && !state.layers.steepness)
         renderer.render(mirror, cam);
-      renderer.render(lines.scene, cam);
-      if (marks.visible) renderer.render(marks.scene, cam);
+      if (!ride) {
+        renderer.render(lines.scene, cam);
+        if (marks.visible) renderer.render(marks.scene, cam);
+      }
       // The copy takes memory, which only pays while something moves on.
       if (rested > KEPT && roomy && share === 1) picture.keep(renderer);
     }
@@ -421,7 +423,7 @@ export async function world(
   function settle() {
     const { x, z } = cam.position,
       floor = height(x, z) + (fine?.rise(x, z) ?? 0) + 20;
-    if (cam.position.y < floor) {
+    if (!ride && cam.position.y < floor) {
       const range = orbit.getDistance();
       cam.position.y = floor;
       pushed += orbit.getDistance() - range;
@@ -466,13 +468,15 @@ export async function world(
     if (moved) sharpen(pace.share);
     else if (t - movedAt > SETTLED) sharpen(1);
     riders.tick(clock, cam, orbit.getDistance(), true);
-    const pitch = Math.PI / 2 - orbit.getPolarAngle();
+    if (ride) cam.getWorldDirection(v);
+    const pitch = ride ? -Math.asin(v.y) : Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
       0.5 - (Math.tan(pitch) * 0.5) / Math.tan((cam.fov * Math.PI) / 360);
     const f = Math.max(0.28, horizon + 0.2);
     const span = Math.min(1, ((w / h / f) * 750) / 4350);
     const delta = Math.sin(
-      orbit.getAzimuthalAngle() - Math.atan2(heroX, heroZ),
+      (ride ? Math.atan2(-v.x, -v.z) : orbit.getAzimuthalAngle()) -
+        Math.atan2(heroX, heroZ),
     );
     sky.aim(
       0.663 * (1 - span) +
@@ -489,6 +493,7 @@ export async function world(
       state.parkPins,
     );
     near = land.detail(cam, orbit.target, pushed);
+    ride?.draw();
     mark();
     if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
     if (renderer.shadowMap.needsUpdate) shadowNear = near;
@@ -498,7 +503,7 @@ export async function world(
     // some frames makes night lights flicker.
     if (hdr && state.sky.light !== 1) bloom.render(renderer, null, rt);
     composite();
-    overlay();
+    if (!ride) overlay();
   }
   function sharpen(next) {
     if (next === share) return;
@@ -523,7 +528,52 @@ export async function world(
       cam.position.distanceTo(orbit.target),
     );
   }
+  let ride, pending;
+  async function drop(point, board = false, button) {
+    if (!started || pending || ride || disposed || ui.$("#editor").open) return;
+    const token = (pending = {});
+    if (button) button.disabled = true;
+    try {
+      const { start } = await import("./minigame/index.js");
+      if (disposed || token !== pending) return;
+      flight = null;
+      keys.clear();
+      const offset = pushed;
+      pushed = 0;
+      ride = start({
+        scene,
+        cam,
+        orbit,
+        pack,
+        land,
+        state,
+        ui,
+        snow,
+        light,
+        point,
+        board,
+        exit() {
+          ride.dispose();
+          ride = null;
+          pushed = offset;
+          dirty = true;
+        },
+      });
+    } catch (error) {
+      if (!disposed && token === pending) {
+        if (button) button.textContent = "Retry drop";
+        else console.warn("Could not load the downhill game", error);
+      }
+    } finally {
+      if (token === pending) pending = null;
+      if (button) button.disabled = false;
+    }
+  }
   function render(t) {
+    if (ride) {
+      ride.frame((t - lastFrame) * 0.001);
+      dirty = true;
+    }
     if (keys.size) {
       const dt = Math.min(0.05, (t - lastFrame) * 0.001);
       const direction = cam.getWorldDirection(new T.Vector3());
@@ -711,6 +761,7 @@ export async function world(
     prepare();
   }
   function move(target, pos, instant = false) {
+    if (ride) return;
     if (instant || ui.still()) {
       flight = null;
       orbit.target.copy(target);
@@ -774,6 +825,13 @@ export async function world(
     clock = 0,
     panAnchor;
   const keys = new Set();
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape") pending = null;
+    },
+    { signal },
+  );
   const key = (e) =>
     ({ arrowup: "w", arrowdown: "s", arrowleft: "a", arrowright: "d" })[
       e.key.toLowerCase()
@@ -782,6 +840,8 @@ export async function world(
     "keydown",
     (e) => {
       if (
+        !started ||
+        ride ||
         ui.typing(e) ||
         !ui.listening() ||
         e.ctrlKey ||
@@ -792,6 +852,10 @@ export async function world(
         return;
       e.preventDefault();
       flight = null;
+      if (e.shiftKey && e.key.toLowerCase() === "s") {
+        if (!e.repeat) drop();
+        return;
+      }
       keys.add(key(e));
     },
     { signal },
@@ -1060,6 +1124,7 @@ export async function world(
   /** What the renderer and the page hold for this map. */
   function dispose() {
     disposed = true;
+    ride?.dispose();
     cancelAnimationFrame(frame);
     orbit.dispose();
     for (const root of [scene, casters.group, lines?.scene, transport, mirror])
@@ -1211,6 +1276,7 @@ export async function world(
   }
   return {
     start,
+    drop,
     redraw: () => (dirty = true),
     /** Put the ring at a place, as [x, z], or take it away. */
     spot(place) {

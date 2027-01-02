@@ -1,0 +1,141 @@
+import * as T from "three";
+import { EXAGGERATION as scale } from "../pack.js";
+import { origin, mountain } from "./mountain.js";
+import { simulate } from "./physics.js";
+import { rider } from "./rider.js";
+import { effects, wind } from "./effects.js";
+import { controls } from "./controls.js";
+
+export function start(context) {
+  const { cam, orbit, scene, ui, state, board, light } = context,
+    [x, z] = origin(context),
+    terrain = mountain(context),
+    s = simulate(terrain, x, z, board),
+    saved = cam.clone(),
+    target = orbit.target.clone(),
+    root = new T.Group(),
+    pose = rider(root),
+    snow = effects(root, terrain.ground, light),
+    input = controls(context, s, reset),
+    sound = wind();
+  orbit.enabled = false;
+  cam.clearViewOffset();
+  cam.near = 0.1;
+  root.traverse((o) => {
+    if (o.material) o.material.name = "Downhill" + o.material.type;
+  });
+  scene.add(root);
+  let heading, pitch, range, bank, view, elapsed;
+  const focus = new T.Vector3();
+  function reset() {
+    s.reset();
+    snow.clear();
+    view = null;
+  }
+  function camera(dt) {
+    const snap = view !== input.first;
+    view = input.first;
+    const follow = snap ? 1 : 1 - Math.exp(-dt * (view ? 12 : 6));
+    if (snap) {
+      heading = s.heading;
+      range = 5;
+      bank = 0;
+      pitch = 0;
+    }
+    const change = s.heading - heading;
+    heading += Math.atan2(Math.sin(change), Math.cos(change)) * follow;
+    const dx = -Math.sin(heading),
+      dz = Math.cos(heading),
+      boost = Math.min(1, s.speed / 25),
+      y = s.y * scale,
+      look = 7 + boost * 9,
+      grade = (terrain.ground(s.x + dx * look, s.z + dz * look) - y) / look;
+    pitch += (Math.atan(grade) - pitch) * follow;
+    range +=
+      ((view ? 0 : cam.aspect < 0.85 ? 5.35 : 4.85) +
+        boost * (view ? 0 : 1.3) -
+        range) *
+      follow;
+    bank += (s.lean * 0.052 - bank) * follow;
+    const horizontal = range * Math.cos(pitch);
+    const px = s.x - dx * horizontal,
+      pz = s.z - dz * horizontal;
+    let eye = Math.max(
+      terrain.ground(px, pz) + 1.35,
+      y + (view ? 1.58 : 2.12) - range * Math.sin(pitch),
+    );
+    if (!view)
+      for (let i = 1; i < 4; i++) {
+        const t = i * 0.25;
+        eye = Math.max(
+          eye,
+          y +
+            1 +
+            (terrain.ground(
+              s.x - dx * horizontal * t,
+              s.z - dz * horizontal * t,
+            ) +
+              0.45 -
+              y -
+              1) /
+              t,
+        );
+      }
+    cam.position.set(px, eye, pz);
+    orbit.target.set(s.x, y, s.z);
+    if (view)
+      focus.set(
+        s.x + dx * look,
+        eye + Math.tan(pitch) * look + 0.6,
+        s.z + dz * look,
+      );
+    else focus.set(s.x, y + 1.13 + 0.42 / Math.cos(pitch), s.z);
+    cam.lookAt(focus);
+    cam.rotateZ(bank);
+    cam.fov +=
+      ((cam.aspect < 0.85 ? 69 : 54) + boost * 13 + (view ? 12 : 0) - cam.fov) *
+      follow;
+    cam.updateProjectionMatrix();
+  }
+  return {
+    frame(dt) {
+      dt = document.hidden ? 0 : Math.max(0, Math.min(0.2, dt));
+      s.advance(dt, input);
+      camera(dt);
+      elapsed = dt;
+      sound?.pass(s.whoosh);
+    },
+    // The current survey window and park instances are ready now.
+    draw() {
+      s.contact();
+      pose(s, input, input.first);
+      snow.frame(s, elapsed, state.sky.light === 3, input.first);
+      input.update(elapsed);
+    },
+    dispose() {
+      sound?.dispose();
+      input.dispose();
+      terrain.dispose();
+      root.removeFromParent();
+      const released = new Set();
+      root.traverse((o) => {
+        if (o.isInstancedMesh) o.dispose();
+        for (const resource of [o.geometry, o.material, o.material?.map]) {
+          if (resource && !released.has(resource)) {
+            resource.dispose();
+            released.add(resource);
+          }
+        }
+      });
+      const aspect = cam.aspect;
+      cam.copy(saved);
+      if (aspect !== saved.aspect) {
+        cam.aspect = aspect;
+        cam.fov = aspect < 0.86 ? 53 : 36;
+        cam.updateProjectionMatrix();
+      }
+      orbit.target.copy(target);
+      orbit.enabled = true;
+    },
+  };
+}

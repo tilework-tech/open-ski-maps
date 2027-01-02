@@ -540,6 +540,8 @@ ${contourGLSL}`,
   const rivers = water(pack, land.water, { ...air, fine, sun });
   scene.add(rivers.group);
   return {
+    forest: land.forest,
+    snow,
     air,
     /** Streamed ground, or null. */
     fine,

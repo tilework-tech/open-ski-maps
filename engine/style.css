@@ -1977,6 +1977,7 @@ a[role="button"] {
   #notes button,
   #placeNote,
   #feature .actions button,
+  #feature .launch :is(button, select),
   #feature .beta button,
   #lodge .beta button {
     min-height: 44px;
@@ -3779,4 +3780,24 @@ a[role="button"] {
   font: 500 11px "Manrope Variable";
   letter-spacing: 0;
   text-transform: none;
+}
+
+#feature .launch {
+  display: flex;
+  clear: both;
+  gap: 6px;
+  padding: 8px 0;
+}
+#feature .launch button {
+  flex: 1;
+  margin: 0;
+  background: var(--gold);
+  color: #201c30;
+}
+#feature .launch select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: white;
+  background: #302d42;
+  padding: 6px;
 }
