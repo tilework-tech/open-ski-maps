@@ -151,7 +151,7 @@ function grade({ dem, size, spacing, radius, roads }) {
   for (const { path } of roads)
     for (let n = 1; n < path.length; n++) {
       const [[x, z], [u, v]] = [path[n - 1], path[n]],
-        steps = Math.ceil(Math.hypot(u - x, v - z) / ROAD) || 1;
+        steps = Math.ceil((2 * Math.hypot(u - x, v - z)) / ROAD) || 1;
       for (let s = 0; s <= steps; s++)
         for (const a of [-ROAD, ROAD])
           for (const b of [-ROAD, ROAD])
