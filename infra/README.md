@@ -26,15 +26,20 @@ The `deploy` workflow publishes the mountain pages but not this function, which 
    - **After a failure:** CloudFormation rolls the stack back, which can also restore older function code. Run the `deploy` workflow to publish the current code again.
    - **Waiting:** the workflow shares a queue with `deploy`. GitHub keeps only the newest waiting run and cancels the older one, so start it when no `deploy` run is waiting. If a merge cancels it, start it again.
 
-3. Add these GitHub Actions repository variables. The first three are stack outputs.
+3. Add these GitHub Actions repository variables. The first two are stack outputs.
 
    | Variable | Value |
    | --- | --- |
    | `SITE_BUCKET` | `SiteBucketName` |
    | `CLOUDFRONT_DISTRIBUTION_ID` | `DistributionId` |
-   | `AWS_DEPLOY_ROLE_ARN` | `DeployRoleArn` |
    | `VITE_POSTHOG_KEY` | PostHog public project key. Without it, the site sends no analytics. |
    | `VITE_POSTHOG_HOST` | `https://us.i.posthog.com` |
+
+4. Add the stack output `DeployRoleArn` as the GitHub Actions repository secret `AWS_DEPLOY_ROLE_ARN`, never as a variable. It contains the AWS account ID, and the Actions logs of this repository are public. GitHub hides only secrets in them.
+
+   ```sh
+   gh secret set AWS_DEPLOY_ROLE_ARN --repo OWNER/REPO
+   ```
 
 ## Deploy
 
