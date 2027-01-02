@@ -136,7 +136,7 @@ Stakes first compiled behind the loading cover, which made a start in Backcountr
 
 ## Shaders on phones
 
-Run [phones.mjs](phones.mjs) before and after any change to the ground or forest shaders. The report includes the fragment program for each ground pass and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
+Run [phones.mjs](phones.mjs) before and after any change to the ground, forest or sky shaders. The report includes the fragment programs of each ground pass and of the sky, and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
 
 ```sh
 # Debian: build-essential meson ninja-build flex bison pkg-config python3-mako libdrm-dev
@@ -164,6 +164,8 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | Now                |                2460 |        22.1 |              0 |
 
 The shader of the streamed ground went from 22.0 to 23.3 cycles, and still has no fills and 6 waves at once.
+
+The shader of the sky went from 622 to 576 instructions on Adreno, and from 6.2 to 6.3 cycles on Mali. It still has no fills and 16 waves at once, because the wisps come first, while most registers are free.
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 
