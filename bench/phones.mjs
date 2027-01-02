@@ -164,6 +164,7 @@ try {
         subject = fragment.includes("flowTime") ? "ripples" : "water";
       else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
       else if (fragment.includes("mirrorDepth")) subject = "reflection";
+      else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
       else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
