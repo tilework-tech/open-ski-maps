@@ -3,6 +3,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { build } from 'vite'
+import { outline } from './outline.mjs'
 
 const root = new URL('../../', import.meta.url)
 const out = new URL('dist-village-lambda/', root)
@@ -24,22 +25,7 @@ await build({
 })
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, root), 'utf8'))
-/** Where a map is, where its lifts start, and which places it shows already. */
-function outline(slug) {
-  const layer = (name) => read(`mountains/${slug}/pack/${name}.json`)
-  const { projection, radius_m: radius } = layer('mountain'),
-    { lodges, places } = layer('lodges')
-  const [lat, lon] = projection.origin,
-    [perLat, perLon] = projection.metersPerDegree
-  const locate = ([x, z]) => [+(lat - z / perLat).toFixed(5), +(lon + x / perLon).toFixed(5)]
-  return {
-    center: [lat, lon],
-    radius,
-    // The path of a lift starts at its bottom.
-    lifts: layer('lifts').features.filter((lift) => !lift.retired).map(({ path }) => locate(path[0])),
-    known: [...lodges, ...places.filter((place) => place.kind !== 'peak')].map(({ id, name, point }) => [id, name, ...locate(point)]),
-  }
-}
+const packOf = (slug) => Object.fromEntries(['mountain', 'lodges', 'lifts'].map((name) => [name, read(`mountains/${slug}/pack/${name}.json`)]))
 const catalog = read('mountains/index.json')
-writeFileSync(new URL('maps.json', out), JSON.stringify(Object.fromEntries(catalog.map(({ slug }) => [slug, outline(slug)]))))
+writeFileSync(new URL('maps.json', out), JSON.stringify(Object.fromEntries(catalog.map(({ slug }) => [slug, outline(packOf(slug))]))))
 console.log(`Built the village function for ${catalog.length} mountains in dist-village-lambda`)

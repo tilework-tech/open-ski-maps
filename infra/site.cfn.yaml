@@ -515,7 +515,8 @@ Resources:
       Code: ../dist-village-lambda
       Role: !GetAtt VillageRole.Arn
       MemorySize: 256
-      Timeout: 20
+      # A busy server is asked again, and CloudFront gives up after 30 seconds.
+      Timeout: 29
       # The server of OpenStreetMap data asks for fewer than ten requests at once.
       ReservedConcurrentExecutions: 5
       Environment:

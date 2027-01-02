@@ -747,10 +747,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     details.project(projectLine, range, w, h);
     if (!gl) me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
-      // Labels make room for friends and stakes, who do not count as labels.
+      // Labels make room for friends and stakes, who do not count as labels. Of
+      // places in town there can be too many for that.
       guests = [
         ...(friends?.place(view, sizeOf, w, h) ?? []),
-        ...(view.stakes ?? []).map(({ x, y, wide }) => [x, y, wide]),
+        ...(view.stakes ?? [])
+          .filter(({ s }) => !s.yields)
+          .map(({ x, y, wide }) => [x, y, wide]),
       ];
     occupied.push(...guests);
     needle.style.transform = "rotate(" + yaw + "rad)";
@@ -1071,7 +1074,9 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (village) {
       if (open && layers.village) village.ask();
       const note = $("#villageNote");
-      note.textContent = village.message;
+      // Writing the same again can make a screen reader repeat it.
+      if (note.textContent !== village.message)
+        note.textContent = village.message;
       note.hidden = !village.message || (village.ready && !layers.village);
     }
     danger.show(

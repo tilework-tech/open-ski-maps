@@ -67,28 +67,26 @@ export function villageLayer({ pack, load, changed }) {
   }
   async function read() {
     tell({ busy: true, message: "Loading village places…" });
-    let message;
-    try {
-      const answer = await load();
-      if (answer) {
-        // Anything but a list fails here.
-        const places = answer.places.flatMap((p) => feature(p, pack) ?? []),
-          count = places.length;
-        tell({
-          places,
-          ready: true,
-          busy: false,
-          message: count
-            ? `${count} place${count > 1 ? "s" : ""} in town, from OpenStreetMap. Check hours before you go.`
-            : "OpenStreetMap has no places in town on this map.",
-        });
-        return;
-      }
+    let places = null,
       message = "Village places are not available yet.";
+    try {
+      // Anything but a list fails here.
+      places =
+        (await load())?.places.flatMap((p) => feature(p, pack) ?? []) ?? null;
     } catch {
-      message = "Village places are out of reach now. Try again later.";
+      message =
+        "Village places are out of reach now. Try again in a few minutes.";
     }
-    tell({ busy: false, message });
+    if (!places) return tell({ busy: false, message });
+    const count = places.length;
+    tell({
+      places,
+      ready: true,
+      busy: false,
+      message: count
+        ? `${count} place${count > 1 ? "s" : ""} in town, from OpenStreetMap. Check hours before you go.`
+        : "OpenStreetMap has no places in town on this map.",
+    });
   }
   return layer;
 }

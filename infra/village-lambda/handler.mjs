@@ -11,16 +11,21 @@ const SERVER = 'https://overpass.private.coffee/api/interpreter'
 const AGENT = 'open-ski-maps-village/1.0 (+https://openskimaps.com; https://github.com/tilework-tech/open-ski-maps)'
 
 const KEEP_MS = 14 * 24 * 60 * 60 * 1000
-/** A visitor waits for all tries together, and CloudFront gives up after 30 seconds. */
-export const BUDGET_MS = 9000
-/** One of the servers behind that address can be busy, and says so at once. */
-const TRIES = 4
+/** For all tries together. CloudFront gives up after 30 seconds. */
+export const BUDGET_MS = 26000
+/** For one request. */
+const PATIENCE_MS = 8000
+/** A try with less time than this left would only bother the server. */
+const LEAST_MS = 4000
+/** One of the servers behind that address is often busy. It says so at once, and when to come back. */
 const BUSY = [502, 503, 504]
+const COME_BACK_S = 10
 
 const FRESH = 'public, max-age=86400, stale-while-revalidate=604800'
 const NO_MAP = 'public, max-age=3600'
-/** So long nobody asks again after a failure. */
-const FAILED = 'public, max-age=600'
+/** So long nobody asks again after a failure, or for something newer than an old answer. */
+const FAILED = 'public, max-age=120'
+const OLD = 'public, max-age=600'
 
 const reply = (statusCode, body, cache) => ({
   statusCode,
@@ -35,17 +40,19 @@ export function createHandler({
   fetch = globalThis.fetch,
   now = () => new Date(),
   log = console.error,
-  budget = BUDGET_MS,
-  pause = 600,
+  wait = (ms) => new Promise((done) => setTimeout(done, ms)),
+  patience = PATIENCE_MS,
 }) {
-  async function ask(query) {
-    const signal = AbortSignal.timeout(budget)
-    for (let turn = 1; ; turn++) {
+  /** Asks within `budget` ms. */
+  async function ask(query, budget) {
+    const end = now().getTime() + budget
+    for (;;) {
+      const left = end - now()
       const response = await fetch(SERVER, {
         method: 'POST',
         headers: { 'user-agent': AGENT },
         body: new URLSearchParams({ data: query }),
-        signal,
+        signal: AbortSignal.timeout(Math.min(patience, left)),
       })
       if (response.ok) {
         const answer = await response.json()
@@ -53,9 +60,9 @@ export function createHandler({
         if (answer.remark || !Array.isArray(answer.elements)) throw new Error('Overpass: ' + (answer.remark ?? 'no elements'))
         return answer.elements
       }
-      if (!BUSY.includes(response.status) || turn === TRIES) throw new Error(`Overpass answered ${response.status}`)
-      await new Promise((done) => setTimeout(done, pause * turn))
-      signal.throwIfAborted()
+      const pause = 1000 * (Number(response.headers.get('retry-after')) || COME_BACK_S)
+      if (!BUSY.includes(response.status) || now().getTime() + pause + LEAST_MS > end) throw new Error(`Overpass answered ${response.status}`)
+      await wait(pause)
     }
   }
 
@@ -80,11 +87,12 @@ export function createHandler({
     if (kept && time - Date.parse(kept.fetchedAt) < KEEP_MS) return reply(200, kept, FRESH)
     let elements
     try {
-      elements = await ask(villageQuery(maps[slug], Math.floor(BUDGET_MS / 1000) - 1))
+      // Whoever can get an old answer does not wait for a busy server.
+      elements = await ask(villageQuery(maps[slug], PATIENCE_MS / 1000 - 1), kept ? PATIENCE_MS : BUDGET_MS)
     } catch (error) {
       log(`${slug}: ${error.message}`)
       // An error status would fill the console of the page, which shows a message anyway.
-      return reply(200, kept ?? { slug, unavailable: true }, FAILED)
+      return kept ? reply(200, kept, OLD) : reply(200, { slug, unavailable: true }, FAILED)
     }
     const file = {
       slug,

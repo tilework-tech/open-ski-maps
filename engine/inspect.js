@@ -227,6 +227,7 @@ export function inspection({
     if (!gl) mark(behind ? null : spot, u, v);
     if (!pinned && card.firstChild) position(u, v);
   }
+  /** Gives the room that the marks take from names, as [x, y, width]. */
   function placeMarkers(project, sizeOf, width, tall, controls) {
     followSpot(project);
     const occupied = [];
@@ -276,9 +277,10 @@ export function inspection({
         "px," +
         Math.round(v - high - 15) +
         "px)";
-      occupied.push([u, v, w]);
+      occupied.push([u, v, w, f]);
     }
-    return occupied;
+    // There can be too many places in town for the names of lodges and peaks.
+    return occupied.filter(([, , , f]) => f.type !== "village");
   }
   /** With `shared`, the pin is for a note that everybody can read. */
   function dropMode(on, shared = false) {
@@ -1029,12 +1031,9 @@ export function inspection({
     const matches = (name) =>
       name.toLowerCase().replaceAll("–", "-").includes(query);
     // Those whose own words match come before those of the same category.
-    const town = (village?.places ?? [])
-      .filter((f) => visible(f) || query)
-      .sort(
-        (a, b) =>
-          [b.name, b.kind].some(matches) - [a.name, a.kind].some(matches),
-      );
+    const town = (village?.places ?? []).toSorted(
+      (a, b) => [b.name, b.kind].some(matches) - [a.name, a.kind].some(matches),
+    );
     const items = [
       ...places.filter((p) => p.kind === "patrol"),
       ...labels().filter((l) => l.kind !== "patrol"),
@@ -1073,6 +1072,8 @@ export function inspection({
       results.append(b);
     }
     if (!items.length) results.textContent = "No matches";
+    if (village?.ready && !town.length)
+      results.append(node("p", village.message));
     if (!village || village.ready) return;
     const more = node("button", "Load village places");
     more.append(
@@ -1113,8 +1114,10 @@ export function inspection({
     townChanged() {
       if (village.ready) rebuildMarkers();
       if ($("#search").hidden) return;
+      const held = results.querySelector(":focus");
       list();
-      if (ui.adrift()) search.focus({ preventScroll: true });
+      // The button that had the keyboard is gone.
+      if (held) search.focus({ preventScroll: true });
     },
     groomedWhen,
     /** Draw the card of a trail, lift or friend again after a change. */

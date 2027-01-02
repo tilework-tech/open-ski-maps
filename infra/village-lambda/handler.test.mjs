@@ -12,12 +12,13 @@ const node = (tags, north = 1, more = {}) => ({ type: 'node', id: ++ids, lat: 45
 const json = (body, status = 200) => new Response(typeof body === 'string' ? body : JSON.stringify(body), { status })
 
 /** The function with an invented Overpass. `answer` gives what it says to each request, in turn. */
-function service(answer, { saved, maps = { hill: HILL }, budget = 400 } = {}) {
+function service(answer, options) {
   const asked = [],
-    files = new Map(saved ? [['hill', saved]] : []),
+    waits = [],
+    files = new Map(),
     clock = { time: START }
   const handler = createHandler({
-    maps,
+    maps: { hill: HILL },
     store: { read: async (slug) => files.get(slug) ?? null, write: async (slug, file) => void files.set(slug, structuredClone(file)) },
     fetch: async (url, init) => {
       asked.push({ url, query: new URLSearchParams(init.body).get('data'), headers: new Headers(init.headers), signal: init.signal })
@@ -25,14 +26,17 @@ function service(answer, { saved, maps = { hill: HILL }, budget = 400 } = {}) {
     },
     now: () => new Date(clock.time),
     log: () => {},
-    budget,
-    pause: 1,
+    wait: async (ms) => {
+      waits.push(ms)
+      clock.time += ms
+    },
+    ...options,
   })
   const get = async (slug = 'hill', method = 'GET') => {
     const { statusCode, headers, body } = await handler({ rawPath: '/api/village/' + slug, requestContext: { http: { method } } })
     return { status: statusCode, cache: headers['cache-control'], body: JSON.parse(body) }
   }
-  return { asked, files, clock, get }
+  return { asked, waits, files, clock, get }
 }
 const finding = (...elements) => service(() => json({ elements }))
 const names = ({ body }) => body.places.map((p) => p.name)
@@ -170,10 +174,21 @@ test('a large town is cut to the places near the lifts, and keeps every category
   expect(of('dining').map((p) => p.name)).not.toContain('restaurant 399')
 })
 
-test('a busy server is asked again, within the time that a visitor waits', async () => {
-  const { get, asked } = service((turn) => (turn < 3 ? json('<html>busy</html>', 504) : json({ elements: [node({ amenity: 'bar', name: 'The Ladle' })] })))
+const busy = (seconds) => new Response('<html>busy</html>', { status: 504, headers: seconds ? { 'retry-after': String(seconds) } : {} })
+
+test('a busy server is asked again, but not before the time that it names', async () => {
+  const { get, asked, waits } = service((turn) => (turn < 3 ? busy(10) : json({ elements: [node({ amenity: 'bar', name: 'The Ladle' })] })))
   expect(names(await get())).toEqual(['The Ladle'])
   expect(asked).toHaveLength(3)
+  expect(waits).toEqual([10000, 10000])
+})
+
+test('a server that stays busy is given up before CloudFront gives up after 30 seconds', async () => {
+  for (const seconds of [10, 25, undefined]) {
+    const { get, clock } = service(() => busy(seconds))
+    expect((await get()).body).toMatchObject({ unavailable: true })
+    expect(clock.time - START).toBeLessThan(25000)
+  }
 })
 
 test('a server that refuses is not asked again', async () => {
@@ -186,7 +201,7 @@ test('a server that refuses is not asked again', async () => {
 
 test('a server that never answers is given up in time', async () => {
   const silent = (_, { signal }) => new Promise((_, fail) => signal.addEventListener('abort', () => fail(signal.reason)))
-  const { get } = service(silent, { budget: 60 })
+  const { get } = service(silent, { patience: 60 })
   const start = Date.now()
   expect((await get()).body).toMatchObject({ unavailable: true })
   expect(Date.now() - start).toBeLessThan(1000)
@@ -194,7 +209,7 @@ test('a server that never answers is given up in time', async () => {
 
 test('when OpenStreetMap is out of reach, an old answer still serves, and is soon tried again', async () => {
   let up = true
-  const { get, clock } = service(() => (up ? json({ elements: [node({ amenity: 'bar', name: 'The Ladle' })] }) : json('', 504)))
+  const { get, clock, waits } = service(() => (up ? json({ elements: [node({ amenity: 'bar', name: 'The Ladle' })] }) : busy(10)))
   const fresh = await get()
   up = false
   clock.time += 20 * DAY
@@ -202,6 +217,7 @@ test('when OpenStreetMap is out of reach, an old answer still serves, and is soo
   expect(old.status).toBe(200)
   expect(names(old)).toEqual(['The Ladle'])
   expect(old.body.fetchedAt).toBe(fresh.body.fetchedAt)
+  expect(waits, 'nobody waits for a newer answer when there is an old one').toEqual([])
   const seconds = (cache) => +cache.match(/max-age=(\d+)/)[1]
   expect(seconds(old.cache)).toBeLessThanOrEqual(600)
   expect(seconds(fresh.cache)).toBeGreaterThanOrEqual(3600)

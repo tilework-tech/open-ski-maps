@@ -1868,6 +1868,11 @@ a[role="button"] {
 #results:not(:has(button)) {
   padding: 10px 12px;
 }
+#results p {
+  margin: 0;
+  padding: 10px 12px;
+  color: #b9c2da;
+}
 #feature .links {
   display: flex;
   flex-wrap: wrap;

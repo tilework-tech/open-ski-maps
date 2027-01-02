@@ -2,8 +2,8 @@ import { disconnected } from './offline'
 
 type Fetch = typeof globalThis.fetch
 
-/** The service itself gives up after 9 seconds, so this is long enough, in ms. */
-const PATIENCE = 20000
+/** The service tries a busy server again for up to 26 seconds, so this is long enough, in ms. */
+const PATIENCE = 30000
 const isJson = (response: Response) => /\bjson\b/.test(response.headers.get('content-type') ?? '')
 
 /**

@@ -22,7 +22,7 @@ const unseen = [
   /^e2e\//,
   /^(pipeline|web)\/docs\.md$/,
   /^[A-Z]+\.md$/,
-  /^infra\/live-ops-lambda\//,
+  /^infra\/(live-ops|village)-lambda\//,
   /^pipeline\/live\/ops\//,
   /^pipeline\/top-250-na\.json$/,
   /^test\/[a-z0-9-]+\.test\.mjs$/,

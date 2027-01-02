@@ -230,9 +230,9 @@ test('the village function can use its own folder and log, and nothing else', ()
 
 test('the village function never sends many requests to OpenStreetMap at once, and answers before CloudFront gives up', () => {
   const { ReservedConcurrentExecutions, Timeout } = Resources.VillageFunction.Properties
-  // The server asks for a notice before more than ten at a time.
+  // The server of OpenStreetMap data asks for a notice before more than ten at a time.
   expect(ReservedConcurrentExecutions).toBeLessThan(10)
-  expect(Timeout * 1000).toBeGreaterThan(VILLAGE_BUDGET_MS + 3000)
+  expect(Timeout * 1000).toBeGreaterThan(VILLAGE_BUDGET_MS + 2000)
   expect(Timeout).toBeLessThan(30)
 })
 

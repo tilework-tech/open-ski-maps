@@ -1045,6 +1045,7 @@ test("Find loads the village on request, and a place opens from there", async (t
   await ui.click("Find");
   assert.equal(await visits(ui), 0);
   await ui.page.getByRole("button", { name: /Load village places/ }).click();
+  await ui.$("#results").filter({ hasText: "Pho House" }).waitFor();
   await ui.$("#search input").fill("restaurant");
   assert.deepEqual(
     await ui.$("#results button").allInnerTexts(),
@@ -1060,6 +1061,63 @@ test("Find loads the village on request, and a place opens from there", async (t
     await ui.page.getByRole("switch", { name: "Village" }).isChecked(),
     "its layer is on, or its stake would be missing",
   );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("Find says when a village has no places", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount({ village: [town()] });
+  await ui.click("Find");
+  await ui.page.getByRole("button", { name: /Load village places/ }).click();
+  await ui
+    .$("#results")
+    .filter({ hasText: /no places/i })
+    .waitFor();
+  assert.deepEqual(ui.errors, []);
+});
+
+test("of two places at one spot the first stands there, and the other once it is chosen", async (t) => {
+  const ui = await openPage(t),
+    first = { at: [60, 420], name: "First Cup" },
+    second = { at: [64, 420], name: "Second Cup", category: "parking" },
+    layers = { village: true },
+    shoot = async (places, name) => {
+      await ui.mount({ village: [town(...places)], layers });
+      return ui.mountain(name);
+    };
+  const alone = await shoot([first], "one place"),
+    both = await shoot([first, second], "two places at one spot"),
+    { n } = difference(alone, both);
+  assert.ok(n < 10, `${n} pixels of the second place show`);
+  await ui.click("Find");
+  await ui.$("#results button").filter({ hasText: "Second Cup" }).click();
+  await ui.rest();
+  assert.match(await ui.card(), /Second Cup/);
+  await ui.page.keyboard.press("Escape");
+  const chosen = await ui.page.evaluate(() => map.camera("South"));
+  assert.ok(chosen);
+  await ui.rest();
+  const back = difference(both, await ui.mountain("the first place again"));
+  assert.ok(back.n < 10, `${back.n} pixels changed`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a map that closes while the village loads leaves nothing behind", async (t) => {
+  const ui = await openPage(t);
+  await ui.mount();
+  await ui.page.evaluate(async () => {
+    map.destroy();
+    let answer;
+    window.map = mountSkiMap(document.querySelector("#host"), resort(), {
+      savedLayers: { village: true },
+      village: () => new Promise((resolve) => (answer = resolve)),
+    });
+    await map.ready;
+    map.destroy();
+    answer({ places: [] });
+    await new Promise((r) => setTimeout(r, 200));
+  });
+  assert.equal(await ui.page.evaluate(() => host.childElementCount), 0);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -1119,6 +1177,40 @@ test("the flat map shows places in town as buttons", async (t) => {
   );
   assert.deepEqual(ui.errors, []);
 });
+
+for (const renderer of ["2d", undefined])
+  test(`a village hides neither the summit nor a lodge beside it ${renderer ? "on the flat map" : "in 3D"}`, async (t) => {
+    const ui = await openPage(t),
+      view = { name: "Far", target: [0, 0], eye: [0, 2100, 2100] },
+      shows = (name) =>
+        ui
+          .$("#labels > *")
+          .filter({ hasText: name })
+          .evaluate((el) => el.checkVisibility({ visibilityProperty: true }));
+    await ui.mount({
+      renderer,
+      views: [view],
+      places: {
+        lodges: [{ id: "near", name: "South Lodge", point: [235, 500] }],
+        places: [
+          { id: "top", kind: "peak", name: "High Point", point: [0, 0] },
+        ],
+        buildings: [],
+      },
+      layers: { places: true, village: true },
+      village: [
+        town(
+          { at: [245, 505] },
+          ...Array.from({ length: 12 }, (_, i) => ({
+            at: [-1100 + 200 * i, 800],
+          })),
+        ),
+      ],
+    });
+    for (const name of ["High Point", "South Lodge"])
+      assert.ok(await shows(name), name);
+    assert.deepEqual(ui.errors, []);
+  });
 
 test("the card of every lodge, restaurant and patrol leads to Google Maps, and that of a peak does not", async (t) => {
   const ui = await openPage(t),

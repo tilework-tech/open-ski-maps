@@ -653,8 +653,10 @@ export function createStakes({ surface, hides, ground }) {
         const chosen = !!f && s.f.type === f.type && s.f.id === f.id;
         news ||= s.chosen !== chosen;
         s.chosen = chosen;
+        // One that waited for room comes up at once. The others make room with
+        // the next view, so that a passing pointer does not stir them.
+        if (chosen && !s.away) s.hidden = false;
       }
-      if (news && view) sort();
       return news;
     },
     /** Take the light and the air of the scene with the lifts. */
