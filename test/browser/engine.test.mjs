@@ -5903,8 +5903,8 @@ test("the light of a machine lies on uneven snow as on even snow", async (t) => 
     lit = [];
   for (const [name, ground] of Object.entries({
     even: (x) => 600 + 0.25 * x,
-    // Ridges along the run, which a flat pool of light would cut through.
-    ridges: (x, z) => 600 + 0.25 * x + 1.5 * Math.sin(z / 6),
+    // The run lies in a trough, whose banks would bury a flat pool of light.
+    trough: (x, z) => 600 + 0.25 * x - 1.5 * Math.cos((z - 1400) / 6),
   })) {
     const ui = await openPage(t, size),
       shot = await mountMachine(ui, [150], { ground });
@@ -5916,9 +5916,9 @@ test("the light of a machine lies on uneven snow as on even snow", async (t) => 
     assert.deepEqual(ui.errors, []);
   }
   t.diagnostic(JSON.stringify(lit));
-  const [even, ridges] = lit;
+  const [even, trough] = lit;
   assert.ok(even > 1200, even + " lit pixels");
-  assert.ok(ridges > 0.6 * even, `${ridges} of ${even} on ridges`);
+  assert.ok(trough > 0.6 * even, `${trough} of ${even} in a trough`);
 });
 
 test("a hill between the eye and a machine hides its lights", async (t) => {
