@@ -371,11 +371,17 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
       `
  #ifdef TREE_SHADE
  // Every skirt goes from dark needles to a snow cap, independently of height.
- float shade=position.y==0.?-1.:(position.y>.72?1.17:.28);
+ float shade=bend.y==0.?-1.:(bend.y>.72?1.17:.28);
  foliage=vec4(shade,float(birch),float(id%7)/7.,-1.);
  #ifdef BOUGHS
  spray=vec4(uv,member.y,first.y);
  if(member.y==1.)foliage.x=position.y;
+ // Skirts become sprays near the trunk. Only the middle of a spray is solid, so
+ // its cut edge comes with growth.
+ if(member.y==3.){
+   vec2 heart=.5*floor(2.*uv)+.25;
+   spray.xyz=vec3(mix(heart,uv,.3+.7*first.y),1.);
+ }
  #endif
  #endif
  vec3 transformed=vec3(turn.x*branch.x+turn.y*branch.z,branch.y,turn.x*branch.z-turn.y*branch.x)*spot.w+spot.xyz;

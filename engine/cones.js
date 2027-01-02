@@ -17,6 +17,7 @@ export const TIERS = [
   },
   { base: 0.466, radius: 0.231, tip: 1.02, sides: 3, far: { radius: 0.13 } },
 ];
+export const TRUNK = TIERS.find(({ base }) => !base);
 /** The crown of a birch starts higher and is narrower. The shader does this. */
 export const BIRCH = { raise: 0.19, vary: 0.116, width: 0.76 };
 
