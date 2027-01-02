@@ -112,6 +112,14 @@ export function installProbe() {
     const t = texture(this, target);
     if (t) p.textures.set(id(t), chain(w, h, levels) * (bytes[format] ?? 4));
   });
+  wrap("texStorage3D", function ([target, levels, format, w, h, layers]) {
+    const t = this.getParameter(target === 35866 ? 35869 : 32874);
+    if (t)
+      p.textures.set(
+        id(t),
+        chain(w, h, levels) * layers * (bytes[format] ?? 4),
+      );
+  });
   wrap("texImage2D", function (a) {
     const t = texture(this, a[0]);
     if (!t || a[1] !== 0) return;
@@ -319,17 +327,35 @@ export function phoneTextures() {
   };
 }
 
+/** Runs in the page. Hides every compressed texture format. */
+export function plainTextures() {
+  const { prototype } = WebGL2RenderingContext,
+    { getExtension } = prototype;
+  prototype.getExtension = function (name) {
+    return /compress/.test(name) ? null : getExtension.call(this, name);
+  };
+}
+
 /**
  * Trail lines are painted straight onto the picture of the map. This adds
  * `window.trailLines()`, which resolves to those lines alone, as a canvas would
  * hold them: RGBA rows from the top, and clear where nothing is painted. What
  * the ground, the forest or a building hides is missing, as on the map. On the
  * 2D relief it reads the canvas of the lines.
+ *
+ * `window.liftLines()` does the same for the status lines of lifts in the 3D map,
+ * which lifts in front of them hide as well. Its `cables` are the corners of the
+ * haul ropes on the same picture, as [x, y] for every lift in one list.
  */
 export function watchLines() {
-  const PASS = "Snow lines";
-  const painted = new WeakSet(); // Renderers that have run the pass.
+  const PASS = "Snow lines",
+    LIFTS = "Lift lines",
+    ALONE = 9; // A layer that nothing else uses.
+  // Renderers that have run the pass, and those that have drawn lift lines.
+  const painted = new WeakSet(),
+    hasLifts = new WeakSet();
   let latest = null,
+    passes = 0,
     wanted = false,
     found = null;
   /** Paint the lines alone on black and on white, which tells how dense they are. */
@@ -368,27 +394,73 @@ export function watchLines() {
     latest = new WeakRef(renderer);
     const draw = renderer.render;
     renderer.render = function (scene, camera) {
-      if (scene.name === PASS) painted.add(this);
-      if (wanted && scene.name === PASS) {
+      if (scene.name === PASS) {
+        painted.add(this);
+        passes++;
+      }
+      if (wanted === PASS && scene.name === PASS) {
         wanted = false;
         found = capture(this, draw, scene, camera);
       }
       // To see what the lines lie on.
       if (window.hideLines && scene.name === PASS) return;
       draw.call(this, scene, camera);
+      if (wanted !== LIFTS && hasLifts.has(this)) return;
+      const lifts = scene.getObjectByName(LIFTS);
+      if (!lifts) return;
+      hasLifts.add(this);
+      if (wanted !== LIFTS) return;
+      wanted = false;
+      // All that hides them has left its depth by now.
+      lifts.traverse((o) => o.layers.enable(ALONE));
+      const { mask } = camera.layers;
+      camera.layers.set(ALONE);
+      found = capture(this, draw, scene, camera);
+      camera.layers.mask = mask;
+      found.cables = cables(scene, camera, found);
     };
   });
+  /** Where the corners of the haul ropes are on a picture. */
+  function cables(scene, camera, { width, height }) {
+    const { array, count } =
+        scene.getObjectByName("Haul ropes").geometry.attributes.position,
+      [p, v] = [camera.projectionMatrix, camera.matrixWorldInverse].map(
+        (m) => m.elements,
+      ),
+      by = (m, [x, y, z, w]) =>
+        [0, 1, 2, 3].map(
+          (i) => m[i] * x + m[i + 4] * y + m[i + 8] * z + m[i + 12] * w,
+        );
+    return Array.from({ length: count }, (_, i) => {
+      const [x, y, , w] = by(p, by(v, [...array.slice(i * 3, i * 3 + 3), 1]));
+      return [(0.5 + x / w / 2) * width, (0.5 - y / w / 2) * height];
+    });
+  }
   const frame = window.requestAnimationFrame.bind(window),
     frames = (n) =>
       new Promise((done) => {
         const step = () => (n-- ? frame(step) : done());
         step();
       });
-  /** The map draws again when the page loses the focus. */
+  /**
+   * The map draws again when the page loses the focus. A test that sets the clock
+   * also gives the map frames of its own, so count what was drawn instead.
+   */
   const redraw = async () => {
+    const last = passes;
     window.dispatchEvent(new Event("blur"));
-    await frames(2);
+    for (let i = 0; i < 600 && passes === last; i++) await frames(1);
+    await frames(1);
   };
+  async function look(name) {
+    found = null;
+    wanted = name;
+    await redraw();
+    wanted = false;
+    // Put back the picture that the capture painted over.
+    if (found) await redraw();
+    return found;
+  }
   window.trailLines = async () => {
     const root = document.querySelector("#host").firstElementChild.shadowRoot,
       canvas = root.querySelector("#map");
@@ -401,17 +473,43 @@ export function watchLines() {
     // Without this, a pass with another name would look like a map without lines.
     if (!painted.has(latest.deref()))
       throw new Error("This map never painted its trail lines");
-    found = null;
-    wanted = true;
-    await redraw();
-    // A busy computer can take longer than that for its next picture.
-    for (let i = 0; wanted && i < 60; i++) await frames(1);
-    wanted = false;
-    // Put back the picture that the capture painted over.
-    if (found) await redraw();
-    if (!found) throw new Error("The map did not draw its lines again");
-    return found;
+    const lines = await look(PASS);
+    if (!lines) throw new Error("The map did not draw its lines again");
+    return lines;
   };
+  window.liftLines = async () => {
+    if (!hasLifts.has(latest.deref()))
+      throw new Error("This map never painted its lift lines");
+    // A map without its layer of lifts does not draw them at all.
+    return (
+      (await look(LIFTS)) ?? {
+        width: 0,
+        height: 0,
+        data: new Uint8ClampedArray(),
+        cables: [],
+      }
+    );
+  };
+}
+
+/**
+ * The middle of the dot of the visitor in a screenshot, in its pixels, and how
+ * many of them it has. On the 3D map it is paint on the snow. The button for it,
+ * near the right side, has the same blue.
+ */
+export function visitorDot({ data, width }) {
+  let n = 0,
+    x = 0,
+    y = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const across = (i / 4) % width;
+    if (across > width * 0.8) continue;
+    if ([31, 125, 255].some((v, k) => Math.abs(data[i + k] - v) > 8)) continue;
+    n++;
+    x += across;
+    y += Math.floor(i / 4 / width);
+  }
+  return { n, x: x / n, y: y / n };
 }
 
 /** Chrome reports refused WebGL calls as warnings. Each is a missing picture. */

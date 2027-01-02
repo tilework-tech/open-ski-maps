@@ -13,7 +13,7 @@ import {
   shown,
   gradeOf,
 } from "./routes.js";
-import { remoteness, ribbons } from "./ribbons.js";
+import { ribbons } from "./ribbons.js";
 import { whereabouts } from "./whereabouts.js";
 
 const placeType = {
@@ -75,7 +75,10 @@ const node = (tag, text) => {
   el.textContent = text;
   return el;
 };
-/** Selection, hover cards, search, notes and the drawn trail lines. */
+/**
+ * Selection, hover cards, search, notes and the drawn lines of the 2D relief. The
+ * 3D map, which has a `gl`, paints trails on its snow and status on its lifts.
+ */
 export function inspection({
   state,
   pack,
@@ -96,9 +99,10 @@ export function inspection({
     labels = () => [...lodges, ...places];
   const canvas = $("#map"),
     trace = $("#trace"),
-    pen = trace.getContext("2d"),
+    pen = gl ? null : trace.getContext("2d"),
     pin = $("#cursor"),
     card = node("div", "");
+  trace.hidden = !!gl;
   card.id = "feature";
   card.role = "tooltip";
   ui.root.append(card);
@@ -125,19 +129,32 @@ export function inspection({
       if (f.type === "lodge") panel.scrollTop = panel.scrollHeight;
     },
   });
+  const exits = offmap.filter((f) => f.approximate || f.featured);
   let markers = [];
+  /** What a marker says, and a line below that if there is one. */
+  const words = (f) => [
+    f.feature || title(f),
+    f.feature ? f.freshness : f.accessLabel,
+  ];
   function rebuildMarkers() {
-    $("#markers").replaceChildren();
     const pins = book.pins();
     state.parkPins = pins.filter((p) => p.feature);
-    markers = [
-      ...pins,
-      ...offmap.filter((f) => f.approximate || f.featured),
-    ].map((f) => {
-      const btn = node("button", "");
-      btn.append(node("span", f.feature || title(f)));
-      if (f.feature) btn.append(node("small", f.freshness));
-      if (f.accessLabel) btn.append(node("small", f.accessLabel));
+    // The 3D map has them as stakes in its snow.
+    if (gl) {
+      state.stakes = [...pins, ...exits].map((f) => ({
+        f,
+        icon: f.featureId,
+        words: words(f),
+        shows: () => f.type === "pin" || visible(f),
+      }));
+      return;
+    }
+    $("#markers").replaceChildren();
+    markers = [...pins, ...exits].map((f) => {
+      const btn = node("button", ""),
+        [name, below] = words(f);
+      btn.append(node("span", name));
+      if (below) btn.append(node("small", below));
       btn.hidden = true;
       btn.className = f.type === "pin" ? "userPin" : "historicPin";
       if (f.feature) {
@@ -162,14 +179,19 @@ export function inspection({
     });
   }
   rebuildMarkers();
+  /** Put the ring on a place of the map that is at (u, v) on the screen. */
+  function mark(place, u, v) {
+    if (gl) return engine()?.spot(place);
+    pin.style.display = place ? "block" : "none";
+    pin.style.left = u + "px";
+    pin.style.top = v + "px";
+  }
   /** The ring and its hint stay on their place while the map moves. */
   function followSpot(project) {
     if (!spot) return;
     const [x, z] = spot,
       [u, v, behind] = project({ x, y: height(x, z), z, offset: 0 });
-    pin.style.display = behind ? "none" : "block";
-    pin.style.left = u + "px";
-    pin.style.top = v + "px";
+    if (!gl) mark(behind ? null : spot, u, v);
     if (!pinned && card.firstChild) position(u, v);
   }
   function placeMarkers(project, sizeOf, width, tall, controls) {
@@ -226,6 +248,7 @@ export function inspection({
     return occupied;
   }
   function dropMode(on) {
+    if (on) engine()?.expectStake?.();
     state.dropping = on;
     $("#dropHint").hidden = !on;
     $("#drop").setAttribute("aria-pressed", String(on));
@@ -291,21 +314,16 @@ export function inspection({
     return a;
   }
   function draw() {
+    if (gl) return;
     // Everything is drawn in CSS pixels, on as many as the screen has.
     const ratio = extent.width ? trace.width / extent.width : 1;
-    // Close up, the 3D map has nothing to draw here. Leave a clear canvas alone,
-    // because the browser would send all of it to the screen again.
-    const empty = gl && (!state.layers.lifts || !remoteness(distance));
-    trace.hidden = empty;
-    if (empty) return;
     pen.setTransform(1, 0, 0, 1, 0, 0);
     pen.clearRect(0, 0, trace.width, trace.height);
     pen.setTransform(ratio, 0, 0, ratio, 0, 0);
     const line = projections.get(current);
-    // The 3D map paints trails and routes on its snow.
-    if (!gl) drawRoutes(pen, projections, current, state, extent);
+    drawRoutes(pen, projections, current, state, extent);
     ribbons(pen, projections, state, distance, ratio);
-    if (!line || current.type !== "lift" || gl) return;
+    if (!line || current.type !== "lift") return;
     traceLine(pen, line, extent);
     pen.lineJoin = pen.lineCap = "round";
     pen.strokeStyle = "#192139b5";
@@ -320,7 +338,9 @@ export function inspection({
     ground = drawnGround(pack);
   function lay(path) {
     const { points, stops } = drape(path, ground, { apart: 25 });
-    return Object.assign(mapLine(points, { covered: true }), { stops });
+    return Object.assign(mapLine(points, { covered: true, lies: true }), {
+      stops,
+    });
   }
   function sample(f) {
     if (!samples.has(f)) {
@@ -330,19 +350,23 @@ export function inspection({
     }
     return samples.get(f);
   }
-  function sampleLift(path) {
+  /** The cable of a lift, if the map has a model of it. */
+  function sampleLift(f) {
+    const path = cables?.find(({ lift }) => lift === f);
+    if (!path) return sample(f);
     if (!samples.has(path)) {
       const points = path.points.map((p) => p.toArray());
-      samples.set(path, mapLine(points, { offset: -6 }));
+      samples.set(path, mapLine(points, { covered: true }));
     }
     return samples.get(path);
   }
   // Only a pointer asks where the lines of the 3D map are, so find them then.
   let late = [],
+    cables,
     find;
   function settle() {
     for (const f of late) {
-      const line = sample(f);
+      const line = f.type === "lift" ? sampleLift(f) : sample(f);
       find(line);
       projections.set(f, line);
     }
@@ -352,6 +376,11 @@ export function inspection({
   function project(fill, paths, range = 5000, w = ui.width(), h = ui.height()) {
     distance = range;
     extent = { width: w, height: h };
+    projections.clear();
+    find = fill;
+    cables = paths;
+    late = [...(state.layers.lifts ? lifts : []), ...shown(pack, state)];
+    if (gl) return;
     const ratio = ui.ratio(),
       across = Math.round(w * ratio),
       down = Math.round(h * ratio);
@@ -359,21 +388,9 @@ export function inspection({
       trace.width = across;
       trace.height = down;
     }
-    projections.clear();
-    find = fill;
-    if (state.layers.lifts)
-      for (const f of lifts) {
-        const path = paths?.find((l) => l.lift === f),
-          line = path ? sampleLift(path) : sample(f);
-        fill(line);
-        projections.set(f, line);
-      }
-    late = shown(pack, state);
-    if (!gl) {
-      settle();
-      for (const { approach } of projections.values())
-        if (approach) fill(approach);
-    }
+    settle();
+    for (const { approach } of projections.values())
+      if (approach) fill(approach);
     draw();
   }
   function select(f) {
@@ -391,12 +408,12 @@ export function inspection({
     if (pinned) engine()?.inset?.(false);
     pinned = false;
     spot = null;
+    mark(null);
     reading(false);
     panel.hidden = true;
     panel.replaceChildren();
     select(null);
     card.replaceChildren();
-    pin.style.display = "none";
     canvas.style.cursor = "";
   }
   function focus(f) {
@@ -830,15 +847,24 @@ export function inspection({
       for (const f of projections.keys())
         if (f.type === "trail" && f.area && contains(hit, f.path)) return f;
   }
-  function inspect(e, lock) {
-    if (!engine()) return;
+  /** The feature of a stake, or else the place on the map, under a pointer. */
+  function under(e) {
     const [x, y] = ui.local(e),
-      hit = engine().pick(x, y);
+      stake = engine().stake?.(x, y, e.pointerType === "touch" ? 14 : 4);
+    return { stake, hit: stake ? null : engine().pick(x, y) };
+  }
+  function inspect(e, lock, { stake, hit } = under(e)) {
+    const [x, y] = ui.local(e);
+    if (stake) {
+      spot = null;
+      mark(null);
+      canvas.style.cursor = "pointer";
+      show(stake, x, y, lock);
+      return;
+    }
     const f = nearest(x, y, hit);
     spot = hit;
-    pin.style.display = hit ? "block" : "none";
-    pin.style.left = x + "px";
-    pin.style.top = y + "px";
+    mark(hit, x, y);
     canvas.style.cursor = f ? "pointer" : "";
     show(f, x, y, lock && !!f && typeof f !== "string");
     if (hit) {
@@ -856,7 +882,7 @@ export function inspection({
     )
       return;
     cancelAnimationFrame(raf);
-    raf = requestAnimationFrame(() => inspect(e, false));
+    raf = requestAnimationFrame(() => engine() && inspect(e, false));
   });
   document.addEventListener(
     "keydown",
@@ -896,8 +922,11 @@ export function inspection({
         } else
           $("#dropHint span").textContent = "Choose a point on the terrain";
       } else {
+        // A card can have moved the picture, and closing it moves the camera back
+        // before the next picture. The pointer is about this one.
+        const found = engine() && under(e);
         clear();
-        inspect(e, true);
+        if (found) inspect(e, true, found);
       }
     }
     start = null;

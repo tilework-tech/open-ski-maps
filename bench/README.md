@@ -9,6 +9,9 @@ node bench/visual-diff.mjs ../old .                             # pixels, with t
 node bench/lod-sweep.mjs ../old .                               # changes of detail while zooming
 node bench/perf-bench.mjs --compare bench/pass-4/pass2.json bench/pass-4/pass4.json
 node bench/duel.mjs ../old,. 8 mobile                           # frame time, engines take turns
+node bench/phones.mjs ../old,.                                  # registers and cycles on phones, see below
+node bench/close-up.mjs ../old .                                # pictures of the ground from close by
+node bench/still.mjs ../old,. 12 mobile                         # time for one such picture, and its shader
 ```
 
 Run nothing else during a speed test, and check for leftover Chrome processes first. Set `GPU=1` on a computer with a graphics card.
@@ -18,9 +21,57 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - A full circle in 24 frames turns 15° per frame. The slow orbit turns 1.5° and shows what the engine saves between similar frames.
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
-- `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show.
+- `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show. It leaves out streamed ground. `SPOT=x,z` sweeps a place in map meters with its streamed ground instead.
+- `close-up.mjs` saves pictures to `.bench/close-up` for comparing by eye. `ONLY` picks scenes, `DEVICE` picks `desktop` or `mobile`, and `TIMES` picks times of day. `TEXTURES=bc7,eac,plain` takes each picture in every format of the ground mask. `SNOW=usual,8,130` takes each with these depths reported in inches, where `usual` means no report. `RUNS=1` shows the trail lines.
+- `still.mjs` gives the median time to draw the ground and forest once, in each of a few places. Engines take turns in one browser. It then gives the length of the ground shader and the time to compile it in a fresh browser. `SPOTS` picks places. `SNOW=8` reports that many inches of snow.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
+
+## Lift lines on the lifts, 1 January 2027
+
+The status of each lift moved from a 2D canvas over the picture onto its cable in the 3D scene, where the mountain can hide it. Nothing is drawn on that canvas over the 3D map any more.
+
+| Killington in software rendering                |  Before |   After |
+| ----------------------------------------------- | ------: | ------: |
+| Median orbit frame, phone, duel.mjs, 6 rounds   |  390 ms |  344 ms |
+| Median orbit frame, desktop, duel.mjs, 6 rounds |  530 ms |  488 ms |
+| At rest with moving lifts, phone, 3 visits      |  100 ms |   84 ms |
+| Load to interactive, phone slowed 4×, 3 visits  | 9426 ms | 9393 ms |
+| Draw calls at rest, desktop                     |      22 |      24 |
+
+The last three rows come from an earlier commit of the same change. Its lines added 0.07 MB of buffers on the largest map. No real phone was available.
+
+## Marks on the mountain, 1 January 2027
+
+Notes, park pins, exits, hazards, the visitor and the chosen place moved from page elements over the map into the 3D scene. The busy map has 12 notes, the 2 markers of Backcountry and a visitor with a 60 m circle.
+
+| Killington in software rendering                |  Before |   After |
+| ----------------------------------------------- | ------: | ------: |
+| Median orbit frame, phone, duel.mjs, 5 rounds   |  456 ms |  453 ms |
+| The same with the busy map                      |  474 ms |  468 ms |
+| Median orbit frame, desktop, busy map, 4 rounds |  625 ms |  646 ms |
+| Load to interactive, phone slowed 4×, 5 visits  | 8478 ms | 8410 ms |
+| Page blocked during load                        | 1250 ms | 1243 ms |
+| GPU textures                                    | 58.2 MB | 58.3 MB |
+| GPU buffers                                     | 11.7 MB | 11.7 MB |
+
+Rounds on the desktop spread over 27 to 78 ms, so its difference is no finding. No real phone was available.
+
+Stakes first compiled behind the loading cover, which made a start in Backcountry about 4% slower. They now rise after the first picture.
+
+## Shaders on phones
+
+Run [phones.mjs](phones.mjs) before and after any change to the shader of the ground. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
+
+```sh
+# Debian: build-essential meson ninja-build flex bison pkg-config python3-mako libdrm-dev
+#         libexpat1-dev zlib1g-dev libelf-dev libgbm-dev libepoxy-dev libarchive-dev liblua5.3-dev libxml2-dev
+curl -O https://archive.mesa3d.org/mesa-24.0.9.tar.xz && tar xf mesa-24.0.9.tar.xz && cd mesa-24.0.9
+meson setup build -Dgallium-drivers=freedreno,panfrost -Dvulkan-drivers= -Dplatforms= -Dglx=disabled \
+  -Degl=enabled -Dgbm=enabled -Dllvm=disabled -Dtools=drm-shim,freedreno -Dbuildtype=release -Dgles1=disabled
+ninja -C build && cd .. && git clone --depth 1 https://gitlab.freedesktop.org/mesa/shader-db.git && make -C shader-db run
+MESA=$PWD/mesa-24.0.9 SHADER_DB=$PWD/shader-db node bench/phones.mjs
+```
 
 ## Phone shaders, 1 January 2027
 
@@ -31,7 +82,10 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | Before #101        |                1428 |        13.8 |              0 |
 | Before #105        |                3518 |         140 |            124 |
 | #106               |                4636 |         183 |            165 |
-| Now                |                2253 |          34 |             32 |
+| #111               |                2253 |          34 |             32 |
+| #112               |                2231 |         153 |            138 |
+| #115               |                2233 |        20.4 |              0 |
+| Now                |                2277 |        20.8 |              0 |
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 
@@ -48,7 +102,7 @@ Still to do: measure on real phones.
 
 ## Trail lines on the snow, 1 January 2027
 
-Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines are still on that canvas.
+Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines left that canvas later the same day, in a change of their own.
 
 | Killington in software rendering, medians                   |  Before |   After |
 | ----------------------------------------------------------- | ------: | ------: |
@@ -63,7 +117,7 @@ Trails and routes are now painted on the snow in WebGL. Before, they were drawn 
 The worker needs 20 to 80 ms for the lines of a map, and the page under 8 ms. They arrive about 0.8 s before the page can use them. The shader of the lines is ready in 1 ms, and that of the terrain in about 290 ms. Lines take at most 1.3 MB of buffers and 1.1 MB of textures on the maps measured. No real phone was available.
 
 - Pixel comparisons with older engines now differ on purpose along these lines.
-- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map.
+- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map. It reads the lift lines alone through `window.liftLines()`.
 
 ## Pass 6, 30 December 2026
 
@@ -145,7 +199,7 @@ Findings:
 
 Still to do:
 
-1. **Trail and lift lines in WebGL.** Done for trails and routes on 1 January 2027. Lift lines are still on the canvas. In this pass, all lines together took about 40% of an orbit frame.
+1. **Trail and lift lines in WebGL.** Done on 1 January 2027, for trails and routes first and then for lifts. In this pass, all lines together took about 40% of an orbit frame.
 2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.
 3. **Slope readout precision.** Still a product decision.
 

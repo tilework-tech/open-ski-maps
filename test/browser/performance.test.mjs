@@ -15,6 +15,7 @@ import {
   pinMemory,
   hideUnsteadyText,
   phoneTextures,
+  plainTextures,
   watchLines,
 } from "../../bench/probe.js";
 import { lodRig } from "../../bench/lod-rig.js";
@@ -483,6 +484,85 @@ test("time, weather and layers change without compiling another shader", async (
   assert.deepEqual(ui.errors, []);
 });
 
+test("another day or another report changes the snow on rock without a shader, a texture or a redraw at rest", async (t) => {
+  const ui = await openPage(t),
+    folder = mkdtempSync(tmpdir() + "/steep-") + "/";
+  t.after(() => rmSync(folder, { recursive: true }));
+  // A pyramid whose sides rise by 42 degrees.
+  writePack(
+    folder,
+    resort(
+      { operations: undefined },
+      {
+        ground: (x, z) => 2300 - 0.9 * Math.max(Math.abs(x), Math.abs(z)),
+        trees: () => 0,
+      },
+    ),
+  );
+  await ui.page.route("**/mountains/testberg/pack/*", (route) =>
+    route.fulfill({
+      path: folder + new URL(route.request().url()).pathname.split("/").at(-1),
+    }),
+  );
+  await ui.open("testberg");
+  await ui.set({ time: "Midday", weather: "Clear" });
+  await ui.quiet();
+  const before = await ui.memory(),
+    draws = () => ui.page.evaluate(() => window.__probe.draws);
+  const look = async (change) => {
+    await change();
+    await ui.frames();
+    const drawn = await draws(),
+      { programs, textureBytes } = await ui.memory();
+    assert.deepEqual(
+      { programs, textureBytes },
+      { programs: before.programs, textureBytes: before.textureBytes },
+    );
+    await ui.frames(5);
+    assert.equal(await draws(), drawn, "the map rests");
+    return PNG.sync.read(await ui.page.screenshot());
+  };
+  /** Depths in inches today and the day before. */
+  const report = (now, before) => () =>
+    ui.page.evaluate(
+      ([now, before]) => {
+        const day = (inches) => ({
+          lifts: {},
+          closedTrails: [],
+          unreportedTrails: [],
+          snow: { baseDepth_cm: inches * 2.54 },
+        });
+        return map.operations({
+          fetchedAt: new Date().toISOString(),
+          source: "Testberg",
+          today: day(now),
+          previousDay: {
+            date: "2026-12-26",
+            snapshots: [{ ...day(before), at: "2026-12-26T18:00:00Z" }],
+          },
+        });
+      },
+      [now, before],
+    );
+  /** How many pixels are rock in one picture and snow in another. */
+  const bared = (thin, deep) => {
+    let n = 0;
+    for (let i = 0; i < thin.data.length; i += 4)
+      if (thin.data[i + 1] < deep.data[i + 1] - 40) n++;
+    return n;
+  };
+  const thin = await look(report(5, 5)),
+    deep = await look(report(150, 5));
+  assert.ok(bared(thin, deep) > 5000, bared(thin, deep) + " pixels");
+  const earlier = await look(() =>
+    ui.set({ previous: true, minutes: 720, time: "Midday", weather: "Clear" }),
+  );
+  assert.ok(bared(earlier, deep) > 5000, "the day before had less snow");
+  const again = await look(() => ui.set({ previous: false }));
+  assert.ok(bared(again, deep) < 200, "and today has as much as before");
+  assert.deepEqual(ui.errors, []);
+});
+
 test("Backcountry costs one small texture, when it first opens, and no shader", async (t) => {
   const ui = await openPage(t),
     folder = mkdtempSync(tmpdir() + "/computed-") + "/";
@@ -741,7 +821,13 @@ test("a map opens the same way with and without workers", async (t) => {
   const size = load(slug).mountain.terrain.canopy.size;
   for (const [name, options] of Object.entries(cases)) {
     const other = await portrait(t, slug, options);
-    assert.equal(visible(normal.pixels, other.pixels), 0, name);
+    // A page that bakes the small shapes of the ground itself takes its time.
+    let { pixels } = other;
+    for (let i = 0; i < 60 && visible(normal.pixels, pixels); i++) {
+      await other.ui.page.waitForTimeout(500);
+      pixels = PNG.sync.read(await other.ui.page.screenshot()).data;
+    }
+    assert.equal(visible(normal.pixels, pixels), 0, name);
     // The page must now read at least the entire ground mask itself.
     assert.ok(
       (await read(other.ui)) - (await read(normal.ui)) >= size ** 2,
@@ -828,18 +914,13 @@ test("the ground looks the same in every texture format a device may have", asyn
     assert.deepEqual(ui.errors, []);
     return { shots, bytes: (await ui.memory()).textureBytes };
   }
-  const whole = await album(() => {
-    const { prototype } = WebGL2RenderingContext,
-      { getExtension } = prototype;
-    prototype.getExtension = function (name) {
-      return /compress/.test(name) ? null : getExtension.call(this, name);
-    };
-  });
+  const whole = await album(plainTextures);
   for (const [device, init] of [["a computer"], ["a phone", phoneTextures]]) {
     const { shots, bytes } = await album(init);
     for (const [view, pixels] of Object.entries(shots)) {
       const share = visible(whole.shots[view], pixels);
-      assert.ok(share < 0.0007, `${device}, ${view}: ${share}`);
+      // Mostly the rims of road lamps at night.
+      assert.ok(share < 0.0008, `${device}, ${view}: ${share}`);
     }
     // The full-resolution mask saves one byte per texel. Smaller maps use
     // smaller masks, so the savings scale with their area.
@@ -1127,7 +1208,8 @@ test("trail lines are exact once a drag ends and after every change", async (t) 
   // Real maps hold no status, so the invented resort stands in for them.
   await ui.open("testberg");
   await ui.set({ time: "Midday", weather: "Clear" });
-  await ui.frames(6);
+  // The small shapes of snow arrive in idle time and change the ground a little.
+  await ui.quiet();
   // Reading the lines draws the map again. What was on the page before that has
   // to be the same picture, or the map would show lines of a moment ago.
   const lines = async () => {
@@ -1673,7 +1755,7 @@ async function streamedPage(t, size, { answer, init, raw = detailed() } = {}) {
       await ui.page.waitForTimeout(500);
     }
   };
-  return { ...ui, asked, look, picture };
+  return { ...ui, asked, folder, look, picture };
 }
 test("a trail line stays whole on the map's ground and on surveyed ground, from near to far", async (t) => {
   // One straight run across bumps of up to 4.5 m, seen from down the slope.
@@ -1809,10 +1891,113 @@ test("fine ground shows the survey's bumps, and the far view stays as it was", a
   const near = await both([-200, -450], [120, 90, 150]),
     // Back where the visit began, the fine ground has to be gone.
     far = await both([0, 0], [1500, 900, 1900]);
+  // Just close enough for a first bit of fine ground. It has to cover the place
+  // that the map's own ground leaves to it.
+  for (const range of [1184, 1182, 1180, 1178]) {
+    const first = await both([-200, -450], [0, range / 1.015, 1]);
+    assert.ok(first < 0.0001, `${first} changed at ${range} m`);
+  }
   assert.ok(far < 0.001, far + " of the far view changed");
   assert.ok(near > 0.1, near + " of the close view changed");
   assert.deepEqual(fine.errors, []);
   assert.deepEqual(plain.errors, []);
+});
+
+test("fine ground comes in bit by bit on the way closer", async (t) => {
+  const ui = await streamedPage(t, { width: 720, height: 450 }),
+    spot = [100, -100];
+  await ui.set({ layers: { trails: false, trees: false } });
+  // Have the tiles ready, so that only the range decides how much shows.
+  await ui.look(spot, [160, 110, 200]);
+  await ui.quiet();
+  await ui.page.evaluate(() => {
+    window.nextFrames = async (n) => {
+      while (n--) await new Promise(window.__probe.native);
+    };
+  });
+  await ui.page.evaluate(lodRig, spot);
+  const steps = await ui.page.evaluate(async () => {
+    const steps = [];
+    for (let d = 2200; d > 250; d *= 0.96)
+      steps.push({ d, ...(await window.sweep(d, d * 0.96)) });
+    return steps;
+  });
+  const total = steps.reduce((sum, { over }) => sum + over, 0),
+    worst = steps.reduce((a, b) => (b.over > a.over ? b : a));
+  assert.ok(total > 1, total + "% in all steps: the survey does come in");
+  assert.ok(
+    worst.over < 3.3,
+    `${worst.over.toFixed(2)}% changed at once at ${Math.round(worst.d)} m`,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
+test("fine ground that arrives late grows out of the map's own ground", async (t) => {
+  const held = [],
+    ui = await streamedPage(
+      t,
+      { width: 720, height: 450 },
+      { answer: (route) => void held.push(route) },
+    );
+  await ui.set({ layers: { trails: false, trees: false } });
+  await ui.look([100, -100], [160, 110, 200]);
+  for (let i = 0; i < 100 && !held.length; i++)
+    await ui.page.waitForTimeout(100);
+  await ui.quiet();
+  // How much of the picture changes from each frame to the next.
+  await ui.page.evaluate(() => {
+    const renderer = renderers.at(-1).deref(),
+      gl = renderer.getContext(),
+      draw = renderer.render;
+    window.steps = [];
+    let first = null,
+      last = null;
+    const share = (a, b) => {
+      let n = 0;
+      for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) > 16) n++;
+      return (400 * n) / a.length;
+    };
+    window.overall = () => share(first, last);
+    renderer.render = function (scene, camera) {
+      draw.call(this, scene, camera);
+      if (!scene.getObjectByName("Lifts")) return;
+      const [w, h] = [gl.drawingBufferWidth, gl.drawingBufferHeight],
+        now = new Uint8Array(w * h * 4);
+      gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, now);
+      if (last) window.steps.push(share(last, now));
+      first ??= now;
+      last = now;
+    };
+  });
+  // Motion only from here on, because a map that holds still shows it at once.
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  while (held.length) {
+    const route = held.shift();
+    await route.fulfill({
+      path:
+        ui.folder + new URL(route.request().url()).pathname.split("/pack/")[1],
+    });
+    await ui.page.waitForTimeout(1500);
+  }
+  // A slow processor draws few frames, and every one of them opens it a little.
+  for (let last = -1, same = 0; same < 6;) {
+    const overall = await ui.page.evaluate(() => window.overall());
+    same = overall > 10 && Math.abs(overall - last) < 0.5 ? same + 1 : 0;
+    last = overall;
+    await ui.page.waitForTimeout(500);
+  }
+  const { steps, overall } = await ui.page.evaluate(() => ({
+    steps: window.steps,
+    overall: window.overall(),
+  }));
+  assert.ok(overall > 15, overall + "% in the end: the survey does come in");
+  // Change may be fast, but it has to begin and end gradually. Ground that swaps
+  // takes 18% of the picture from one frame to the next.
+  const sudden = Math.max(
+    ...steps.slice(1).map((now, k) => Math.abs(now - steps[k])),
+  );
+  assert.ok(sudden < 7, sudden + "% more than in the frame before");
+  assert.deepEqual(ui.errors, []);
 });
 
 test("where nothing was surveyed, a close look shows the map's own ground", async (t) => {

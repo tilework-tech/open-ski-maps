@@ -447,9 +447,11 @@ export const ribsParsGLSL = `
   return side*sqrt((1.+crisp*crisp)/(side*side+crisp*crisp))*(1.-smoothstep(.22,.46,fine));
  }
 `;
-// Runs before the haze, which covers corduroy like the snow around it. `mask`
-// keeps corduroy off trees and water. Snow that machines hold covers `rock`.
-export const ribsGLSL = `
+// How much of the snow at a place machines hold, and the `pattern` they leave. It comes before the small shapes
+// of snow, which machines flatten. `timber` keeps corduroy off trees and `mask`
+// off water. Snow that machines hold covers `rock`.
+export const groomedGLSL = `
+ float groomed=0.,pattern=0.;
  vec2 perX=dFdx(loc.xz),perY=dFdy(loc.xz);
  if(ribbed && dist<${SEEN}.){
   vec2 spot=loc.xz/${step}.,part=fract(spot);
@@ -468,7 +470,7 @@ export const ribsGLSL = `
   // The cover clears 8 m on each side of a run. Beyond that the woods end it,
   // seen over some meters, so one tree alone does not. Rock stays off the lane.
   float aside=smoothstep(7.,13.,abs(across));
-  float groomed=smoothstep(0.,1.,dot(vec4(raw&${FULL}),share)/${FULL}.)*(1.-smoothstep(${REACH - 4}.,${REACH}.,abs(across)))
+  groomed=smoothstep(0.,1.,dot(vec4(raw&${FULL}),share)/${FULL}.)*(1.-smoothstep(${REACH - 4}.,${REACH}.,abs(across)))
    *(1.-timber)*(1.-mask.b)*(1.-aside*smoothstep(.35,.7,woodsNear(16.)))*(1.-rock.a*smoothstep(${LANE}.,${LANE + MARGIN}.,abs(across)))
    *inside.x*inside.y*(1.-smoothstep(${SEEN - 500}.,${SEEN}.,dist));
   rock.a*=1.-groomed;
@@ -477,12 +479,17 @@ export const ribsGLSL = `
    // Ridges join into wider ones, and those into the lanes of the machines, as
    // they grow small.
    float near=1.-smoothstep(.2,.42,footprint/2.),middle=1.-smoothstep(.2,.42,footprint/4.);
-   float pattern=.24*ridges(across,2.,light,footprint)
+   pattern=.24*ridges(across,2.,light,footprint)
     +mix(.32,.07,near)*ridges(across,4.,light,footprint)
     +mix(.44,.12,middle)*ridges(across,12.,light,footprint);
+  }
+ }
+`;
+// Runs before the haze, which covers corduroy like the snow around it.
+export const ribsGLSL = `
+  if(groomed>0.){
    // Sunlit snow is almost white, so there the shaded sides carry the relief.
    pattern-=.12+.2*smoothstep(.95,1.2,tone.g);
    tone+=groomed*pattern*(night?.72:1.)*(.35+.65*sun)*(snow-shade+vec3(.12,.05,0.));
   }
- }
 `;

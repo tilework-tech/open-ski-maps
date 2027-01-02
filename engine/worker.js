@@ -1,5 +1,6 @@
 // Prepares one part of a map away from the page. See prepare.js. An error here
 // makes the page do the work itself.
+import { grain } from "./grain.js";
 import {
   buffersOf,
   prepare,
@@ -42,6 +43,7 @@ const parts = {
     };
   },
   grids: ({ raw }) => answer(prepare(raw)),
+  grain: () => answer(grain()),
   /** One tile of streamed ground. A damaged one must not stop the next. */
   survey({ id, job, bytes }) {
     let made, error;

@@ -31,6 +31,7 @@ import {
 import { offlineControl } from "./offline.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
+import { bareSlopes } from "./snowpack.js";
 import { software } from "./software.js";
 import { maskFormat } from "./terrain.js";
 import { MARKS, timeline } from "./timeline.js";
@@ -88,6 +89,9 @@ const SLIDES = [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1];
 
 /** How long live weather and avalanche forecasts stand before the next look. */
 const REFRESH = 900000;
+const DAY = 24 * 3600000;
+/** Rock that shows this many degrees earlier or later looks different. */
+const VISIBLE = 0.5;
 
 /**
  * Draw one mountain in `container`, which needs a height. `source` is a pack
@@ -251,6 +255,16 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     readAt = saved.at;
   }
   const sky = weather.atmosphere(new Date(), data.today);
+  /** How much rock shows. Weather that was read long ago no longer says. */
+  const snowpack = (w, previous) =>
+    bareSlopes({
+      snow: ops.snow(previous),
+      fresh: Date.now() - readAt < DAY && {
+        base: w.base?.snow,
+        summit: w.summit?.snow,
+      },
+      vertical: pack.vertical,
+    });
   const state = {
     ops,
     // The first sky is painted before the controls run, so start it right.
@@ -260,6 +274,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     time: "Live",
     weatherChoice: "Live",
     weather: data.today,
+    snowpack: snowpack(data.today, false),
     sky,
     // The previous day opens at midday.
     day: "",
@@ -647,10 +662,13 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           bottom > b.top - 4,
       );
     details.project(projectLine, paths, range, w, h);
-    me.draw(project, range);
+    if (!gl) me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
-      // Labels make room for friends, who do not count as labels.
-      guests = friends?.place(view, sizeOf, w, h) ?? [];
+      // Labels make room for friends and stakes, who do not count as labels.
+      guests = [
+        ...(friends?.place(view, sizeOf, w, h) ?? []),
+        ...(view.stakes ?? []).map(({ x, y, wide }) => [x, y, wide]),
+      ];
     occupied.push(...guests);
     needle.style.transform = "rotate(" + yaw + "rad)";
     const favorites = cameras[state.view].labels ?? [];
@@ -698,7 +716,12 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         top < (w < 600 ? 66 : 88) ||
         occupied.length - guests.length >= (w < 620 ? 6 : 9);
       const middle = hidden ? undefined : stand(),
-        skip = middle === undefined;
+        // The mountain hides a name together with its place. A label stands over
+        // it, and a peak more so, or the brow below would hide a summit that is
+        // on the skyline.
+        skip =
+          middle === undefined ||
+          !!view.covered?.(l, l.kind === "peak" ? 45 : 20);
       restyle(i, "visibility", skip ? "hidden" : "visible");
       if (!skip) {
         restyle(
@@ -726,7 +749,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     geolocation: navigator.geolocation,
     onChange({ on, at, arrived, message }) {
       locate.setAttribute("aria-pressed", String(on));
-      me.show(at);
+      if (gl) engine.visit(at);
+      else me.show(at);
       locating.textContent = message;
       locating.hidden = !message;
       clearTimeout(quiet);
@@ -740,7 +764,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         engine.focus(at.x, at.z, false);
         read(at.x, at.z);
       }
-      engine.redraw();
+      if (!gl) engine.redraw();
     },
   });
   locate.hidden = !navigator.geolocation;
@@ -874,10 +898,18 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         state.weatherChoice,
         enabled,
       );
-    const next = sky(state.layers.weather);
-    if (next.time !== state.sky.time || next.weather !== state.sky.weather)
+    const next = sky(state.layers.weather),
+      lies = snowpack(w, previous);
+    if (
+      next.time !== state.sky.time ||
+      next.weather !== state.sky.weather ||
+      ["base", "summit"].some(
+        (end) => Math.abs(lies.off[end] - state.snowpack.off[end]) > VISIBLE,
+      )
+    )
       dissolve();
     state.sky = next;
+    state.snowpack = lies;
     state.measured = sky(true).weather;
     state.auto = state.time === "Live";
     state.style = state.sky.style;
@@ -984,7 +1016,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       $("#fade").hidden = true;
     $("#offmap").hidden = !offmap;
     if (!refresh) details.clear();
-    $("#cursor").style.display = "none";
+    if (!gl) $("#cursor").style.display = "none";
     views.forEach((b, i) =>
       b.setAttribute("aria-pressed", String(i === state.view)),
     );

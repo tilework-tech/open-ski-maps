@@ -76,7 +76,7 @@ export function drape(path, ground, { apart = 10, within, keep = [] } = {}) {
  * Which points a line needs, so that none is farther from it than `within`. Those
  * in `fixed`, from first to last, are among them.
  */
-function bends(at, within, fixed) {
+export function bends(at, within, fixed) {
   const last = at.length / 3 - 1,
     kept = new Uint8Array(last + 1),
     open = [];
@@ -123,12 +123,13 @@ function bends(at, within, fixed) {
  *
  * With `covered`, ground in front of a point hides it. The renderer keeps its
  * last answers in the arrays there, and for which place of the eye they hold.
+ * A line that `lies` on the ground follows the finer ground close up.
  */
-export function mapLine(points, { offset = 0, covered = false } = {}) {
+export function mapLine(points, { covered = false, lies = false } = {}) {
   const count = points.length;
   return {
     count,
-    offset, // How far above its points the line is drawn.
+    lies,
     place: Float64Array.from(points.flat()),
     screen: new Float64Array(count * 2),
     hidden: new Uint8Array(count),

@@ -10,7 +10,7 @@ import {
   ROW,
   SHALLOWS,
 } from "./channels.js";
-import { NOISE, noiseGLSL } from "./noise.js";
+import { noiseGLSL } from "./noise.js";
 import { EXAGGERATION } from "./pack.js";
 
 /** Ripples fade out between these distances from the eye, in meters. */
@@ -180,8 +180,6 @@ const told = `
  varying vec4 bed;
  varying vec2 athwart;
  flat varying float look;
- // Coarse noise from one read of the texture.
- float soft(vec2 q){return textureLod(noiseMap,q/${NOISE}.,0.).a-.5;}
 `;
 /** What a piece of water that tells its kind is like, at a vertex. */
 const laid = `

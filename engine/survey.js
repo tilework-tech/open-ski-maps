@@ -1,7 +1,8 @@
 // Real ground close up. Tiles of 1 m survey heights arrive while somebody looks
 // closely, and stand in for the drawn ground inside a disc around the view. The
 // disc never reaches past the tiles that are there and fades to exactly the
-// drawn ground at its rim, so there is no seam to hide.
+// drawn ground at its rim, so there is no seam to hide. From farther away the
+// whole disc shows less of the survey, so there is no step on the way closer.
 import * as T from "three";
 import { helper } from "./background.js";
 import { DETAIL, clamp } from "./pack.js";
@@ -14,12 +15,21 @@ const { tile } = DETAIL;
 const CLOSE = 1200;
 /** It comes in over this much of an approach. */
 const APPROACH = 250;
+/** From here inwards, the survey shows in full. */
+const FULL = 550;
 /** How fast the disc opens, in meters per second. */
-const OPENING = 1400;
+const OPENING = 240;
+/** How long the survey takes to rise out of the drawn ground, in seconds. */
+const RISING = 1.6;
+/** Shadows follow the ground in steps this large, of 1. */
+const RELIGHT = 0.25;
 /** The survey fades out between these distances from the rim. */
 const FADE = [260, 70];
-/** The drawn ground sinks away from here inwards. */
-const SINK = 50;
+/**
+ * The drawn ground sinks away from here inwards. Fine ground shows from a disc
+ * of this size on, so that it always covers the hole.
+ */
+const SINK = FADE[1];
 /** Side of a block of fine ground, and how far apart its nodes are by range. */
 const BLOCK = 80;
 const LEVELS = [
@@ -70,14 +80,18 @@ function footings({ lifts, trails, buildings, lodges }) {
   return out;
 }
 
-/** One block of cells with a skirt, which hides the steps between two levels. */
+/**
+ * One block of cells with a skirt, which hides the steps between two levels. A
+ * cell also holds how far apart its nodes are, and a corner how much the block
+ * has already taken the shape of the next level.
+ */
 function block(step, places) {
   const n = BLOCK / step,
     cell = [],
     index = [];
   const quad = (a, b, c, d) => index.push(a, b, d, b, c, d);
   for (let j = 0; j <= n; j++)
-    for (let i = 0; i <= n; i++) cell.push(i * step, j * step, 0, 0);
+    for (let i = 0; i <= n; i++) cell.push(i * step, j * step, 0, step);
   for (let j = 0; j < n; j++)
     for (let i = 0; i < n; i++) {
       const a = j * (n + 1) + i;
@@ -90,7 +104,7 @@ function block(step, places) {
   for (let k = n; k > 0; k--) rim.push([k, n]);
   for (let k = n; k > 0; k--) rim.push([0, k]);
   const first = cell.length / 4;
-  for (const [i, j] of rim) cell.push(i * step, j * step, 2 * step, 0);
+  for (const [i, j] of rim) cell.push(i * step, j * step, 2 * step, step);
   rim.forEach(([i, j], k) => {
     const next = (k + 1) % rim.length,
       [u, v] = rim[next];
@@ -101,16 +115,13 @@ function block(step, places) {
   g.setIndex(new T.BufferAttribute(new Uint16Array(index), 1));
   g.setAttribute(
     "corner",
-    new T.InstancedBufferAttribute(new Float32Array(2 * places), 2).setUsage(
+    new T.InstancedBufferAttribute(new Float32Array(3 * places), 3).setUsage(
       T.DynamicDrawUsage,
     ),
   );
   g.instanceCount = 0;
   return g;
 }
-
-const share = (distance, reach) =>
-  1 - T.MathUtils.smoothstep(distance, reach - FADE[0], reach - FADE[1]);
 
 /**
  * Streamed ground for a pack that has some. `near` is the drawn ground from
@@ -183,8 +194,14 @@ export function survey(
     drawnMap: { value: null },
     // The middle of the disc and how far it reaches.
     disc: { value: new T.Vector3() },
+    // How much of the survey shows inside it, from 0 to 1.
+    strength: { value: 0 },
   };
-  const disc = uniforms.disc.value;
+  const disc = uniforms.disc.value,
+    strength = uniforms.strength;
+  const share = (distance) =>
+    strength.value *
+    (1 - T.MathUtils.smoothstep(distance, disc.z - FADE[0], disc.z - FADE[1]));
   /** Height and normal of the drawn ground, as its own vertices have them. */
   function drawnGround() {
     const last = (pack.size - 1) / 2,
@@ -309,7 +326,7 @@ export function survey(
     middle = bounds.center;
   /** Choose the blocks inside the disc, and how finely each is drawn. */
   function arrange(cam) {
-    group.visible = disc.z > FADE[1];
+    group.visible = disc.z > SINK;
     if (!group.visible) return;
     frustum.setFromProjectionMatrix(
       matrix.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse),
@@ -330,10 +347,13 @@ export function survey(
         if (Math.hypot(middle.x - disc.x, middle.z - disc.y) > reach) continue;
         middle.y = pack.height(middle.x, middle.z);
         const away = cam.position.distanceTo(middle),
-          list = lists[LEVELS.findIndex(({ until }) => away < until)];
-        list[frustum.intersectsSphere(bounds) ? "seen" : "rest"].push(
+          level = LEVELS.findIndex(({ until }) => away < until),
+          { until } = LEVELS[level],
+          half = ((LEVELS[level - 1]?.until ?? 0) + until) / 2;
+        lists[level][frustum.intersectsSphere(bounds) ? "seen" : "rest"].push(
           i * BLOCK,
           j * BLOCK,
+          until < Infinity ? clamp((away - half) / (until - half)) : 0,
         );
       }
     lists.forEach(({ seen, rest }, k) => {
@@ -344,19 +364,21 @@ export function survey(
       corner.clearUpdateRanges();
       corner.addUpdateRange(0, seen.length + rest.length);
       corner.needsUpdate = true;
-      geometry.instanceCount = seen.length / 2;
-      userData.all = (seen.length + rest.length) / 2;
+      geometry.instanceCount = seen.length / 3;
+      userData.all = (seen.length + rest.length) / 3;
     });
   }
 
   let wanted = 0,
     opened = false,
     compiled = false,
+    due = 0, // How much of the survey belongs to this range.
+    risen = 0, // How much of it has risen since it arrived.
     lit = 0;
   const discGLSL = `
- uniform vec3 disc;
+ uniform vec3 disc; uniform float strength;
  // How much of the survey shows at a place, from 0 to 1.
- float surveyed(vec2 at){return 1.-smoothstep(disc.z-${FADE[0]}.,disc.z-${FADE[1]}.,distance(at,disc.xy));}
+ float surveyed(vec2 at){return strength*(1.-smoothstep(disc.z-${FADE[0]}.,disc.z-${FADE[1]}.,distance(at,disc.xy)));}
 `,
     liftGLSL = `
  uniform highp isampler2D liftMap;
@@ -385,7 +407,7 @@ export function survey(
         `${discGLSL}${liftGLSL}
  uniform highp usampler2D drawnMap;
  attribute vec4 cell;
- attribute vec2 corner;
+ attribute vec3 corner;
  vec4 drawnAt(ivec2 node){
   uvec2 t=texelFetch(drawnMap,min(node,ivec2(${(2 * radius) / spacing})),0).rg;
   vec2 tilt=unpackSnorm2x16(t.g);
@@ -400,7 +422,7 @@ export function survey(
               "void main() {",
               `void main() {
  // The last blocks end with the terrain.
- vec2 node=min(corner+cell.xy,vec2(${2 * radius})),at=node/${spacing}.;
+ vec2 node=min(corner.xy+cell.xy,vec2(${2 * radius})),at=node/${spacing}.;
  ivec2 from=ivec2(floor(at));
  vec2 part=at-vec2(from);
  // On the same triangles as the drawn ground.
@@ -416,7 +438,19 @@ export function survey(
           "#include <begin_vertex>",
           `
  vec2 across=node-${radius}.;
- vec3 transformed=vec3(across.x,drawn.w+surveyed(across)*liftAt(ivec2(node))-cell.z,across.y);
+ float much=surveyed(across),high=liftAt(ivec2(node));
+ // Before the next level takes over, take its shape: that of its larger cells,
+ // which are divided the same way.
+ if(corner.z>0.){
+  int next=cell.w<2.?2:cell.w<4.?4:10;
+  ivec2 first=ivec2(node)/next*next;
+  vec2 rest=(node-vec2(first))/float(next);
+  bool past=rest.x+rest.y>=1.;
+  high=mix(high,(past?liftAt(min(first+next,${2 * radius}))*(rest.x+rest.y-1.):liftAt(first)*(1.-rest.x-rest.y))
+   +liftAt(min(first+ivec2(next,0),${2 * radius}))*(past?1.-rest.y:rest.x)
+   +liftAt(min(first+ivec2(0,next),${2 * radius}))*(past?1.-rest.x:rest.y),corner.z);
+ }
+ vec3 transformed=vec3(across.x,drawn.w+much*high-cell.z,across.y);
 `,
         );
     },
@@ -442,16 +476,10 @@ export function survey(
  // The relief under low sun. The tone at the end says why it is there.
  float raking=dot(up-even,normalize(vec3(toSun.x,.1*toSun.y,toSun.z)))*3.6*known;
 `,
-    /**
-     * Sunlit snow is almost white and ground in shadow is even, so neither shows
-     * small shapes by itself. Shade them by how far they turn from the slope that
-     * they lie on, as if the sun stood low in the same direction.
-     */
-    toneGLSL: `
- float ripple=raking*(1.-.6*timber);
- // Almost white snow needs some shade before a slope in the sun can look brighter.
- tone=mix(tone,shade*.97,clamp(.08*sun*known-ripple,0.,.82));
- tone+=clamp(ripple*.5,0.,.5)*(snow-shade)*(1.-.75*sun);
+    /** Adds the shapes of the survey to the `ripple` that wind left in snow. */
+    rippleGLSL: `
+ ripple+=raking*(1.-.6*timber);
+ worn=max(worn,known);
 `,
     /** For shaders of what stands on the ground: how far it rises at a place. */
     riseGLSL: `${discGLSL}${liftGLSL}
@@ -471,7 +499,7 @@ export function survey(
       return (
         ((at(i, j) * (1 - a) + at(i + 1, j) * a) * (1 - b) +
           (at(i, j + 1) * (1 - a) + at(i + 1, j + 1) * a) * b) *
-        share(far, disc.z) *
+        share(far) *
         CENTI
       );
     },
@@ -483,6 +511,10 @@ export function survey(
       const eye = cam.position,
         range = Math.max(0, eye.distanceTo(focus) - pushed);
       wanted = stream.most * clamp((CLOSE - range) / APPROACH);
+      // Nearer, the same step of a zoom brings a larger part of the approach.
+      due = clamp(
+        Math.log(CLOSE / Math.max(range, 1)) / Math.log(CLOSE / FULL),
+      );
       if (wanted && !opened) {
         opened = true;
         open();
@@ -498,34 +530,45 @@ export function survey(
       disc.y = focus.z + dz * ahead;
       stream.aim(disc.x + radius, disc.y + radius, wanted);
       disc.z = compiled ? Math.min(disc.z, stream.safe()) : 0;
+      if (disc.z <= FADE[1]) risen = 0;
+      strength.value = due * T.MathUtils.smoothstep(risen, 0, 1);
       blur();
       arrange(cam);
       return disc.z > FADE[1]
-        ? [disc.x, disc.y, disc.z].map((v) => Math.round(v / 10)).join()
+        ? [disc.x, disc.y, disc.z, 500 * strength.value]
+            .map((v) => Math.round(v / 10))
+            .join()
         : "";
     },
-    /** Open the disc a little more. Returns whether that needs a new picture. */
+    /**
+     * Open the disc a little more and raise the survey in it. Returns whether
+     * that needs a new picture.
+     */
     tick(ms) {
       if (!opened) return false;
       if (!compiled) {
         if (renderer.info.programs.some((p) => !p.isReady())) return false;
         compiled = true;
       }
-      const goal = stream.safe();
-      if (disc.z >= goal) return false;
-      disc.z = still()
-        ? goal
-        : Math.min(goal, disc.z + (Math.min(ms, 50) / 1000) * OPENING);
-      return true;
+      const goal = stream.safe(),
+        opening = disc.z < goal,
+        rising = goal > FADE[1] && risen < 1,
+        passed = still() ? Infinity : Math.min(ms, 80) / 1000;
+      if (opening) disc.z = Math.min(goal, disc.z + passed * OPENING);
+      if (rising) risen = Math.min(1, risen + passed / RISING);
+      return opening || rising;
     },
     /**
-     * Whether shadows have to follow the disc now: when it appears, when it has
-     * fully opened and when it goes. Smaller changes wait until the map rests.
+     * Whether shadows have to follow the ground now: when the survey shows, when
+     * it has changed by a step since, and when it has come or gone in full.
+     * Smaller changes wait until the map rests.
      */
     relight() {
-      const before = lit;
-      lit = disc.z <= FADE[1] ? 0 : disc.z < stream.safe() ? 1 : 2;
-      return !lit !== !before || (lit === 2 && before === 1);
+      const now = disc.z > FADE[1] ? strength.value : 0;
+      if (now === lit || (Math.abs(now - lit) < RELIGHT && now > 0 && now < 1))
+        return false;
+      lit = now;
+      return true;
     },
     /** A graphics context that comes back has lost the tiles. */
     restore() {
