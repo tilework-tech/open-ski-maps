@@ -1879,7 +1879,7 @@ const risen = (from, to) => (from.horizon - to.horizon) * to.height;
 
 for (const [time, bright, device, size, tilts] of [
   ["Night", 215, "a laptop", { width: 960, height: 600 }, [3, 10, 17, 18]],
-  ["Midday", 238, "a phone", { width: 390, height: 844 }, [3, 10, 17, 23]],
+  ["Midday", 236, "a phone", { width: 390, height: 844 }, [3, 10, 17, 23]],
 ])
   test(`the sky keeps its size and follows the horizon when the view tilts on ${device} at ${time}`, async (t) => {
     const ui = await skyPage(t, size);

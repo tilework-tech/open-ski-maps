@@ -69,15 +69,10 @@ function darkroom() {
     };
   });
   const native = window.requestAnimationFrame.bind(window);
-  let drawn = 0,
-    ticks = 0,
-    last;
+  let drawn = 0;
   window.requestAnimationFrame = (callback) =>
-    native((now) => {
-      // A graphics card would keep up with the screen.
-      if (now !== last) ticks++;
-      last = now;
-      callback(ticks * 16);
+    native((t) => {
+      callback(t);
       const { draws } = window.__probe ?? {};
       if (!window.developing || draws === drawn) return;
       drawn = draws;
