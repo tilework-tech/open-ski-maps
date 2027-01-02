@@ -31,7 +31,7 @@ def tuft(x, y, dx, dy, width, z, value):
             across = radius * j * width / sqrt(dx*dx + dy*dy)
             k = point(x + t*dx - across*dy, y + dy*t*(.6+.4*t) + across*dx,
                       z + .02*t - .006*abs(j), 0, value + .15*t - .08*abs(j),
-                      .56 + .28*t - .08*j)
+                      .46 + .38*t - .10*j + .09*(1-abs(j)))
             if i and j > -1:
                 faces.append((k-4, k-3, k, k-1))
 
@@ -45,7 +45,9 @@ def pillow(x, y, rx, ry, z, angle):
             wave = 1 + .16*sin(3*a+x*20) + .078*cos(5*a-y*30) + .026*cos(9*a)
             u, v = rx*r*cos(a)*wave, ry*r*sin(a)*wave
             nz = sqrt(1-r*r)
-            light = .54 + .38*nz + .28*v/ry - .11*u/rx
+            # A soft shoulder around the cap, with a darker lip and a small
+            # offset between adjacent lobes. Keep the silhouette independent.
+            light = .48 + .46*nz + .30*v/ry - .09*u/rx + .035*sin(a*3 + x*41)*r
             k = point(x + u*cos(angle)-v*sin(angle), y + v*cos(angle)+u*sin(angle),
                       z + .08*nz, .98 - .28*r**6, .8, light)
             if i:

@@ -1,4 +1,4 @@
-// What shading the ground, trees and buildings costs on phones, without a phone.
+// What it costs to shade ground, trees, buildings, water and air on phones.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -160,7 +160,11 @@ try {
               ? "lodge"
               : "trim"
             : "village";
-      } else continue;
+      } else if (vertex.includes("pieceMap"))
+        subject = fragment.includes("flowTime") ? "ripples" : "water";
+      else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
+      else if (fragment.includes("mirrorDepth")) subject = "reflection";
+      else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
         for (const cost of stats)

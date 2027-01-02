@@ -2,16 +2,18 @@
 "license": "ODbL-1.0",
 "source": "OpenStreetMap contributors",
 "lodges": [
-{"id":"50680614","name":"Glacier Creek Lodge","point":[1853,-2942],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"On Blackcomb, at the base of the Jersey Cream and Glacier Express lifts."},
-{"id":"50903857","name":"Blackcomb Daylodge","point":[-1595,-3899],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant","toilets"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"At the Blackcomb base."},
-{"id":"50906787","name":"Chic Pea","point":[-1733,417],"url":"https://www.whistlerblackcomb.com/","amenities":["toilets","restaurant"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"On Whistler, at the top of the Garbanzo Express."},
-{"id":"50909775","name":"Roundhouse Lodge","point":[-1452,1222],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"On Whistler, at the top of the Whistler Village Gondola."},
-{"id":"90784468","name":"Crystal Hut","point":[2424,-2978],"url":"https://www.whistlerblackcomb.com/","amenities":["toilets","restaurant"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"On Blackcomb, at the top of the Crystal Ridge Express."},
-{"id":"159368636","name":"Rendezvous Lodge","point":[1769,-1749],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant","toilets"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"On Blackcomb, beside the Peak 2 Peak Gondola."},
-{"id":"173161228","name":"Horstman Hut","point":[2987,-1242],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant","toilets"],"busyness":{"from":8,"typical":[0.2,0.27,0.24,0.42,0.66,0.62,0.38,0.29,0.2]},"description":"On Blackcomb, at the top of the 7th Heaven Express."}
+{"id":"50680614","name":"Glacier Creek Lodge","point":[1853,-2942],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant"],"description":"On Blackcomb, at the base of the Jersey Cream and Glacier Express lifts."},
+{"id":"50903857","name":"Blackcomb Daylodge","point":[-1595,-3899],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant","toilets"],"description":"At the Blackcomb base.","dining":"The Wizard Grill · Merlins"},
+{"id":"50906787","name":"Chic Pea","point":[-1733,417],"url":"https://www.whistlerblackcomb.com/","amenities":["toilets","restaurant"],"description":"On Whistler, at the top of the Garbanzo Express."},
+{"id":"50909775","name":"Roundhouse Lodge","point":[-1452,1222],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant"],"description":"On Whistler, at the top of the Whistler Village Gondola.","dining":"Steeps Grill & Wine Bar · Umbrella Bar"},
+{"id":"90784468","name":"Crystal Hut","point":[2424,-2978],"url":"https://www.whistlerblackcomb.com/","amenities":["toilets","restaurant"],"description":"On Blackcomb, at the top of the Crystal Ridge Express."},
+{"id":"159368636","name":"Rendezvous Lodge","point":[1769,-1749],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant","toilets"],"description":"On Blackcomb, beside the Peak 2 Peak Gondola.","dining":"Christine's on Blackcomb"},
+{"id":"173161228","name":"Horstman Hut","point":[2987,-1242],"url":"https://www.whistlerblackcomb.com/","amenities":["restaurant","toilets"],"description":"On Blackcomb, at the top of the 7th Heaven Express."}
 ],
 "places": [
 {"id":"1054044802","name":"Raven's","kind":"food","point":[-2742,-602]},
+{"id":"1599193188","name":"The Wizard Grill","kind":"food","point":[-1587,-3896]},
+{"id":"1599206135","name":"Merlins","kind":"food","point":[-1588,-3885]},
 {"id":"1644358907","name":"Dusty's","kind":"food","point":[-4498,-1503]},
 {"id":"2057435315","name":"Blackcomb Peak","kind":"peak","point":[3963,-77]},
 {"id":"2057435339","name":"Phalanx Mountain","kind":"peak","point":[4917,-1961]},
@@ -24,7 +26,10 @@
 {"id":"10891544361","name":"Little Whistler","kind":"peak","point":[-1518,2624]},
 {"id":"14254102099","name":"Horstman Peak","kind":"peak","point":[3427,-974]},
 {"id":"173161232","name":"Ski Patrol Hut","kind":"patrol","point":[2987,-1242],"lodge":"173161228"},
-{"id":"173634050","name":"Ski Patrol Roll","kind":"patrol","point":[-1477,1345]}
+{"id":"173634050","name":"Ski Patrol Roll","kind":"patrol","point":[-1477,1345]},
+{"id":"christine-s-on-blackcomb","name":"Christine's on Blackcomb","kind":"food","point":[1769,-1749],"lodge":"159368636","description":"On Blackcomb, in Rendezvous Lodge.","url":"https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/christines"},
+{"id":"steeps-grill-wine-bar","name":"Steeps Grill & Wine Bar","kind":"food","point":[-1452,1222],"lodge":"50909775","description":"On Whistler, in Roundhouse Lodge.","url":"https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/steeps"},
+{"id":"umbrella-bar","name":"Umbrella Bar","kind":"food","point":[-1452,1222],"lodge":"50909775","description":"On Whistler, outside Roundhouse Lodge. The marker shows the lodge.","url":"https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/umbrella-bar.aspx"}
 ],
 "buildings": [
 {"name":"Conference Centre Surface","path":[[-2276,-3877],[-2295,-3845],[-2270,-3832],[-2230,-3808],[-2220,-3845],[-2276,-3877]]},

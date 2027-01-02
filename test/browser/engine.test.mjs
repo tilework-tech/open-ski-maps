@@ -5610,6 +5610,97 @@ test("the forest floor fades into the snow and is never black, in every texture 
   }
 });
 
+test("low sun warms backlit needles and high sun fills their shadows only by day", async (t) => {
+  const ui = await openPage(t, { width: 480, height: 360 });
+  await ui.page.evaluate(() => {
+    window.scenes = [];
+    window.__THREE_DEVTOOLS__ = new EventTarget();
+    window.__THREE_DEVTOOLS__.addEventListener("observe", ({ detail }) => {
+      if (detail.isScene) window.scenes.push(detail);
+    });
+  });
+  await mountGround(ui, {
+    ground: () => 600,
+    trees: () => 1,
+    eye: [90, 23, 36],
+  });
+  await ui.page.evaluate(() => {
+    for (const scene of window.scenes) {
+      scene.traverse((o) => {
+        if (!o.isMesh && !o.isPoints && !o.isLine) return;
+        if (o.name === "Snow boughs") {
+          // Hold direct lighting, the palette and the shadow map fixed. Turn
+          // only the sun direction supplied to the canopy material.
+          o.onBeforeRender = (renderer) => {
+            const uniforms = renderer.properties.get(o.material).uniforms;
+            if (uniforms) {
+              uniforms.toSun = {
+                value: new THREE.Vector3(...window.sunDirection).normalize(),
+              };
+              window.lit = true;
+            }
+          };
+        } else if (o.castShadow && o.geometry.isInstancedBufferGeometry)
+          o.material.colorWrite = o.material.depthWrite = false;
+        else o.layers.disable(0);
+      });
+    }
+    window.sunDirection = [0, 1, 0];
+  });
+  const light = async (time, direction, weather = "Clear") => {
+    await ui.page.evaluate((d) => {
+      window.sunDirection = d;
+      window.lit = false;
+    }, direction);
+    await ui.set({ time: "Morning" });
+    await ui.set({ time, weather });
+    await ui.frames();
+    assert.ok(
+      await ui.page.evaluate(() => window.lit),
+      "rendered the close canopy",
+    );
+    return (await ui.shot(time + " " + direction)).data;
+  };
+  const compare = (a, b) => {
+    let amber = 0,
+      blue = 0,
+      changed = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      const r = a[i] - b[i],
+        g = a[i + 1] - b[i + 1],
+        sky = a[i + 2] - b[i + 2];
+      if (r > 5 && r > sky + 4) amber++;
+      if (sky > 3 && g > 1 && sky > r) blue++;
+      if (Math.max(Math.abs(r), Math.abs(g), Math.abs(sky)) > 2) changed++;
+    }
+    return { amber, blue, changed };
+  };
+  const toward = [-90, 32, -36],
+    away = [90, 32, 36];
+  const warm = compare(
+      await light("Golden Hour", toward),
+      await light("Golden Hour", away),
+    ),
+    fill = compare(
+      await light("Midday", [0, 1, 0]),
+      await light("Midday", [1, 0, 0]),
+    ),
+    overcast = compare(
+      await light("Golden Hour", toward, "Overcast"),
+      await light("Golden Hour", away, "Overcast"),
+    ),
+    dark = compare(
+      await light("Night", toward),
+      await light("Night", [0, 1, 0]),
+    );
+  t.diagnostic(JSON.stringify({ warm, fill, dark, overcast }));
+  assert.deepEqual(ui.errors, []);
+  assert.ok(warm.amber > 10000, "needles transmit warm light toward the eye");
+  assert.ok(fill.blue > 5000, "snow returns cool light into shade");
+  assert.equal(dark.changed, 0, "no sunlight at night");
+  assert.equal(overcast.amber, 0, "no direct glow under a closed cloud deck");
+});
+
 test("close trees show needles, snow or sky between their boughs, and no bare black side", async (t) => {
   const size = { width: 900, height: 600 };
   /** How much of `shot` differs from `empty`, and how much of that is bare and dark. */
@@ -7336,4 +7427,113 @@ test("roof snow changes from daylight to pink alpenglow and blue night", async (
     night < 0 && dusk > day + 30 && night < dusk - 50,
     JSON.stringify({ day, dusk, night }),
   );
+});
+
+test("glacial water deepens away from the snow and reflects the sky at grazing angles", async (t) => {
+  const ui = await openPage(t, { width: 800, height: 500 });
+  await ui.page.evaluate(async () => {
+    const raw = resort({}, { ground: () => 500, trees: () => 0 });
+    raw.streams.features = [
+      {
+        lake: true,
+        kind: "lake",
+        path: [
+          [-30, -700],
+          [30, -700],
+          [30, 700],
+          [-30, 700],
+        ],
+      },
+    ];
+    raw.trails.features = [];
+    raw.mountain.cameras = [
+      [0, 100, 0.01],
+      [0, 13, 195],
+    ].map((eye, i) => ({
+      name: "View " + i,
+      target: [0, 0],
+      eye,
+      width_m: 120,
+    }));
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+  });
+  await groundOnly(ui.page);
+  await ui.set({
+    time: "Midday",
+    weather: "Clear",
+    layers: { trees: false, places: false, lifts: false, trails: false },
+  });
+  await ui.frames(6);
+  const above = await ui.shot("glacial-banks"),
+    deep = colorAt(above, 400, 250, 35),
+    shallows = colorAt(above, 600, 250, 5);
+  await ui.page.evaluate(() => map.camera(1));
+  await ui.frames(6);
+  const sky = colorAt(await ui.shot("glacial-horizon"), 400, 250, 20);
+  t.diagnostic(JSON.stringify({ deep, shallows, sky }));
+  assert.ok(deep[2] - deep[1] > 35, "deep blue below the eye");
+  assert.ok(shallows[1] > deep[1] + 35, "turquoise in the shallows");
+  assert.ok(sky[0] > deep[0] + 55, "reflected light grows towards the horizon");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("trees on the far shore reflect on their side of open water", async (t) => {
+  const ui = await openPage(t, { width: 800, height: 500 });
+  await ui.page.evaluate(async () => {
+    const raw = resort(
+      {},
+      {
+        ground: () => 500,
+        trees: (x, z) => (z < -85 && z > -135 && x < 0 ? 2 : 0),
+      },
+    );
+    raw.streams.features = [
+      {
+        lake: true,
+        kind: "pond",
+        path: [
+          [-220, -80],
+          [220, -80],
+          [220, 260],
+          [-220, 260],
+        ],
+      },
+    ];
+    raw.trails.features = [];
+    raw.mountain.cameras = [
+      { name: "Water", target: [0, 0], eye: [0, 22, 150], width_m: 200 },
+    ];
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+  });
+  await groundOnly(ui.page);
+  await ui.set({
+    time: "Midday",
+    weather: "Clear",
+    layers: { trees: true, places: false, lifts: false, trails: false },
+  });
+  await ui.shaped();
+  const forest = await ui.shot("reflected-trees");
+  await ui.set({ layers: { trees: false } });
+  await ui.frames(5);
+  const clear = await ui.shot("reflected-snow");
+  // The shore is near row 211. Count only the water below it and away from the banks.
+  const changed = (x0) => {
+    let pixels = 0;
+    for (let y = 240; y < 310; y++)
+      for (let x = x0; x < x0 + 180; x++) {
+        const i = 4 * (800 * y + x);
+        if (Math.abs(forest.data[i + 1] - clear.data[i + 1]) > 12) pixels++;
+      }
+    return pixels;
+  };
+  const left = changed(140),
+    right = changed(480);
+  t.diagnostic(JSON.stringify({ left, right }));
+  assert.ok(
+    left > 200 && left > 3 * right,
+    "only the wooded side reflects trees",
+  );
+  assert.deepEqual(ui.errors, []);
 });
