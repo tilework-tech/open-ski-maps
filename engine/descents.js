@@ -194,7 +194,8 @@ function steer(from, line) {
 }
 
 /** Bend the first stretch of a way down around the terminal at its start. */
-function around({ x, z, dx, dz, back, aside }, line) {
+function around(start, line) {
+  const { x, z, back, aside, axis: { dx, dz } = start } = start;
   const near = line.slice(0, 80).map((p) => {
     const u = (p.x - x) * dx + (p.z - z) * dz + back,
       v = (p.z - z) * dx - (p.x - x) * dz + aside,
@@ -467,8 +468,9 @@ export function descents({ trails, ops }, snow, state) {
   }
   /**
    * The `ways` down from the foot of a ramp: on all open runs nearby, or to one
-   * place to rest if there are none. `dx` and `dz` point away from the lift. Its
-   * terminal is `back` meters behind the foot, and `aside` of its middle.
+   * place to rest if there are none. `dx` and `dz` are the heading there. The
+   * terminal is `back` meters behind the foot and `aside` of its middle, along the
+   * `axis` of the lift.
    */
   function exits(foot) {
     const now = ops.version * 4 + 2 * !!state.previous + (state.style === 3);
