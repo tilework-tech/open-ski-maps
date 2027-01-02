@@ -7,7 +7,7 @@ import { createPack } from "../engine/pack.js";
 import { PIECE, piecesOf, shapeWater } from "../engine/channels.js";
 import { paintCover } from "../engine/cover.js";
 import { courses, seat } from "../engine/streams.js";
-import { drawnGround } from "../engine/lines.js";
+import { evenGround } from "../engine/lines.js";
 import { resort, wetland } from "./fixtures/resort.mjs";
 import { folder, load, slugs } from "./packs.mjs";
 
@@ -121,7 +121,7 @@ test("water is level from bank to bank and never climbs", () => {
   const ground = (x, z) =>
     900 - 0.05 * z + 0.3 * x + 4 * Math.exp(-((z - 300) ** 2) / 1800);
   const pack = land([stream(main, { width_m: 12 })], { ground }),
-    surface = drawnGround(pack),
+    surface = evenGround(pack),
     [{ path, half, level }, ...rest] = courses(pack);
   assert.deepEqual(rest, []);
   path.forEach(([x, z], i) => {
@@ -250,7 +250,7 @@ test("a lake lies level in the ground, and its banks keep their height", () => {
     bank = [540, 540],
     before = pack.height(...bank);
   seat(pack);
-  const surface = drawnGround(pack),
+  const surface = evenGround(pack),
     level = surface(350, 350);
   for (const [x, z] of [
     [210, 210],
@@ -287,7 +287,7 @@ test("a river from bank to bank falls with its own line, and its bed lies lower"
     ),
     seated = seat(pack),
     made = shapeWater(pack, seated),
-    surface = drawnGround(pack);
+    surface = evenGround(pack);
   const corners = piecesOf(made, made.sets.ponds).flatMap((p) =>
     [0, 1, 2].map((i) => ({ z: p[2 * i + 1] / 2, y: p[8 + i] / 8 })),
   );
@@ -404,7 +404,7 @@ test("real maps keep their water small and in place", () => {
       0,
     );
     assert.ok(moved * pack.demScale < 25, `${slug} moves ${moved} steps`);
-    const surface = drawnGround(pack),
+    const surface = evenGround(pack),
       all = courses(pack),
       { pieces } = shapeWater(pack);
     assert.ok(pieces.byteLength < 5e5, slug + " " + pieces.byteLength);

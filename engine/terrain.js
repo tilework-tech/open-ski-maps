@@ -9,7 +9,7 @@ import { NOISE } from "./noise.js";
 import { survey } from "./survey.js";
 import { water } from "./water.js";
 import { COLORS, groundColors } from "./palette.js";
-import { masks, reliefPixels } from "./prepare.js";
+import { masks, reliefOf } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
 import { bareUniforms, markRuns, runHolds } from "./snowpack.js";
@@ -325,7 +325,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
     : "";
   // The half size is a texture of its own, or the second size of one.
   const halfMask = maskKind === "plain" ? ["coverMap", 1] : ["coverHalf", 0];
-  function material(kind, spacing) {
+  function material(kind, ground) {
     const mat = new T.MeshLambertMaterial(),
       // Streamed ground is near ground with more shape.
       streamed = kind === "fine",
@@ -343,7 +343,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
       if (near || tree) s.fragmentShader = sunlit(s.fragmentShader);
       if (tree) stand.shade(s);
       else if (streamed) fine.lay(s);
-      else placeGround(s, spacing);
+      else placeGround(s, ground);
       if (fine && kind === "near") fine.sink(s);
       s.vertexShader =
         "varying vec3 loc;\n" +
@@ -488,14 +488,14 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
   const shadow = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
   shadow.customProgramCacheKey = () => "ground-shadow";
   for (const kind of ["far", "near"]) {
-    const { tiles, spacing } = land[kind],
-      mat = material(kind, spacing);
+    const ground = land[kind],
+      mat = material(kind, ground);
     if (kind === "near")
       shadow.onBeforeCompile = (s) => {
-        placeGround(s, spacing);
+        placeGround(s, ground);
         fine?.sink(s);
       };
-    for (const g of groundTiles(tiles)) {
+    for (const g of groundTiles(ground.tiles)) {
       const mesh = new T.Mesh(g, mat);
       mesh.receiveShadow = mesh.castShadow = kind === "near";
       mesh.customDepthMaterial = shadow;
@@ -549,7 +549,7 @@ ${contourGLSL}`,
     restore() {
       stand.restore();
       fine?.restore();
-      relief.image.data = reliefPixels(pack);
+      relief.image.data = reliefOf(pack);
       markRuns(relief.image.data, pack, runs.holds);
       relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.
@@ -612,6 +612,7 @@ ${contourGLSL}`,
         contours,
         water: wet,
       } = state.layers;
+      const { light, diffuse } = state.sky;
       if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
         status = state.ops.version;
@@ -634,11 +635,11 @@ ${contourGLSL}`,
         trailsOn: trails,
         treesOn: wood,
         steepOn: warning,
-        contoursOn: contours && state.style === 1,
+        contoursOn: contours && light === 1,
         zonesOn: zones,
         densityOn: density,
-        grey: state.style === 1 && state.sky.deck > 0,
-        styleId: state.style,
+        grey: light === 1 && state.sky.deck > 0,
+        styleId: light,
         deck: state.sky.deck,
         hazeAmount: state.sky.haze,
         rainAmount: state.sky.wet,
@@ -653,11 +654,13 @@ ${contourGLSL}`,
       uniforms.contour.value.x = state.layers.treeline
         ? (state.treeline ?? 0)
         : 0;
-      const colors = groundColors(state.style, state.sky);
-      snow.tone(colors, state.style === 3);
+      const colors = groundColors(light, state.sky);
+      // Corduroy is as clear in soft light as in the sun.
+      snow.tone(diffuse ? groundColors(1, {}) : colors, light === 3);
       for (const name of COLORS)
         uniforms[name].value.fromArray(
-          zones ? plainGround(colors[name], state) : colors[name],
+          // Soft light has no warm cast to take away.
+          zones && !diffuse ? plainGround(colors[name], state) : colors[name],
         );
     },
   };
