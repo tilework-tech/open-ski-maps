@@ -70,7 +70,7 @@ Adreno still runs 6 waves at once. The texture unit of the Mali goes from 6.0 to
 | The same, engines in the other order |  451 ms |  381 ms |
 
 - The differences are noise. An earlier run of each had Killington 191 ms slower, Snowbird 41 ms faster and Alyeska 116 ms faster.
-- In still.mjs, snow and corduroy take about as long as before. The overview took up to a third longer for whichever version opened first, and otherwise as long as before. A picture full of rock took from 2% less to 14% more.
+- In still.mjs, snow and corduroy take about as long as before. Overviews were noisy: in four of seven runs the version that was opened first took 33 to 56% longer, whichever it was, and the other three differed by at most 5%. A picture full of rock took 9% longer, the median of seven runs from 2% less to 14% more.
 - On lod-sweep.mjs, the worst step is 1.46% of the picture on a cliff (1.49% before) and 0.99% on a groomed run (the same before).
 - The light in the shade takes the worker 18 to 25 ms here. Its RMS error is 0.023 against a march in 180 directions on test ground. The worker saves time elsewhere and makes the same bytes: it looks at each place around a false spike once, and allocates less.
 - GPU textures at Killington under clouds go from 55.5 to 55.7 MB, so the limit in [performance.test.mjs](../test/browser/performance.test.mjs) went from 55.6 to 55.8 MB.
