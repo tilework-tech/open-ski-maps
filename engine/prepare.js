@@ -120,6 +120,49 @@ function reliefPixels({ flags, dem, demScale, size, spacing }, { nx, ny, nz }) {
   return out;
 }
 
+/** Half the width of a road with its banks, in meters. */
+const ROAD = 8;
+/**
+ * The elevation with its roads graded, and where that is. Roads are drawn on even
+ * cells of 20 m, so the ground takes that shape under them.
+ */
+function grade({ dem, size, spacing, radius, roads }) {
+  const heights = dem.slice(),
+    graded = new Uint8Array(dem.length),
+    wide = 2 * spacing,
+    cells = (size - 1) / 2;
+  const level = (k, a, b) => {
+    heights[k] = (dem[a] + dem[b] + 1) >> 1;
+    graded[k] = 1;
+  };
+  const flatten = (i, j) => {
+    if (i < 0 || j < 0 || i >= cells || j >= cells) return;
+    const nw = 2 * (j * size + i),
+      ne = nw + 2,
+      sw = nw + 2 * size,
+      se = sw + 2;
+    level(nw + 1, nw, ne);
+    level(nw + size, nw, sw);
+    level(nw + size + 1, ne, sw);
+    level(ne + size, ne, se);
+    level(sw + 1, sw, se);
+    for (const k of [nw, ne, sw, se]) graded[k] = 1;
+  };
+  for (const { path } of roads)
+    for (let n = 1; n < path.length; n++) {
+      const [[x, z], [u, v]] = [path[n - 1], path[n]],
+        steps = Math.ceil(Math.hypot(u - x, v - z) / ROAD) || 1;
+      for (let s = 0; s <= steps; s++)
+        for (const a of [-ROAD, ROAD])
+          for (const b of [-ROAD, ROAD])
+            flatten(
+              Math.floor((x + ((u - x) * s) / steps + a + radius) / wide),
+              Math.floor((z + ((v - z) * s) / steps + b + radius) / wide),
+            );
+    }
+  return { heights, graded };
+}
+
 /**
  * The ground of the map: its tiles and its `relief`. `drawn` says how high it is
  * drawn at each place of the elevation grid, and for a map with streamed ground
@@ -130,14 +173,17 @@ export function shapeGround(pack) {
     unit = demScale * EXAGGERATION,
     // Where streamed ground takes over, a large triangle would reach too far.
     root = detail ? 4 : 8,
+    { heights, graded } = grade(pack),
     mesh = cut({
-      heights: dem,
+      heights,
       size,
       unit,
       tile: tileFor(size - 1, TILE, root),
       root,
       most: Math.max(CORNERS, SHARE * size * size),
       least: CLOSE,
+      // Roads lie so close to the ground that they would show any error.
+      strict: graded,
       // On a cliff, the ground moves less than its height changes.
       weigh(k, error) {
         if (k < size || k >= dem.length - size) return error;
@@ -147,7 +193,7 @@ export function shapeGround(pack) {
         return error * Math.sqrt(Math.sqrt(wide / (wide + x * x + z * z)));
       },
     }),
-    made = shade(mesh, dem, unit, spacing, 2),
+    made = shade(mesh, heights, unit, spacing, 2),
     drawn = drawnLevels(mesh, made.drawn, [unit, -datum * EXAGGERATION]),
     near = {
       tiles: tilesOf(mesh, drawn, made, spacing),

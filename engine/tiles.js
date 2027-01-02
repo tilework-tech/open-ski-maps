@@ -15,6 +15,8 @@ const NODE = 1;
 const TURNED = 2;
 /** The same for the smallest square whose north-west corner is this node. */
 const TURNED_SQUARE = 4;
+/** How much more an error counts where the mesh has to be exact. */
+const STRICT = 5;
 /** How finely `cut` tells errors apart while it looks for its limit. */
 const BINS = 4096,
   PER_LEAST = 64;
@@ -24,7 +26,8 @@ const BINS = 4096,
  * within `least` of every height, or within as little as `most` nodes allow. The
  * largest triangles span `root` cells, a power of two, and no side crosses from one
  * tile into the next. `unit` is the size of a step of `heights`. `weigh(k, error)`
- * says how much an error at place `k` counts, if not in full.
+ * says how much an error at place `k` counts, and never more than in full. Only
+ * where `strict` is 1, it counts `STRICT` times.
  */
 export function cut({
   heights,
@@ -35,6 +38,7 @@ export function cut({
   most,
   least,
   weigh = (k, error) => error,
+  strict = null,
 }) {
   const last = size - 1,
     plan = new Uint8Array(size * size),
@@ -42,7 +46,9 @@ export function cut({
     need = new Float32Array(size * size),
     // Smaller differences never matter. These are twice as large as an error.
     slight = (2 * least) / unit,
-    half = unit / 2;
+    half = unit / 2,
+    counted = (k, off) =>
+      strict && strict[k] ? STRICT * off * half : weigh(k, off * half);
   const ask = (k, error) => {
     if (need[k] < error) need[k] = error;
   };
@@ -66,14 +72,16 @@ export function cut({
       if (usual ? falls <= climbs : climbs <= falls) continue;
       plan[k] |= TURNED_SQUARE;
       if (off < slight) continue;
-      const error = weigh(k, off * half);
+      const error = counted(k, off);
       ask(usual ? k + 1 : k, error);
       ask(usual ? k + size : k + size + 1, error);
     }
   /** Whether nothing has to happen at a node, which is so for most. */
   const fine = (k, side) => {
     const off = 2 * heights[k] - heights[k - side] - heights[k + side];
-    return off < slight && off > -slight && need[k] < least;
+    return (
+      off < slight && off > -slight && need[k] < least && !(strict && strict[k])
+    );
   };
   /**
    * Look at node `k`, in the middle of a side from `k - side` to `k + side`. Its
@@ -83,14 +91,14 @@ export function cut({
     const at = 2 * heights[k],
       across = Math.abs(at - heights[k - side] - heights[k + side]);
     let error = need[k];
-    if (across >= slight) {
-      const plain = weigh(k, across * half);
+    if (across >= slight || (strict && strict[k])) {
+      const plain = counted(k, across);
       let own = plain;
       if (turns) {
         const turned = Math.abs(at - heights[k - other] - heights[k + other]);
         if (turned < across) {
           plan[k] |= TURNED;
-          own = weigh(k, turned * half);
+          own = counted(k, turned);
         }
       }
       ask(k, own);

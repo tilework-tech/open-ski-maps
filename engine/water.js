@@ -71,7 +71,7 @@ function whole(data, width, format, type) {
 }
 
 const vertexShader = (pack, fine, texels) => `
- uniform highp usampler2D levelMap,reliefMap;
+ uniform highp usampler2D drawnMap,reliefMap;
  uniform mat4 sunView;
  uniform float focal,steepOn,layer;
  uniform highp isampler2D pieceMap;
@@ -88,7 +88,7 @@ const vertexShader = (pack, fine, texels) => `
  #include <fog_pars_vertex>
  ${fine ? fine.riseGLSL : ""}
  // The drawn ground, as \`drawnLevels\` describes it.
- uint drawnAt(ivec2 node){return texelFetch(levelMap,clamp(node,ivec2(0),ivec2(${pack.size - 1})),0).r;}
+ uint drawnAt(ivec2 node){return texelFetch(drawnMap,clamp(node,ivec2(0),ivec2(${pack.size - 1})),0).r;}
  float levelAt(ivec2 node){
   return float(drawnAt(node)>>1)*${pack.drawn.rise[0].toExponential(8)}+${pack.drawn.rise[1].toExponential(8)};
  }
@@ -391,7 +391,7 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
         ? { liftMap: fine.uniforms.liftMap, disc: fine.uniforms.disc }
         : {}),
       ...T.UniformsUtils.clone(T.UniformsLib.fog),
-      levelMap: { value: heights },
+      drawnMap: { value: heights },
       pieceMap: { value: pieces },
       sunView: { value: sun.shadow.matrix },
       focal: { value: 1000 },

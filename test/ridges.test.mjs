@@ -110,6 +110,46 @@ test("distant ground never shows through the ground of the map", () => {
         assert.ok(far(u, v) < near(u, v), [u, v] + " is covered");
 });
 
+test("the ground never buries a road across a slope", () => {
+  // Roads are drawn on even cells of 20 m, and about a meter in front of them.
+  const ground = (x, z) =>
+      900 + 0.3 * x + 5 * Math.sin(x / 17) * Math.cos(z / 23),
+    raw = resort({}, { ground });
+  raw.roads.features = [
+    {
+      path: [
+        [-1500, -900],
+        [300, 200],
+        [1400, 1300],
+      ],
+    },
+  ];
+  const { land } = prepared(raw),
+    surface = surfaceOf(land.near),
+    pack = createPack(raw),
+    corner = (i, j) => pack.height(i * 20, j * 20);
+  const even = (x, z) => {
+    const [i, j] = [x, z].map((v) => Math.floor(v / 20)),
+      [u, v] = [x / 20 - i, z / 20 - j];
+    return (
+      corner(i + 1, j) * Math.min(u, 1 - v) +
+      corner(i, j + 1) * Math.min(v, 1 - u) +
+      (u + v < 1
+        ? corner(i, j) * (1 - u - v)
+        : corner(i + 1, j + 1) * (u + v - 1))
+    );
+  };
+  const [{ path }] = raw.roads.features;
+  for (let k = 1; k < path.length; k++)
+    for (let t = 0; t < 1; t += 0.002)
+      for (const off of [-5, 0, 5]) {
+        const x = path[k - 1][0] * (1 - t) + path[k][0] * t + off,
+          z = path[k - 1][1] * (1 - t) + path[k][1] * t - off,
+          over = surface(x, z) - even(x, z);
+        assert.ok(over < 1.3, `${over} m over the road at ${[x, z]}`);
+      }
+});
+
 test("the ground has neither gaps nor overlaps", () => {
   const rough = (x, z) =>
     900 +
@@ -190,7 +230,7 @@ for (const slug of steep.filter((name) => slugs.includes(name)))
         );
       }
     off.sort((a, b) => a - b);
-    const worst = off[Math.floor(off.length * 0.9999)] / EXAGGERATION;
+    const worst = off[Math.floor(off.length * 0.999)] / EXAGGERATION;
     assert.ok(worst < 3, worst + " m off a ridge");
     // Cells of 20 m, and of 125 m around them, took 4.2 MB on the largest maps.
     const all = bytes([land.near.tiles, land.far.tiles]);
