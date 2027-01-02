@@ -396,7 +396,9 @@ export async function world(
       movedAt = t;
     }
     drawnAt = moved ? t : 0;
-    sharpen(moved ? pace.share : 1);
+    // A finger that pauses for a moment does not ask for a sharp picture yet.
+    if (moved) sharpen(pace.share);
+    else if (t - movedAt > SETTLED) sharpen(1);
     riders.tick(clock, cam, orbit.getDistance(), true);
     const pitch = Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
@@ -975,14 +977,16 @@ export async function world(
   let forgot = false;
   const forget = () => {
     forgot = true;
+    // It has to be asked for its texture formats again.
+    maskFormat(context);
     depthOnly();
   };
   canvas.addEventListener("webglcontextrestored", forget, { signal });
-  // Targets get their size before the GPU hears of them.
-  resize();
-  compile();
-  const rehearsed = rehearse();
   try {
+    // Targets get their size before the GPU hears of them.
+    resize();
+    compile();
+    const rehearsed = rehearse();
     const prepared = await landing;
     land = landscape(scene, pack, prepared, context, light, means);
     ({ fine } = land);

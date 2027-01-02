@@ -91,6 +91,19 @@ test("a device that gains nothing stays sharp, also when its turns are short", (
   );
 });
 
+test("a phone that starts to save power gets its pixels back after a while", () => {
+  const pace = pacer();
+  lateTurn(pace, (share) => 20 + 130 * share ** 2, 60);
+  assert.equal(pace.share, 0.6);
+  const shares = [];
+  for (let i = 0; i < 40; i++) shares.push(...lateTurn(pace, () => 33.3, 30));
+  const end = shares.slice(-300);
+  assert.ok(
+    end.every((s) => s === 1),
+    end.join(" "),
+  );
+});
+
 test("a device in the middle settles between coarse and sharp", () => {
   const shares = turn(pacer(), (share) => at60(5 + 20 * share ** 2), 600),
     end = shares.slice(300),

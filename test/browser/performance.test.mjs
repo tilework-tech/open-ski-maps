@@ -450,7 +450,8 @@ test("opening a large map keeps the page busy only briefly", async (t) => {
  * the worker. `go` lets that go on, and `opened` is the count of shaders by then.
  */
 async function openSlowly(t) {
-  let go;
+  let go,
+    asked = false;
   const held = new Promise((r) => (go = r)),
     ui = await openPage(t, undefined, {
       init: () => {
@@ -477,7 +478,11 @@ async function openSlowly(t) {
       },
     });
   t.after(() => go());
+  await ui.page.addInitScript(phoneTextures);
+  await ui.page.reload();
+  await ui.page.waitForFunction(() => window.bench);
   await ui.page.route("**/hold", async (route) => {
+    asked = true;
     await held;
     await route.fulfill({ body: "" });
   });
@@ -485,7 +490,10 @@ async function openSlowly(t) {
     window.opening = window.bench
       .open(slug)
       .then(() => window.__probe.programs);
-    window.opening.catch(() => {});
+    window.opening.then(
+      () => (window.over = true),
+      () => (window.over = true),
+    );
   }, pick("bolton-valley"));
   let early = 0;
   for (let i = 0, same = 0; i < 120 && same < 6; i++) {
@@ -494,6 +502,8 @@ async function openSlowly(t) {
     same = now && now === early ? same + 1 : 0;
     early = now;
   }
+  assert.ok(asked, "the worker came to its canvas");
+  assert.ok(!(await ui.page.evaluate(() => window.over)), "the map waits");
   return {
     ui,
     early,
@@ -508,7 +518,8 @@ test("the page gets ahead while a worker still paints the ground", async (t) => 
   const all = await opened();
   t.diagnostic(`${early} of ${all} shaders`);
   // Phones need long for shaders, above all for those of the ground.
-  assert.ok(early > 0.8 * all, `${early} of ${all} shaders on their way`);
+  // Those of shadows and lines are small, and come last.
+  assert.ok(early >= 0.75 * all, `${early} of ${all} shaders on their way`);
   assert.deepEqual(ui.errors, []);
 });
 
@@ -530,14 +541,35 @@ test("a graphics context that is lost while a worker paints only delays the map"
   go();
   await opened();
   await ui.quiet();
-  const { draws, textures } = await ui.page.evaluate(() => ({
-    draws: window.__probe.draws,
-    textures: window.__probe.memory().textureBytes,
-  }));
-  assert.ok(draws > 20);
-  assert.ok(textures > 20e6, "the ground reached the new context");
+  const look = async () => {
+    await ui.set({ time: "Midday", weather: "Clear" });
+    await ui.page.evaluate(hideUnsteadyText);
+    await ui.quiet();
+    return ui.page.screenshot();
+  };
+  const delayed = await look();
+  // Closing it then deletes things that went with the old context, which Chrome
+  // remarks on.
   assert.deepEqual(ui.errors, []);
   await ui.close();
+  await ui.open(pick("bolton-valley"));
+  const changed = unlike(delayed, await look());
+  assert.ok(changed < 0.05, changed + "% unlike a map that kept its context");
+  await ui.close();
+});
+
+test("a map can leave while it waits for a worker", async (t) => {
+  const { ui, go } = await openSlowly(t);
+  await ui.page.evaluate(() => window.map.destroy());
+  go();
+  await assert.rejects(
+    ui.page.evaluate(() => window.opening),
+    /Abort/,
+  );
+  await ui.frames();
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.equal(await ui.working(), 0);
+  assert.deepEqual(ui.errors, []);
 });
 
 /**

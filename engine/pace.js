@@ -20,6 +20,8 @@ const BEHIND = 2;
 const SEVERAL = 3;
 /** After this many such groups without a slow one, try a sharper picture. */
 const PATIENCE = 8;
+/** For so many groups, nobody asks again whether fewer pixels help. */
+const TRUST = 60;
 /** Fewer pixels have to save at least this share of the time. */
 const GAIN = 0.06;
 
@@ -36,7 +38,8 @@ export function pacer() {
     patience = PATIENCE,
     before = 0, // The share before a try with more, until that proves itself.
     whole = 0, // What frames with all pixels took in this view, if that is known.
-    helps = false, // Whether fewer pixels were quicker than all of them, once.
+    trust = 0, // For how many groups to believe that fewer pixels are quicker.
+    trusted = TRUST,
     wondered = 0, // For how many groups nobody knew.
     futile = 0; // What frames took when fewer pixels did not help.
   function judge(time) {
@@ -61,16 +64,17 @@ export function pacer() {
       futile = 0;
       share *= Math.max(0.7, Math.min(0.92, Math.sqrt(AIM / time)));
       if (share < 1.05 * LEAST) share = LEAST;
-    } else if (helps) {
-      return;
-    } else if (!whole) {
+    } else if (trust) trust--;
+    else if (!whole) {
       // Have a look at all pixels, or a device without a gain would never get them
       // back.
       if (++wondered < patience) return;
       wondered = 0;
       share = 1;
-    } else if (time < (1 - GAIN) * whole) helps = true;
-    else {
+    } else if (time < (1 - GAIN) * whole) {
+      trust = trusted;
+      trusted *= 2;
+    } else {
       // Something else holds the frames up, such as a phone that saves power.
       share = 1;
       futile = time;
