@@ -1,7 +1,11 @@
 // The group service, called the way CloudFront calls it.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { groupService, memoryTable } from "./fixtures/group-service.mjs";
+import {
+  groupService,
+  idTokenOf,
+  memoryTable,
+} from "./fixtures/group-service.mjs";
 
 const MINUTE = 60 * 1000,
   HOUR = 60 * MINUTE;
@@ -27,14 +31,12 @@ function service(options) {
 }
 async function withRoom(options) {
   const group = service(options);
-  const { json } = await group.call("POST", "/api/group/rooms", {
-    body: { slug: "testberg" },
-  });
-  const room = "/api/group/rooms/" + json.roomId;
+  const roomId = await group.invite(),
+    room = "/api/group/rooms/" + roomId;
   return {
     ...group,
     room,
-    roomId: json.roomId,
+    roomId,
     put: (id, token, change = {}) =>
       group.call("PUT", room + "/members/" + id, {
         token,
@@ -51,7 +53,8 @@ test("a group starts with a code that nobody can guess", async () => {
   const codes = new Set();
   for (let i = 0; i < 200; i++) {
     const { status, json } = await call("POST", "/api/group/rooms", {
-      body: { slug: "testberg" },
+      idToken: idTokenOf("ada"),
+      body: { slug: "testberg", memberId: ada },
     });
     assert.equal(status, 201);
     // Ten letters and digits without look-alikes hold 50 bits.
@@ -66,17 +69,79 @@ test("a group starts with a code that nobody can guess", async () => {
 
 test("a group can start without a mountain, but not with a malformed one", async () => {
   const { call } = service();
-  assert.equal((await call("POST", "/api/group/rooms")).status, 201);
-  assert.equal(
-    (await call("POST", "/api/group/rooms", { body: {} })).status,
-    201,
-  );
+  const start = async (body) =>
+    (
+      await call("POST", "/api/group/rooms", {
+        idToken: idTokenOf("ada"),
+        body,
+      })
+    ).status;
+  assert.equal(await start({ memberId: ada }), 201);
   for (const slug of ["../x", "", 7, "A", "x".repeat(81)])
-    assert.equal(
-      (await call("POST", "/api/group/rooms", { body: { slug } })).status,
-      400,
-      String(slug),
-    );
+    assert.equal(await start({ slug, memberId: ada }), 400, String(slug));
+  // The pin of whoever starts it is known from the start.
+  for (const memberId of [undefined, "", 7, "#room", "a b c d e f"])
+    assert.equal(await start({ memberId }), 400, String(memberId));
+});
+
+test("only people who are signed in start a group", async () => {
+  const { call, db } = service();
+  for (const idToken of [undefined, "forged"]) {
+    const { status, json } = await call("POST", "/api/group/rooms", {
+      idToken,
+      body: { slug: "testberg", memberId: ada },
+    });
+    assert.equal(status, 401);
+    assert.match(json.error, /sign in/i);
+  }
+  assert.equal(db.items.size, 0);
+});
+
+test("whoever started the group shares a position only while signed in, and friends need no account", async () => {
+  const { call, db, wait } = service(),
+    { json } = await call("POST", "/api/group/rooms", {
+      idToken: idTokenOf("ada"),
+      body: { slug: "testberg", memberId: ada },
+    }),
+    room = "/api/group/rooms/" + json.roomId;
+  const put = async (id, token, idToken) =>
+    (
+      await call("PUT", room + "/members/" + id, {
+        token,
+        idToken,
+        body: spot,
+      })
+    ).status;
+  assert.equal(await put(ada, adaToken), 401);
+  assert.equal(await put(ada, adaToken, idTokenOf("bo")), 401);
+  assert.deepEqual((await call("GET", room)).json.members, []);
+  assert.equal(await put(ada, adaToken, idTokenOf("ada")), 200);
+  assert.equal(await put(bo, boToken), 200);
+  assert.equal((await call("GET", room)).json.members.length, 2);
+
+  // The group still knows whose it is after it was extended.
+  wait(13 * HOUR);
+  assert.equal(await put(bo, boToken), 200);
+  wait(13 * HOUR);
+  assert.equal(await put(ada, adaToken), 401);
+  assert.equal(await put(ada, adaToken, idTokenOf("ada")), 200);
+
+  // Leaving always works, and neither the answers nor the table name the account.
+  assert.equal(
+    (await call("DELETE", room + "/members/" + ada, { token: adaToken }))
+      .status,
+    200,
+  );
+  const answer = await call("GET", room);
+  assert.deepEqual(Object.keys(answer.json).sort(), [
+    "members",
+    "now",
+    "roomId",
+    "slug",
+  ]);
+  assert.ok(
+    [...db.items.values()].every(({ owner }) => !owner || owner.S !== "ada"),
+  );
 });
 
 test("people in a group see each other", async () => {

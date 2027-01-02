@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { distribution, groupService } from '../../test/fixtures/group-service.mjs'
+import { distribution, groupService, idTokenOf } from '../../test/fixtures/group-service.mjs'
 import { createGroup } from '../src/group'
 
 // The real service answers, behind the rules of the real distribution. Only the network, the
@@ -20,8 +20,15 @@ let open: AbortController[]
 let hidden: boolean
 /** How far the clock of this phone is off, in ms. */
 let skew: number
+/** Who is signed in on this phone, and who signs in when the page asks. */
+let signedIn: string | undefined
+let signsIn: () => Promise<string | undefined>
+let asks: number
 
 beforeEach(() => {
+  signedIn = 'ada'
+  signsIn = async () => signedIn
+  asks = 0
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] })
   vi.setSystemTime('2027-01-09T15:00:00Z')
   skew = 0
@@ -67,7 +74,14 @@ afterEach(async () => {
 function visit(slug = 'testberg') {
   const controller = new AbortController()
   open.push(controller)
-  const group = createGroup({ slug, signal: controller.signal })!
+  const account = {
+    async require() {
+      if (!signedIn) asks++
+      return !!(signedIn ??= await signsIn())
+    },
+    token: async () => signedIn && idTokenOf(signedIn),
+  }
+  const group = createGroup({ slug, signal: controller.signal, account })!
   return { group, close: () => controller.abort(), now: () => group.state() }
 }
 /** Real time, because hashing a request happens outside the test's clock. */
@@ -106,9 +120,9 @@ async function friend(code: string, name = 'Bo', change = {}) {
   expect(status).toBe(200)
 }
 async function invitation() {
-  const { json } = await service.call('POST', '/api/group/rooms', { body: { slug: 'testberg' } })
-  ;(window as unknown as Page).happyDOM.setURL(HOME + '#group=' + json.roomId)
-  return json.roomId as string
+  const code: string = await service.invite()
+  ;(window as unknown as Page).happyDOM.setURL(HOME + '#group=' + code)
+  return code
 }
 async function started(name = 'Ada') {
   const visitor = visit()
@@ -126,6 +140,64 @@ test('starting a group gives a link that others can open, and shares the positio
   expect(location.href).toBe(now().link)
   const [me] = await seenByOthers(code)
   expect(me).toMatchObject({ name: 'Ada', lat: 46.002, lon: -73.002, accuracy_m: 6, slug: 'testberg' })
+})
+
+test('starting a group asks for an account first, and goes on by itself after signing in', async () => {
+  signedIn = undefined
+  let finish = (_: string | undefined) => {}
+  signsIn = () => new Promise((resolve) => (finish = resolve))
+  const { group, now } = visit()
+  const starting = group.start('Ada')
+  await rest()
+  expect(asks).toBe(1)
+  expect(now().phase).toBe('idle')
+  expect(site.requests).toEqual([])
+  finish('ada')
+  await starting
+  expect(now().phase).toBe('sharing')
+  moveTo(46.002, -73.002)
+  await until(async () => (await seenByOthers(codeOf(now().link!))).length)
+})
+test('without signing in, no group starts and nothing is sent', async () => {
+  signedIn = undefined
+  const { group, now } = visit()
+  await group.start('Ada')
+  expect(now()).toMatchObject({ phase: 'idle', link: null })
+  expect(site.requests).toEqual([])
+  expect(watches.size).toBe(0)
+})
+test('friends join and share their position without an account', async () => {
+  signedIn = undefined
+  const code = await invitation()
+  const { group, now } = visit()
+  await group.join('Bo')
+  expect(now().phase).toBe('sharing')
+  moveTo(46.002, -73.002)
+  await until(async () => (await seenByOthers(code)).length)
+  await pass(30000)
+  expect(asks).toBe(0)
+  expect(now().message).toBe('')
+})
+test('whoever started a group and signs out is told that the others cannot see them', async () => {
+  const { now, code } = await started()
+  await friend(code)
+  signedIn = undefined
+  await pass(20000)
+  expect(now().message).toMatch(/sign in again/i)
+  // The others stay on the map.
+  expect(now().members.map((m) => m.name)).toEqual(['Bo'])
+  signedIn = 'ada'
+  await pass(20000)
+  expect(now().message).toBe('')
+})
+test('a group goes on after a reload for whoever started it', async () => {
+  const { close, code } = await started()
+  close()
+  const { now } = visit()
+  moveTo(46.01, -73.01)
+  await until(async () => (await seenByOthers(code))[0].lat === 46.01)
+  expect(now()).toMatchObject({ phase: 'sharing', message: '' })
+  expect(asks).toBe(0)
 })
 
 test('without a group nothing asks for the position or the network', async () => {

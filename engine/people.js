@@ -186,7 +186,11 @@ export function people({ group, pack, ui, details, close, redraw }) {
     body.replaceChildren(
       node(
         "p",
-        "Everyone who has your link sees where you are while this map is open. No account needed. Positions expire after a day.",
+        "Everyone who has your link sees where you are while this map is open. " +
+          (invited
+            ? "No account needed."
+            : "You need a free account to start, and your friends need none.") +
+          " Positions expire after a day.",
       ),
       el,
     );

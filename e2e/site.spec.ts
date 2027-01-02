@@ -331,18 +331,18 @@ test('direct links to a group ask for a name, and the group follows to another m
     const { pathname } = new URL(request.url())
     await route.fulfill(await site.answer({ method: request.method(), path: pathname, headers: request.headers(), body: request.postData() ?? undefined }))
   })
-  const { json } = await service.call('POST', '/api/group/rooms', { body: { slug: 'burke' } })
-  const members = async () => (await service.call('GET', '/api/group/rooms/' + json.roomId)).json.members
+  const code: string = await service.invite('burke')
+  const members = async () => (await service.call('GET', '/api/group/rooms/' + code)).json.members
   // An older address of the mountain keeps the invitation.
-  await page.goto('/m/burke-mountain#group=' + json.roomId)
-  await expect(page).toHaveURL('/m/burke#group=' + json.roomId)
+  await page.goto('/m/burke-mountain#group=' + code)
+  await expect(page).toHaveURL('/m/burke#group=' + code)
   await page.getByRole('textbox', { name: 'Your name' }).fill('Ada')
   expect(await members()).toEqual([])
   await page.getByRole('button', { name: 'Join the group' }).click()
   await expect.poll(async () => (await members()).map((m: { slug: string }) => m.slug)).toEqual(['burke'])
   await page.getByRole('button', { name: 'Share group' }).click()
   await page.getByLabel('Switch mountain').selectOption('saskadena-six')
-  await expect(page).toHaveURL('/m/saskadena-six#group=' + json.roomId)
+  await expect(page).toHaveURL('/m/saskadena-six#group=' + code)
   await expect.poll(async () => (await members()).map((m: { slug: string }) => m.slug), { timeout: 60000 }).toEqual(['saskadena-six'])
   // The explorer has no group, so nothing is sent from there.
   await page.getByRole('link', { name: /All Mountains/ }).click()

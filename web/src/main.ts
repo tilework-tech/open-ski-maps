@@ -1,6 +1,8 @@
 import { startAnalytics } from './analytics'
 import { MountainRegistry as mountains, broadRegions, findMountain, inPlace, openPack, regions, type Mountain } from './registry'
 import { atlas } from './atlas'
+import { createAccounts, gatedCopy, settingsFrom } from './auth'
+import { createCommunity } from './community'
 import { directory, feet, badge } from './directory'
 import { findMountains, searcher } from './explorer'
 import { icon } from './icons'
@@ -26,6 +28,25 @@ const dialog = get<HTMLDialogElement>('#site dialog')
 const sandbox = import.meta.env.MODE === 'artifact'
 const nori = (globalThis as typeof globalThis & { nori?: { open: (url: string) => void } }).nori
 const url = (path: string) => (sandbox ? '#' + path : path)
+/** The public Firebase settings of this build. Without them there are no accounts, and nothing asks for one. */
+const firebase = sandbox ? undefined : settingsFrom(import.meta.env)
+const accounts =
+  firebase &&
+  createAccounts({
+    load: async () => (await import('./account-service')).startAccounts(firebase),
+    ask: async (reason, accounts) => (await import('./account-ui')).askToSignIn(reason, accounts),
+  })
+type Posts = import('./posts').PostStore
+let posts: Promise<Posts> | undefined
+/** The shared notes. The first page that shows some loads the database. */
+const openPosts = () =>
+  (posts ??= import('./posts')
+    .then(({ startPosts }) => startPosts(firebase!))
+    .catch((error) => {
+      posts = undefined
+      throw error
+    }))
+const openDialogs = () => import('./post-ui')
 const route = () => ((sandbox ? location.hash.slice(1) : location.pathname) || '/').replace(/\/$/, '') || '/'
 for (const node of site.querySelectorAll<HTMLElement>('[data-symbol]'))
   node.innerHTML = icon(node.dataset.symbol as Parameters<typeof icon>[0])
@@ -43,6 +64,41 @@ document.addEventListener('click', (e) => {
     nori.open(link.href)
   }
 })
+if (accounts) {
+  const link = get('#account'),
+    label = link.querySelector('span')!
+  const name = () => {
+    const handle = accounts.person()?.handle
+    label.textContent = handle ? '@' + handle : 'Sign in'
+    // On a phone, the link is only an icon.
+    link.setAttribute('aria-label', handle ? `Your account, @${handle}` : 'Sign in')
+  }
+  accounts.subscribe(name)
+  name()
+  site.classList.add('social')
+  for (const a of site.querySelectorAll<HTMLElement>('nav [hidden]')) a.hidden = false
+}
+/** The feed, the account and the pages of people stand in place of the explorer. */
+const explorer = get('#site > main'),
+  page = document.createElement('main')
+page.id = 'page'
+page.className = 'wrap'
+page.hidden = true
+explorer.after(page)
+/** What draws the page at an address, and its title. Undefined for all other addresses. */
+function pageAt(path: string) {
+  const handle = path.match(/^\/u\/([a-z0-9_]{3,20})$/)?.[1]
+  if (!accounts || !(handle || path === '/feed' || path === '/account')) return undefined
+  const draw = async (signal: AbortSignal) => {
+    const [{ feedPage, profilePage }, { accountPage }, dialogs] = await Promise.all([import('./feed'), import('./account-ui'), openDialogs()])
+    if (signal.aborted) return
+    const parts = { signal, accounts, store: openPosts, dialogs, href: url }
+    if (handle) await profilePage(page, parts, handle)
+    else if (path === '/feed') feedPage(page, parts, mountains)
+    else await accountPage(page, parts)
+  }
+  return { title: handle ? '@' + handle : path === '/feed' ? 'Feed' : 'Your account', draw }
+}
 const live = mountains.filter((m) => m.status === 'live')
 const here = live.filter((m) => !m.opens).sort((a, b) => a.name.localeCompare(b.name))
 get('#stats').innerHTML =
@@ -157,6 +213,8 @@ for (const view of ['map', 'table']) {
   }
 }
 let current: AbortController | undefined
+/** The shared note that the address names. */
+const linkedNote = () => new URLSearchParams(location.search).get('note')?.match(/^[\w-]{1,80}$/)?.[0]
 function navigate(path: string, replace = false) {
   if (route() !== path) {
     if (sandbox) {
@@ -178,19 +236,35 @@ async function render() {
   stage.replaceChildren()
   const address = path.match(/^\/m\/([a-z0-9-]+)$/)?.[1]
   const mountain = address ? findMountain(address) : undefined
+  const note = linkedNote()
   if (mountain && mountain.slug !== address) {
-    navigate('/m/' + mountain.slug, true)
+    navigate('/m/' + mountain.slug + (note ? '?note=' + note : ''), true)
     return
   }
   const viewing = mountain && here.includes(mountain)
   site.hidden = !!viewing
   stage.hidden = !viewing
   site.classList.toggle('compact', path !== '/')
+  const other = mountain ? undefined : pageAt(path)
+  explorer.hidden = !!other
+  page.hidden = !other
+  page.replaceChildren()
   document.title = mountain
     ? mountainTitle(mountain.name)
-    : (path === '/' ? '' : 'Mountain Explorer · ') + 'Open Ski Maps'
-  get<HTMLLinkElement>('link[rel=canonical]').href = SITE + (mountain ? '/m/' + mountain.slug : '/')
+    : (other ? other.title + ' · ' : path === '/' ? '' : 'Mountain Explorer · ') + 'Open Ski Maps'
+  get<HTMLLinkElement>('link[rel=canonical]').href = SITE + (mountain ? '/m/' + mountain.slug : other ? path : '/')
   window.scrollTo(0, 0)
+  if (other) {
+    page.textContent = 'Loading…'
+    try {
+      await other.draw(signal)
+    } catch (error) {
+      if (signal.aborted) return
+      page.textContent = 'This page needs a connection. Try again with a better signal.'
+      console.error(error)
+    }
+    return
+  }
   if (!viewing) {
     // The counts in the table may have ended while a map was open.
     if (!table.hidden) filter(region, query)
@@ -251,6 +325,10 @@ async function render() {
     const savedWeather = await keeper?.recall(slug, 'weather')
     // Aborting the signal removes the map and frees its graphics memory.
     if (signal.aborted) return
+    const copy = published ? keeper?.copy(slug, published, sizes[slug]) : undefined
+    const community =
+      accounts &&
+      createCommunity({ slug, name: mountain.name, signal, accounts, store: openPosts, dialogs: openDialogs, open: (path) => navigate(path) })
     const map = mountSkiMap(canvas, pack, {
       signal,
       mountains: here,
@@ -263,10 +341,17 @@ async function render() {
       avalanche: !sandbox,
       savedWeather,
       onWeather: (report) => void keeper?.note(slug, 'weather', report),
-      offline: published ? keeper?.copy(slug, published, sizes[slug]) : undefined,
+      offline: copy && accounts ? gatedCopy(copy, accounts) : copy,
       fetch: reach,
       openLink: sandbox && nori ? (link) => nori.open(link) : undefined,
-      group: sandbox ? undefined : createGroup({ slug, signal }),
+      group: sandbox
+        ? undefined
+        : createGroup({
+            slug,
+            signal,
+            account: accounts && { require: async () => !!(await accounts.require('group')), token: accounts.token },
+          }),
+      community,
       onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
     })
     if (!sandbox)
@@ -279,6 +364,7 @@ async function render() {
     if (sandbox) map.operations(null)
     loading.remove()
     keeper?.begin()
+    if (note && (await community?.find(note)) && !signal.aborted) map.select(note)
   } catch (error) {
     if (signal.aborted) return
     current.abort()

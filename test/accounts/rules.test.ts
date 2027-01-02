@@ -1,0 +1,233 @@
+// The rules of the database, asked by clients that do not follow the app.
+import { readFileSync } from 'node:fs'
+import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestEnvironment } from '@firebase/rules-unit-testing'
+import {
+  Timestamp,
+  collection,
+  deleteDoc,
+  deleteField,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  updateDoc,
+  writeBatch,
+  type Firestore,
+} from 'firebase/firestore'
+import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest'
+
+let env: RulesTestEnvironment
+beforeAll(async () => {
+  env = await initializeTestEnvironment({
+    projectId: 'demo-open-ski-maps',
+    firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8790 },
+  })
+})
+beforeEach(() => env.clearFirestore())
+afterAll(() => env.cleanup())
+
+const as = (uid: string) => env.authenticatedContext(uid).firestore() as unknown as Firestore
+const visitor = () => env.unauthenticatedContext().firestore() as unknown as Firestore
+const now = () => serverTimestamp()
+
+function claim(db: Firestore, uid: string, handle: string, user: object = {}) {
+  const batch = writeBatch(db)
+  batch.set(doc(db, 'usernames', handle), { uid, createdAt: now() })
+  batch.set(doc(db, 'users', uid), { handle, createdAt: now(), updatedAt: now(), ...user })
+  return batch.commit()
+}
+function rename(db: Firestore, uid: string, from: string, to: string, { release = true } = {}) {
+  const batch = writeBatch(db)
+  batch.set(doc(db, 'usernames', to), { uid, createdAt: now() })
+  batch.update(doc(db, 'users', uid), { handle: to, updatedAt: now() })
+  if (release) batch.delete(doc(db, 'usernames', from))
+  return batch.commit()
+}
+const note = (change: object = {}) => ({
+  authorId: 'ada',
+  handle: 'ada_skis',
+  mountainSlug: 'testberg',
+  mountainName: 'Testberg',
+  skiDate: '2027-01-01',
+  body: 'Wind-packed on top, soft below the trees.',
+  category: 'conditions',
+  targetType: 'mountain',
+  createdAt: now(),
+  updatedAt: now(),
+  ...change,
+})
+const post = (db: Firestore, change: object = {}, id = 'post-1') => setDoc(doc(db, 'posts', id), note(change))
+/** Ada, who has a handle, and her database. */
+async function ada() {
+  const db = as('ada')
+  await assertSucceeds(claim(db, 'ada', 'ada_skis'))
+  return db
+}
+
+test('a handle is claimed together with its profile, and everybody can look it up', async () => {
+  await ada()
+  const owner = await assertSucceeds(getDoc(doc(visitor(), 'usernames', 'ada_skis')))
+  expect(owner.data()!.uid).toBe('ada')
+  expect((await assertSucceeds(getDoc(doc(visitor(), 'users', 'ada')))).data()!.handle).toBe('ada_skis')
+})
+test('half a claim is refused, from either side', async () => {
+  const db = as('ada')
+  await assertFails(setDoc(doc(db, 'usernames', 'ada_skis'), { uid: 'ada', createdAt: now() }))
+  await assertFails(setDoc(doc(db, 'users', 'ada'), { handle: 'ada_skis', createdAt: now(), updatedAt: now() }))
+})
+test('nobody takes a handle that is in use, or claims one for somebody else', async () => {
+  await ada()
+  await assertFails(claim(as('bo'), 'bo', 'ada_skis'))
+  await assertFails(claim(as('bo'), 'cleo', 'cleo'))
+  await assertFails(claim(visitor(), 'bo', 'bo_skis'))
+})
+test.each(['ab', 'a'.repeat(21), 'Ada', 'ada-skis', 'ada skis', 'ädä'])('the handle "%s" is refused', async (handle) => {
+  await assertFails(claim(as('ada'), 'ada', handle))
+})
+test('a profile takes a display name, and nothing that the app does not know', async () => {
+  await assertSucceeds(claim(as('ada'), 'ada', 'ada_skis', { displayName: 'Ada' }))
+  await assertFails(claim(as('bo'), 'bo', 'bo_skis', { displayName: '' }))
+  await assertFails(claim(as('bo'), 'bo', 'bo_skis', { email: 'bo@example.com' }))
+  await assertFails(claim(as('bo'), 'bo', 'bo_skis', { createdAt: Timestamp.fromMillis(0) }))
+})
+test('a new handle frees the old one, for anybody', async () => {
+  const db = await ada()
+  await assertSucceeds(rename(db, 'ada', 'ada_skis', 'ada_rides'))
+  expect((await getDoc(doc(db, 'usernames', 'ada_skis'))).exists()).toBe(false)
+  await assertSucceeds(claim(as('bo'), 'bo', 'ada_skis'))
+})
+test('nobody keeps two handles, or gives up the one in use', async () => {
+  const db = await ada()
+  await assertFails(rename(db, 'ada', 'ada_skis', 'ada_rides', { release: false }))
+  await assertFails(deleteDoc(doc(db, 'usernames', 'ada_skis')))
+  await assertFails(deleteDoc(doc(db, 'users', 'ada')))
+})
+test('a stranger cannot rename or release', async () => {
+  await ada()
+  const bo = as('bo')
+  await assertSucceeds(claim(bo, 'bo', 'bo_skis'))
+  await assertFails(deleteDoc(doc(bo, 'usernames', 'ada_skis')))
+  await assertFails(updateDoc(doc(bo, 'users', 'ada'), { handle: 'bo_skis', updatedAt: now() }))
+  await assertFails(updateDoc(doc(bo, 'usernames', 'ada_skis'), { uid: 'bo' }))
+})
+test('the list of people is not public', async () => {
+  await ada()
+  for (const name of ['users', 'usernames', 'reports']) await assertFails(getDocs(query(collection(as('ada'), name), limit(1))))
+})
+
+test('a post is public at once, and everyone can read the feed', async () => {
+  const db = await ada()
+  await assertSucceeds(post(db))
+  const feed = query(collection(visitor(), 'posts'), orderBy('createdAt', 'desc'), limit(20))
+  expect((await assertSucceeds(getDocs(feed))).size).toBe(1)
+  // Nobody empties the collection with one request.
+  await assertFails(getDocs(collection(visitor(), 'posts')))
+})
+test('a note can be about a feature or a pin', async () => {
+  const db = await ada()
+  await assertSucceeds(post(db, { targetType: 'trail', targetId: 'way/12', targetName: 'Superstar' }, 'trail'))
+  await assertSucceeds(post(db, { targetType: 'pin', coordinates: [43.6, -72.8] }, 'pin'))
+  // Whole degrees arrive as whole numbers.
+  await assertSucceeds(post(db, { targetType: 'pin', coordinates: [43, -72] }, 'whole'))
+})
+test('posting needs an account with a handle, and a name that is its own', async () => {
+  await ada()
+  await assertFails(post(visitor()))
+  await assertFails(post(as('bo'), { authorId: 'bo', handle: 'bo_skis' }))
+  await assertSucceeds(claim(as('bo'), 'bo', 'bo_skis'))
+  await assertFails(post(as('bo')))
+  await assertFails(post(as('bo'), { authorId: 'bo' }))
+})
+test.each<[string, object]>([
+  ['an empty body', { body: '' }],
+  ['a blank body', { body: ' \n ' }],
+  ['a body of 501 characters', { body: 'x'.repeat(501) }],
+  ['a body that is not text', { body: 7 }],
+  ['an unknown category', { category: 'advert' }],
+  ['an unknown target', { targetType: 'person' }],
+  ['a trail without its ID', { targetType: 'trail' }],
+  ['a mountain with the ID of a trail', { targetId: 'way/12' }],
+  ['a pin without a place', { targetType: 'pin' }],
+  ['a pin off the Earth', { targetType: 'pin', coordinates: [91, 0] }],
+  ['a pin with three numbers', { targetType: 'pin', coordinates: [1, 2, 3] }],
+  ['a pin in words', { targetType: 'pin', coordinates: ['43', '-72'] }],
+  ['an address that is no slug', { mountainSlug: '../x' }],
+  ['no mountain name', { mountainName: '' }],
+  ['a date in words', { skiDate: 'today' }],
+  ['a day that does not exist', { skiDate: '2026-02-30' }],
+  ['a day in the far future', { skiDate: '2999-01-01' }],
+  ['a date that the author chose for the post', { createdAt: Timestamp.fromMillis(0) }],
+  ['a field that the app does not know', { pinned: true }],
+  ['a missing field', { mountainName: deleteField() }],
+])('a post with %s is refused', async (_, change) => {
+  const db = await ada()
+  const fields = Object.fromEntries(Object.entries(note(change)).filter(([, v]) => (v as { _methodName?: string })?._methodName !== 'deleteField'))
+  await assertFails(setDoc(doc(db, 'posts', 'post-1'), fields))
+})
+test('a body of 500 characters fits', async () => {
+  await assertSucceeds(post(await ada(), { body: 'x'.repeat(500) }))
+})
+test('the author edits the text, the category and the day, and nothing else', async () => {
+  const db = await ada(),
+    mine = doc(db, 'posts', 'post-1')
+  await assertSucceeds(post(db))
+  await assertSucceeds(updateDoc(mine, { body: 'Softer now.', category: 'powder', skiDate: '2026-12-31', updatedAt: now() }))
+  await assertFails(updateDoc(mine, { body: 'Without a time.' }))
+  await assertFails(updateDoc(mine, { body: '', updatedAt: now() }))
+  for (const change of [
+    { mountainSlug: 'otherberg' },
+    { authorId: 'bo' },
+    { createdAt: now() },
+    { targetType: 'pin', coordinates: [1, 2] },
+    { handle: 'someone_else' },
+  ])
+    await assertFails(updateDoc(mine, { ...change, updatedAt: now() }))
+})
+test('nobody else edits or deletes a post, and its author can delete it', async () => {
+  const db = await ada()
+  await assertSucceeds(post(db))
+  await assertSucceeds(claim(as('bo'), 'bo', 'bo_skis'))
+  for (const other of [as('bo'), visitor()]) {
+    await assertFails(updateDoc(doc(other, 'posts', 'post-1'), { body: 'Mine now.', updatedAt: now() }))
+    await assertFails(deleteDoc(doc(other, 'posts', 'post-1')))
+  }
+  await assertSucceeds(deleteDoc(doc(db, 'posts', 'post-1')))
+})
+test('after a rename the author brings old posts up to date without marking them as edited', async () => {
+  const db = await ada(),
+    mine = doc(db, 'posts', 'post-1')
+  await assertSucceeds(post(db))
+  await assertSucceeds(rename(db, 'ada', 'ada_skis', 'ada_rides'))
+  await assertFails(updateDoc(mine, { handle: 'ada_skies' }))
+  await assertSucceeds(updateDoc(mine, { handle: 'ada_rides' }))
+})
+
+const report = (db: Firestore, uid: string, change: object = {}, id = 'post-1_' + uid) =>
+  setDoc(doc(db, 'reports', id), { postId: 'post-1', reporterId: uid, reason: 'spam', createdAt: now(), ...change })
+test('people who are signed in report a post once, and nobody reads the reports', async () => {
+  await assertSucceeds(post(await ada()))
+  const bo = as('bo')
+  await assertFails(report(visitor(), 'bo'))
+  await assertSucceeds(report(bo, 'bo'))
+  await assertFails(report(bo, 'bo'))
+  await assertFails(report(bo, 'bo', {}, 'another-id'))
+  await assertFails(getDoc(doc(bo, 'reports', 'post-1_bo')))
+  await assertFails(deleteDoc(doc(bo, 'reports', 'post-1_bo')))
+})
+test('a report is about a post that exists, in the name of the reporter, with a reason', async () => {
+  await assertSucceeds(post(await ada()))
+  const bo = as('bo')
+  await assertFails(report(bo, 'bo', { postId: 'gone' }, 'gone_bo'))
+  await assertFails(report(bo, 'bo', { reporterId: 'ada' }))
+  for (const reason of ['', 'x'.repeat(301), 7]) await assertFails(report(bo, 'bo', { reason }))
+  await assertFails(report(bo, 'bo', { extra: 1 }))
+})
+test('no other collection takes anything', async () => {
+  const db = await ada()
+  await assertFails(setDoc(doc(db, 'anything', 'x'), { a: 1 }))
+  await assertFails(getDoc(doc(db, 'anything', 'x')))
+})

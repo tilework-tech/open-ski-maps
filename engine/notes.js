@@ -1,3 +1,5 @@
+import { sharedNote, sharedPins } from "./community.js";
+
 export const features = {
   smallJump: "Small Jump",
   mediumJump: "Medium Jump",
@@ -47,7 +49,7 @@ const mk = (tag, text) => {
   e.textContent = text;
   return e;
 };
-export function notebook({ pack, ui, onSave }) {
+export function notebook({ pack, ui, onSave, community }) {
   const { $ } = ui,
     curated = pack.notes,
     key = "open-ski-maps:" + pack.mountain.id + ":notes";
@@ -92,8 +94,9 @@ export function notebook({ pack, ui, onSave }) {
         ? all.map((n) => (n.id === note.id ? note : n))
         : [note, ...all],
     );
-  const pins = () =>
-    notes()
+  const shared = () => community?.state().notes ?? [];
+  const pins = () => [
+    ...notes()
       .filter((n) => n.targetType === "pin")
       .map((n) => {
         const [lat, lon] = n.coordinates,
@@ -112,7 +115,16 @@ export function notebook({ pack, ui, onSave }) {
             freshness: freshness[n.freshness],
           }),
         };
-      });
+      }),
+    ...sharedPins(shared(), pack),
+  ];
+  /** The shared notes about a feature, or the one of a pin. */
+  const sharedAbout = (f) =>
+    shared().filter((n) =>
+      f.type === "pin"
+        ? n.id === f.id
+        : n.targetType === f.type && n.targetId === f.id,
+    );
   /** Show what note `id` about `f` says now. A deleted pin leaves no card. */
   function changed(f, id) {
     const now = f.type === "pin" ? pins().find((p) => p.id === id) : f;
@@ -171,6 +183,21 @@ export function notebook({ pack, ui, onSave }) {
       header.append(b);
     }
     group.append(header);
+    if (community && ["lodge", "trail", "lift"].includes(f.type)) {
+      const b = mk("button", "Post shared note");
+      b.className = "post";
+      b.onclick = () =>
+        community.compose(
+          {
+            targetType: f.type,
+            targetId: f.id,
+            ...(f.name && { targetName: f.name }),
+          },
+          community.state().day ?? ui.dayOf(new Date()),
+        );
+      group.append(b);
+    }
+    for (const n of sharedAbout(f)) group.append(sharedNote(n, community));
     for (const n of list) {
       const item = mk("article", ""),
         mine = local.includes(n);
@@ -289,15 +316,18 @@ export function notebook({ pack, ui, onSave }) {
   ui.signal.addEventListener("abort", () => dialog.close(), { once: true });
   dialog.querySelector("[type=button]").onclick = () => dialog.close();
   /**
-   * The notes that people wrote on one day, as { title, body, scope, target }.
-   * Only the visitor's own notes have a `scope`.
+   * The notes that people wrote on one day, or with null on any, as { title,
+   * body, scope, target }. Only the visitor's own notes have a `scope`.
    */
   const written = (day) =>
     notes()
-      .filter((n) => ui.dayOf(n.createdAt) === day)
+      .filter((n) => day === null || ui.dayOf(n.createdAt) === day)
       .map((n) => ({
         title: n.title,
         body: n.body,
+        category: n.category === "park" ? "Terrain park feature" : n.category,
+        createdAt: n.createdAt,
+        day: ui.dayOf(n.createdAt),
         scope: local.includes(n) ? scope() : "",
         target:
           n.targetType === "pin"
@@ -313,6 +343,7 @@ export function notebook({ pack, ui, onSave }) {
       )?.body;
     },
     attach,
+    sharedAbout,
     compose,
     drop: ([x, z]) => compose({ type: "pin", coordinates: pack.locate(x, z) }),
   };
