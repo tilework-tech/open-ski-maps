@@ -79,6 +79,7 @@ function banks({ bends, place, clear, slim }, outs, sign, high, snow) {
 export function rampGeometry(ways, snow) {
   const ramps = ways
       .filter((way) => way.rise)
+      .map((way) => ({ ...way, clear: way.survey() }))
       .map((way) => ({ way, outs: sections(way, snow) })),
     points = ramps.reduce((n, { outs }) => n + outs.length * EVERY, 0),
     position = new Float32Array(points * 3),

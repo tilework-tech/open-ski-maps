@@ -418,7 +418,10 @@ export function approaches(
     })),
     taken = towers.map(({ x, z }) => rectangle(x, z, 1, 0, 3, 3, 3));
 
-  const spot = {};
+  const spot = {},
+    // Where each plan goes, for as long as the search takes.
+    spots = new Map(),
+    remember = (plan) => spots.set(plan, track(plan)).get(plan);
   /**
    * What stands within `reach` of an end. Returns a function that gives 0 for open
    * snow, 1 for what people rather avoid, and 2 for a place in something.
@@ -491,14 +494,13 @@ export function approaches(
       );
     };
     blocked.look = look;
-    blocked.forget = () => seen.clear();
     blocked.crowd = near.length + outlines.length;
     return blocked;
   }
   /** What is wrong with a ramp, or `NONE` if it runs into something. */
   function judge(end, blocked, { place, length, foot }, plan) {
     const { x, z, ux, uz, wx, wz } = end,
-      { tracks, leaving } = (plan.spots ??= track(plan));
+      { tracks, leaving } = spots.get(plan) ?? remember(plan);
     let cost = 0;
     for (let i = 0; i < tracks.length; i += 2) {
       const a = tracks[i],
@@ -637,10 +639,10 @@ export function approaches(
       taken.push({ end, ...rectangle(x, z, dx, dz, 4, 4, 10 * way.slim) });
     }
   }
+  spots.clear();
   return ends.map((end) => {
     const way = ways.get(end),
-      blocked = surroundings(end, 105),
-      { look } = blocked;
+      blocked = surroundings(end, 105);
     if (end.queue && (way.ramp || !end.ramp)) {
       const line = wait(end, blocked, way),
         { rows, lanes, side, begin, place } = line;
@@ -654,13 +656,17 @@ export function approaches(
         });
       }
     }
-    // The way keeps `look`, and would keep the cells with it.
-    blocked.forget();
     return {
       ...end,
       ...way,
-      // Its banks may reach below its own deck.
-      clear: (x, z) => look(x, z, 1.6, true) < 2,
+      /**
+       * Returns whether a place is free for the banks, which may reach below their
+       * own deck. Keeping all that stands around would take a lot of memory.
+       */
+      survey() {
+        const { look } = surroundings(end, 105);
+        return (x, z) => look(x, z, 1.6, true) < 2;
+      },
       rise: way.ramp && riser(end, way, snow),
     };
   });
