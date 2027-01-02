@@ -15,7 +15,7 @@ export function loadSprays() {
 // and flatter at the tip. Its gradient is (x/r, -dr/dy, z/r).
 function crown([x, y, z]) {
   const r = Math.hypot(x, z);
-  const slope = 0.24 / Math.sqrt(Math.max(0.16, 1 - y));
+  const slope = 0.32 / Math.sqrt(Math.max(0.15, 1 - y));
   return new T.Vector3(x / r, slope, z / r).normalize();
 }
 
@@ -71,18 +71,18 @@ export function boughs(slots, birch) {
     }
     pin(-1, 0, r, w);
     pin(1, 0, r, w, 0.018);
-    pin(1, 1, root, 0.72 * w);
-    pin(-1, 1, root, 0.72 * w);
+    pin(1, 1, root, 0.83 * w);
+    pin(-1, 1, root, 0.83 * w);
     indices.push(start, start + 2, start + 1, start, start + 3, start + 2);
   }
   if (birch) {
     for (let i = 0; i < 11; i++) {
       const a = i * 2.4,
         y = 0.26 + i * 0.048,
-        r = 0.198 - 0.009 * i;
+        r = 0.204 - 0.008 * i;
       limb(a, y, rim(a, r, y + 0.235), 0.017, 2);
-      spray(a, y + 0.14, r + 0.055, 0.106, 0.16, 3, r * 0.55);
-      spray(a + 0.37, y + 0.16, r, 0.077, 0.17, 3, r * 0.35);
+      spray(a, y + 0.11, r + 0.055, 0.141, 0.19, 3, r * 0.42);
+      spray(a + 0.61, y + 0.16, r, 0.112, 0.18, 3, r * 0.23);
     }
   } else {
     // Offset whorls overlap across tiers but leave air between adjacent tips.
@@ -91,10 +91,10 @@ export function boughs(slots, birch) {
         t = j / 6;
       for (let i = 0; i < n; i++) {
         const a = 2.4 * j + (i * 2 * Math.PI) / n + 0.085 * Math.sin(i * 7 + j),
-          r = (0.287 - 0.22 * t) * (1 + 0.135 * Math.sin(i * 4 + j * 7)),
-          y = 0.034 + t * 0.79 + 0.026 * Math.sin(13 * a + j),
-          w = r * Math.sin(Math.PI / n) * 1.22;
-        spray(a, y, r, w, 0.22 - 0.018 * t, (j + i) % 3, r * 0.41);
+          r = (0.302 - 0.235 * t) * (1 + 0.135 * Math.sin(i * 4 + j * 7)),
+          y = 0.063 + t * 0.72 + 0.022 * Math.sin(13 * a + j),
+          w = r * Math.sin(Math.PI / n) * 1.56;
+        spray(a, y, r, w, 0.28 - 0.038 * t, (j + i) % 3, r * 0.22);
       }
     }
   }

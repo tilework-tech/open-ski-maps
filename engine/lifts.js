@@ -13,6 +13,8 @@ import {
 import { show } from "./instances.js";
 import { distance } from "./navigation.js";
 import { liftLines } from "./liftlines.js";
+import { OPEN, picker } from "./lift-pick.js";
+import { rampGeometry } from "./ramps.js";
 import { ropes } from "./ropes.js";
 import { caster, disc, patches, tint } from "./shades.js";
 
@@ -759,8 +761,7 @@ export function createLifts(
     localFrame.identity();
     if (name === "Bullwheel") localFrame.makeRotationY(spin);
     if (name === "Grip assembly") localFrame.makeRotationZ(slope);
-    if (name === "Bar" || name === "Hood")
-      localFrame.makeRotationZ(bar * (name === "Bar" ? 1.85 : 1.15));
+    if (name in OPEN) localFrame.makeRotationZ(bar * OPEN[name]);
     localFrame.setPosition(origin);
     if (name.endsWith("door")) {
       localFrame.elements[12] = (name === "Left door" ? -1 : 1) * door * 0.55;
@@ -1163,6 +1164,22 @@ export function createLifts(
           out.push(line.feed);
     return out;
   }
+  const pick = picker({
+    group,
+    paths,
+    support,
+    served,
+    moving,
+    cables,
+    decks: pads.slice(0, 2).map((mesh) => ({ mesh })),
+    ramps: () =>
+      grade().map((way) => ({
+        path: paths.find(({ lift }) => lift === way.lift),
+        middle: way.middle,
+        geometry: rampGeometry([way], snow),
+      })),
+    scale,
+  });
   update();
   tick(0, { position: viewer });
   last = undefined;
@@ -1186,5 +1203,6 @@ export function createLifts(
     departures,
     sun,
     casters,
+    pick,
   };
 }

@@ -19,6 +19,7 @@ import {
 } from "../../bench/probe.js";
 import { load, slugs } from "../packs.mjs";
 import { createPack, EXAGGERATION } from "../../engine/pack.js";
+import { createLifts } from "../../engine/lifts.js";
 import { avalancheOrg } from "../fixtures/avalanche.mjs";
 import { computed, resort } from "../fixtures/resort.mjs";
 
@@ -1109,6 +1110,271 @@ test("the line of a lift fades on the way in and leaves the models alone", async
     strongest.some((v) => v > 10 && v < 200),
     "it fades: " + strongest.join(),
   );
+  assert.deepEqual(ui.errors, []);
+});
+
+/**
+ * A real mountain with a look at its lifts from close by. `look` turns the camera
+ * to a place of the 3D map, from some meters beside it. `drawn` finds the pixel
+ * closest to a place that shows a model with a name like `kind`.
+ */
+async function closeLifts(t, slug, setup = sizes.desktop) {
+  const ui = await openPage(t, setup),
+    { page, $ } = ui,
+    pack = load(slug),
+    { paths } = createLifts(new T.Scene(), pack.lifts, pack.height);
+  await ui.mount(`/mountains/${slug}/pack/`);
+  await ui.set({ time: "Midday", weather: "Clear" });
+  return {
+    ...ui,
+    pack,
+    path: (id) => paths.find(({ lift }) => lift.id === id),
+    async look({ x, y, z }, eye) {
+      await page.evaluate(
+        async (view) => {
+          const { mountain } = await map.ready;
+          Object.assign(mountain.cameras[0], view);
+          map.camera(0);
+        },
+        {
+          target: [x, z],
+          elevation_m: y / EXAGGERATION + pack.datum,
+          eye,
+          narrow: { scale: 1 },
+        },
+      );
+      await ui.frames();
+    },
+    /** Where a place is on the page. */
+    async project(place) {
+      const { camera, width, height } = await page.evaluate(async () => {
+          const { camera } = await window.liftParts("^terminal-");
+          return { camera, width: innerWidth, height: innerHeight };
+        }),
+        at = new T.Vector3(...place);
+      for (const matrix of camera)
+        at.applyMatrix4(new T.Matrix4().fromArray(matrix));
+      return [((1 + at.x) / 2) * width, ((1 - at.y) / 2) * height];
+    },
+    async drawn(kind, place) {
+      const spot = await page.evaluate(
+        async ([kind, place]) => {
+          const host = document.querySelector("#host"),
+            root = host.firstElementChild.shadowRoot,
+            { width, height, data, camera } = await window.liftParts(kind),
+            ratio = width / host.clientWidth,
+            at = new THREE.Vector3(...place);
+          for (const matrix of camera)
+            at.applyMatrix4(new THREE.Matrix4().fromArray(matrix));
+          const x = ((1 + at.x) / 2) * width,
+            y = ((1 - at.y) / 2) * height;
+          return Array.from({ length: width * height }, (_, i) => i)
+            .filter((i) => data[i * 4 + 3] > 250)
+            .map((i) => [(i % width) + 0.5, Math.floor(i / width) + 0.5])
+            .map(([u, v]) => [Math.hypot(u - x, v - y), u / ratio, v / ratio])
+            .filter(([off]) => off < 30 * ratio)
+            .sort(([a], [b]) => a - b)
+            .map(([, u, v]) => [u, v])
+            .find(([u, v]) => root.elementFromPoint(u, v)?.id === "map");
+        },
+        [kind, place],
+      );
+      assert.ok(spot, `${kind} shows near ${place.map(Math.round)}`);
+      return spot;
+    },
+    /** What a pointer over a place names. */
+    async hover([x, y]) {
+      await page.mouse.move(x, y);
+      await ui.frames();
+      const name = (await $("#feature h3").allInnerTexts()).join();
+      await page.mouse.move(5, 5);
+      await ui.frames();
+      return name;
+    },
+    /** What a click or a tap on a place opens. It closes the card again. */
+    async press([x, y]) {
+      // Two of them in a short time turn the map.
+      await page.waitForTimeout(400);
+      if (setup.touch) await page.touchscreen.tap(x, y);
+      else await page.mouse.click(x, y);
+      const name = (await $("#feature.locked h3").allInnerTexts()).join();
+      if (name) await page.getByRole("button", { name: "Dismiss" }).click();
+      if (!setup.touch) await page.mouse.move(5, 5);
+      await ui.frames();
+      return name;
+    },
+  };
+}
+/** From `a`: meters along the way to `b`, up, and to the right of it. */
+const beside = (a, b, along, up, aside) => {
+  const far = Math.hypot(b.x - a.x, b.z - a.z),
+    [u, v] = [(b.x - a.x) / far, (b.z - a.z) / far];
+  return [a.x + u * along - v * aside, a.y + up, a.z + v * along + u * aside];
+};
+/** The offset of an eye that is `along`, `up` and `aside` of `a`. */
+const offset = (a, b, ...way) =>
+  beside(a, b, ...way).map((v, i) => v - [a.x, a.y, a.z][i]);
+/** Places on an end of a lift, as the model that shows there and where. */
+const stationParts = (at, side) => ({
+  roof: ["^terminal-", at(0, 14, 0)],
+  wall: ["^terminal-", at(8, 5, 19)],
+  leg: ["^terminal-", at(8, -14, 0)],
+  deck: ["^terminal (base|top)", at(-12, -12, 8 * side)],
+});
+for (const [slug, id, name] of [
+  ["killington", "203680474", "Superstar Express Six"],
+  // The names of a village and of a restaurant stand right at these two.
+  ["killington", "32959270", "Sunrise Village Triple"],
+  ["snowbird", "10125080", "Aerial Tram"],
+])
+  test(`up close, every part of ${name} opens its card`, async (t) => {
+    const ui = await closeLifts(t, slug),
+      { points, stations } = ui.path(id);
+    const check = async (what, kind, place) => {
+      const spot = await ui.drawn(kind, place);
+      assert.equal(await ui.hover(spot), name, `hover on ${what} at ${spot}`);
+      assert.equal(await ui.press(spot), name, `click on ${what} at ${spot}`);
+      return spot;
+    };
+    // People get on and off on the right of a lift, as it goes up.
+    for (const [end, ordered, side] of [
+      ["bottom", points, 1],
+      ["top", [...points].reverse(), -1],
+    ]) {
+      const [a] = ordered,
+        b = ordered.find((p) => p.distanceTo(a) > 60);
+      await ui.look(a, offset(a, b, -80, 75, 120));
+      await ui.shot(`${name} ${end}`);
+      const parts = stationParts((...way) => beside(a, b, ...way), side);
+      if (name.endsWith("Tram")) delete parts.deck;
+      for (const [part, [kind, place]] of Object.entries(parts))
+        await check(`the ${part} of the ${end} station`, kind, place);
+    }
+    const k = stations.findIndex(
+        (p, i) => i && p.distanceTo(stations[i + 1]) > 55,
+      ),
+      [tower, next] = stations.slice(k),
+      ground = ui.pack.height(tower.x, tower.z) - tower.y;
+    await ui.look(tower, offset(tower, next, -50, 55, 110));
+    await ui.shot(`${name} tower`);
+    await check("the mast", "^tower", beside(tower, next, 0, ground / 2, 0));
+    for (const side of [-9, 9])
+      await check("the crossarm", "^tower", beside(tower, next, 0, 1, side));
+    const i = points.findIndex(
+        (p, i) => i > points.indexOf(tower) && p.distanceTo(tower) > 20,
+      ),
+      middle = points[i].clone().lerp(points[i + 1], 0.5),
+      lanes = [];
+    for (const side of [-10.8, 10.8])
+      lanes.push(
+        await check("a cable", "^Haul ropes", beside(middle, next, 0, 0, side)),
+      );
+    const [[x, y], [u, v]] = lanes;
+    assert.ok(Math.hypot(x - u, y - v) > 40, "the cables are far apart");
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("a finger finds the station, the tower and the cables of a lift up close", async (t) => {
+  const ui = await closeLifts(t, "killington", sizes.phone),
+    { points, stations } = ui.path("203680474"),
+    [a] = points,
+    b = points.find((p) => p.distanceTo(a) > 60);
+  const { roof, deck } = stationParts((...way) => beside(a, b, ...way), 1);
+  const press = async (spots) => {
+    for (const [kind, place] of spots)
+      assert.equal(
+        await ui.press(await ui.drawn(kind, place)),
+        "Superstar Express Six",
+        kind,
+      );
+  };
+  await ui.look(a, offset(a, b, -110, 90, 150));
+  await ui.shot("station under a finger");
+  await press([roof, deck]);
+  const [, tower, next] = stations;
+  await ui.look(tower, offset(tower, next, -80, 60, 150));
+  await ui.shot("tower under a finger");
+  await press([
+    ["^tower", beside(tower, next, 0, 1, 9)],
+    ["^Haul ropes", beside(tower, next, 15, 0, 10.8)],
+  ]);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("the name of a place still answers on the snow beside a station", async (t) => {
+  const ui = await closeLifts(t, "killington"),
+    { points } = ui.path("32959270"),
+    [a] = points,
+    b = points.find((p) => p.distanceTo(a) > 60);
+  await ui.set({ layers: { trails: false } });
+  await ui.look({ ...a, y: a.y - 30 }, offset(a, b, 80, 105, -120));
+  // On the ground to the left of the station, where it has no deck.
+  const [x, , z] = beside(a, b, 5, 0, -24),
+    spot = await ui.project([x, ui.pack.height(x, z), z]);
+  assert.equal(await ui.hover(spot), "Sunrise Village");
+  assert.equal(await ui.press(spot), "Sunrise Village");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a run beside a lift answers as if there were no lift", async (t) => {
+  const ui = await closeLifts(t, "killington"),
+    { page } = ui,
+    [a] = ui.path("203680474").points;
+  await ui.set({ layers: { places: false } });
+  let near = 0;
+  for (const eye of [
+    [-120, 260, -160],
+    [-700, 900, -900],
+    [-2100, 2000, -2300],
+  ]) {
+    await ui.look(a, eye);
+    const [close, clear] = await page.evaluate(async () => {
+      const root = document.querySelector("#host").firstElementChild.shadowRoot,
+        { width, height, data } = await window.trailLines(),
+        // Every model of the lifts, without people, and their status lines.
+        above = [
+          await window.liftParts("^(?!Corral|Passenger|Status|Lift)."),
+          await window.liftLines(),
+        ];
+      /** Whether a lift shows within some pixels. */
+      const lift = (x, y, within) => {
+        for (let v = y - within; v <= y + within; v++)
+          for (let u = x - within; u <= x + within; u++)
+            if (above.some(({ data }) => data[4 * (v * width + u) + 3]))
+              return true;
+        return false;
+      };
+      // In the middle of a line, right beside a lift and away from them.
+      const close = [],
+        clear = [],
+        line = (x, y) => data[4 * (y * width + x) + 3] > 250;
+      for (let y = 100; y < height - 150; y++)
+        for (let x = 100; x < width - 100; x++)
+          if (
+            [-1, 0, 1].every((k) => line(x + k, y) && line(x, y + k)) &&
+            !lift(x, y, 4) &&
+            root.elementFromPoint(x, y)?.id === "map"
+          )
+            (lift(x, y, 8) ? close : clear).push([x, y]);
+      return [close, clear].map((list) =>
+        list.filter((_, i) => i % Math.ceil(list.length / 6) === 0),
+      );
+    });
+    const spots = [...close, ...clear];
+    near += close.length;
+    assert.ok(spots.length > 4, spots.length + " places on runs from " + eye);
+    const names = async (lifts) => {
+      await ui.set({ layers: { lifts } });
+      await ui.frames();
+      const out = [];
+      for (const spot of spots) out.push(await ui.hover(spot));
+      return out;
+    };
+    const alone = await names(false);
+    assert.ok(alone.filter(Boolean).length > 4, alone.join());
+    assert.deepEqual(await names(true), alone);
+  }
+  assert.ok(near > 4, near + " places right beside a lift");
   assert.deepEqual(ui.errors, []);
 });
 
