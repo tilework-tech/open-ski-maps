@@ -19,7 +19,7 @@ export const noiseGLSL = `
   vec2 i=floor(q),f=q-i;
   f*=f*(3.-2.*f);
   return textureLod(noiseMap,(i+f+.5)/${NOISE}.,0.).r-.5;
- } // The same for large shapes, where a straight blend between the corners will do.
+ }
+ // The same for large shapes, where a straight blend between the corners will do.
  float soft(vec2 q){return textureLod(noiseMap,q/${NOISE}.,0.).r-.5;}
-
 `;
