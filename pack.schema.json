@@ -1416,6 +1416,10 @@
               "path": {
                 "$ref": "#/$defs/path"
               },
+              "model": {
+                "$ref": "#/$defs/id",
+                "description": "Lodge ID of the optional replacement mesh in lodges.glb"
+              },
               "height_m": {
                 "type": "number"
               }
