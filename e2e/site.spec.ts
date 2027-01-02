@@ -324,6 +324,8 @@ test('direct links keep the dated snapshot when the weather service is down', as
   await expect(page.locator('#conditions')).toContainText(/Snapshot ·/)
 })
 test('direct links and the switcher open a mountain with the layers chosen on the last one', async ({ page, isMobile }) => {
+  // It opens four maps, which takes a computer without a graphics card most of the usual time.
+  test.slow()
   const layer = (name: string) => page.getByRole('switch', { name, exact: true })
   const layers = () => page.getByRole('button', { name: 'Layers', exact: true }).click()
   const chosen = async () => {

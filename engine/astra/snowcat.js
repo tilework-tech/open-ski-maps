@@ -9,15 +9,10 @@ const rubber = 0x192031,
   orange = 0xffa424,
   lamp = 0xfff5ce;
 
-// Only the amber lens uses the flashing material. The mast, collar and
-// cap travel with the painted body.
-export function beacon() {
-  return new T.CylinderGeometry(0.17, 0.205, 0.24, 10, 1, true).translate(
-    0,
-    3.95,
-    0,
-  );
-}
+/** The middle of the amber lens on the mast. */
+export const BEACON = [0, 3.95, 0];
+// Nothing else has the color of the lens. The shader of the fleet lights it.
+const lens = 0xff00ff;
 
 // Metres, +X forward. Share vertices around a bend, split at the seams
 // between panels. The last coordinate is the amount of light reaching a corner.
@@ -624,6 +619,14 @@ export function machine() {
       );
     }
   }
+  shell(
+    lens,
+    [
+      [-0.12, 0.205],
+      [0.12, 0.17],
+    ].map(([up, r]) => circle(10, (c, s) => [c * r, BEACON[1] + up, -s * r])),
+    false,
+  );
   const geometry = new T.BufferGeometry();
   geometry.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("color", new T.Uint8BufferAttribute(colors, 4, true));

@@ -42,6 +42,11 @@ export default defineConfig(({ mode }) => ({
     modulePreload: mode === 'artifact' ? false : undefined,
     rolldownOptions: {
       output: {
+        // The engine also makes a lazy import. Keep the preload helper independent
+        // so a saved map never needs a retired page entry to open offline.
+        codeSplitting: {
+          groups: [{ name: 'preload', test: /vite\/preload-helper\.js$/ }],
+        },
         chunkFileNames(chunk) {
           const slug = chunk.facadeModuleId?.match(/virtual:packs\/([a-z0-9-]+)$/)?.[1]
           return slug ? `packs/${slug}-[hash].js` : 'assets/[name]-[hash].js'
