@@ -170,7 +170,7 @@ export function mountSkiMap(container, source, options = {}) {
         });
       // The heights and the water come long before the rest, unless the page does
       // the work.
-      preparing.water = Promise.race([early, preparing.then((l) => l.water)]);
+      preparing.water = Promise.race([early, preparing.then((l) => l?.water)]);
       preparing.water.catch(() => {});
       // The controls are built under the loading cover in the meantime.
       preparing.catch(() => {});
