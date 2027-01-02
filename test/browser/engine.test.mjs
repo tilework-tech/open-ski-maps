@@ -5547,16 +5547,19 @@ test("a hill between the eye and a machine hides its lights", async (t) => {
 
 test("the beacon of a machine flashes while the map rests", async (t) => {
   const ui = await openPage(t, { width: 600, height: 400, motion: true }),
-    shot = await mountMachine(ui, [900]),
+    shot = await mountMachine(ui, [300]),
     seen = [];
   const end = Date.now() + 60000;
   // Pictures come at any time, so wait for one of each kind.
-  while (seen.length < 2 || Math.max(...seen) < 1.3 * Math.min(...seen)) {
+  while (seen.length < 2 || Math.max(...seen) < 1.7 * Math.min(...seen) + 5) {
     assert.ok(Date.now() < end, "no flash: " + seen);
-    seen.push(warmth(await shot(0, "beacon")));
+    const picture = await shot(0, "beacon " + seen.length);
+    assert.ok(warmth(picture) > 50, "its lamps stay lit");
+    // Lamps and the snow in their light are paler than a beacon.
+    seen.push(warmth(picture, 190));
     await ui.page.waitForTimeout(170);
   }
-  assert.ok(Math.min(...seen) > 50, "its lamps stay lit: " + seen);
+  t.diagnostic(JSON.stringify(seen));
   assert.deepEqual(ui.errors, []);
 });
 
