@@ -1164,6 +1164,18 @@ export function createLifts(
           out.push(line.feed);
     return out;
   }
+  /** The part of a ramp that stands out. Below, a pointer means the snow. */
+  function raised(geometry) {
+    const { position } = geometry.attributes,
+      high = (i) =>
+        position.getY(i) - snow(position.getX(i), position.getZ(i)) > 1.5,
+      index = [];
+    for (let i = 0; i < geometry.index.count; i += 3) {
+      const corners = [0, 1, 2].map((k) => geometry.index.array[i + k]);
+      if (corners.every(high)) index.push(...corners);
+    }
+    return geometry.setIndex(index);
+  }
   const pick = picker({
     group,
     paths,
@@ -1175,8 +1187,7 @@ export function createLifts(
     ramps: () =>
       grade().map((way) => ({
         path: paths.find(({ lift }) => lift === way.lift),
-        middle: way.middle,
-        geometry: rampGeometry([way], snow),
+        geometry: raised(rampGeometry([way], snow)),
       })),
     scale,
   });

@@ -1143,6 +1143,11 @@ async function closeLifts(t, slug, setup = sizes.desktop) {
           narrow: { scale: 1 },
         },
       );
+      // Ramps of snow come in idle time, and hide what lies behind them.
+      await page.evaluate(
+        () =>
+          new Promise((r) => requestIdleCallback(() => requestIdleCallback(r))),
+      );
       await ui.frames();
     },
     /** Where a place is on the page. */
