@@ -1018,7 +1018,7 @@ export async function world(
         light,
         { ...means, add() {}, wake() {} },
       );
-    // One road and one bridge have the shaders of all.
+    // One road and one span have the shaders of all.
     const sample = roads(
       stage,
       { ...pack, roads: pack.roads.slice(0, 1) },
