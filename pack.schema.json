@@ -1461,6 +1461,32 @@
               "lake": {
                 "type": "boolean",
                 "description": "Closed outline"
+              },
+              "kind": {
+                "enum": [
+                  "river",
+                  "stream",
+                  "canal",
+                  "ditch",
+                  "lake",
+                  "pond",
+                  "reservoir"
+                ],
+                "description": "What the source calls this water. An outline with the kind river is a river from bank to bank. A pack whose water has kinds gets channels with their own width, level and ice"
+              },
+              "width_m": {
+                "type": "number",
+                "description": "Width of a line from bank to bank, if the source has one. The map estimates the others",
+                "exclusiveMinimum": 0,
+                "maximum": 500
+              },
+              "intermittent": {
+                "type": "boolean",
+                "description": "Dry for a part of the year"
+              },
+              "underground": {
+                "type": "boolean",
+                "description": "In a culvert, a pipe or a tunnel. The map does not draw it"
               }
             }
           }

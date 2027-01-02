@@ -1070,6 +1070,14 @@ test("a lake that reaches off the map does not stop the build", () => {
   );
 });
 
+test("only a map that asks for channels gets the facts about its water", () => {
+  const creek = way({ waterway: "stream", tunnel: "culvert" }, uphill),
+    layer = (extra) => build([creek], extra).streams.features[0];
+  assert.deepEqual(Object.keys(layer({})), ["path"]);
+  assert.equal(layer({ channels: true }).kind, "stream");
+  assert.equal(layer({ channels: true }).underground, true);
+});
+
 test("a run mapped only as an area is drawn as one, unless a line already shows it", () => {
   const outline = square(0, 0, 150);
   const { trails, warnings } = build([

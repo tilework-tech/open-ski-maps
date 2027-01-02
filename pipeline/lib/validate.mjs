@@ -4,6 +4,7 @@ import formats from "ajv-formats";
 import { DETAIL, decodeGrid, tileAt, TREES, ZONES } from "../../engine/pack.js";
 import { ring } from "./geometry.mjs";
 
+const STILL = ["lake", "pond", "reservoir"];
 const METRICS = ["length_m", "drop_m", "maxSlope_deg"];
 
 export function compile(file) {
@@ -45,6 +46,7 @@ export function validatePack({ grids, tiles, ...raw }) {
     notes,
     operations,
     navigation,
+    streams,
   } = raw;
   const groups = {
     trail: trails.features,
@@ -98,6 +100,14 @@ export function validatePack({ grids, tiles, ...raw }) {
   for (const t of trails.features)
     if (t.halfpipe && !t.park)
       problems.push(t.id + " has a halfpipe but is not a terrain park");
+  for (const { name, kind, lake, width_m, underground } of streams.features) {
+    const water = "water " + (name ?? kind);
+    if (!lake && STILL.includes(kind)) problems.push(water + " is not an area");
+    if (lake && (width_m || underground))
+      problems.push(
+        water + " is an area, so only its outline says how wide it is",
+      );
+  }
   const noted = new Set();
   for (const n of notes) {
     if (noted.has(n.id)) problems.push("note " + n.id + " is used twice");

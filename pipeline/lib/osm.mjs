@@ -30,11 +30,24 @@ export const resortQuery = (
 ) => `[out:json][timeout:120][bbox:${box(bounds)}];
 (way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"~"downhill|snow_park|halfpipe"];relation["piste:type"~"downhill|snow_park|halfpipe"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];);out geom;`;
 
+// An outline can only be cut at the edge of the map where all of it is known.
+const rivers =
+  '(relation["natural"="water"]["water"="river"];relation["waterway"="riverbank"];);out geom;';
+
 export const mapQuery = (
   bounds,
 ) => `[out:json][timeout:180][bbox:${box(bounds)}];
-(way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"];way["abandoned:piste:type"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];way["waterway"~"^(river|stream|canal|ditch)$"];way["natural"="water"];way["building"];way["amenity"];way["highway"];node["natural"="peak"];node["amenity"];node["shop"];node["tourism"];node["emergency"];);out geom;
-(relation["natural"="water"];relation["piste:type"~"downhill|snow_park|halfpipe"];relation["route"~"hiking|ski|piste"]["name"];);out geom(${box(bounds)});`;
+(way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"];way["abandoned:piste:type"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];way["waterway"~"^(river|stream|canal|ditch)$"];way["natural"="water"];way["waterway"="riverbank"];way["building"];way["amenity"];way["highway"];node["natural"="peak"];node["amenity"];node["shop"];node["tourism"];node["emergency"];);out geom;
+(relation["natural"="water"]["water"!="river"];relation["piste:type"~"downhill|snow_park|halfpipe"];relation["route"~"hiking|ski|piste"]["name"];);out geom(${box(bounds)});
+${rivers}`;
+
+/** Only the water, in the same order as in `mapQuery`. */
+export const waterQuery = (
+  bounds,
+) => `[out:json][timeout:180][bbox:${box(bounds)}];
+(way["waterway"~"^(river|stream|canal|ditch|riverbank)$"];way["natural"="water"];);out geom;
+relation["natural"="water"]["water"!="river"];out geom(${box(bounds)});
+${rivers}`;
 
 export const latLon = (g) => g && [g.lat, g.lon];
 const gone = (t, active = false) =>

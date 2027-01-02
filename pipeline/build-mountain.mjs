@@ -34,11 +34,13 @@ import {
   membership,
   overpass,
   resortQuery,
+  waterQuery,
 } from "./lib/osm.mjs";
 import { navigate } from "./lib/navigation.mjs";
 import { python } from "./lib/python.mjs";
 import { structureIds, structures } from "./lib/structures.mjs";
 import { validatePack } from "./lib/validate.mjs";
+import { streamsLayer } from "./lib/water.mjs";
 import { snapshot, weatherStations } from "./lib/weather.mjs";
 
 const SPACING = 10,
@@ -54,6 +56,7 @@ mountains/<slug>/pack/. Downloads are cached in .cache/<slug>/.
 
   --init       write a starter config.json, then build
   --weather    refresh only the weather snapshot of an existing pack
+  --water      refresh only the streams, rivers and lakes of an existing pack
   --fresh      ignore every cached download and analysis
   --json       print the result as JSON`;
 
@@ -62,6 +65,7 @@ const { values: flags, positionals } = parseArgs({
   options: {
     init: { type: "boolean" },
     weather: { type: "boolean" },
+    water: { type: "boolean" },
     fresh: { type: "boolean" },
     json: { type: "boolean" },
     help: { type: "boolean", short: "h" },
@@ -107,10 +111,13 @@ function start() {
   );
 }
 
-async function refreshWeather() {
+function existing() {
   if (!existsSync(join(packDir, "mountain.json")))
     throw new Error("Build " + slug + " before refreshing it");
-  const pack = readPack(packDir);
+  return readPack(packDir);
+}
+async function refreshWeather() {
+  const pack = existing();
   pack.weather = await snapshot(pack.mountain);
   const { country, weather: stations, attribution } = pack.mountain;
   pack.mountain.attribution = attribution.map((credit) =>
@@ -120,6 +127,38 @@ async function refreshWeather() {
   );
   save(pack);
   return { slug, refreshed: "weather" };
+}
+async function refreshWater() {
+  const config = resolveConfig(readJson(join(home, "config.json")));
+  const pack = existing(),
+    { projection, radius_m, country } = pack.mountain,
+    frame = frameFor({ center: projection.origin }, radius_m);
+  if (`${frame.metersPerDegree}` !== `${projection.metersPerDegree}`)
+    throw new Error("The pack has another projection, so it needs a build");
+  const load = cache(work, flags.fresh),
+    query = waterQuery(frame.bounds);
+  const [osm, surveyed] = await Promise.all([
+    load("water", query, () => overpass(query)),
+    country === "US" ? load("streams", frame.bounds, () => streams(frame)) : [],
+  ]);
+  pack.streams = {
+    ...pack.streams,
+    ...streamsLayer({
+      elements: osm.elements,
+      streams: surveyed,
+      frame,
+      channels: config.channels,
+    }),
+  };
+  save(pack);
+  const count = (test) => pack.streams.features.filter(test).length;
+  return {
+    slug,
+    refreshed: "water",
+    lines: count((w) => !w.lake),
+    areas: count((w) => w.lake),
+    underground: count((w) => w.underground),
+  };
 }
 function save(pack) {
   const problems = validatePack(pack);
@@ -569,7 +608,11 @@ async function build() {
 
 try {
   start();
-  const result = flags.weather ? await refreshWeather() : await build();
+  const result = flags.weather
+    ? await refreshWeather()
+    : flags.water
+      ? await refreshWater()
+      : await build();
   if (flags.json) console.log(JSON.stringify(result, null, 2));
   else {
     const { warnings = [], ...rest } = result;
