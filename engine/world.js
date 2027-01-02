@@ -1,9 +1,10 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { landscape } from "./terrain.js";
+import { rehearsal } from "./prepare.js";
+import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
+import { crossings, deckSurface } from "./bridges.js";
 import { roads } from "./roads.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
@@ -16,12 +17,31 @@ import { createCasters } from "./shades.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
+import { drawnGround } from "./lines.js";
 import { occluder } from "./occlusion.js";
 import { createStakes } from "./markers3d.js";
 import { remoteness } from "./ribbons.js";
 import { snowLines } from "./snowlines.js";
 import { createMarks } from "./snowmarks.js";
+import { swap } from "./shader.js";
+import { createPicture } from "./picture.js";
+import { pacer } from "./pace.js";
 
+/** Let the browser answer the visitor between two long steps. */
+const breathe = () =>
+  new Promise((done) => {
+    // Timers of a tab in the background would take a second.
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => {
+      port1.close();
+      done();
+    };
+    port2.postMessage(null);
+  });
+/** The ground is drawn sharp when the view rested for this long, in ms. */
+const SETTLED = 100;
+/** After this many pictures with the same ground, a copy of it earns its memory. */
+const KEPT = 3;
 /** Whether the device has memory for smooth edges. Safari does not say. */
 export const roomy = !(navigator.deviceMemory < 4);
 /**
@@ -34,15 +54,22 @@ function onProcessor(gl) {
   return /swiftshader|llvmpipe|softpipe|basic render/i.test(name);
 }
 
-/** The WebGL scene: terrain, forest, buildings, lifts and the camera. */
-export function world(
+/**
+ * The WebGL scene: terrain, forest, buildings, lifts and the camera.
+ *
+ * It starts once `pack` has its heights and its `water` has a shape. `landing` is
+ * the promise of the rest from `prepare`, which takes long on a phone. Until then,
+ * this builds all that stands on the ground and has the GPU compile the shaders.
+ */
+export async function world(
   canvas,
   context,
   state,
   place,
   pack,
   ui,
-  prepared,
+  water,
+  landing,
   { fetch } = {},
 ) {
   const { radius, height } = pack,
@@ -59,6 +86,8 @@ export function world(
   });
   // Reading compile logs blocks the main thread until the GPU catches up.
   renderer.debug.checkShaderErrors = !!import.meta.env?.DEV;
+  // The first texture would ask for this, and wait for a GPU that is busy by then.
+  renderer.capabilities.getMaxAnisotropy();
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFShadowMap;
   renderer.shadowMap.autoUpdate = false;
@@ -117,6 +146,21 @@ export function world(
     state.unbindTexture();
   }
   depthOnly();
+  // A context that is lost and comes back while the map is built forgets all of it.
+  let forgot = false;
+  const forget = () => {
+    forgot = true;
+    // It has to be asked for its texture formats again.
+    maskFormat(context);
+    depthOnly();
+  };
+  canvas.addEventListener("webglcontextrestored", forget, { signal });
+  // Models are shared by all lifts, also by those of a map that leaves now.
+  signal.addEventListener("abort", disposeModels, { once: true });
+  const carryOn = async () => {
+    await breathe();
+    signal.throwIfAborted();
+  };
   light.castShadow = true;
   Object.assign(light.shadow.camera, {
     left: -3150,
@@ -130,27 +174,30 @@ export function world(
   light.shadow.normalBias = 2.3;
   light.shadow.bias = -0.00023;
   scene.add(light, new T.AmbientLight(0xffdfec, 1.45));
-  const land = landscape(scene, pack, prepared, context, light, {
-      renderer,
-      roomy,
-      signal,
-      fetch,
-      still: ui.still,
-      wake: () => (dirty = true),
-      add(object) {
-        scene.add(object);
-        renderer.setRenderTarget(rt);
-        renderer.compile(object, cam, scene);
-        renderer.setRenderTarget(null);
-      },
-    }),
-    sky = createSky(scene, renderer.capabilities.maxTextureSize),
+  const means = {
+    renderer,
+    roomy,
+    signal,
+    fetch,
+    still: ui.still,
+    wake: () => (dirty = true),
+    add(object) {
+      scene.add(object);
+      renderer.setRenderTarget(rt);
+      renderer.compile(object, cam, scene);
+      renderer.setRenderTarget(null);
+    },
+  };
+  let land, lines, streets; // They wait for the workers.
+  const sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
-  const streets = roads(scene, pack, prepared, light, land.fine, orbit),
-    { snow } = streets,
-    { fine } = land,
-    /** The surface under what moves, which follows streamed ground close up. */
-    surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow,
+  await carryOn();
+  // Skiers cross streams on bridges, so these belong to the snow.
+  const spans = crossings(pack, water),
+    snow = deckSurface(spans, drawnGround(pack), []);
+  let fine; // Streamed ground, if the pack has any.
+  /** The surface under what moves, which follows streamed ground close up. */
+  const surface = (x, z) => (fine ? snow(x, z) + fine.rise(x, z) : snow(x, z)),
     transport = new T.Scene(),
     slopes = descents(pack, snow, state),
     lifts = createLifts(
@@ -172,19 +219,16 @@ export function world(
   const casters = createCasters(scene, renderer),
     liftShadows = new T.Group();
   casters.group.add(liftShadows);
+  await carryOn();
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
-  transport.add(land.ripples);
-  // Ramps stand on the drawn ground, also where stations moved a little.
-  fine?.keep(lifts.footings);
   const cats = snowcats(transport, surface),
     riders = skiers(transport, pack, surface, state, { slopes, lifts }),
     updateParks = parks(scene, pack, snow, {
       casters: casters.group,
       relight: () => (renderer.shadowMap.needsUpdate = true),
-    }),
-    lines = snowLines(pack, prepared.lines, fine);
+    });
   /** Show the status and the chosen feature on lines, lifts and stakes. */
   function highlight() {
     lines.update(state);
@@ -230,8 +274,10 @@ export function world(
   // Terrain hides what lies behind it. The answer for a point depends only on
   // where the eye is, so it lasts until the eye moves.
   const hides = occluder(pack),
-    stakes = createStakes({ surface, hides, depth: rt.depthTexture }),
-    marks = createMarks({ surface, depth: rt.depthTexture, radius });
+    picture = createPicture(rt),
+    ground = { depth: rt.depthTexture, portion: picture.portion },
+    stakes = createStakes({ surface, hides, ground }),
+    marks = createMarks({ surface, ground, radius });
   const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
   // The horizontal blur consumes the bright image before the vertical
   // blur writes its result at the same resolution (UnrealBloomPass r180).
@@ -242,32 +288,34 @@ export function world(
     ...bloom.renderTargetsVertical,
   ])
     target.depthBuffer = false;
-  const output = new OutputPass();
-  output.renderToScreen = true;
-  // Reuse terrain color and depth while only the carriers are moving.
-  output.uniforms.groundDepth = { value: rt.depthTexture };
-  output.material.glslVersion = T.GLSL3;
-  output.material.vertexShader =
-    "#define attribute in\n#define varying out\n" +
-    output.material.vertexShader;
-  output.material.fragmentShader =
-    "#define varying in\n#define texture2D texture\nout highp vec4 fragColor;\n#define gl_FragColor fragColor\nuniform highp sampler2D groundDepth;\n" +
-    output.material.fragmentShader.replace(
-      /void main\s*\(\s*\)\s*\{/,
-      "$&\n gl_FragDepth=texture2D(groundDepth,vUv).r;",
-    );
+  // It reads only the part of the target that has the picture.
+  const { materialHighPassFilter: bright } = bloom;
+  bright.uniforms.portion = picture.portion;
+  bright.vertexShader =
+    "uniform vec4 portion;\n" +
+    swap(bright.vertexShader, "vUv = uv;", "vUv = uv*portion.xy;");
   /**
    * Put the picture together: the ground with what stands on it, the lines and
-   * marks on the snow, and then the stakes and whatever moves over them.
+   * marks on the snow, and then the stakes and whatever moves over them. `resting`
+   * says that only the last of these changed since the picture before.
    */
-  function composite() {
-    output.render(renderer, null, rt);
+  function composite(resting = false) {
     const ratio = canvas.width / w;
-    lines.look(cam.position, canvas, ratio, remoteness(orbit.getDistance()));
-    lifts.lines.look(canvas, ratio, rt.depthTexture);
+    rested = resting && !ui.still() ? rested + 1 : 0;
+    lifts.lines.look(canvas, ratio, ground);
+    if (resting && picture.kept) picture.recall(renderer);
+    else {
+      picture.forget();
+      picture.show(renderer);
+      lines.look(cam.position, canvas, ratio, remoteness(orbit.getDistance()));
+    }
     renderer.autoClear = false;
-    renderer.render(lines.scene, cam);
-    if (marks.visible) renderer.render(marks.scene, cam);
+    if (!picture.kept) {
+      renderer.render(lines.scene, cam);
+      if (marks.visible) renderer.render(marks.scene, cam);
+      // The copy takes memory, which only pays while something moves on.
+      if (rested > KEPT && roomy && share === 1) picture.keep(renderer);
+    }
     if (
       state.layers.lifts ||
       cats.visible ||
@@ -291,13 +339,20 @@ export function world(
     flight = null,
     style = -1,
     shadowKey = "",
-    ground, // The streamed ground in view, and that in the shadow map.
-    shadowGround,
+    near, // The streamed ground in view, and that in the shadow map.
+    shadowNear,
     still = 0,
+    rested = 0, // How many pictures in a row had the same ground.
+    share = 1, // Of the width and the height that the ground has pixels for.
+    movedAt = 0, // When the camera last moved between two pictures.
+    began = false, // Whether that picture was the first of a movement.
+    drawnAt = 0, // When the last picture of the ground came, if it just did.
     pushed = 0; // How far the ground has moved the eye from the focus.
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
     pointer = new T.Vector2();
+  const pace = pacer(),
+    seenFrom = new T.Matrix4(); // The camera of the last picture of the ground.
   const viewProjection = new T.Matrix4(),
     sight = new T.Frustum(),
     eye = new T.Vector3(Infinity, 0, 0);
@@ -378,7 +433,22 @@ export function world(
       stakes.planted,
     );
   }
-  function draw() {
+  /**
+   * Draw the ground again. While the view moves, a slow device gets as many pixels
+   * as it can keep up with. Lines, lifts and labels are always sharp.
+   */
+  function draw(t) {
+    const moved = !seenFrom.equals(cam.matrixWorld);
+    seenFrom.copy(cam.matrixWorld);
+    if (moved) {
+      if (drawnAt) pace.took(t - drawnAt, began);
+      began = !drawnAt;
+      movedAt = t;
+    }
+    drawnAt = moved ? t : 0;
+    // A finger that pauses for a moment does not ask for a sharp picture yet.
+    if (moved) sharpen(pace.share);
+    else if (t - movedAt > SETTLED) sharpen(1);
     riders.tick(clock, cam, orbit.getDistance(), true);
     const pitch = Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
@@ -402,10 +472,10 @@ export function world(
       state.previous,
       state.parkPins,
     );
-    ground = land.detail(cam, orbit.target, pushed);
+    near = land.detail(cam, orbit.target, pushed);
     mark();
     if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
-    if (renderer.shadowMap.needsUpdate) shadowGround = ground;
+    if (renderer.shadowMap.needsUpdate) shadowNear = near;
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
     // Every frame gets its bloom, also while the map moves. Leaving it out of
@@ -413,6 +483,12 @@ export function world(
     if (hdr && state.style !== 1) bloom.render(renderer, null, rt);
     composite();
     overlay();
+  }
+  function sharpen(next) {
+    if (next === share) return;
+    share = next;
+    picture.fit(share);
+    land.fit((share * canvas.width) / w, focal * share);
   }
   /** Put the labels over the scene. */
   function overlay() {
@@ -481,18 +557,25 @@ export function world(
       if (frac >= 1) flight = null;
     }
     if (dirty) settle();
-    const moved = cats.tick(clock, cam.position, dirty ? undefined : focal);
-    const changed =
-      lifts.tick(clock, cam, dirty ? undefined : focal, sight) || moved;
+    // At rest, small steps of what moves wait until they add up to a quarter of a
+    // CSS pixel. Nobody sees less, also where that is more than one real pixel.
+    const patience = dirty ? undefined : (focal * w) / canvas.width;
+    const moved = cats.tick(clock, cam.position, patience);
+    const changed = lifts.tick(clock, cam, patience, sight) || moved;
     // Once the view holds still for a few frames, light the streamed ground that
     // now lies there. Shadows of the forest never depend on the view.
     still = dirty ? 0 : still + 1;
-    if (still === 8 && ground !== shadowGround)
-      dirty = renderer.shadowMap.needsUpdate = true;
+    const coarse = share < 1 && still > 1 && t - movedAt > SETTLED;
+    if (coarse || still === 8) {
+      if (near !== shadowNear && (still === 8 || !navigating))
+        dirty = renderer.shadowMap.needsUpdate = true;
+      if (coarse) dirty = true;
+    }
     if (dirty) {
       dirty = false;
-      draw();
+      draw(t);
     } else {
+      drawnAt = 0;
       // None of these may draw the ground again. That picture takes many times
       // longer than all that moves over it.
       if (
@@ -502,7 +585,7 @@ export function world(
         rippled ||
         repaint
       )
-        composite();
+        composite(!marked && !repaint);
       if (relabel) overlay();
     }
     frame = requestAnimationFrame(render);
@@ -643,10 +726,13 @@ export function world(
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     rt.setSize(canvas.width, canvas.height);
+    share = 1;
+    picture.fit(share);
+    picture.forget();
     bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
     sky.fit(canvas.height);
     focal = canvas.height / 2 / Math.tan((cam.fov * Math.PI) / 360);
-    land.fit(ratio, focal);
+    land?.fit(ratio, focal);
     dirty = true;
   }
   let frame,
@@ -837,6 +923,24 @@ export function world(
   }
   const compiling = () => renderer.info.programs.some((p) => !p.isReady());
   /**
+   * Wait for every shader. Reading a program's inputs would hold up the page until
+   * the GPU has caught up, so let it catch up first.
+   */
+  async function caughtUp() {
+    const pause = () => new Promise((r) => setTimeout(r, 8)),
+      gl = context;
+    while (!disposed && compiling()) await pause();
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    while (
+      !disposed &&
+      !gl.isContextLost() &&
+      gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED
+    )
+      await pause();
+    if (!disposed) gl.deleteSync(fence);
+  }
+  /**
    * Plant the stakes that the map has now. They rise once their shaders are on
    * the GPU, so that neither the start of a map nor any picture waits for them.
    */
@@ -852,20 +956,8 @@ export function world(
     if (raised || !stakes.planted.length) return;
     raised = true;
     expectStake();
-    const pause = () => new Promise((r) => setTimeout(r, 8)),
-      gl = context;
-    while (!disposed && compiling()) await pause();
-    // Reading a program's inputs would hold up the page until the GPU has caught
-    // up, so let it catch up first.
-    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    gl.flush();
-    while (
-      !disposed &&
-      gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.UNSIGNALED
-    )
-      await pause();
+    await caughtUp();
     if (disposed) return;
-    gl.deleteSync(fence);
     readInputs();
     transport.add(stakes.group);
     repaint = true;
@@ -880,12 +972,13 @@ export function world(
     renderer.setRenderTarget(rt);
     renderer.compile(ramps, cam, scene);
     renderer.setRenderTarget(null);
-    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    await caughtUp();
     if (disposed) {
       ramps.geometry.dispose();
       ramps.material.dispose();
       return;
     }
+    readInputs();
     graded = ramps;
     ramps.visible = state.layers.lifts;
     scene.add(ramps);
@@ -906,31 +999,136 @@ export function world(
       if (preparing) later(next);
     });
   }
+  const passes = new T.Scene(),
+    quad = new T.PlaneGeometry();
+  for (const material of [
+    bloom.materialHighPassFilter,
+    ...bloom.separableBlurMaterials,
+    bloom.compositeMaterial,
+    bloom.blendMaterial,
+  ])
+    passes.add(new T.Mesh(quad, material));
+  /** Have the GPU compile all that needs no ground. */
+  function compile() {
+    renderer.setRenderTarget(rt);
+    renderer.compile(scene, cam);
+    renderer.compile(passes, cam);
+    renderer.setRenderTarget(null);
+    renderer.compile(transport, cam);
+    renderer.compile(picture.scene, cam);
+  }
+  /** The same for a ground that stands on a stage of its own. */
+  function compileGround(stage, { spare, ripples }) {
+    renderer.setRenderTarget(rt);
+    for (const root of [stage, spare])
+      if (root) renderer.compile(root, cam, scene);
+    renderer.setRenderTarget(null);
+    renderer.compile(ripples, cam, transport);
+  }
+  /** What the renderer and the page hold for this map. */
+  function dispose() {
+    disposed = true;
+    cancelAnimationFrame(frame);
+    orbit.dispose();
+    for (const root of [scene, casters.group, lines?.scene, transport])
+      root?.traverse((o) => {
+        o.geometry?.dispose();
+        o.material?.dispose();
+        o.shadow?.dispose();
+        if (o.isInstancedMesh) o.dispose();
+      });
+    disposeModels();
+    for (const item of [
+      land,
+      streets,
+      rt,
+      bloom,
+      picture,
+      sky,
+      lines,
+      stakes,
+      marks,
+    ])
+      item?.dispose();
+    renderer.dispose();
+    renderer.forceContextLoss();
+  }
+  /**
+   * The ground has the largest shaders, and its parts come last. Compile those of
+   * a ground with nothing on it, which are the same. The renderer keeps them as
+   * long as a material has them, so this one stays until the real one took over.
+   */
+  function rehearse() {
+    const stage = new T.Scene(),
+      stand = landscape(
+        stage,
+        pack,
+        rehearsal(pack, maskFormat(context)),
+        context,
+        light,
+        { ...means, add() {}, wake() {} },
+      );
+    // One road and one span have the shaders of all.
+    const sample = roads(
+      stage,
+      { ...pack, roads: pack.roads.slice(0, 1) },
+      { spans: spans.slice(0, 1), points: [] },
+      light,
+      stand.fine,
+      orbit,
+    );
+    compileGround(stage, stand);
+    return () => {
+      for (const root of [stage, stand.ripples])
+        root.traverse((o) => {
+          o.geometry?.dispose();
+          o.material?.dispose();
+        });
+      stand.dispose();
+      sample.dispose();
+      stage.clear();
+    };
+  }
+  try {
+    // Targets get their size before the GPU hears of them.
+    resize();
+    compile();
+    await carryOn();
+    const rehearsed = rehearse();
+    const prepared = await landing;
+    const stage = new T.Scene();
+    land = landscape(stage, pack, prepared, context, light, means);
+    ({ fine } = land);
+    // Ramps stand on the drawn ground, also where stations moved a little.
+    fine?.keep(lifts.footings);
+    const { points } = prepared.lines;
+    streets = roads(stage, pack, { spans, points }, light, fine, orbit);
+    lines = snowLines(pack, prepared.lines, fine);
+    compileGround(stage, land);
+    renderer.compile(lines.scene, cam);
+    // A context that came back has none of the shaders from before.
+    if (forgot) {
+      compile();
+      casters.attach();
+    }
+    scene.add(...stage.children);
+    transport.add(land.ripples);
+    // The GPU must not be asked to delete what it already forgot.
+    if (!forgot) rehearsed();
+  } catch (error) {
+    dispose();
+    throw error;
+  }
+  canvas.removeEventListener("webglcontextrestored", forget);
   resize();
   update();
   camera(0, true);
   /**
-   * Compile every shader and finish the first frame, so the map appears
+   * Wait for every shader and finish the first frame, so the map appears
    * complete when the loading cover goes. Close-up lifts follow in idle time.
    */
   async function start() {
-    const passes = new T.Scene(),
-      quad = new T.PlaneGeometry();
-    for (const material of [
-      bloom.materialHighPassFilter,
-      ...bloom.separableBlurMaterials,
-      bloom.compositeMaterial,
-      bloom.blendMaterial,
-    ])
-      passes.add(new T.Mesh(quad, material));
-    renderer.setRenderTarget(rt);
-    renderer.compile(scene, cam);
-    if (land.spare) renderer.compile(land.spare, cam, scene);
-    renderer.compile(passes, cam);
-    renderer.setRenderTarget(null);
-    renderer.compile(lines.scene, cam);
-    renderer.compile(transport, cam);
-    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    await caughtUp();
     if (disposed) return;
     // That waits for the GPU, so do it behind the cover and not when the weather
     // or a layer first needs a program.
@@ -950,6 +1148,7 @@ export function world(
       sky.restore();
       depthOnly();
       casters.attach();
+      picture.forget();
       renderer.shadowMap.needsUpdate = true;
       update();
     },
@@ -995,24 +1194,6 @@ export function world(
     resize,
     focus,
     highlight,
-    dispose() {
-      disposed = true;
-      cancelAnimationFrame(frame);
-      orbit.dispose();
-      for (const root of [scene, casters.group, lines.scene, transport])
-        root.traverse((o) => {
-          o.geometry?.dispose();
-          o.material?.dispose();
-          o.shadow?.dispose();
-          if (o.isInstancedMesh) o.dispose();
-        });
-      land.dispose();
-      streets.dispose();
-      disposeModels();
-      for (const item of [rt, bloom, output, sky, lines, stakes, marks])
-        item.dispose();
-      renderer.dispose();
-      renderer.forceContextLoss();
-    },
+    dispose,
   };
 }

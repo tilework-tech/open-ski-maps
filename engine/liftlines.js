@@ -117,6 +117,8 @@ const endVertex = `
 ${placeGLSL}
 // How deep the picture of the ground is, which has woods and buildings but no lifts.
 uniform highp sampler2D ground;
+// The share of it that holds the picture.
+uniform vec4 portion;
 in vec2 corner;
 out vec2 spot;
 flat out float open;
@@ -127,7 +129,7 @@ float inView(vec4 here){
  float deep=front.z/front.w*.5+.5,free=0.;
  for(int i=0;i<9;i++){
   vec2 at=middle+vec2(i%3-1,i/3-1)*3.*view.z;
-  free+=step(deep,texelFetch(ground,ivec2(clamp(at,vec2(0.),view.xy-1.)),0).r);
+  free+=step(deep,texelFetch(ground,ivec2(clamp(at,vec2(0.),view.xy-1.)*portion.xy),0).r);
  }
  return free/9.;
 }
@@ -231,6 +233,7 @@ export function liftLines(paths) {
   const uniforms = {
     view: { value: new T.Vector3(1, 1, 1) },
     ground: { value: null },
+    portion: { value: new T.Vector4(1, 1, 1, 1) },
   };
   const paints = [];
   function mesh(
@@ -318,12 +321,13 @@ export function liftLines(paths) {
       });
     },
     /**
-     * Fit the lines to a picture, with `ratio` of its pixels in a CSS pixel and the
-     * texture `depth` of the ground in it.
+     * Fit the lines to a picture, with `ratio` of its pixels in a CSS pixel. The
+     * picture of the ground has its `depth` in a `portion` of a texture.
      */
-    look({ width, height }, ratio, depth) {
+    look({ width, height }, ratio, { depth, portion }) {
       uniforms.view.value.set(width, height, ratio);
       uniforms.ground.value = depth;
+      uniforms.portion.value = portion.value;
     },
   };
 }
