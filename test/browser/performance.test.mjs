@@ -2353,17 +2353,21 @@ test("an open lift shows moving passengers and ambient visitors without a report
 
 // Zoom from far to near, but keep drawing each step through the camera of the
 // one before. What changes on the screen is then a change of detail.
-for (const [subject, name, most] of [
+for (const [subject, name, most, phone = false] of [
   ["trees", "the forest", { over: 8 }],
   ["lift", "a lift station", { middle: 0.9 }],
+  ["lift", "a busy lift station on a phone", { middle: 0.9 }, true],
 ])
   test(`zooming in on ${name} never swaps its detail all at once`, async (t) => {
-    const ui = await openPage(t, { width: 720, height: 450 });
+    const ui = await openPage(
+      t,
+      phone ? { width: 390, height: 844 } : { width: 720, height: 450 },
+    );
     // Streamed ground changes the picture too. Without it, only models do.
     await ui.page.route("**/pack/detail/**", (route) =>
       route.fulfill({ contentType: "text/html", body: "" }),
     );
-    await ui.open(pick("killington"));
+    await ui.open(pick(phone ? "whistler-blackcomb" : "killington"));
     await ui.set({
       time: "Midday",
       weather: "Clear",
@@ -2376,12 +2380,16 @@ for (const [subject, name, most] of [
       };
     });
     await ui.page.evaluate(lodRig, subject);
-    const steps = await ui.page.evaluate(async () => {
-      const steps = [];
-      for (let d = 4700; d > 160; d *= 0.95)
-        steps.push({ d, ...(await window.sweep(d, d * 0.95)) });
-      return steps;
-    });
+    // On the phone, cover the overlap of the station, deck and carrier fades.
+    const steps = await ui.page.evaluate(
+      async ([from, to]) => {
+        const steps = [];
+        for (let d = from; d > to; d *= 0.95)
+          steps.push({ d, ...(await window.sweep(d, d * 0.95)) });
+        return steps;
+      },
+      phone ? [1120, 500] : [4700, 160],
+    );
     assert.ok(
       steps.some(({ over }) => over > 0),
       "detail does change with distance",

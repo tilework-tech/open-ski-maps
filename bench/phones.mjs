@@ -1,4 +1,4 @@
-// What it costs to shade ground, trees, buildings, water, sky and air on phones.
+// What it costs to shade ground, trees, buildings, water, lifts, sky and air on phones.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -41,6 +41,37 @@ async function programs(browser, url) {
       texts = new WeakMap(),
       shaders = new WeakMap();
     window.linked = [];
+    // Match the actual linked programs, including variants shared by
+    // carriers, their moving parts, and fixed hardware.
+    const pairs = new WeakMap();
+    window.__THREE_DEVTOOLS__ = new EventTarget();
+    window.__THREE_DEVTOOLS__.addEventListener(
+      "observe",
+      ({ detail: renderer }) => {
+        if (!renderer.isWebGLRenderer) return;
+        const render = renderer.render;
+        renderer.render = function (scene, ...args) {
+          const result = render.call(this, scene, ...args);
+          const lifts = scene.getObjectByName("Lifts");
+          lifts?.traverse(({ material, name }) => {
+            if (!material) return;
+            const label =
+              name.match(/(plates|shade)$/)?.[0] ??
+              name.match(
+                /^(Haul ropes|Status lines|Status ends|Passenger|Corral)/,
+              )?.[0] ??
+              "hardware + carriers";
+            for (const { program } of renderer.properties
+              .get(material)
+              .programs?.values() ?? []) {
+              const pair = pairs.get(program);
+              if (pair) pair[2] = label;
+            }
+          });
+          return result;
+        };
+      },
+    );
     prototype.shaderSource = function (shader, text) {
       texts.set(shader, text);
       return shaderSource.call(this, shader, text);
@@ -51,6 +82,7 @@ async function programs(browser, url) {
     };
     prototype.linkProgram = function (program) {
       window.linked.push(shaders.get(program).map((s) => texts.get(s)));
+      pairs.set(program, window.linked.at(-1));
       return linkProgram.call(this, program);
     };
   });
@@ -77,12 +109,16 @@ async function programs(browser, url) {
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
   if (process.env.RIDE) {
-    await page.evaluate(() => window.map.set({ time: "Night" }));
+    await page.evaluate(() =>
+      window.map.set({ time: "Midday", layers: { weather: true } }),
+    );
     await page.locator("#map").focus();
     await page.keyboard.press("Shift+s");
     await page.waitForFunction(() =>
       window.linked.some((pair) => pair[0].includes("SHADER_NAME Downhill")),
     );
+    await page.keyboard.press("Tab");
+    await page.evaluate(() => window.map.set({ time: "Night" }));
     await page.evaluate(
       () =>
         new Promise((done) =>
@@ -91,6 +127,16 @@ async function programs(browser, url) {
     );
   }
   const found = await page.evaluate(() => window.linked);
+  await page.evaluate(() => {
+    const { lifts } = window.bench.pack;
+    const needs = [];
+    if (lifts.length) needs.push("Haul ropes");
+    if (lifts.some((l) => l.archetype !== "carpet" && l.surface !== "rope"))
+      needs.push("hardware + carriers");
+    for (const name of needs)
+      if (!window.linked.some(([, , subject]) => subject === name))
+        throw new Error("No shader linked for " + name);
+  });
   await page.close();
   return found;
 }
@@ -139,6 +185,8 @@ function weigh([vertex, fragment], [, folder, driver, env], file) {
       return {
         ...stats,
         "waves at once": number("waves"),
+        "SS stalls": number("sstall"),
+        "SY stalls": number("systall"),
         stores: number("stp"),
         loads: number("ldp"),
       };
@@ -159,11 +207,18 @@ const site = await serve(await Promise.all(engines.map((dir) => bundle(dir)))),
 try {
   for (const [i, engine] of engines.entries()) {
     const linked = await programs(browser, `${site.base}${i}/`);
-    const trees = new Set();
+    const trees = new Set(),
+      ride = new Set();
     for (const pair of linked) {
-      const [vertex, fragment] = pair;
+      const [vertex, fragment, lift] = pair;
       let subject;
-      if (/vec4 rocks\(/.test(fragment))
+      if (lift) subject = lift;
+      else if (
+        fragment.includes("#define DEPTH_PACKING") &&
+        vertex.includes("#define USE_INSTANCING")
+      )
+        subject = "instanced shadows";
+      else if (/vec4 rocks\(/.test(fragment))
         subject = vertex.includes("drawnMap") ? "streamed" : "near";
       else if (vertex.includes("#define TREE_SHADE")) {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
@@ -181,8 +236,10 @@ try {
         subject = fragment.includes("flowTime") ? "ripples" : "water";
       else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
       else if (fragment.includes("mirrorDepth")) subject = "reflection";
-      else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
-      else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
+      else if (vertex.includes("SHADER_NAME Downhill")) {
+        subject = /SHADER_NAME (Downhill\w+)/.exec(vertex)[1];
+        ride.add(subject);
+      } else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
       else if (fragment.includes("float wisps(")) subject = "sky";
       else continue;
       for (const gpu of gpus) {
@@ -193,6 +250,21 @@ try {
             cost.stage.startsWith("FRAG")
           )
             rows.push({ engine, subject, gpu: gpu[0], ...cost });
+      }
+    }
+    if (process.env.RIDE && !ride.has("DownhillMeshStandardMaterial")) {
+      for (const name of [
+        "Shell",
+        "Steel",
+        "Visor",
+        "Roost",
+        "Tracks",
+        "Shadow",
+        "Pool",
+        "Beam",
+      ]) {
+        if (!ride.has("Downhill" + name))
+          throw new Error("Missing ride shader: " + name);
       }
     }
     if (!trees.has("trees"))

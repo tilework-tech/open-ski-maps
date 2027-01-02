@@ -1012,10 +1012,12 @@ const oneLift = async (t, setup) => {
 };
 /** How far a pixel is from the closest haul rope. */
 const fromCables = (cables) => {
-  // Each piece of rope has eight corners, and the first and last are opposite.
+  // Follow the edges the renderer draws, including bends shared by two spans.
   const pieces = [];
-  for (let i = 0; i < cables.length; i += 8)
-    pieces.push([cables[i], cables[i + 7]]);
+  for (let i = 0; i < cables.length; i += 3) {
+    const [a, b, c] = cables.slice(i, i + 3);
+    pieces.push([a, b], [b, c], [c, a]);
+  }
   return ([x, y]) =>
     Math.min(
       ...pieces.map(([[a, b], [c, d]]) => {
@@ -4746,7 +4748,9 @@ test("ground tiles have the surface, slopes and shadow depth of one mesh", async
 
 test("a cable shows its color and thickness, and a carpet lies flat", async (t) => {
   const [thin, thick, close, carpet, above] = await drawn(t, async (T) => {
-    const { ropes } = await import("/engine/ropes.js");
+    const { haulRopes } = await import("/engine/lift-cables.js");
+    const { liftLight } = await import("/engine/lift-light.js");
+    const ropes = (cables) => haulRopes(cables, liftLight());
     // One pixel is 0.1 m, from any distance.
     const look = (...from) => {
       const camera = new T.OrthographicCamera(-20, 20, 15, -15, 1, 5000);
@@ -7897,4 +7901,150 @@ test("trees on the far shore reflect on their side of open water", async (t) => 
     "only the wooded side reflects trees",
   );
   assert.deepEqual(ui.errors, []);
+});
+
+test("lift steel and ropes follow the sun, and soft daylight ignores the hour", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  const result = await ui.page.evaluate(async () => {
+    const { createLifts } = await import("/engine/lifts.js");
+    const T = window.THREE,
+      renderer = new T.WebGLRenderer();
+    renderer.setSize(320, 240);
+    const target = new T.WebGLRenderTarget(320, 240);
+    renderer.setRenderTarget(target);
+
+    const scene = new T.Scene(),
+      light = new T.DirectionalLight(0xffffff, 2.1),
+      fill = new T.AmbientLight(0xffeed9, 1.9),
+      feature = {
+        name: "Test",
+        archetype: "gondola",
+        seats: 6,
+        path: [
+          [0, 0],
+          [160, 0],
+          [330, 0],
+        ],
+      },
+      lifts = createLifts(scene, [feature], () => 0);
+    scene.add(light, fill);
+    function paint(
+      part,
+      center,
+      { night = false, soft = false, along = false } = {},
+    ) {
+      const camera = new T.OrthographicCamera(-12, 12, 9, -9, 1, 200);
+      camera.position.set(...center);
+      camera.position.z += 40;
+      camera.lookAt(...center);
+      lifts.update({ night });
+      light.position.set(along ? 5 : 0, 0.1, 1);
+      fill.intensity = soft ? 2.5 : 1.9;
+      lifts.sun(light.position, {
+        dark: soft ? 0.3 : 0.52,
+        color: night && !soft ? 0x0c1a48 : 0x1c6fce,
+      });
+      lifts.tick(0, camera);
+      for (const mesh of lifts.group.children)
+        mesh.visible = part.test(mesh.name);
+      renderer.render(scene, camera);
+      const data = new Uint8Array(320 * 240 * 4);
+      renderer.readRenderTargetPixels(target, 0, 0, 320, 240, data);
+      return data;
+    }
+    function change(part, center, from, to) {
+      const a = paint(part, center, from),
+        b = paint(part, center, to);
+      return a.reduce(
+        (sum, x, i) => sum + (from.along ? b[i] - x : Math.abs(x - b[i])),
+        0,
+      );
+    }
+    const rope = /Haul ropes/,
+      all = /tower|Haul ropes|gondola|terminal/;
+    const off = change(
+      all,
+      [160, 28, 0],
+      { night: true, soft: true },
+      { soft: true },
+    );
+    const glint = change(rope, [80, 23, 0], { along: true }, {});
+    // Compare a band across the cylindrical mast, away from the number plate.
+    const steel = paint(/^tower detail$/, [160, 17, 0]);
+    let highlighted = 0;
+    for (let y = 40; y < 200; y++)
+      for (let x = 144; x < 176; x++)
+        if (steel[4 * (y * 320 + x)] > 190) highlighted++;
+    renderer.dispose();
+    return { off, glint, highlighted };
+  });
+  assert.deepEqual(ui.errors, []);
+  assert.equal(result.off, 0, "Weather off at night matches soft daylight");
+  assert.ok(result.glint > 200, "the sun glints across the rope");
+  assert.ok(result.highlighted > 140, "the mast catches a bright highlight");
+});
+
+test("only operating cabins and bubble hoods glow at night and golden hour", async (t) => {
+  const ui = await openPage(t, sizes.phone);
+  const changes = await ui.page.evaluate(async () => {
+    const { createLifts } = await import("/engine/lifts.js");
+    const T = window.THREE,
+      renderer = new T.WebGLRenderer();
+    renderer.setSize(256, 256);
+    const target = new T.WebGLRenderTarget(256, 256);
+    renderer.setRenderTarget(target);
+    const results = [];
+    for (const archetype of ["gondola", "bubble-6"]) {
+      const scene = new T.Scene(),
+        light = new T.DirectionalLight(0xffffff, 1.45),
+        feature = {
+          archetype,
+          name: "Cabin",
+          seats: 6,
+          path: [
+            [0, 0],
+            [500, 0],
+          ],
+        },
+        lifts = createLifts(scene, [feature], () => 0),
+        camera = new T.OrthographicCamera(-12, 12, 12, -12, 1, 100);
+      scene.add(light, new T.AmbientLight(0x93afff, 1.9));
+      light.position.set(-5, 3, 1);
+      camera.position.set(32, 14, 40);
+      camera.lookAt(32, 14, 0);
+      for (const color of [0x0c1a48, 0x6a5aa8, 0x1c6fce]) {
+        function render(closed) {
+          // Selection fixes the paint tint across the two operating states.
+          lifts.update({
+            night: color === 0x0c1a48,
+            closed: () => closed,
+            highlight: feature,
+          });
+          lifts.sun(light.position, { color, dark: 0.52 });
+          lifts.tick(0, camera);
+          for (const mesh of lifts.group.children)
+            mesh.visible = mesh.name.startsWith(archetype);
+          renderer.render(scene, camera);
+          const pixels = new Uint8Array(256 * 256 * 4);
+          renderer.readRenderTargetPixels(target, 0, 0, 256, 256, pixels);
+          return pixels;
+        }
+        const running = render(false),
+          stopped = render(true);
+        let warm = 0;
+        for (let i = 0; i < running.length; i += 4)
+          if (running[i] - stopped[i] > 10 + running[i + 2] - stopped[i + 2])
+            warm++;
+        results.push({ archetype, color, warm });
+      }
+    }
+    renderer.dispose();
+    return results;
+  });
+  assert.deepEqual(ui.errors, []);
+  for (const { archetype, color, warm } of changes)
+    assert.ok(
+      color === 0x1c6fce ? warm === 0 : warm > 100,
+      archetype + " " + color.toString(16) + " warmed " + warm + " pixels",
+    );
 });
