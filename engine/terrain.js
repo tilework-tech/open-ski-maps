@@ -296,6 +296,8 @@ export function landscape(scene, pack, land, gl, sun, look) {
     treesOn: { value: 1 },
     trailsOn: { value: 1 },
     steepOn: { value: 0 },
+    // Contour lines, which are only for daylight.
+    contoursOn: { value: 0 },
     // Height of the treeline in meters, or 0 while it does not show, and the
     // pixels of the canvas in one CSS pixel.
     contour: { value: new T.Vector2(0, 1) },
@@ -365,7 +367,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
  ${tinted ? "uniform sampler2D wayMap; uniform float zonesOn,densityOn;" : ""}
  ${lookGLSL}
  uniform vec2 contour;
- uniform float treesOn,trailsOn,steepOn,rainAmount;
+ uniform float treesOn,trailsOn,steepOn,contoursOn,rainAmount;
  // Toward the sun, and toward one that stands low in the same direction.
  uniform vec3 toSun,lowSun;
  // Red refines the forest in alpha.
@@ -431,7 +433,7 @@ ${driftGLSL}
  vec3 forest=(mix(woodsDark,woodsLight,sun*mix(.4,.76,coarse))+patchy*.52)*mix(vec3(1.3,.93,.8),vec3(.61,.81,.74),coarse);
  tone=mix(tone,forest,timber);
  tone+=patchy*.36;
- if(styleId==1.){
+ if(contoursOn>0.){
  // Contour lines shape the overview. Close up, one would look like a seam.
  float line=abs(fract(elev/25.+.5)-.5)*25.;
  tone*=1.-.27*(1.-smoothstep(.02,.15+fwidth(elev),line))*smoothstep(.55,1.5,pixel);
@@ -605,6 +607,7 @@ ${contourGLSL}`,
         trails,
         trees: wood,
         steepness: warning,
+        contours,
         water: wet,
       } = state.layers;
       if (previous !== state.previous || status !== state.ops.version) {
@@ -629,6 +632,7 @@ ${contourGLSL}`,
         trailsOn: trails,
         treesOn: wood,
         steepOn: warning,
+        contoursOn: contours && state.style === 1,
         zonesOn: zones,
         densityOn: density,
         grey: state.style === 1 && state.sky.deck > 0,

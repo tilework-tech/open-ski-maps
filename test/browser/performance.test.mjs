@@ -753,6 +753,30 @@ test("time, weather and layers change without compiling another shader", async (
   assert.deepEqual(ui.errors, []);
 });
 
+test("contour lines come and go without a shader, a texture, a buffer or a redraw at rest", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("testberg");
+  await ui.set({ time: "Midday", weather: "Clear" });
+  await ui.quiet();
+  const count = async () => {
+      const { programs, buffers, textureBytes } = await ui.memory();
+      return { programs, buffers, textureBytes };
+    },
+    draws = () => ui.page.evaluate(() => window.__probe.draws),
+    before = await count();
+  for (const contours of [false, true]) {
+    const last = await ui.page.screenshot();
+    await ui.set({ layers: { contours } });
+    await ui.frames();
+    const drawn = await draws();
+    assert.ok(!last.equals(await ui.page.screenshot()), "the lines change");
+    await ui.frames(5);
+    assert.equal(await draws(), drawn, "and then rests");
+    assert.deepEqual(await count(), before);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
 test("corduroy wears through a day without a shader, a texture or a redraw at rest", async (t) => {
   const ui = await openPage(t);
   await ui.open("testberg");
