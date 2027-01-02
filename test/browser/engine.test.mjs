@@ -5289,6 +5289,9 @@ test("3D water has its own width, goes under runs and freezes on high ground", a
   const middle = (shot) => colorAt(shot, 400, 250, 20);
   assert.ok(middle(low)[0] < 90, "open in the valley " + middle(low));
   assert.ok(middle(high)[0] > 110, "frozen high up " + middle(high));
+  const dry = await draw("dry", 900, [{ ...creek, underground: true }]),
+    [snow, ice] = [middle(dry), middle(high)];
+  assert.ok(snow[0] - snow[2] > ice[0] - ice[2] + 8, `${snow} and ${ice}`);
   assert.deepEqual(ui.errors, []);
 });
 

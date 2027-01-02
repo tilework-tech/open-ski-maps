@@ -281,11 +281,11 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const flows = seat(pack);
+  const seated = seat(pack);
   const land = {
     relief: reliefPixels(pack),
     ...ground(pack),
-    water: shapeWater(pack, flows),
+    water: shapeWater(pack, seated),
     noise: noisePixels(),
   };
   return (density) => ({

@@ -2,15 +2,7 @@
 // No DOM or WebGL here, because a worker does this while the files load.
 import earcut from "three/src/extras/lib/earcut.js";
 import { contains } from "./geometry.js";
-import {
-  LONG,
-  box,
-  courses,
-  frozen,
-  levels,
-  simplify,
-  told,
-} from "./streams.js";
+import { LONG, box, frozen, simplify, survey, told } from "./streams.js";
 
 /** What a piece is, as the shader reads it. Spare places hold nothing. */
 export const PIECE = {
@@ -81,10 +73,10 @@ function turning(ring) {
   return sum;
 }
 /** Move the ends of a line out, to overlap one that starts or ends there. */
-function extend(points, far = OVERLAP) {
-  for (const [end, next] of [
-    [0, 1],
-    [-1, -2],
+function extend(points, before = OVERLAP, after = before) {
+  for (const [end, next, far] of [
+    [0, 1, before],
+    [-1, -2, after],
   ]) {
     const [x, z] = points.at(end),
       [u, v] = points.at(next),
@@ -199,24 +191,24 @@ export const piecesOf = ({ pieces, texels }, blocks) =>
  * its kind and how far it covers a lake, and a triangle of a lake has three corners and its kind.
  *
  * Water that tells its kind has four more numbers per piece, as `BED` packs them.
- * Its `flows` come from `seat`. `texels` says which of the two it is.
+ * `seat` has already worked out `seated`. `texels` says which of the two it is.
  *
  * `sets` lists the ponds, their shores and the streams in the order in which they
  * cover each other. Each is in square blocks that can be left out of a view, and
  * a block says where its pieces are. `wet` marks the cells of the map with water.
  */
-export function shapeWater(pack, flows) {
+export function shapeWater(pack, seated) {
   const { water, height, radius } = pack,
     rich = told(water),
-    runs = rich ? (flows ?? courses(pack)) : [],
-    levelOf = rich && levels(pack, runs),
+    { flows, levelOf } = rich ? (seated ?? survey(pack)) : { flows: [] },
     texels = rich ? 3 : 2;
   const ponds = [],
     // In the order in which they cover each other.
     sets = { ponds: [], shores: [], streams: [] };
   const angle = (a) => Math.round((a / Math.PI) * 32767);
-  for (const { lake, path, kind } of water) {
-    if (!lake || path.length < 3) continue;
+  for (const w of water) {
+    const { lake, path, kind, underground } = w;
+    if (!lake || underground || path.length < 3) continue;
     const ring = simplify(
       [...path, path[0]],
       kind === "river" ? LONG : LONG_SHORE,
@@ -227,7 +219,7 @@ export function shapeWater(pack, flows) {
     if (area < 0) ring.reverse();
     const xs = ring.map(([x]) => x),
       zs = ring.map(([, z]) => z);
-    const level = rich && levelOf({ path, kind });
+    const level = rich && levelOf(w);
     ponds.push({
       ring,
       level,
@@ -240,7 +232,11 @@ export function shapeWater(pack, flows) {
     });
   }
   const stands = (level, ...points) =>
-    rich ? points.map((p) => Math.round(level(...p) * 8)) : [];
+    rich
+      ? points.map((p) =>
+          Math.max(-32768, Math.min(32767, Math.round(level(...p) * 8))),
+        )
+      : [];
   for (const { ring, level, look } of ponds) {
     const corners = earcut(ring.flat());
     for (let k = 0; k < corners.length; k += 3) {
@@ -273,7 +269,7 @@ export function shapeWater(pack, flows) {
   }
   /** The pieces of a stream. `bed` packs what it is like from one point to the next. */
   function run(points, turns, bed = () => [], hidden = []) {
-    // Most streams come near few lakes or none.
+    // Most streams come near no lake at all.
     const { low, high } = box(points),
       near = ponds.filter(
         (lake) =>
@@ -309,9 +305,12 @@ export function shapeWater(pack, flows) {
       const points = extend(line);
       run(points, across(points, false));
     }
-  for (const { path, half, depth, ice, hidden } of runs) {
+  for (const { path, half, depth, ice, hidden } of flows) {
     // The ends reach out as far as the stream is wide, into the one they meet.
-    const points = extend([...path], Math.max(OVERLAP, half.at(-1)));
+    const points = extend(
+      [...path],
+      ...[half[0], half.at(-1)].map((h) => Math.max(OVERLAP, h)),
+    );
     run(points, across(points, false), (i) => BED.pack(half, depth, ice, i), hidden); // prettier-ignore
   }
   const made = {},

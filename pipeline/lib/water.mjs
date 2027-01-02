@@ -29,7 +29,8 @@ function width(text = "") {
     : plain
       ? plain[1] * ({ km: 1000, ft: 0.3048 }[plain[2]] ?? 1)
       : 0;
-  return meters > 0 && meters <= 500 ? +meters.toFixed(1) : undefined;
+  const rounded = +meters.toFixed(1);
+  return rounded > 0 && rounded <= 500 ? rounded : undefined;
 }
 const set = (tag) => !!tag && tag !== "no";
 /** What the tags say about a line of water. */
@@ -124,6 +125,8 @@ export function waterLayer({ elements, streams, frame }) {
   const line = (geometry) => geometry.map((g) => g && frame.project(latLon(g))),
     water = [];
   for (const e of elements) {
+    // A fountain can be a single point.
+    if (e.type === "node") continue;
     const t = e.tags ?? {},
       bank = t.waterway === "riverbank";
     if (t.natural === "water" || bank) {

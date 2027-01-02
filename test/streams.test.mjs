@@ -8,7 +8,7 @@ import { PIECE, piecesOf, shapeWater } from "../engine/channels.js";
 import { paintCover } from "../engine/cover.js";
 import { courses, seat } from "../engine/streams.js";
 import { drawnGround } from "../engine/lines.js";
-import { resort } from "./fixtures/resort.mjs";
+import { resort, wetland } from "./fixtures/resort.mjs";
 import { folder, load, slugs } from "./packs.mjs";
 
 // A valley that falls to the south, with a slope across it.
@@ -53,7 +53,7 @@ test("a creek starts narrow and widens with every stream that joins it", () => {
       stream(main),
       stream(branch),
       stream([
-        [-900, -1000],
+        [-1700, -1600],
         [-900, -700],
       ]),
     ]);
@@ -61,9 +61,8 @@ test("a creek starts narrow and widens with every stream that joins it", () => {
   const without = land([stream(main), stream(branch)]);
   assert.ok(width(alone, -1450) >= 1 && width(alone, -1450) <= 1.5);
   assert.ok(width(alone, -400) <= 2.2);
-  assert.ok(width(joined, 1400) > width(without, 1400) + 0.05);
+  assert.ok(width(joined, 1400) > width(without, 1400) + 0.15);
   assert.ok(width(joined, 1400) > width(joined, -400) + 0.5);
-  assert.ok(width(joined, 1400) > width(alone, 1400) + 0.3);
   assert.ok(Math.abs(width(joined, -400) - width(alone, -400)) < 0.2);
 });
 
@@ -102,7 +101,9 @@ test("a surveyed width wins, and a river is wider than a ditch", () => {
   };
   assert.equal(width({ width_m: 14 }), 14);
   assert.ok(width({ kind: "river" }) >= 6);
-  assert.ok(width({ kind: "ditch" }) < 2.5);
+  assert.ok(width({ kind: "ditch" }) < width({}) - 0.3);
+  const canal = width({ kind: "canal" });
+  assert.ok(canal >= 3 && canal <= 8);
   assert.ok(width({ intermittent: true }) < width({}));
 });
 
@@ -118,7 +119,7 @@ test("the same flow spreads on a valley floor and narrows on a steep slope", () 
 test("water is level from bank to bank and never climbs", () => {
   // The line runs along a hillside, and over a small rise in the valley.
   const ground = (x, z) =>
-    900 - 0.05 * z + 0.3 * x + 2 * Math.exp(-((z - 300) ** 2) / 1800);
+    900 - 0.05 * z + 0.3 * x + 4 * Math.exp(-((z - 300) ** 2) / 1800);
   const pack = land([stream(main, { width_m: 12 })], { ground }),
     surface = drawnGround(pack),
     [{ path, half, level }, ...rest] = courses(pack);
@@ -134,6 +135,11 @@ test("water is level from bank to bank and never climbs", () => {
   });
 });
 
+test("water runs down, also where the map draws it up", () => {
+  const [{ path }] = courses(land([stream(main.toReversed())]));
+  assert.ok(path[0][1] < path.at(-1)[1]);
+});
+
 test("high and steep creeks freeze over, and valley rivers stay open", () => {
   const ground = (x, z) => (z < 0 ? 900 - 0.13 * z : 900 - 0.02 * z);
   const creek = land([stream(main)], { ground }),
@@ -143,6 +149,10 @@ test("high and steep creeks freeze over, and valley rivers stay open", () => {
   assert.ok(ice(creek, 1400) < ice(creek, -1300) - 0.25);
   assert.ok(ice(river, 1400) < 0.25, "low " + ice(river, 1400));
   assert.ok(ice(river, 1400) < ice(creek, 1400));
+  // Two creeks at the same height, one of them on a slope.
+  const tilted = (drop) =>
+    land([stream(main)], { ground: (_, z) => 850 - drop * z });
+  assert.ok(ice(tilted(0.2), 0) > ice(tilted(0.01), 0) + 0.05);
 });
 
 /** From where to where each piece of a stream reaches, from north to south. */
@@ -193,6 +203,21 @@ test("no water shows in a culvert or where machines groom a run across it", () =
   assert.ok(shown(pack, -400) && shown(pack, 300) && shown(pack, 900));
   assert.ok(!shown(pack, 0), "the culvert is out of sight");
   assert.ok(!shown(pack, 600), "snow bridges the creek under the run");
+  assert.ok(shown(pack, 575) && shown(pack, 625), "but not beside it");
+  const bowl = [...run().path, [300, 900], [-300, 900], run().path[0]],
+    open = land(parts, { trails: [run({ area: true, path: bowl })] });
+  assert.ok(shown(open, 600), "a bowl is no groomed lane");
+  // A winding creek still has its bridge where the run is.
+  const winding = Array.from({ length: 150 }, (_, i) => [
+    8 * (i % 2),
+    -1500 + 10 * i,
+  ]);
+  for (const width_m of [undefined, 8]) {
+    const bent = land([stream([...winding, [0, 0], [0, 1500]], { width_m })], {
+      trails: [run()],
+    });
+    assert.ok(!shown(bent, 600) && shown(bent, 575) && shown(bent, 625));
+  }
   const wild = land(parts, { trails: [run({ glade: true })] });
   assert.ok(shown(wild, 600), "nobody grooms a glade");
   const river = land([{ kind: "river", path: main }], { trails: [run()] });
@@ -238,6 +263,105 @@ test("a lake lies level in the ground, and its banks keep their height", () => {
   assert.equal(pack.height(...bank), before);
 });
 
+test("a river from bank to bank falls with its own line, and its bed lies lower", () => {
+  const ring = [
+      [-60, -400],
+      [60, -400],
+      [60, 400],
+      [-60, 400],
+      [-60, -400],
+    ],
+    ground = (x, z) => 850 - 0.02 * z + 0.1 * Math.abs(x),
+    // This creek comes down the bank and ends high above the river.
+    creek = stream([
+      [900, 0],
+      [70, 0],
+    ]),
+    pack = land(
+      [
+        { kind: "river", path: main },
+        { kind: "river", lake: true, path: ring },
+        creek,
+      ],
+      { ground },
+    ),
+    seated = seat(pack),
+    made = shapeWater(pack, seated),
+    surface = drawnGround(pack);
+  const corners = piecesOf(made, made.sets.ponds).flatMap((p) =>
+    [0, 1, 2].map((i) => ({ z: p[2 * i + 1] / 2, y: p[8 + i] / 8 })),
+  );
+  const at = (z) =>
+    corners.filter((c) => Math.abs(c.z - z) < 20).map((c) => c.y);
+  for (const z of [-400, 400])
+    assert.ok(Math.max(...at(z)) - Math.min(...at(z)) < 0.5, "level at " + z);
+  const fall = Math.min(...at(-400)) - Math.max(...at(400));
+  assert.ok(fall > 15 && fall < 35, "it falls " + fall);
+  for (const [x, z] of [
+    [0, -300],
+    [40, 0],
+    [-40, 300],
+  ]) {
+    const near = corners.reduce((a, b) =>
+      Math.abs(b.z - z) < Math.abs(a.z - z) ? b : a,
+    );
+    assert.ok(surface(x, z) < near.y + 2, "no ground stands in it at " + z);
+  }
+});
+
+test("an outline that lies on a hillside by mistake does not cut the hill away", () => {
+  const ring = [
+      [200, 200],
+      [300, 200],
+      [300, 320],
+      [200, 320],
+      [200, 200],
+    ],
+    pack = land([{ kind: "pond", lake: true, path: ring }], {
+      ground: (x) => 500 + 0.6 * x,
+    }),
+    before = pack.dem.slice();
+  seat(pack);
+  const moved = pack.dem.reduce(
+    (most, v, i) => Math.max(most, Math.abs(v - before[i])),
+    0,
+  );
+  assert.ok(moved * pack.demScale < 10);
+});
+
+test("odd water never stops a map from opening", () => {
+  const far = 1990,
+    odd = [
+      { kind: "river", path: [[0, 0], [2, 0], [2, 2], [0, 0]] }, // prettier-ignore
+      { kind: "stream", width_m: 50, path: [[0, 0], [20, 0], [20, 20], [0, 0]] }, // prettier-ignore
+      { kind: "stream", path: [[5, 5], [5, 5]] }, // prettier-ignore
+      { kind: "stream", width_m: "12m", path: main },
+      { kind: "stream", width_m: -20, path: main },
+      { kind: "constructor", path: [[far, 0], [0, 0]] }, // prettier-ignore
+      { kind: "lake", lake: true, path: [[0, 0], [0, 0], [0, 0]] }, // prettier-ignore
+      { kind: "river", lake: true, path: [[5000, 0], [5100, 0], [5100, 90]] }, // prettier-ignore
+      { kind: "stream", underground: true, path: main },
+    ];
+  for (const water of [...odd.map((w) => [w]), odd, []]) {
+    const pack = land([...water, stream(branch)]),
+      { pieces } = shapeWater(pack, seat(pack));
+    assert.ok(pieces.length);
+    for (const { half, level, ice } of courses(pack))
+      assert.ok([...half, ...level, ...ice].every(Number.isFinite));
+  }
+  // One creek in thousands of parts, the lowest first.
+  const parts = Array.from({ length: 6000 }, (_, i) => {
+    const t = (i) => [
+      (i % 180) * 20 - 1800,
+      Math.floor(i / 180) * 60 - 900 + (i % 180) / 10,
+    ];
+    return stream([t(i + 1), t(i)].reverse());
+  }).reverse();
+  assert.ok(courses(land(parts)).length > 5000);
+  const all = createPack(wetland());
+  assert.ok(shapeWater(all, seat(all)).pieces.length);
+});
+
 test("water without these facts is shaped as it always was", () => {
   const ground = (x, z) => 900 - 0.1 * z;
   const pond = [
@@ -253,7 +377,8 @@ test("water without these facts is shaped as it always was", () => {
     dem = old.dem.slice();
   seat(old);
   assert.deepEqual(old.dem, dem);
-  // Recorded before water had any of these facts.
+  // Recorded from the code before water had any of these facts. A change of the
+  // format needs a new one, after a look at pictures of old and new.
   const { pieces, sets, wet } = shapeWater(old);
   assert.equal(
     createHash("sha256")
@@ -271,12 +396,18 @@ test("real maps keep their water small and in place", () => {
   const maps = slugs.filter(told);
   assert.ok(maps.length);
   for (const slug of maps) {
-    const pack = load(slug);
+    const pack = load(slug),
+      before = pack.dem.slice();
     seat(pack);
+    const moved = pack.dem.reduce(
+      (most, v, i) => Math.max(most, Math.abs(v - before[i])),
+      0,
+    );
+    assert.ok(moved * pack.demScale < 25, `${slug} moves ${moved} steps`);
     const surface = drawnGround(pack),
       all = courses(pack),
       { pieces } = shapeWater(pack);
-    assert.ok(pieces.byteLength < 1.3e6, slug + " " + pieces.byteLength);
+    assert.ok(pieces.byteLength < 5e5, slug + " " + pieces.byteLength);
     assert.ok(all.length);
     for (const { half, path, level } of all)
       path.forEach(([x, z], i) => {

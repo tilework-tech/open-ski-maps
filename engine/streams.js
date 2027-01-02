@@ -21,7 +21,9 @@ const JOIN = 8,
   /** Land that drains into a stream, in square km for each km of stream. */
   DRAINED = 0.7,
   /** Streams that enter the map have already come this far, in meters. */
-  BEYOND = { river: 30000 },
+  BEYOND = 3000,
+  /** And rivers this far. */
+  LONG_WAY = 30000,
   /** The most that a channel widens or narrows per meter of its course. */
   TAPER = 0.018,
   /** The widest channel that fits the format of a piece, in meters. */
@@ -30,6 +32,10 @@ const JOIN = 8,
   NEAR = 80,
   /** Ground beside a lake comes up to it by this many meters at most. */
   SHORE = 6,
+  /** And down to it by this many. */
+  DEEPEST = 24,
+  /** Ground that differs more than this, in meters, is no lake. Its outline is off. */
+  UNEVEN = 12,
   /** It comes down to it, and may rise this much with each meter from the water. */
   BANK = 0.2,
   /** The bed of a river is this far below its water, in meters. */
@@ -223,6 +229,8 @@ function bend(path, half) {
     )
       points.push(point);
   points.push(path.at(-1));
+  // A small loop has nothing left but the place where it starts and ends.
+  if (points.length < 3 && apart(points[0], points[1]) < 1) return path;
   return points.flatMap((point, i) => {
     const before = points[i - 1],
       after = points[i + 1];
@@ -287,30 +295,52 @@ function network(lines, basins, radius) {
     if (pool) pool.outlets++;
     return pool;
   });
+  // Every line after those that feed it, without recursion, because a map can cut
+  // one stream into thousands of lines. Lines that lead round in a circle have no
+  // right order, and the one that comes too late adds nothing.
+  const order = [],
+    state = [],
+    feeds = (line) => [
+      ...gains[line].map((g) => g.from),
+      ...(sources[line]?.from ?? []),
+    ];
+  for (let start = 0; start < lines.length; start++) {
+    const stack = [start];
+    while (stack.length) {
+      const line = stack.at(-1);
+      if (!state[line]) {
+        state[line] = 1;
+        for (const from of feeds(line)) if (!state[from]) stack.push(from);
+      } else {
+        stack.pop();
+        if (state[line] === 1) order.push(line);
+        state[line] = 2;
+      }
+    }
+  }
   const totals = [],
     heads = [];
-  function total(line) {
-    // Lines that lead round in a circle add nothing the second time.
-    if (totals[line] !== undefined) return totals[line];
-    totals[line] = 0;
+  for (const line of order) {
     const edge = paths[line][0].some((v) => Math.abs(v) > radius - 30),
       pool = sources[line];
     heads[line] =
-      (edge ? (BEYOND[lines[line].kind] ?? 3000) : 0) +
-      (pool ? pool.from.reduce((sum, l) => sum + total(l), 0) / pool.outlets : 0); // prettier-ignore
-    for (const gain of gains[line]) gain.amount = total(gain.from);
-    return (totals[line] =
-      heads[line] +
-      longs[line] +
-      gains[line].reduce((sum, g) => sum + g.amount, 0));
+      (edge ? (lines[line].kind === "river" ? LONG_WAY : BEYOND) : 0) +
+      (pool
+        ? pool.from.reduce((sum, l) => sum + (totals[l] ?? 0), 0) / pool.outlets
+        : 0);
+    totals[line] = heads[line] + longs[line];
+    for (const gain of gains[line]) {
+      gain.amount = totals[gain.from] ?? 0;
+      totals[line] += gain.amount;
+    }
   }
-  lines.forEach((_, line) => total(line));
   return {
     gains,
+    order,
     /** Meters of stream above a place on a line. */
     above: (line, s) =>
       gains[line].reduce(
-        (sum, g) => (g.at <= s + 1 ? sum + (g.amount ?? 0) : sum),
+        (sum, g) => (g.at <= s + 1 ? sum + g.amount : sum),
         heads[line] + s,
       ),
   };
@@ -322,7 +352,7 @@ function network(lines, basins, radius) {
  * the length of the streams above stands in for the land, which is an estimate.
  */
 function breadth({ kind, width_m, intermittent }, above, slope) {
-  if (width_m) return Math.min(WIDEST, width_m);
+  if (width_m > 0) return clamp(+width_m, 1, WIDEST);
   if (kind === "ditch") return 1.5;
   const bank =
     2.2 *
@@ -351,36 +381,32 @@ export function courses(pack) {
           climb = surface(...path.at(-1)) - surface(...path[0]);
         return { ...w, path: climb > 4 ? path.toReversed() : path };
       })
-      .filter((w) => w.path.length > 1),
-    basins = water.filter((w) => w.lake && w.kind !== "river"),
-    { above, gains } = network(lines, basins, radius),
+      .filter((w) => w.path.length > 1 && measure(w.path).at(-1) >= 1),
+    basins = water.filter(
+      (w) => w.lake && !w.underground && w.kind !== "river",
+    ),
+    { above, gains, order } = network(lines, basins, radius),
     hidden = bridges(pack, lines),
     done = [];
   const buried = finder(lines.filter((l) => l.underground).map((l) => l.path));
   /** The ends of an open stream that come out of a culvert or go into one. */
-  const mouths = (line) => {
-    const { path, underground } = lines[line],
-      long = measure(path).at(-1);
-    if (underground) return [];
-    return [
-      [path[0], 0],
-      [path.at(-1), long],
-    ].flatMap(([p, s]) => (buried(p, 2).length ? [[s, s]] : []));
-  };
-  function course(line) {
-    if (line in done) return done[line];
-    done[line] = null;
+  const mouths = ({ path, underground }) =>
+    underground
+      ? []
+      : [
+          [path[0], 0],
+          [path.at(-1), measure(path).at(-1)],
+        ].flatMap(([p, s]) => (buried(p, 2).length ? [[s, s]] : []));
+  for (const line of order) {
     const source = lines[line],
       long = measure(source.path).at(-1),
       typical = breadth(source, above(line, long / 2), 0.05) / 2,
-      smoothed = bend(source.path, typical),
-      // Places along the smoothed path, which is a little shorter.
-      scale = measure(smoothed).at(-1) / long,
-      gaps = [...hidden(source), ...mouths(line)].map((gap) =>
-        gap.map((s) => s * scale),
-      ),
+      smoothed = { ...source, path: bend(source.path, typical) },
+      // It is a little shorter than the line on the map.
+      scale = measure(smoothed.path).at(-1) / long,
+      gaps = [...hidden(smoothed), ...mouths(smoothed)],
       stops = gaps.flatMap(([from, to]) => [from - THAW, from, to, to + THAW]),
-      path = pierce(smoothed, stops),
+      path = pierce(smoothed.path, stops),
       along = measure(path),
       n = path.length,
       ground = path.map((p) => surface(...p));
@@ -392,10 +418,10 @@ export function courses(pack) {
     // It goes on from the widest stream that ends where it starts.
     const before = gains[line]
       .filter((g) => g.at < 1)
-      .map((g) => course(g.from))
+      .map((g) => done[g.from])
       .filter(Boolean)
       .sort((a, b) => b.half.at(-1) - a.half.at(-1))[0];
-    if (!source.width_m) {
+    if (!(source.width_m > 0)) {
       if (before) width[0] = 2 * before.half.at(-1);
       for (let i = 1; i < n; i++)
         width[i] = Math.min(
@@ -448,7 +474,7 @@ export function courses(pack) {
         )
       );
     });
-    return (done[line] = {
+    done[line] = {
       kind: source.kind,
       path,
       half,
@@ -459,9 +485,9 @@ export function courses(pack) {
         const s = (along[i] + (along[i + 1] ?? along[i])) / 2;
         return gaps.some(([from, to]) => s > from && s < to);
       }),
-    });
+    };
   }
-  return lines.map((_, line) => course(line)).filter(Boolean);
+  return done;
 }
 
 /** Calls `visit` with each node, `step` meters apart, that lies inside a ring. */
@@ -490,57 +516,77 @@ function fill(ring, step, radius, visit) {
   }
 }
 /**
- * How high the water of an outline stands at a place, as the map draws heights.
- * A lake has one level, low in the ground that it covers. A river falls with its
- * own line, or with the ground where it has none.
+ * The streams of a pack, and a function that answers how high the water of an
+ * outline stands. That one returns the height at a place, as the map draws it. A
+ * lake has one level, low in the ground that it covers. A river falls with its own
+ * line, or with the ground where it has none. All of it is for the ground as it is
+ * now, also after `seat` has changed it.
  */
-export function levels(pack, flows) {
+export function survey(pack) {
   const { radius, spacing } = pack,
-    surface = drawnGround(pack),
+    ground = drawnGround({ ...pack, dem: pack.dem.slice() }),
+    flows = courses(pack),
     find = finder(flows.map((c) => c.path)),
-    lines = flows.map((c) => measure(c.path));
+    along = flows.map((c) => measure(c.path)),
+    known = new Map();
   const river = (x, z) => {
     const hits = find([x, z], NEAR),
       // A stream that falls in over the bank says nothing about the river.
       own = hits.filter((h) => flows[h.line].kind === "river"),
       hit = nearest(own.length ? own : hits);
-    if (!hit) return surface(x, z);
-    const along = lines[hit.line],
-      i = Math.max(1, along.findIndex((s) => s >= hit.along)), // prettier-ignore
-      t = (hit.along - along[i - 1]) / (along[i] - along[i - 1] || 1),
+    if (!hit) return ground(x, z);
+    const at = along[hit.line],
+      i = Math.max(1, at.findIndex((s) => s >= hit.along)), // prettier-ignore
+      t = (hit.along - at[i - 1]) / (at[i] - at[i - 1] || 1),
       { level } = flows[hit.line];
     return mix(level[i - 1], level[i], t);
   };
-  return (lake) => {
-    if (lake.kind === "river") return river;
-    const heights = lake.path.map(([x, z]) => pack.height(x, z));
-    fill(lake.path, spacing, radius, (i, j) =>
+  function still({ path }) {
+    const heights = path.map(([x, z]) => pack.height(x, z));
+    fill(path, spacing, radius, (i, j) =>
       heights.push(pack.height(i * spacing - radius, j * spacing - radius)),
     );
     heights.sort((a, b) => a - b);
-    const level = heights[Math.floor(heights.length / 5)];
-    return () => level;
-  };
+    const share = (part) => heights[Math.floor(heights.length * part)],
+      level = share(0.2);
+    // A hillside is no lake. Let such an outline lie on the ground as it is.
+    return share(0.9) - share(0.1) > UNEVEN * EXAGGERATION
+      ? ground
+      : () => level;
+  }
+  for (const lake of pack.water)
+    if (lake.lake) known.set(lake, lake.kind === "river" ? river : still(lake));
+  return { flows, ground, levelOf: (lake) => known.get(lake) };
 }
 /**
- * Fit the heights of a pack to its standing water and wide rivers. Elevation data is often
- * coarser than a shore, and would tilt the water or bury its edge. Heights next
- * to the water follow it, and cliffs begin behind them. Returns
- * the `courses`, or null for a pack that does not tell what its water is.
+ * Fit the heights of a pack to its standing water and wide rivers. Elevation data
+ * is often coarser than a shore, and would tilt the water or bury its edge. Heights
+ * next to the water follow it, and cliffs begin behind them. Returns the `survey`
+ * that it followed, or null for a pack that does not tell what its water is.
  */
 export function seat(pack) {
   const { water, dem, radius, size, spacing, demScale, datum } = pack;
   if (!told(water)) return null;
-  const flows = courses(pack),
-    at = levels(pack, flows),
-    // Work out all levels before the ground changes.
-    basins = water.filter((w) => w.lake).map((lake) => [lake, at(lake)]),
+  const seated = survey(pack),
+    before = dem.slice(),
     cell = 2 * spacing,
     cells = (size - 1) / 2;
-  for (const [lake, level] of basins) {
-    const bed = lake.kind === "river" ? BOTTOM : 0,
-      // Heights in the steps of the grid.
-      bottom = (x, z) => (level(x, z) / EXAGGERATION + datum - bed) / demScale;
+  for (const lake of water) {
+    if (!lake.lake || lake.underground) continue;
+    const level = seated.levelOf(lake);
+    if (level === seated.ground) continue;
+    const river = lake.kind === "river",
+      place = (i) => i * spacing - radius,
+      // In the steps of the grid, like all heights here.
+      bottom = (i, j) =>
+        (level(place(i), place(j)) / EXAGGERATION +
+          datum -
+          (river ? BOTTOM : 0)) /
+        demScale,
+      lay = (k, height) =>
+        (dem[k] = Math.round(
+          Math.max(0, before[k] - DEEPEST / demScale, height),
+        ));
     // All corners of the triangles that the shore crosses.
     const crossed = new Set();
     lake.path.forEach((a, i) => {
@@ -554,32 +600,25 @@ export function seat(pack) {
       }
     });
     const shore = finder([[...lake.path, lake.path[0]]]);
-    for (const key of crossed) {
-      const u = 2 * (key % cells),
-        v = 2 * Math.floor(key / cells);
+    for (const key of crossed)
       for (let n = 0; n < 9; n++) {
-        const i = u + (n % 3),
-          j = v + Math.floor(n / 3),
+        const i = 2 * (key % cells) + (n % 3),
+          j = 2 * Math.floor(key / cells) + Math.floor(n / 3),
           k = j * size + i,
-          x = i * spacing - radius,
-          z = j * spacing - radius,
-          low = bottom(x, z),
-          away = nearest(shore([x, z], 2 * cell))?.away ?? 2 * cell;
+          low = bottom(i, j),
+          away =
+            nearest(shore([place(i), place(j)], 2 * cell))?.away ?? 2 * cell;
         if (low - dem[k] <= SHORE / demScale)
-          dem[k] = Math.max(
-            0,
-            Math.round(clamp(dem[k], low, low + (BANK * away) / demScale)),
-          );
+          lay(k, clamp(dem[k], low, low + (BANK * away) / demScale));
       }
-    }
     // Nothing may stand in the water. Under a river, its bed may be lower.
     fill(lake.path, spacing, radius, (i, j) => {
       const k = j * size + i,
-        low = bottom(i * spacing - radius, j * spacing - radius);
-      if (!bed || dem[k] > low) dem[k] = Math.max(0, Math.round(low));
+        low = bottom(i, j);
+      if (!river || dem[k] > low) lay(k, low);
     });
   }
-  return flows;
+  return seated;
 }
 /** How much of a lake is under ice and snow, from 0 to 1. */
 export const frozen = ({ base, vertical, datum }, level) =>
