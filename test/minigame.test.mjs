@@ -3,6 +3,12 @@ import assert from "node:assert/strict";
 import * as T from "three";
 import { effects } from "../engine/minigame/effects.js";
 import { simulate, surfaceType, trees } from "../engine/minigame/physics.js";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import { mountain } from "../engine/minigame/mountain.js";
+import { drawnGround } from "../engine/lines.js";
+import { invented } from "./packs.mjs";
+import { EXAGGERATION, DETAIL } from "../engine/pack.js";
 
 const slope = (x, z) => -z / 2;
 function run(height = slope, snow = "Packed", nearby = () => Infinity) {
@@ -154,4 +160,157 @@ test("snow effects leave room for the mountain and rider within the geometry bud
   let bytes = 0;
   for (const buffer of buffers) bytes += buffer.byteLength;
   assert.ok(bytes < 400000, `Snow geometry uses ${bytes} bytes`);
+});
+
+test("warm carving on a mountain with ground, grooming and trees allocates no bytes", () => {
+  const log = execFileSync(
+    process.execPath,
+    [
+      "--expose-gc",
+      "--trace-gc-nvp",
+      "--no-concurrent-recompilation",
+      fileURLToPath(new URL("minigame-warm.mjs", import.meta.url)),
+    ],
+    { encoding: "utf8", maxBuffer: 8e6 },
+  );
+  const batches = [...log.matchAll(/\bgc=([a-z]+).*?\ballocated=(\d+)/g)].slice(
+    -3,
+  );
+  assert.equal(batches.length, 3);
+  for (const [, kind, bytes] of batches) {
+    assert.notEqual(kind, "s", "unexpected scavenge");
+    assert.equal(+bytes, 0, "bytes allocated between forced collections");
+  }
+});
+
+test("firm snow keeps its glint after the rider crosses into powder", () => {
+  const scene = new T.Scene(),
+    sun = new T.DirectionalLight(),
+    snow = effects(scene, () => 0, sun),
+    s = run(() => 0);
+  s.speed = 18;
+  s.lean = 0.8;
+  s.snow = "Icy";
+  snow.frame(s, 1 / 30, false, false);
+  s.z++;
+  snow.frame(s, 1 / 30, false, false);
+  const track = scene.children.find((o) => o.material.name === "Tracks");
+  s.snow = "Powder";
+  s.z++;
+  snow.frame(s, 1 / 30, false, false);
+  const uv = track.geometry.attributes.uv;
+  assert.ok(uv.getY(0) > uv.getY(8));
+  assert.equal(uv.getY(0), uv.getY(2));
+});
+
+test("roost follows the sun, warms at night and billows more in powder than on ice", () => {
+  const scene = new T.Scene(),
+    sun = new T.DirectionalLight(),
+    snow = effects(scene, () => 0, sun),
+    s = run(() => 0);
+  const plume = scene.children.find((o) => o.isPoints);
+  s.speed = 20;
+  s.lean = 1;
+  s.snow = "Icy";
+  sun.position.set(3, 4, 0);
+  snow.frame(s, 1 / 30, false, false);
+  const { uniforms } = plume.material;
+  assert.ok(
+    uniforms.sun?.value.distanceTo(sun.position.clone().normalize()) < 1e-6,
+  );
+  const fine = plume.geometry.drawRange.count;
+  snow.clear();
+  s.snow = "Powder";
+  sun.position.x = -3;
+  snow.frame(s, 1 / 30, false, false);
+  assert.ok(uniforms.sun.value.x < 0);
+  assert.ok(plume.geometry.drawRange.count > fine);
+  snow.frame(s, 1 / 30, true, false);
+  assert.ok(uniforms.tint.value.r > uniforms.tint.value.b);
+});
+
+test("the physics probe agrees with drawn triangles, streamed lift and the visible takeoff", () => {
+  const scene = new T.Scene(),
+    ramp = new T.InstancedMesh(
+      new T.BoxGeometry(),
+      new T.MeshBasicMaterial(),
+      1,
+    );
+  ramp.name = "takeoff";
+  ramp.visible = false;
+  scene.add(ramp);
+  const ground = drawnGround(invented);
+  let upload;
+  const tile = new Int16Array(DETAIL.tile ** 2).fill(50);
+  const terrain = mountain({
+    scene,
+    pack: invented,
+    state: { layers: {} },
+    land: {
+      snow: { covers: () => false, uniforms: { skied: { value: 0 } } },
+      forest: { places: [], blocks: [] },
+      fine: {
+        observe(fn) {
+          upload = fn;
+          return { count: 1, disc: new T.Vector3(0, 0, 10), share: () => 1 };
+        },
+      },
+    },
+  });
+  upload(0, 0, tile);
+  const s = simulate(terrain, 0, 0);
+  for (const [x, z] of [
+    [0.1, 0.3],
+    [25, 21],
+    [-22, 15],
+    [31, 37],
+    [-19, 12],
+  ]) {
+    s.x = x;
+    s.z = z;
+    s.contact();
+    assert.ok(
+      Math.abs(
+        s.y * EXAGGERATION - ground(x, z) - (Math.hypot(x, z) < 10 ? 0.5 : 0),
+      ) < 1e-7,
+    );
+  }
+  ramp.visible = true;
+  ramp.setMatrixAt(0, new T.Matrix4().makeTranslation(0, ground(0, 0), 0));
+  s.x = s.z = 0;
+  s.contact();
+  assert.ok(Math.abs(s.y * EXAGGERATION - ground(0, 0) - 3.95) < 1e-4);
+});
+
+test("light carving carries partial emissions between high refresh frames", () => {
+  const scene = new T.Scene(),
+    snow = effects(scene, () => 0, new T.DirectionalLight()),
+    s = run(() => 0);
+  s.speed = 5;
+  s.lean = 0.25;
+  s.snow = "Corduroy";
+  for (let i = 0; i < 120; i++) snow.frame(s, 1 / 120, false, false);
+  const plume = scene.children.find((o) => o.isPoints);
+  assert.ok(plume.geometry.drawRange.count >= 69);
+});
+
+test("a ski bridge follows the four deck bays and its cross slope only inside the rails", () => {
+  const scene = new T.Scene(),
+    bridge = new T.Mesh();
+  bridge.name = "Ski bridges";
+  const h = 1000;
+  for (const [key, data] of Object.entries({
+    ends: [-20, 0, 20, 0],
+    turn: [h + 2, h + 3, h + 1, 0.08],
+    run: [0, 40, h, h],
+  }))
+    bridge.geometry.setAttribute(key, new T.Float32BufferAttribute(data, 4));
+  scene.add(bridge);
+  const { ground } = mountain({
+    scene,
+    pack: invented,
+    land: { forest: { blocks: [] } },
+  });
+  assert.ok(Math.abs(ground(5, 2) - (h + 2 + 0.16 + 0.21)) < 1e-6);
+  assert.equal(ground(5, 6), drawnGround(invented)(5, 6));
 });

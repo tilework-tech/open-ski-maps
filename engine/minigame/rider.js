@@ -2,7 +2,7 @@ import * as T from "three";
 import { EXAGGERATION } from "../pack.js";
 
 // Elliptical cross sections sewn into one indexed mesh per moving part.
-// Rings are [height, half width, half depth, colour above, forward offset].
+// Rings are [height, half width, half depth, colour above, forward offset, lateral offset].
 const ink = 0x19213b,
   slate = 0x334565,
   shell = 0xea3922,
@@ -21,10 +21,14 @@ function sculpt(parent, material, build) {
       const base = xyz.length / 3;
       paint.setHex(rings[k - 1][3]);
       for (let j = k - 1; j <= k; j++) {
-        const [y, w, d, , shift = 0] = rings[j];
+        const [y, w, d, , shift = 0, lateral = 0] = rings[j];
         for (let i = 0; i < n; i++) {
           const a = ((i + 0.5) * Math.PI * 2) / n;
-          xyz.push(x + w * Math.sin(a), y, z + shift + d * Math.cos(a));
+          xyz.push(
+            x + lateral + w * Math.sin(a),
+            y,
+            z + shift + d * Math.cos(a),
+          );
           rgb.push(paint.r, paint.g, paint.b);
         }
       }
@@ -38,33 +42,83 @@ function sculpt(parent, material, build) {
   build(loft);
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.Float32BufferAttribute(xyz, 3));
-  g.setAttribute("color", new T.Float32BufferAttribute(rgb, 3));
+  g.setAttribute(
+    "color",
+    new T.Uint8BufferAttribute(
+      rgb.map((v) => Math.round(v * 255)),
+      3,
+      true,
+    ),
+  );
   g.setIndex(index);
   g.computeVertexNormals();
+  const normals = g.attributes.normal.array;
+  g.setAttribute(
+    "normal",
+    new T.Int8BufferAttribute(
+      normals.map((v) => Math.round(127 * v)),
+      3,
+      true,
+    ),
+  );
   const mesh = new T.Mesh(g, material);
   parent.add(mesh);
   return mesh;
 }
-export function rider(parent) {
+export function rider(parent, light) {
   const fabric = new T.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.78,
+    name: "Shell",
+    roughness: 0.86,
   });
   fabric.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace(
-      "#include <opaque_fragment>",
-      `
+    shader.fragmentShader = shader.fragmentShader
+      .replace(
+        "#include <roughnessmap_fragment>",
+        `#include <roughnessmap_fragment>
+      roughnessFactor -= .34*smoothstep(.24,.70,vColor.r);`,
+      )
+      .replace(
+        "#include <opaque_fragment>",
+        `
       float edge=1.-max(0.,dot(normal,normalize(vViewPosition)));
       outgoingLight+=vec3(.22,.36,.5)*edge*edge*edge;
       #include <opaque_fragment>`,
-    );
+      );
   };
   const lens = new T.MeshStandardMaterial({
     vertexColors: true,
-    roughness: 0.18,
+    name: "Visor",
+    roughness: 0.11,
     metalness: 0.34,
-    emissive: 0x175374,
+    emissive: 0x061325,
   });
+  const metal = new T.MeshStandardMaterial({
+    name: "Steel",
+    vertexColors: true,
+    roughness: 0.24,
+    metalness: 0.78,
+  });
+  // Reflect an analytic snow horizon and sun without a cubemap or extra pass.
+  const sky = { value: new T.Color() },
+    key = { value: new T.Vector3() };
+  lens.onBeforeCompile = (shader) => {
+    shader.uniforms.horizon = sky;
+    shader.uniforms.sunDir = key;
+    shader.fragmentShader =
+      "uniform vec3 horizon, sunDir;\n" +
+      shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `
+      vec3 eye=normalize(vViewPosition);
+      vec3 ray=inverseTransformDirection(reflect(-eye,normal),viewMatrix);
+      float f=1.-clamp(dot(eye,normal),0.,1.);
+      vec3 reflection=mix(vec3(.82,.94,1.),horizon,smoothstep(-.18,.04,ray.y));
+      reflection+=vec3(3.,2.2,1.4)*pow(max(0.,dot(sunDir,ray)),96.);
+      outgoingLight=mix(outgoingLight,reflection,.32+.67*f*f*f);
+      #include <opaque_fragment>`,
+      );
+  };
   const root = new T.Group();
   parent.add(root);
   const part = (parent, make) => sculpt(parent, fabric, make);
@@ -242,6 +296,21 @@ export function rider(parent) {
         8,
       );
     });
+    // Heel cup and toe piece follow the binding angles on either deck.
+    sculpt(boot, metal, (l) => {
+      for (const z of [-0.144, 0.144])
+        l(
+          0,
+          z,
+          [
+            [0.02, 0.079, 0.051, 0x809bb8],
+            [0.064, 0.098, 0.054, 0xe8fbff],
+            [0.093, 0.09, 0.046, 0x8aaac7],
+            [0.097, 0, 0],
+          ],
+          8,
+        );
+    });
     const shin = part(boot, (l) =>
       l(0, 0, [
         [0, 0.102, 0.11, charcoal],
@@ -263,15 +332,20 @@ export function rider(parent) {
     );
     thigh.position.y = 0.346;
     legs.push({ d, boot, shin, thigh });
-    skis.push(blade(root, fabric, false, d));
+    skis.push(blade(root, fabric, metal, false, d));
   }
-  const deck = blade(root, fabric, true, 0);
+  const deck = blade(root, fabric, metal, true, 0);
   const up = new T.Vector3(),
     forward = new T.Vector3(),
     side = new T.Vector3(),
     basis = new T.Matrix4();
-  return (s, input, first) => {
+  return (s, input, first, style) => {
     root.visible = !first;
+    if (first) return;
+    key.value.copy(light.position).normalize();
+    sky.value.setHex(
+      style === 3 ? 0x172854 : style === 1 ? 0x238cdc : 0xe78556,
+    );
     const lean = s.lean,
       crouch = Math.min(
         1,
@@ -333,7 +407,7 @@ export function rider(parent) {
 }
 
 // Build a sidecut with a curled tip, a dark running edge and a painted top sheet.
-function blade(parent, material, board, sign) {
+function blade(parent, material, metal, board, sign) {
   const mesh = sculpt(parent, material, (l) => {
     const w = board ? 0.153 : 0.066;
     l(
@@ -354,6 +428,24 @@ function blade(parent, material, board, sign) {
       ],
       8,
     );
+  });
+  // Polished steel strips follow both sides of the waist and curl at the tip.
+  sculpt(mesh, metal, (l) => {
+    const w = board ? 0.153 : 0.066;
+    for (const d of [-1, 1]) {
+      const edge = [];
+      for (const [y, width, rise] of [
+        [-0.81, 1, 0.05],
+        [-0.69, 1, 0.015],
+        [0, 0.83, 0],
+        [0.51, 0.96, 0.01],
+        [0.71, 1, 0.038],
+        [0.82, 1, 0.083],
+      ]) {
+        edge.push([y, 0.009, 0.012, 0xc6d9eb, rise, d * w * width * 0.93]);
+      }
+      l(0, 0, edge, 5);
+    }
   });
   mesh.position.x = sign * 0.174;
   mesh.rotation.x = -Math.PI / 2;

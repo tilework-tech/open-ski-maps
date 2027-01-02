@@ -14,7 +14,7 @@ export function start(context) {
     saved = cam.clone(),
     target = orbit.target.clone(),
     root = new T.Group(),
-    pose = rider(root),
+    pose = rider(root, light),
     snow = effects(root, terrain.ground, light),
     input = controls(context, s, reset),
     sound = wind();
@@ -22,10 +22,11 @@ export function start(context) {
   cam.clearViewOffset();
   cam.near = 0.1;
   root.traverse((o) => {
-    if (o.material) o.material.name = "Downhill" + o.material.type;
+    if (o.material && !o.material.name.startsWith("Downhill"))
+      o.material.name = "Downhill" + o.material.name;
   });
   scene.add(root);
-  let heading, pitch, range, bank, view, elapsed;
+  let heading, pitch, range, bank, view, elapsed, compression, lift;
   const focus = new T.Vector3();
   function reset() {
     s.reset();
@@ -33,22 +34,24 @@ export function start(context) {
     view = null;
   }
   function camera(dt) {
-    const snap = view !== input.first;
+    const snap = view !== input.first,
+      still = ui.still();
     view = input.first;
     const follow = snap ? 1 : 1 - Math.exp(-dt * (view ? 12 : 6));
     if (snap) {
       heading = s.heading;
       range = 5;
-      bank = 0;
+      compression = lift = bank = 0;
       pitch = 0;
     }
     const change = s.heading - heading;
     heading += Math.atan2(Math.sin(change), Math.cos(change)) * follow;
     const dx = -Math.sin(heading),
       dz = Math.cos(heading),
-      boost = Math.min(1, s.speed / 25),
+      speed = Math.min(1, s.speed / 26),
+      boost = still ? 0 : speed * speed * (3 - 2 * speed),
       y = s.y * scale,
-      look = 7 + boost * 9,
+      look = 8 + speed * 7,
       grade = (terrain.ground(s.x + dx * look, s.z + dz * look) - y) / look;
     pitch += (Math.atan(grade) - pitch) * follow;
     range +=
@@ -56,19 +59,27 @@ export function start(context) {
         boost * (view ? 0 : 1.3) -
         range) *
       follow;
-    bank += (s.lean * 0.052 - bank) * follow;
+    if (still) bank = compression = 0;
+    else {
+      bank += (s.lean * boost * (view ? 0.042 : 0.066) - bank) * follow;
+      compression +=
+        (s.impact - compression) *
+        (1 - Math.exp(-dt * (s.impact > compression ? 24 : 10)));
+    }
     const horizontal = range * Math.cos(pitch);
     const px = s.x - dx * horizontal,
       pz = s.z - dz * horizontal;
-    let eye = Math.max(
-      terrain.ground(px, pz) + 1.35,
-      y + (view ? 1.58 : 2.12) - range * Math.sin(pitch),
-    );
+    const desired =
+      y +
+      (view ? 1.58 : 2.12) -
+      range * Math.sin(pitch) -
+      compression * (view ? 0.14 : 0.24);
+    let floor = terrain.ground(px, pz) + 1.3;
     if (!view)
-      for (let i = 1; i < 4; i++) {
-        const t = i * 0.25;
-        eye = Math.max(
-          eye,
+      for (let i = 1; i < 14; i++) {
+        const t = i / 14;
+        floor = Math.max(
+          floor,
           y +
             1 +
             (terrain.ground(
@@ -81,6 +92,9 @@ export function start(context) {
               t,
         );
       }
+    // Clear a crest immediately, release the additional height gently.
+    lift = Math.max(floor - desired, lift * (1 - follow));
+    const eye = desired + lift;
     cam.position.set(px, eye, pz);
     orbit.target.set(s.x, y, s.z);
     if (view)
@@ -93,7 +107,7 @@ export function start(context) {
     cam.lookAt(focus);
     cam.rotateZ(bank);
     cam.fov +=
-      ((cam.aspect < 0.85 ? 69 : 54) + boost * 13 + (view ? 12 : 0) - cam.fov) *
+      ((cam.aspect < 0.85 ? 69 : 54) + boost * 6 + (view ? 12 : 0) - cam.fov) *
       follow;
     cam.updateProjectionMatrix();
   }
@@ -107,9 +121,17 @@ export function start(context) {
     },
     // The current survey window and park instances are ready now.
     draw() {
+      const previousY = s.y;
       s.contact();
-      pose(s, input, input.first);
-      snow.frame(s, elapsed, state.sky.light === 3, input.first);
+      if (s.y !== previousY) camera(0);
+      pose(s, input, input.first, state.sky.light);
+      snow.frame(
+        s,
+        elapsed,
+        state.sky.light === 3,
+        input.first,
+        state.sky.light === 2 || state.sky.light === 0,
+      );
       input.update(elapsed);
     },
     dispose() {

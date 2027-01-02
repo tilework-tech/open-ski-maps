@@ -1,27 +1,22 @@
 import { EXAGGERATION as scale, DETAIL, clamp } from "../pack.js";
+import { drawnNodes } from "../lines.js";
 import { CENTI } from "../survey-tile.js";
 import { endpoints } from "../navigation.js";
 import { trees, surfaceType } from "./physics.js";
 
-function relief(fine, radius, snow) {
-  if (!fine) return snow;
+function relief(fine, radius) {
+  if (!fine) return;
   const slots = [],
     { tile } = DETAIL;
   const { count, disc, share } = fine.observe((a, b, lift) => {
     slots[b * count + a] = lift;
   });
-  function at(i, j) {
-    const pixels =
-      slots[
-        (Math.floor(j / tile) % count) * count + (Math.floor(i / tile) % count)
-      ];
-    return pixels ? pixels[(j % tile) * tile + (i % tile)] : 0;
-  }
-  return (x, z) => {
-    const base = snow(x, z),
+  const nodes = new Float64Array(4);
+  return (p) => {
+    const x = p[0],
+      z = p[1],
       d = Math.sqrt((x - disc.x) ** 2 + (z - disc.y) ** 2);
-    if (d >= disc.z || Math.max(Math.abs(x), Math.abs(z)) >= radius)
-      return base;
+    if (d >= disc.z || Math.max(Math.abs(x), Math.abs(z)) >= radius) return;
     const u = x + radius,
       v = z + radius,
       i = Math.floor(u),
@@ -29,27 +24,51 @@ function relief(fine, radius, snow) {
       a = u - i,
       b = v - j;
     // Match the diagonal of the near triangles and their fade into the DEM.
+    const col = i % tile,
+      row = j % tile;
+    if (col < tile - 1 && row < tile - 1) {
+      const pixels =
+        slots[
+          (Math.floor(j / tile) % count) * count +
+            (Math.floor(i / tile) % count)
+        ];
+      if (!pixels) return;
+      const start = row * tile + col;
+      nodes[0] = pixels[start];
+      nodes[1] = pixels[start + 1];
+      nodes[2] = pixels[start + tile];
+      nodes[3] = pixels[start + tile + 1];
+    } else
+      for (let k = 0; k < 4; k++) {
+        const x = i + (k & 1),
+          z = j + (k >> 1),
+          pixels =
+            slots[
+              (Math.floor(z / tile) % count) * count +
+                (Math.floor(x / tile) % count)
+            ];
+        nodes[k] = pixels ? pixels[(z % tile) * tile + (x % tile)] : 0;
+      }
     const lift =
-      a + b < 1
-        ? at(i, j) * (1 - a - b) + at(i + 1, j) * a + at(i, j + 1) * b
-        : at(i + 1, j + 1) * (a + b - 1) +
-          at(i + 1, j) * (1 - b) +
-          at(i, j + 1) * (1 - a);
-    return base + lift * CENTI * share(d);
+      nodes[1] * Math.min(a, 1 - b) +
+      nodes[2] * Math.min(b, 1 - a) +
+      (a + b < 1 ? nodes[0] * (1 - a - b) : nodes[3] * (a + b - 1));
+    p[2] += lift * CENTI * share(d);
   };
 }
 
 // The instance transform includes the grade along and across each ramp.
-function park(ground, jumps) {
-  if (!jumps) return ground;
+function park(jumps) {
+  if (!jumps) return;
   const profile = [
     -15, -0.7, -12, 0.08, -9, 0.39, -6, 1, -4, 1.65, -2, 2.55, -0.5, 3.55, 0,
     3.95, 0.32, 4, 0.62, 3.76, 1.1, 2.55, 1.68, 2.16, 2.5, 2.1, 6.12, 2.07, 7.5,
     1.91, 10, 1.18, 12, 0.47, 14, 0.05, 16, -0.68,
   ];
-  return (x, z) => {
-    let h = ground(x, z);
-    if (!jumps.visible) return h;
+  return (p) => {
+    if (!jumps.visible) return;
+    const x = p[0],
+      z = p[1];
     const m = jumps.instanceMatrix.array;
     for (let i = 0; i < jumps.count * 16; i += 16) {
       const dx = x - m[i + 12],
@@ -60,8 +79,8 @@ function park(ground, jumps) {
       let k = 2;
       while (profile[k] < v) k += 2;
       const t = (v - profile[k - 2]) / (profile[k] - profile[k - 2]);
-      h = Math.max(
-        h,
+      p[2] = Math.max(
+        p[2],
         m[i + 13] +
           m[i + 1] * u +
           m[i + 9] * v +
@@ -69,31 +88,139 @@ function park(ground, jumps) {
             clamp(5 - Math.abs(u)),
       );
     }
-    return h;
   };
 }
 
-export function mountain({ land, scene, state, snow, pack }) {
+// Reuse a numeric probe across the simulation and terrain call boundary.
+// Fetch all four corners at one call site to keep their heights unboxed.
+function baseSampler(pack) {
+  const { size, radius, spacing } = pack,
+    { level, falls } = drawnNodes(pack);
+  const corners = new Float64Array(4);
+  return (p) => {
+    const u = Math.max(0, Math.min(size - 1 - 1e-9, (p[0] + radius) / spacing)),
+      v = Math.max(0, Math.min(size - 1 - 1e-9, (p[1] + radius) / spacing)),
+      i = Math.floor(u),
+      j = Math.floor(v),
+      a = u - i,
+      b = v - j;
+    for (let k = 0; k < 4; k++) corners[k] = level(i + (k & 1), j + (k >> 1));
+    p[2] = falls(i, j)
+      ? corners[0] * (1 - Math.max(a, b)) +
+        corners[3] * Math.min(a, b) +
+        (a > b ? corners[1] : corners[2]) * Math.abs(a - b)
+      : corners[1] * Math.min(a, 1 - b) +
+        corners[2] * Math.min(b, 1 - a) +
+        (a + b < 1 ? corners[0] * (1 - a - b) : corners[3] * (a + b - 1));
+  };
+}
+
+// Read the same four bays and cross slope as the instanced ski decks.
+// Bin them once, so a query never searches the whole mountain.
+function decks(bridges) {
+  if (!bridges) return;
+  const { ends, turn, run } = bridges.geometry.attributes,
+    cells = new Map();
+  for (let i = 0; i < ends.count; i++) {
+    const x = ends.getX(i),
+      z = ends.getY(i),
+      u = ends.getZ(i),
+      v = ends.getW(i),
+      length = Math.hypot(u - x, v - z);
+    const span = {
+      x,
+      z,
+      length,
+      dx: (u - x) / length,
+      dz: (v - z) / length,
+      tilt: turn.getW(i),
+      grade: [
+        run.getZ(i),
+        turn.getX(i),
+        turn.getY(i),
+        turn.getZ(i),
+        run.getW(i),
+      ],
+    };
+    const left = Math.floor((Math.min(x, u) - 6) / 32),
+      right = Math.floor((Math.max(x, u) + 6) / 32),
+      top = Math.floor((Math.min(z, v) - 6) / 32),
+      bottom = Math.floor((Math.max(z, v) + 6) / 32);
+    for (let j = top; j <= bottom; j++)
+      for (let k = left; k <= right; k++) {
+        const key = j * 65536 + k;
+        if (!cells.has(key)) cells.set(key, []);
+        cells.get(key).push(span);
+      }
+  }
+  return (p) => {
+    const here = cells.get(
+      Math.floor(p[1] / 32) * 65536 + Math.floor(p[0] / 32),
+    );
+    if (!here) return;
+    for (let i = 0; i < here.length; i++) {
+      const b = here[i],
+        u = p[0] - b.x,
+        v = p[1] - b.z,
+        side = v * b.dx - u * b.dz,
+        t = (4 * (u * b.dx + v * b.dz)) / b.length;
+      if (t < 0 || t > 4 || Math.abs(side) >= 5.6) continue;
+      const bay = Math.min(3, Math.floor(t)),
+        f = t - bay;
+      p[2] = Math.max(
+        p[2],
+        b.grade[bay] * (1 - f) + b.grade[bay + 1] * f + side * b.tilt + 0.21,
+      );
+      break;
+    }
+  };
+}
+
+export function mountain({ land, scene, state, pack }) {
   const { radius, ops } = pack,
-    ground = park(
-      relief(land.fine, radius, snow),
-      scene.getObjectByName("takeoff"),
-    ),
+    probe = new Float64Array(3),
+    passes = [
+      baseSampler(pack),
+      decks(scene.getObjectByName("Ski bridges")),
+      relief(land.fine, radius),
+      park(scene.getObjectByName("takeoff")),
+    ].filter(Boolean),
     distance = trees(land.forest),
     { base_m, summit_m } = pack.mountain.elevation;
+  // Keep one call boundary for all layers. Nested numeric callbacks box
+  // coordinates when the full survey and park path exceeds the JIT inline budget.
+  function sample(p) {
+    for (let i = 0; i < passes.length; i++) passes[i](p);
+  }
   return {
     radius,
-    ground,
-    height: (x, z) => ground(x, z) / scale,
-    nearby: (x, z) => (state.layers.trees ? distance(x, z) : Infinity),
-    condition(x, z) {
+    ground(x, z) {
+      probe[0] = x;
+      probe[1] = z;
+      sample(probe);
+      return probe[2];
+    },
+    height(x, z) {
+      probe[0] = x;
+      probe[1] = z;
+      sample(probe);
+      return probe[2] / scale;
+    },
+    proximity(s) {
+      s.distance = state.layers.trees ? distance(s.x, s.z) : Infinity;
+    },
+    surface({ x, z }) {
       const report = ops.snow(state.previous),
         w = state.weather,
-        level = clamp(
-          (pack.elevation(x, z) - base_m) / Math.max(1, summit_m - base_m),
-        ),
         low = report?.base_in ?? report?.baseMax_in,
-        high = report?.baseMax_in ?? low;
+        high = report?.baseMax_in ?? low,
+        level =
+          low === high && !state.weatherCurrent
+            ? 0
+            : clamp(
+                (pack.elevation(x, z) - base_m) /
+                  Math.max(1, summit_m - base_m),
+              );
       const fresh =
         report?.new24h_in ??
         (state.weatherCurrent ? (level > 0.5 ? w.summit : w.base)?.snow : null);

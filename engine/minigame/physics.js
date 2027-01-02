@@ -42,15 +42,19 @@ export function trees({ places, blocks }) {
   };
 }
 
-export function simulate(
-  { height, condition, nearby, radius },
-  x,
-  z,
-  board = false,
-) {
-  let start, grace, previousNear, pressed, queued;
+export function simulate(terrain, x, z, board = false) {
+  let start, previousNear, pressed, queued;
+  const { radius, condition, height } = terrain;
+  const near =
+    terrain.proximity ??
+    ((s) => {
+      s.distance = terrain.nearby(s.x, s.z);
+    });
+  const surface = terrain.surface ?? ((s) => condition(s.x, s.z));
+
   const s = { x, z, board, advance, reset, contact };
   function gradient() {
+    s.snow = surface(s);
     s.gx = height(s.x + 0.5, s.z) - height(s.x - 0.5, s.z);
     s.gz = height(s.x, s.z + 0.5) - height(s.x, s.z - 0.5);
     s.angle = (Math.atan(Math.sqrt(s.gx * s.gx + s.gz * s.gz)) * 180) / Math.PI;
@@ -64,7 +68,7 @@ export function simulate(
   }
   function reset() {
     start = height(x, z);
-    s.remainder = grace = 0;
+    s.remainder = s.grace = 0;
     queued = pressed = previousNear = false;
     Object.assign(s, {
       x,
@@ -96,7 +100,6 @@ export function simulate(
       }
     }
     s.heading = heading;
-    s.snow = condition(x, z);
     s.glade = false;
   }
   function tick(input, jump) {
@@ -105,10 +108,10 @@ export function simulate(
     if (s.edge) return;
     if (s.crash) {
       s.crash = Math.max(0, s.crash - step);
-      if (!s.crash) grace = 1.6;
+      if (!s.crash) s.grace = 1.6;
       return;
     }
-    grace = Math.max(0, grace - step);
+    s.grace = Math.max(0, s.grace - step);
     const turn = input.turn || 0,
       brake = input.brake;
     s.lean += (turn - s.lean) * step * 8;
@@ -116,7 +119,6 @@ export function simulate(
     const gx = s.gx,
       gz = s.gz,
       div = 1 + gx * gx + gz * gz;
-    s.snow = condition(s.x, s.z);
     if (!s.air) {
       s.y = height(s.x, s.z);
       const powder = s.snow === "Powder",
@@ -193,9 +195,10 @@ export function simulate(
     if (!s.air) s.y = floor;
     s.speed = Math.sqrt(s.vx * s.vx + s.vz * s.vz + s.vy * s.vy);
     s.drop = Math.max(0, start - s.y);
-    const distance = nearby(s.x, s.z);
+    near(s);
+    const distance = s.distance;
     s.glade = distance < 8;
-    if (distance < 0.66 && !grace && s.y - floor < 8) {
+    if (distance < 0.66 && !s.grace && s.y - floor < 8) {
       s.crash = 1;
       s.speed = s.vx = s.vy = s.vz = s.spin = 0;
       s.air = false;
