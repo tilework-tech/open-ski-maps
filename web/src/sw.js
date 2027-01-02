@@ -8,7 +8,7 @@ const MOUNTAIN = 'openskimaps-mountain-'
 const PATIENCE = 3500
 
 /** The addresses that the router of the app answers. */
-const PAGE = /^\/(index\.html|(explore|m\/[a-z0-9-]+)\/?)?$/
+const PAGE = /^\/(index\.html|(explore|feed|account|u\/[a-z0-9_]+|m\/[a-z0-9-]+)\/?)?$/
 
 const kept = (request, cacheName) => caches.match(request, { cacheName, ignoreVary: true })
 /** The page comes with the worker, so it always fits the files that were kept with it. */

@@ -73,10 +73,7 @@ function newSite() {
       );
       assert.equal(status, 200);
     },
-    async start() {
-      const { json } = await service.call("POST", "/api/group/rooms");
-      return json.roomId;
-    },
+    start: () => service.invite(),
     members: async (code) =>
       (await service.call("GET", "/api/group/rooms/" + code)).json.members,
   });
@@ -118,7 +115,14 @@ async function visitor(
     window.map = mountSkiMap(document.querySelector("#host"), resort(), {
       ...options,
       signal,
-      group: createGroup({ slug: "testberg", signal }),
+      group: createGroup({
+        slug: "testberg",
+        signal,
+        account: {
+          require: async () => true,
+          token: async () => "signed-in-ada",
+        },
+      }),
     });
     await map.ready;
   }, options);

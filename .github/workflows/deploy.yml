@@ -31,8 +31,16 @@ jobs:
         env:
           VITE_POSTHOG_KEY: ${{ vars.VITE_POSTHOG_KEY }}
           VITE_POSTHOG_HOST: ${{ vars.VITE_POSTHOG_HOST }}
+          VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}
+          VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
+          VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
         run: |
           [ -n "$VITE_POSTHOG_KEY" ] || echo "::warning::VITE_POSTHOG_KEY is not set. This build sends no analytics."
+          for name in PROJECT_ID API_KEY AUTH_DOMAIN APP_ID; do
+            setting="VITE_FIREBASE_$name"
+            [ -n "${!setting}" ] || echo "::warning::$setting is not set. This build has no accounts and no shared notes."
+          done
           npm run build
           node infra/live-ops-lambda/build.mjs
           (cd dist-lambda && zip -qr ../live-ops.zip .)

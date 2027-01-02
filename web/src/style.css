@@ -96,6 +96,11 @@ p {
 #site .logo svg {
   width: 45px;
 }
+#site nav #account span {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #site nav .github {
   border: 1px solid #fff6;
   border-radius: 30px;
@@ -919,8 +924,15 @@ th span {
     border: 0;
   }
   #site nav a:not(.logo) :is(span, i:last-child:not(:first-child)),
-  #site nav a[data-route='/explore'] i {
+  #site nav a:is([data-route='/explore'], [data-route='/feed']) i {
     display: none;
+  }
+  /* The feed and the account take the place of this link. The footer has it too. */
+  #site.social nav .github {
+    display: none;
+  }
+  #site.social nav #account {
+    min-width: 24px;
   }
   .banner {
     background:
@@ -1085,7 +1097,7 @@ th span {
   #empty button {
     min-height: 44px;
   }
-  #site nav .github {
+  #site nav :is(.github, #account) {
     min-width: 44px;
   }
   #site .zoom button,
