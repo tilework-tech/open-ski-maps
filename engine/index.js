@@ -983,10 +983,11 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
         enabled,
       );
     const next = sky(state.layers.weather),
-      lies = snowpack(w, previous);
+      lies = snowpack(w, previous),
+      // Without the weather, every hour has the same light.
+      look = (a) => a.diffuse || a.time + a.weather;
     if (
-      next.time !== state.sky.time ||
-      next.weather !== state.sky.weather ||
+      look(next) !== look(state.sky) ||
       ["base", "summit"].some(
         (end) => Math.abs(lies.off[end] - state.snowpack.off[end]) > VISIBLE,
       )
@@ -1181,7 +1182,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const snow = $("#snow"),
     ctx = snow.getContext("2d"),
     rand = random(222),
-    flakes = Array.from({ length: 980 }, () => [rand(), rand(), 0.25 + rand()]);
+    flakes = Array.from({ length: 380 }, () => [rand(), rand(), 0.25 + rand()]);
   let animation,
     falling = "";
   function precipitation() {
@@ -1207,18 +1208,18 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     function frame(time) {
       const t = time / 1000;
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = rain ? "#cde9ff70" : "#fffbfbad";
+      ctx.strokeStyle = rain ? "#cde9ff58" : "#fffbfb96";
       ctx.lineCap = "round";
       for (
         let j = 0;
-        j < (w * h) / (rain ? 1850 : 850) && j < flakes.length;
+        j < (w * h) / (rain ? 3400 : 1900) && j < flakes.length;
         j++
       ) {
         const [a, b, r] = flakes[j],
           x = (w * a + t * r * speed + 16 * Math.sin(t * r + a * 5) + w) % w,
           y = (h * b + t * r * (rain ? 555 : 62)) % h;
         ctx.beginPath();
-        ctx.lineWidth = rain ? 0.95 : r * 1.8;
+        ctx.lineWidth = rain ? 0.85 : r * 1.6;
         ctx.moveTo(x, y);
         ctx.lineTo(x + (r * speed) / 32, y + r * (rain ? 19 : 1.6));
         ctx.stroke();

@@ -611,6 +611,7 @@ ${contourGLSL}`,
         contours,
         water: wet,
       } = state.layers;
+      const { light, diffuse } = state.sky;
       if (previous !== state.previous || status !== state.ops.version) {
         previous = state.previous;
         status = state.ops.version;
@@ -633,11 +634,11 @@ ${contourGLSL}`,
         trailsOn: trails,
         treesOn: wood,
         steepOn: warning,
-        contoursOn: contours && state.style === 1,
+        contoursOn: contours && light === 1,
         zonesOn: zones,
         densityOn: density,
-        grey: state.style === 1 && state.sky.deck > 0,
-        styleId: state.style,
+        grey: light === 1 && state.sky.deck > 0,
+        styleId: light,
         deck: state.sky.deck,
         hazeAmount: state.sky.haze,
         rainAmount: state.sky.wet,
@@ -652,11 +653,13 @@ ${contourGLSL}`,
       uniforms.contour.value.x = state.layers.treeline
         ? (state.treeline ?? 0)
         : 0;
-      const colors = groundColors(state.style, state.sky);
-      snow.tone(colors, state.style === 3);
+      const colors = groundColors(light, state.sky);
+      // Corduroy is as clear in soft light as in the sun.
+      snow.tone(diffuse ? groundColors(1, {}) : colors, light === 3);
       for (const name of COLORS)
         uniforms[name].value.fromArray(
-          zones ? plainGround(colors[name], state) : colors[name],
+          // Soft light has no warm cast to take away.
+          zones && !diffuse ? plainGround(colors[name], state) : colors[name],
         );
     },
   };

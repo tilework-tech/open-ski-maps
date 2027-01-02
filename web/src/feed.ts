@@ -1,4 +1,4 @@
-import { Trouble, type Accounts } from './auth'
+import { Trouble, UNVERIFIED, type Accounts } from './auth'
 import { inWords, type Dialogs } from './community'
 import { CATEGORIES, dayOf, type Post } from './post'
 import { postCard } from './post-ui'
@@ -51,11 +51,11 @@ export function postList({ signal, accounts, store, dialogs, href }: Site) {
       async edit(written) {
         const person = await accounts.require('post')
         // The form keeps the text when this fails.
-        if (!person) throw new Trouble('Sign in to save your note.')
+        if (!person) throw new Trouble(accounts.person()?.unverified ? UNVERIFIED : 'Sign in to save your note.')
         await (await store()).edit(person, post.id, written)
       },
       async remove() {
-        if (!(await accounts.require('post'))) throw new Trouble('Sign in to delete your note.')
+        if (!(await accounts.require('delete'))) throw new Trouble('Sign in to delete your note.')
         await (await store()).remove(post.id)
         found = found.filter((p) => p !== post)
         made.remove()
@@ -105,7 +105,7 @@ export function postList({ signal, accounts, store, dialogs, href }: Site) {
     }
   }
   let started = false
-  const stop = accounts.subscribe(() => list.replaceChildren(...found.map(card)))
+  const stop = accounts.onOther(() => list.replaceChildren(...found.map(card)))
   signal.addEventListener('abort', stop, { once: true })
   return {
     el,

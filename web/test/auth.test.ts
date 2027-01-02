@@ -5,7 +5,7 @@ import type { Account, AccountService } from '../src/account-service'
 import { createAccounts, gatedCopy, isHandle, settingsFrom, type Reason } from '../src/auth'
 
 const ada = { uid: 'u1', handle: 'ada_skis' }
-const account = (person = ada): Account => ({ ...person, email: 'ada@example.com', password: true })
+const account = (person = ada, verified = true): Account => ({ ...person, email: 'ada@example.com', password: true, verified })
 
 /** What Firebase knows, and how the visitor answers the dialog. */
 let signedIn: Account | null
@@ -44,6 +44,11 @@ test('a build has accounts only with all four settings', () => {
   expect(settingsFrom(ENV)).toEqual({ projectId: 'p', apiKey: 'k', authDomain: 'p.example.com', appId: 'a' })
   for (const name of Object.keys(ENV)) expect(settingsFrom({ ...ENV, [name]: '' }), name).toBeUndefined()
   expect(settingsFrom({})).toBeUndefined()
+})
+test('the key of App Check is optional, and alone it makes no accounts', () => {
+  const key = { VITE_FIREBASE_APP_CHECK_SITE_KEY: 'site' }
+  expect(settingsFrom({ ...ENV, ...key })).toMatchObject({ projectId: 'p', appCheckSiteKey: 'site' })
+  expect(settingsFrom(key)).toBeUndefined()
 })
 test.each([
   ['ada', true],
@@ -87,6 +92,47 @@ test('someone whose session ended meanwhile is asked again', async () => {
   expect(accounts.person()).toBeUndefined()
   expect(open().person()).toBeUndefined()
 })
+test.each<Reason>(['post', 'report', 'group'])('without a confirmed email address, "%s" asks for it, and goes on once it is confirmed', async (reason) => {
+  signedIn = account(ada, false)
+  const accounts = open()
+  accounts.remember(signedIn)
+  expect(accounts.person()).toMatchObject({ ...ada, unverified: true })
+  expect(await accounts.require(reason)).toEqual(ada)
+  expect(accounts.person()).toEqual(ada)
+  // From then on, nothing asks again.
+  expect(await accounts.require(reason)).toEqual(ada)
+  expect(asked).toEqual([reason])
+})
+test.each<Reason>(['offline', 'account', 'delete'])('"%s" needs no confirmed email address', async (reason) => {
+  signedIn = account(ada, false)
+  const accounts = open()
+  accounts.remember(signedIn)
+  expect(await accounts.require(reason)).toMatchObject(ada)
+  expect(asked).toEqual([])
+})
+test('what shows who is signed in hears of another name, but not of a confirmed address', () => {
+  const accounts = open(),
+    heard: (string | undefined)[] = []
+  accounts.remember(account(ada, false))
+  const stop = accounts.onOther(() => heard.push(accounts.person()?.handle))
+  accounts.remember(account())
+  expect(heard).toEqual([])
+  accounts.remember(account({ ...ada, handle: 'ada_rides' }))
+  accounts.remember(null)
+  stop()
+  accounts.remember(account())
+  expect(heard).toEqual(['ada_rides', undefined])
+})
+test('the next visit still knows that the address is not confirmed, and hears when it is', () => {
+  open().remember(account(ada, false))
+  const accounts = open(),
+    heard: unknown[] = []
+  expect(accounts.person()).toMatchObject({ unverified: true })
+  accounts.subscribe(() => heard.push(accounts.person()?.unverified))
+  accounts.remember(account())
+  expect(heard).toEqual([undefined])
+  expect(open().person()).toEqual(ada)
+})
 test('two questions at once open one dialog', async () => {
   const accounts = open()
   expect(await Promise.all([accounts.require('offline'), accounts.require('group')])).toEqual([ada, ada])
@@ -119,7 +165,7 @@ test('everyone who listens hears of a sign-in, a new name and a sign-out, but no
 })
 test('an account without a username does not count as signed in', () => {
   const accounts = open()
-  accounts.remember({ uid: 'u1', handle: null })
+  accounts.remember({ uid: 'u1', handle: null, verified: true })
   expect(accounts.person()).toBeUndefined()
 })
 test.each(['one key', 'everything'])('a sign-out in another tab arrives here, when it clears %s', (what) => {
