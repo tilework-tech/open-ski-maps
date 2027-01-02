@@ -502,7 +502,7 @@ test("corduroy wears through a day without a shader, a texture or a redraw at re
   await ui.quiet();
   const before = await ui.memory(),
     draws = () => ui.page.evaluate(() => window.__probe.draws);
-  for (const minutes of [600, 750, 930, 510]) {
+  for (const minutes of [510, 600, 750, 930]) {
     await ui.set({ minutes });
     await ui.frames();
     const drawn = await draws(),

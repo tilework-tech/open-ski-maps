@@ -585,6 +585,7 @@ ${contourGLSL}`,
     flow: rivers.tick,
     ripples: rivers.ripples,
     groom: snow.update,
+    grooming: snow.working,
     /** Keep lines on the ground as wide on every screen. */
     fit(ratio, focal) {
       uniforms.contour.value.y = ratio;

@@ -355,7 +355,8 @@ export function skiedOut(hour, lit) {
   // The first skiers hardly leave a mark.
   return Math.max(0, Math.min(day ** 1.5, 1, 1 - since / SHIFT));
 }
-/** The hour that each kind of light stands for, when a page picks one. */
+// The hour that each kind of light stands for, when a page picks one. At night
+// machines have been there.
 const HOURS = {
   Morning: OPENS,
   Midday: 12.5,
@@ -407,6 +408,10 @@ export function corduroy(pack) {
     wear({ auto, sky }) {
       skied.value = skiedOut(auto ? sky.localHour : HOURS[sky.time], lit);
     },
+    /** Whether machines work then. They wait until nobody skis under lights. */
+    working: ({ auto, sky }) =>
+      sky.grooming &&
+      !(lit && auto && sky.localHour > 12 && sky.localHour < LATE),
     update(previous) {
       const list = pack.ops.groomingList(previous);
       if (day === previous && report === list) return runs;
@@ -522,7 +527,7 @@ export const groomedGLSL = `
    pattern=(1.-.94*gone)*(.24*ridges(across,2.,light,footprint)
     +mix(.32,.07,near)*ridges(across,4.,light,footprint)
     +mix(.44,.12,middle)*ridges(across,12.,light,footprint))
-    +.42*gone*smoothstep(.3,.7,scrap)*ridges(across+6.*weave,3.4,light,footprint);
+    +.42*gone*smoothstep(.3,.7,scrap)*ridges(across+6.*weave,3.4,light,1.5*footprint);
    groomed*=1.-.76*gone;
   }
  }

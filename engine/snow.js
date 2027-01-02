@@ -104,10 +104,11 @@ ${streamed} // What shines toward the eye: wet snow in rain, and else the sun on
   shine=1.-abs(dot(eyeward,normal));
   shine*=shine*shine;
  }else{
-  float flash=abs(2.*fract(7.*grain.a+5.*swell.a+dot(eyeward,vec3(31.,23.,17.)))-1.);
+  float flash=abs(2.*fract(7.*grain.a+5.*swell.a+dot(normalize(cameraPosition-loc),vec3(31.,23.,17.)))-1.);
+  flash*=flash;
   shine=max(dot(normal,normalize(eyeward+directionalLights[0].direction)),0.);
   shine*=shine;shine*=shine;shine*=shine;
-  shine=sun*(1.-beside)*(.09*shine*(1.-smoothstep(.8,2.4,pixel))+clamp(22.*grain.b-21.,0.,1.)*flash*flash*(.8+2.*shine)*smoothstep(.015,.035,pixel));
+  shine=sun*(1.-beside)*(.09*shine*(1.-smoothstep(.8,2.4,pixel))+clamp(22.*grain.b-21.,0.,1.)*flash*flash*(1.2+3.*shine)*smoothstep(.015,.035,pixel));
  }
 `;
 

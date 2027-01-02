@@ -101,9 +101,9 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | #112               |                2231 |         153 |            138 |
 | #115               |                2233 |        20.4 |              0 |
 | #117               |                2277 |        20.8 |              0 |
-| Now                |                2419 |        22.0 |              0 |
+| Now                |                2426 |        22.2 |              0 |
 
-The shader of the streamed ground went from 22.0 to 23.2 cycles, and still has no fills and 6 waves at once.
+The shader of the streamed ground went from 22.0 to 23.4 cycles, and still has no fills and 6 waves at once.
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 

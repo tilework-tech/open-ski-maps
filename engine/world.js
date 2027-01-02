@@ -504,7 +504,7 @@ export function world(
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     if (started) plant();
-    cats.update(land.groom(state.previous), a.grooming);
+    cats.update(land.groom(state.previous), land.grooming(state));
     updateProps(state);
     highlight();
     light.position.set(

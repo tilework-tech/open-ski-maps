@@ -7,7 +7,7 @@
 export const GRAIN = 256;
 
 /** How many crystals of snow can glint, each 2 x 2 texels. */
-const GLINTS = 190;
+const GLINTS = 260;
 
 /** Noise around 0 that repeats after `across` by `down` cells. */
 function noise(seed, across, down = across) {
@@ -183,7 +183,7 @@ export function* bake() {
   even(0, 3, yield* mixed(30, [[3, 1], [5, 0.9], [9, 0.45]])); // prettier-ignore
   // Crystals that can glint stand out over all fine blotches.
   for (let k = 0; k < GRAIN * GRAIN; k++)
-    out[4 * k + 2] = 13 + Math.round(out[4 * k + 2] * 0.9);
+    out[4 * k + 2] = 12 + Math.round(out[4 * k + 2] * 0.9);
   for (let k = 0; k < GLINTS; k++) {
     const x = Math.floor(pick(k, 3, 90) * GRAIN),
       y = Math.floor(pick(k, 5, 91) * GRAIN);

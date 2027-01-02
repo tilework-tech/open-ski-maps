@@ -11,6 +11,7 @@ import { compile } from "../../pipeline/lib/validate.mjs";
 import {
   claimCard,
   phoneTextures,
+  pinDate,
   pinMemory,
   plainTextures,
   visitorDot,
@@ -81,6 +82,7 @@ async function openPage(
     memory = 8,
     card = process.env.SMOOTH,
     textures,
+    date,
   },
 ) {
   const page = await browser.newPage({
@@ -100,6 +102,7 @@ async function openPage(
   });
   t.after(() => page.close());
   await page.addInitScript(pinMemory, memory);
+  if (date) await page.addInitScript(pinDate, date);
   await page.addInitScript(watchLines);
   if (card) await page.addInitScript(claimCard);
   if (textures) await page.addInitScript(textures);
@@ -4505,10 +4508,10 @@ test("a corrected grooming report changes near snow and working machines, never 
 async function mountRun(
   ui,
   distances,
-  { woods = false, track = false, low = false, stray = false } = {},
+  { woods = false, track = false, low = false, stray = false, turns = [] } = {},
 ) {
   await ui.page.evaluate(
-    async ([distances, woods, track, low, stray]) => {
+    async ([distances, woods, track, low, stray, turns]) => {
       const { encodeGrid } = await import("/engine/pack.js"),
         raw = resort(),
         path = [
@@ -4528,11 +4531,19 @@ async function mountRun(
           ),
           1024,
         );
-      raw.mountain.cameras = distances.map((d) => ({
-        name: d + " m",
-        target: [400, 444],
-        eye: [0.75 * d, (low ? 0.3 : 0.6) * d, 0.28 * d].map(Math.round),
-      }));
+      raw.mountain.cameras = distances.map((d, k) => {
+        const turn = ((turns[k] ?? 0) * Math.PI) / 180,
+          [x, z] = [0.75 * d, 0.28 * d];
+        return {
+          name: d + " m",
+          target: [400, 444],
+          eye: [
+            x * Math.cos(turn) - z * Math.sin(turn),
+            (low ? 0.3 : 0.6) * d,
+            x * Math.sin(turn) + z * Math.cos(turn),
+          ],
+        };
+      });
       window.map = mountSkiMap(document.querySelector("#host"), raw);
       await map.ready;
       map.set({
@@ -4541,7 +4552,7 @@ async function mountRun(
         layers: { lifts: false, trees: false, trails: false, places: false },
       });
     },
-    [distances, woods, track, low, stray],
+    [distances, woods, track, low, stray, turns],
   );
   await groundOnly(ui.page);
   await ui.shaped();
@@ -4594,8 +4605,12 @@ test("corduroy covers a cleared run from close up to mid distance, and stays out
   assert.deepEqual(await measure({ track: true }), [close, mid, far, distant]);
 });
 
-test("a groomed run is skied out through the day, first in its middle, and fresh the next morning", async (t) => {
-  const ui = await openPage(t, { width: 900, height: 600 });
+test("a groomed run is skied out through the day, first in its middle, until machines come at night", async (t) => {
+  const ui = await openPage(t, {
+    width: 900,
+    height: 600,
+    date: Date.UTC(2026, 11, 27, 17),
+  });
   // Right above a run that goes straight down the picture.
   await ui.page.evaluate(async () => {
     const { encodeGrid } = await import("/engine/pack.js"),
@@ -5290,44 +5305,108 @@ test("the forest floor fades into the snow and is never black, in every texture 
   }
 });
 
-test("snow in the sun glints from close by, holds still at rest and changes with the view", async (t) => {
+test("snow glints from close by, rests with the eye and flashes from other sides", async (t) => {
   const ui = await openPage(t, { width: 900, height: 600 }),
-    shot = await mountRun(ui, [60, 62, 900]);
-  /** Single pixels that are brighter than all snow two pixels around them. */
+    shot = await mountRun(ui, [60, 60, 900], { turns: [0, 3, 0] });
+  // Moonlit snow is far from white, so crystals stand out most.
+  await ui.set({ time: "Night" });
+  /** Single pixels that are brighter than all snow around them, as [x, y]. */
   const glints = ({ data, width }) => {
-    const found = new Set(),
+    const found = [],
       light = (x, y) => {
         const at = 4 * (y * width + x);
         return data[at] + data[at + 1] + data[at + 2];
       };
     for (let y = 150; y < 450; y++)
       for (let x = 200; x < 700; x++) {
-        const here = light(x, y),
-          around = [
-            [-3, 0],
-            [3, 0],
-            [0, -3],
-            [0, 3],
-          ];
-        if (around.every(([a, b]) => here > light(x + a, y + b) + 18))
-          found.add(y * width + x);
+        const here = light(x, y) - 40;
+        if (
+          here > light(x - 3, y) &&
+          here > light(x + 3, y) &&
+          here > light(x, y - 3) &&
+          here > light(x, y + 3)
+        )
+          found.push([x, y]);
       }
     return found;
   };
-  const near = glints(await shot(0, false)),
-    still = glints(await shot(0, false)),
-    moved = glints(await shot(1, false)),
-    far = glints(await shot(2, false));
-  t.diagnostic(JSON.stringify([near.size, still.size, moved.size, far.size]));
-  assert.ok(near.size > 60, near.size + " glints");
-  assert.ok(near.size < 9000, "single points, not a sheet of light");
-  assert.deepEqual(near, still);
-  assert.ok(far.size < near.size * 0.2, far.size + " glints far away");
-  const same = [...near].filter((at) => moved.has(at)).length;
-  assert.ok(same < near.size * 0.7, same + " stayed after a step");
-  await ui.set({ time: "Night" });
-  const dark = glints(await shot(0, false));
-  assert.ok(dark.size < near.size, "fewer without the sun");
+  const near = glints(await shot(0, false));
+  assert.deepEqual(glints(await shot(0, false)), near, "they rest");
+  assert.ok(near.length > 30, near.length + " glints");
+  assert.ok(near.length < 9000, "single points, not a sheet of light");
+  const far = glints(await shot(2, false));
+  assert.ok(far.length < near.length * 0.2, far.length + " glints far away");
+  // A few degrees around the middle of the picture move its snow by a few
+  // pixels only, so what is gone there has stopped flashing.
+  const turned = glints(await shot(1, false)),
+    middle = near.filter(([x, y]) => Math.hypot(x - 450, y - 300) < 160),
+    kept = middle.filter(([x, y]) =>
+      turned.some(([a, b]) => Math.hypot(a - x, b - y) < 9),
+    );
+  t.diagnostic(
+    JSON.stringify([near, far, turned, middle, kept].map((l) => l.length)),
+  );
+  assert.ok(middle.length > 8, middle.length + " glints in the middle");
+  assert.ok(kept.length < middle.length * 0.76, kept.length + " still flash");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("machines wait until the last skiers under the lights are down", async (t) => {
+  const ui = await openPage(t, {
+    width: 900,
+    height: 600,
+    date: Date.UTC(2026, 11, 27, 17),
+  });
+  /** How many pixels a machine lights up at a time of the day before. */
+  const machines = async (lit) => {
+    await ui.page.evaluate(async (lit) => {
+      window.map?.destroy();
+      const raw = resort({ operations: undefined });
+      raw.trails.features = [
+        {
+          ...raw.trails.features[0],
+          lit,
+          grooming: "classic",
+          path: [
+            [400, 300],
+            [400, 700],
+          ],
+        },
+      ];
+      raw.mountain.nightSkiing = { available: lit, source: "fixture" };
+      Object.assign(raw.mountain.cameras[0], {
+        target: [400, 444],
+        eye: [42, 37, 24],
+      });
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({
+        previous: true,
+        weather: "Clear",
+        layers: { lifts: false, trees: false, trails: false, places: false },
+      });
+    }, lit);
+    await groundOnly(ui.page);
+    const seen = [];
+    for (const minutes of [1170, 1380]) {
+      await ui.set({ minutes });
+      await ui.frames();
+      await ui.frames();
+      const { data } = await ui.shot(`machines ${lit} ${minutes}`);
+      let n = 0;
+      // Their lamps and paint are the only warm colors on a snowy night.
+      for (let i = 0; i < data.length; i += 4)
+        if (data[i] > data[i + 2] + 30) n++;
+      seen.push(n);
+    }
+    return seen;
+  };
+  const [evening, late] = await machines(true),
+    [dark] = await machines(false);
+  t.diagnostic(JSON.stringify({ evening, late, dark }));
+  assert.ok(dark > 50, "they start early without lights: " + dark);
+  assert.equal(evening, 0);
+  assert.ok(late > 50, "and come after the lights: " + late);
   assert.deepEqual(ui.errors, []);
 });
 
