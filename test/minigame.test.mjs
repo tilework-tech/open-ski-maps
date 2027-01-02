@@ -140,3 +140,18 @@ test("new survey heights support the rider immediately and leave a jump in fligh
   s.contact();
   assert.equal(s.y, y);
 });
+
+test("snow effects leave room for the mountain and rider within the geometry budget", () => {
+  const scene = new T.Scene();
+  effects(scene, () => 0, { position: new T.Vector3(0, 1, 0) });
+  const buffers = new Set();
+  scene.traverse(({ geometry }) => {
+    if (!geometry) return;
+    if (geometry.index) buffers.add(geometry.index.array);
+    for (const field of Object.values(geometry.attributes))
+      buffers.add(field.array);
+  });
+  let bytes = 0;
+  for (const buffer of buffers) bytes += buffer.byteLength;
+  assert.ok(bytes < 400000, `Snow geometry uses ${bytes} bytes`);
+});

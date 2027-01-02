@@ -13,10 +13,10 @@ function dynamic(g, key, length, size = 3) {
 // Two parallel ribbons in one draw. Independent segments allow a gap
 // at takeoff, on changing equipment, and when the write cursor wraps.
 function carving(root, ground) {
-  const size = 4096,
+  const size = 2048,
     g = new T.BufferGeometry(),
     positions = dynamic(g, "position", size * 8),
-    uv = new Float32Array(size * 16),
+    uv = new Uint8Array(size * 16),
     indices = new Uint16Array(size * 12);
   for (let i = 0; i < size * 2; i++) {
     const p = i * 4;
