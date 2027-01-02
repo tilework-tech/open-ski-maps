@@ -1977,6 +1977,7 @@ a[role="button"] {
   #notes button,
   #placeNote,
   #feature .actions button,
+  #feature .launch :is(button, select),
   #feature .beta button,
   #lodge .beta button {
     min-height: 44px;

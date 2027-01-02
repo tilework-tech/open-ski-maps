@@ -949,7 +949,7 @@ export function inspection({
     { signal },
   );
   canvas.addEventListener("pointerdown", (e) => {
-    if (!pinned && !state.dropping) clear();
+    if ((!pinned || !current?.type) && !state.dropping) clear();
     start = e;
   });
   canvas.addEventListener("pointerup", (e) => {
@@ -989,7 +989,7 @@ export function inspection({
     if (!pinned && !state.dropping) clear();
   });
   canvas.addEventListener("wheel", () => {
-    if (!pinned && !state.dropping) clear();
+    if ((!pinned || !current?.type) && !state.dropping) clear();
   });
   const search = $("#search input"),
     results = $("#results");
