@@ -78,7 +78,7 @@ test("an overview saves triangles per tree without losing a stand or thinning th
   assert.ok(far.counts.every((n) => n > 0));
 });
 
-test("a dense forest needs less than 1.25 bytes of instance data per tree", () => {
+test("a dense forest needs less than half a byte of instance data per tree", () => {
   const attributes = new Set(
     wood.group.children.flatMap(({ geometry }) =>
       Object.values(geometry.attributes).filter(
@@ -88,7 +88,7 @@ test("a dense forest needs less than 1.25 bytes of instance data per tree", () =
   );
   const bytes = sum([...attributes].map((a) => a.array.byteLength));
   assert.ok(
-    bytes < points.length * 1.25,
+    bytes < points.length * 0.5,
     bytes + " B for " + points.length + " trees",
   );
 });
@@ -171,24 +171,60 @@ test("the lowest boughs stay clear of the roots at every distance", () => {
     assert.ok(radius > 0.24 && radius < 0.34);
   }
 });
-test("the close crown keeps a folded snow shoulder within the tree budget", () => {
-  const { position: p, member } = wood.hero.children[0].geometry.attributes;
-  let shoulders = 0;
+test("nearby trees leave room for the rest of a large map", () => {
+  const meshes = wood.hero.children.map((o) => o.geometry);
+  const arrays = new Set(
+    meshes.flatMap((g) =>
+      [...Object.values(g.attributes), g.index]
+        .filter(Boolean)
+        .map((a) => a.array),
+    ),
+  );
+  assert.ok(sum([...arrays].map((a) => a.byteLength)) < 36000);
+  for (const g of meshes)
+    assert.ok((g.index ?? g.attributes.position).count / 3 <= 180);
+});
+
+test("a close evergreen has a low, broad skirt and wraps light around its crown", () => {
+  const {
+    position: p,
+    normal,
+    member,
+  } = wood.hero.children[0].geometry.attributes;
+  const tips = [];
   for (let i = 0; i < p.count; i++) {
-    if (
-      member.getY(i) === 1 &&
-      member.getZ(i) > 0.5 &&
-      Math.hypot(p.getX(i), p.getZ(i)) > 0.12 &&
-      p.getY(i) < 0.6
-    )
-      shoulders++;
+    const point = new T.Vector3().fromBufferAttribute(p, i);
+    const out = point.clone().setY(0);
+    if (member.getY(i) !== 1 || out.length() < 0.12) continue;
+    const n = new T.Vector3().fromBufferAttribute(normal, i);
+    assert.ok(
+      Math.abs(n.length() - 1) < 0.01 && n.dot(out.normalize()) > 0.72,
+      "crown faces outward at " + point.toArray(),
+    );
+    tips.push(point);
   }
-  assert.ok(shoulders > 75);
-  assert.ok(p.count / 3 <= 340);
+  assert.ok(
+    tips.some((p) => p.y < 0.11 && Math.hypot(p.x, p.z) > 0.2),
+    "skirt reaches the snow",
+  );
+  assert.ok(
+    tips.some((p) => p.y > 0.55),
+    "boughs continue up the tree",
+  );
+  for (let i = 0; i < 12; i++) {
+    const a = (i * Math.PI) / 6;
+    assert.ok(
+      tips.some(
+        (p) => p.y < 0.17 && p.x * Math.sin(a) + p.z * Math.cos(a) > 0.17,
+      ),
+      "grounded from every heading",
+    );
+  }
 });
 
 test("a birch branch supports the snow even when viewed edge on", () => {
-  const { position: p, member } = wood.hero.children[1].geometry.attributes;
+  const g = wood.hero.children[1].geometry;
+  const { position: p, member } = (g.index ? g.toNonIndexed() : g).attributes;
   // Project the lowest fork from every azimuth. A flat fin vanishes edge on.
   const fork = [];
   for (let i = 0; i < p.count; i++) {

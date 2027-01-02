@@ -7,6 +7,7 @@ import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
 import { steepRuns } from "./snowpack.js";
+import { seat } from "./streams.js";
 import { coverTexture, litTexture } from "./surface.js";
 import { surface, tileData } from "./tiles.js";
 
@@ -221,26 +222,17 @@ export function arrange(points, block = 1000) {
   return {
     places,
     rows,
+    blockSize: block,
     blocks: Array.from(blocks.values(), (list) => {
       const count = Math.ceil(list.length / CLUSTER),
-        first = new Float32Array(count * 4),
+        start = slot * CLUSTER,
         [x, y, z, radius] = enclose(trees, list),
         stand = [x, y, z];
-      let at = slot * CLUSTER * 4;
+      let at = start * 4;
       for (let i = 0; i < list.length; i++)
         for (let k = 0; k < 4; k++) places[at++] = trees[4 * list[i] + k];
-      for (let i = 0; i < count; i++)
-        first.set(
-          [
-            (slot + i) * CLUSTER,
-            0, // One bit per tree replaced with snow boughs.
-            Math.cos(i * CLUSTER * TURN),
-            Math.sin(i * CLUSTER * TURN),
-          ],
-          i * 4,
-        );
       slot += count;
-      return { first, stand, radius, trees: list.length };
+      return { start, stand, radius, trees: list.length };
     }),
   };
 }
@@ -313,7 +305,7 @@ export function prepareMask(raw, want, createCanvas, sendDensity) {
 }
 /**
  * The second part. Returns a function that finishes it with the density. `share`
- * gets the grids as soon as they are decoded.
+ * gets the grids as soon as the ground has its final heights.
  */
 export function prepareTerrain(raw, share) {
   const { pack, fill } = outlinePack(raw),
@@ -323,13 +315,15 @@ export function prepareTerrain(raw, share) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
+  // Everything else here stands on the ground, so fit it to the water first.
+  const seated = seat(pack);
   share?.(grids);
   const relief = reliefPixels(pack),
     land = {
       relief,
       runs: steepRuns(relief, pack),
       ...ground(pack),
-      water: shapeWater(pack),
+      water: shapeWater(pack, seated),
       noise: noisePixels(),
     };
   return (density) => ({
@@ -371,10 +365,18 @@ export function rehearsal(pack, kind) {
       tiles: tileData({ n: 2, spacing, elevation: () => 0, tile: [2, 2] }),
       spacing,
     }),
-    brook = [
-      [0, 0],
-      [0, 100],
-    ];
+    brook = {
+      path: [
+        [0, 0],
+        [0, 20],
+      ],
+      half: [1, 1],
+      depth: [1, 1],
+      ice: [0, 0],
+      hidden: [],
+      // Packs that tell the kind of water get other shaders.
+      kind: water.find((w) => w.kind)?.kind,
+    };
   return {
     cover: {
       kind: canopy.size % 4 ? "plain" : kind,
@@ -389,11 +391,14 @@ export function rehearsal(pack, kind) {
     runs: { holds: [], part: null },
     near: flat(STRIDE * spacing),
     far: flat(far.spacing_m),
-    water: shapeWater({
-      water: water.length ? [{ path: brook }] : [],
-      height: () => 0,
-      radius: pack.radius,
-    }),
+    water: shapeWater(
+      {
+        water: water.length ? [brook] : [],
+        height: () => 0,
+        radius: pack.radius,
+      },
+      { flows: [brook] },
+    ),
     noise: new Uint8Array(1),
     forest: arrange([[0, 0, 0, 1]]),
   };

@@ -11,6 +11,7 @@ import { compile } from "../../pipeline/lib/validate.mjs";
 import {
   claimCard,
   phoneTextures,
+  pinDate,
   pinMemory,
   plainTextures,
   visitorDot,
@@ -81,6 +82,7 @@ async function openPage(
     memory = 8,
     card = process.env.SMOOTH,
     textures,
+    date,
   },
 ) {
   const page = await browser.newPage({
@@ -100,6 +102,7 @@ async function openPage(
   });
   t.after(() => page.close());
   await page.addInitScript(pinMemory, memory);
+  if (date) await page.addInitScript(pinDate, date);
   await page.addInitScript(watchLines);
   if (card) await page.addInitScript(claimCard);
   if (textures) await page.addInitScript(textures);
@@ -411,10 +414,16 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         await click("Save note");
         assert.ok((await panel.innerText()).includes("Test <b>note</b>"));
         assert.match(await panel.innerText(), /private · this device only/i);
-        await click("Copy JSON for PR");
-        const json = JSON.parse(await panel.locator("textarea").inputValue());
-        assert.equal(json.targetId, lodge.id);
-        assert.deepEqual(validNote([json]), []);
+        const stored = await page.evaluate(
+          (id) => JSON.parse(localStorage[`open-ski-maps:${id}:notes`]),
+          pack.mountain.id,
+        );
+        assert.equal(stored[0].targetId, lodge.id);
+        assert.deepEqual(validNote(stored), []);
+        await click("Delete");
+        await click("Confirm delete");
+        assert.ok(await panel.isVisible());
+        assert.ok(!(await panel.innerText()).includes("Test <b>note</b>"));
         await page.keyboard.press("Escape");
         assert.ok(await panel.isHidden());
       }
@@ -3353,6 +3362,10 @@ for (const size of ["desktop", "phone"])
     await expandReport(ui);
     const day = $("#dayNotes li").filter({ hasText: "Sit on the left" });
     assert.match(await day.innerText(), badge);
+    await page.evaluate(() => map.select("bubble"));
+    await click("Delete");
+    await click("Confirm delete");
+    assert.equal(await day.count(), 0);
 
     // A note that comes with the map is for everyone.
     await page.evaluate(() => map.select("b2"));
@@ -4505,10 +4518,10 @@ test("a corrected grooming report changes near snow and working machines, never 
 async function mountRun(
   ui,
   distances,
-  { woods = false, track = false, low = false, stray = false } = {},
+  { woods = false, track = false, low = false, stray = false, turns = [] } = {},
 ) {
   await ui.page.evaluate(
-    async ([distances, woods, track, low, stray]) => {
+    async ([distances, woods, track, low, stray, turns]) => {
       const { encodeGrid } = await import("/engine/pack.js"),
         raw = resort(),
         path = [
@@ -4528,11 +4541,19 @@ async function mountRun(
           ),
           1024,
         );
-      raw.mountain.cameras = distances.map((d) => ({
-        name: d + " m",
-        target: [400, 444],
-        eye: [0.75 * d, (low ? 0.3 : 0.6) * d, 0.28 * d].map(Math.round),
-      }));
+      raw.mountain.cameras = distances.map((d, k) => {
+        const turn = ((turns[k] ?? 0) * Math.PI) / 180,
+          [x, z] = [0.75 * d, 0.28 * d];
+        return {
+          name: d + " m",
+          target: [400, 444],
+          eye: [
+            x * Math.cos(turn) - z * Math.sin(turn),
+            (low ? 0.3 : 0.6) * d,
+            x * Math.sin(turn) + z * Math.cos(turn),
+          ],
+        };
+      });
       window.map = mountSkiMap(document.querySelector("#host"), raw);
       await map.ready;
       map.set({
@@ -4541,7 +4562,7 @@ async function mountRun(
         layers: { lifts: false, trees: false, trails: false, places: false },
       });
     },
-    [distances, woods, track, low, stray],
+    [distances, woods, track, low, stray, turns],
   );
   await groundOnly(ui.page);
   await ui.shaped();
@@ -4592,6 +4613,109 @@ test("corduroy covers a cleared run from close up to mid distance, and stays out
   assert.ok(narrow < close * 0.6, `${narrow} in the woods, ${close} outside`);
   // Snowcats groom a work road that is a ski run in winter.
   assert.deepEqual(await measure({ track: true }), [close, mid, far, distant]);
+});
+
+test("a groomed run is skied out through the day, first in its middle, until machines come at night", async (t) => {
+  const ui = await openPage(t, {
+    width: 900,
+    height: 600,
+    date: Date.UTC(2026, 11, 27, 17),
+  });
+  // Right above a run that goes straight down the picture.
+  await ui.page.evaluate(async () => {
+    const { encodeGrid } = await import("/engine/pack.js"),
+      raw = resort({ operations: undefined });
+    raw.trails.features = [
+      {
+        ...raw.trails.features[0],
+        path: [
+          [400, 100],
+          [400, 800],
+        ],
+      },
+    ];
+    raw.grids.canopy = encodeGrid(new Uint8Array(1024 ** 2), 1024);
+    raw.mountain.nightSkiing = { available: false, source: "fixture" };
+    raw.mountain.cameras[0] = {
+      ...raw.mountain.cameras[0],
+      target: [400, 444],
+      eye: [0, 150, 1],
+      layers: [],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({
+      previous: true,
+      weather: "Clear",
+      layers: { lifts: false, trees: false, trails: false, places: false },
+    });
+    window.groom = (on) => {
+      const day = {
+        lifts: {},
+        closedTrails: [],
+        unreportedTrails: [],
+        groomedTrails: on ? ["t1"] : [],
+      };
+      const at = new Date(Date.now() - 86400000);
+      return map.operations({
+        fetchedAt: new Date().toISOString(),
+        source: "Testberg",
+        today: day,
+        previousDay: {
+          date: new Intl.DateTimeFormat("en-CA", {
+            timeZone: raw.mountain.timezone,
+          }).format(at),
+          snapshots: [{ ...day, at: at.toISOString() }],
+        },
+      });
+    };
+  });
+  await groundOnly(ui.page);
+  await ui.shaped();
+  /** How much machines changed the snow, in the middle and along both edges. */
+  const look = async (minutes) => {
+    await ui.set({ minutes });
+    const shots = [];
+    for (const on of [true, false]) {
+      assert.ok(await ui.page.evaluate((on) => groom(on), on));
+      await ui.frames();
+      await ui.frames();
+      shots.push(await ui.shot(`worn ${minutes} ${on ? "groomed" : "bare"}`));
+    }
+    const [groomed, bare] = shots,
+      strength = (from, to) => {
+        let sum = 0,
+          n = 0;
+        for (let y = 100; y < 500; y++)
+          for (let x = 0; x < 900; x++) {
+            // 600 pixels show about 98 m.
+            const aside = Math.abs(x - 450) / 6.1;
+            if (aside < from || aside >= to) continue;
+            const at = 4 * (y * 900 + x);
+            sum += Math.abs(groomed.data[at] - bare.data[at]);
+            n++;
+          }
+        return sum / n;
+      };
+    return { middle: strength(0, 8), edge: strength(17, 23) };
+  };
+  const opening = await look(510),
+    midday = await look(750),
+    end = await look(930),
+    late = await look(1380);
+  t.diagnostic(JSON.stringify({ opening, midday, end, late }));
+  assert.ok(opening.middle > 10 && opening.edge > 10, "fresh over its width");
+  assert.ok(midday.middle < 0.8 * opening.middle, "softer at midday");
+  assert.ok(end.middle < 0.5 * opening.middle, "skied out at the end");
+  assert.ok(end.middle < 0.8 * midday.middle, "and more than at midday");
+  // Few people ski along the trees.
+  for (const later of [midday, end])
+    assert.ok(
+      later.edge / opening.edge > 1.2 * (later.middle / opening.middle),
+      "the edge lasts longer",
+    );
+  assert.ok(late.middle > 5 && late.edge > 5, "machines were there at night");
+  assert.deepEqual(ui.errors, []);
 });
 
 test("a few stray trees leave corduroy whole", async (t) => {
@@ -4734,8 +4858,13 @@ test("bare snow has texture and no hard-edged blocks when seen close", async (t)
           Math.abs(data[at + 8] - data[at + 4]) > 3
         )
           blocky++;
-        for (const next of [at + 4, at + 4 * width])
-          if (Math.abs(data[next] - data[at]) > 20) steps++;
+        // An edge has other snow on both sides. A crystal that glints has not.
+        for (const on of [4, 4 * width])
+          if (
+            Math.abs(data[at + on] - data[at]) > 20 &&
+            Math.abs(data[at + 3 * on] - data[at - 2 * on]) > 20
+          )
+            steps++;
       }
     assert.ok(high - low >= 12, `texture at ${distance} m: ${high - low}`);
     assert.ok(blocky < 900, `${blocky} flat blocks at ${distance} m`);
@@ -5138,6 +5267,162 @@ test("woods end in a natural edge on the snow in every texture format", async (t
     const share = differing(computer, other, 24) / (900 * 600);
     assert.ok(share < 0.01, `${share} differs on ${name}`);
   }
+});
+
+test("the forest floor fades into the snow and is never black, in every texture format", async (t) => {
+  for (const [name, textures] of Object.entries({
+    computer: undefined,
+    phone: phoneTextures,
+    plain: plainTextures,
+  })) {
+    const ui = await openPage(t, { width: 900, height: 600, textures });
+    await ui.page.evaluate(() => {
+      window.scenes = [];
+      window.__THREE_DEVTOOLS__ = new EventTarget();
+      window.__THREE_DEVTOOLS__.addEventListener("observe", ({ detail }) => {
+        if (detail.isScene) window.scenes.push(detail);
+      });
+    });
+    await mountGround(ui, {
+      ground: (x) => 600 + 0.1 * x,
+      trees: (x) => (x > 502 ? 2 : 0),
+      eye: [0, 150, 15],
+    });
+    await ui.set({ layers: { trees: true } });
+    // The floor alone, without the trees that stand on it.
+    await ui.page.evaluate(() => {
+      for (const scene of window.scenes)
+        scene.traverse((o) => {
+          if (o.isInstancedMesh || o.geometry?.isInstancedBufferGeometry)
+            if (!o.material.customProgramCacheKey().match(/^(near|far|fine)/))
+              o.layers.disable(0);
+        });
+      map.set({ time: "Midday" });
+    });
+    await ui.frames();
+    const { data } = await ui.shot("soft floor " + name),
+      light = (x, y) => data[4 * (y * 900 + x) + 1];
+    let hard = 0,
+      black = 0,
+      floor = 0;
+    for (let y = 20; y < 580; y++)
+      for (let x = 300; x < 700; x++) {
+        // 2 pixels are about 30 cm of ground.
+        if (Math.abs(light(x + 2, y) - light(x, y)) > 60) hard++;
+        if (light(x, y) < 150) floor++;
+        if (light(x, y) < 30) black++;
+      }
+    t.diagnostic(JSON.stringify({ name, hard, black, floor }));
+    assert.ok(floor > 20000, `${name}: the floor is darker than snow`);
+    assert.ok(hard < 3000, `${name}: ${hard} hard edges`);
+    assert.ok(black < floor * 0.02, `${name}: ${black} black pixels`);
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
+test("snow glints from close by, rests with the eye and flashes from other sides", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    shot = await mountRun(ui, [60, 60, 900], { turns: [0, 3, 0] });
+  // Moonlit snow is far from white, so crystals stand out most.
+  await ui.set({ time: "Night" });
+  /** Single pixels that are brighter than all snow around them, as [x, y]. */
+  const glints = ({ data, width }) => {
+    const found = [],
+      light = (x, y) => {
+        const at = 4 * (y * width + x);
+        return data[at] + data[at + 1] + data[at + 2];
+      };
+    for (let y = 150; y < 450; y++)
+      for (let x = 200; x < 700; x++) {
+        const here = light(x, y) - 40;
+        if (
+          here > light(x - 3, y) &&
+          here > light(x + 3, y) &&
+          here > light(x, y - 3) &&
+          here > light(x, y + 3)
+        )
+          found.push([x, y]);
+      }
+    return found;
+  };
+  const near = glints(await shot(0, false));
+  assert.deepEqual(glints(await shot(0, false)), near, "they rest");
+  assert.ok(near.length > 30, near.length + " glints");
+  assert.ok(near.length < 9000, "single points, not a sheet of light");
+  const far = glints(await shot(2, false));
+  assert.ok(far.length < near.length * 0.2, far.length + " glints far away");
+  // A few degrees around the middle of the picture move its snow by a few
+  // pixels only, so what is gone there has stopped flashing.
+  const turned = glints(await shot(1, false)),
+    middle = near.filter(([x, y]) => Math.hypot(x - 450, y - 300) < 160),
+    kept = middle.filter(([x, y]) =>
+      turned.some(([a, b]) => Math.hypot(a - x, b - y) < 9),
+    );
+  t.diagnostic(
+    JSON.stringify([near, far, turned, middle, kept].map((l) => l.length)),
+  );
+  assert.ok(middle.length > 8, middle.length + " glints in the middle");
+  assert.ok(kept.length < middle.length * 0.76, kept.length + " still flash");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("machines wait until the last skiers under the lights are down", async (t) => {
+  const ui = await openPage(t, {
+    width: 900,
+    height: 600,
+    date: Date.UTC(2026, 11, 27, 17),
+  });
+  /** How many pixels a machine lights up at a time of the day before. */
+  const machines = async (lit) => {
+    await ui.page.evaluate(async (lit) => {
+      window.map?.destroy();
+      const raw = resort({ operations: undefined });
+      raw.trails.features = [
+        {
+          ...raw.trails.features[0],
+          lit,
+          grooming: "classic",
+          path: [
+            [400, 300],
+            [400, 700],
+          ],
+        },
+      ];
+      raw.mountain.nightSkiing = { available: lit, source: "fixture" };
+      Object.assign(raw.mountain.cameras[0], {
+        target: [400, 444],
+        eye: [42, 37, 24],
+      });
+      window.map = mountSkiMap(document.querySelector("#host"), raw);
+      await map.ready;
+      map.set({
+        previous: true,
+        weather: "Clear",
+        layers: { lifts: false, trees: false, trails: false, places: false },
+      });
+    }, lit);
+    await groundOnly(ui.page);
+    const seen = [];
+    for (const minutes of [1170, 1380]) {
+      await ui.set({ minutes });
+      await ui.frames();
+      await ui.frames();
+      const { data } = await ui.shot(`machines ${lit} ${minutes}`);
+      let n = 0;
+      // Their lamps and paint are the only warm colors on a snowy night.
+      for (let i = 0; i < data.length; i += 4)
+        if (data[i] > data[i + 2] + 30) n++;
+      seen.push(n);
+    }
+    return seen;
+  };
+  const [evening, late] = await machines(true),
+    [dark] = await machines(false);
+  t.diagnostic(JSON.stringify({ evening, late, dark }));
+  assert.ok(dark > 50, "they start early without lights: " + dark);
+  assert.equal(evening, 0);
+  assert.ok(late > 50, "and come after the lights: " + late);
+  assert.deepEqual(ui.errors, []);
 });
 
 test("contour lines shape the overview and leave a close slope alone", async (t) => {
@@ -5672,7 +5957,8 @@ test("a dense stand draws each tree exactly once through bough transitions", asy
       8,
     ]);
     const gl = renderer.getContext();
-    const grove = forest(arrange(trees), gl);
+    const { loadSprays } = await import("/engine/astra/boughs.js");
+    const grove = forest({ ...arrange(trees), sprays: await loadSprays() }, gl);
     const camera = new T.OrthographicCamera(-half, half, half, -half, 1, 5000);
     camera.up.set(0, 0, -1);
     const scene = new T.Scene();
@@ -5686,9 +5972,12 @@ test("a dense stand draws each tree exactly once through bough transitions", asy
       );
       grove.shade(shader);
     };
-    scene.overrideMaterial = material;
+    const close = material.clone();
+    close.defines = { BOUGHS: 1 };
+    close.onBeforeCompile = material.onBeforeCompile;
     const pixels = new Uint8Array(size * size * 4);
     function crowns(batch) {
+      scene.overrideMaterial = batch === grove.hero ? close : material;
       const visible = grove.hero.visible;
       grove.group.visible = batch === grove.group;
       grove.hero.visible = batch === grove.hero;
@@ -5903,6 +6192,93 @@ test("3D water traces a narrow creek and a concave pond across the snow", async 
       if (Math.abs(moving.data[at] - wet.data[at]) > 4) glints++;
     }
   assert.ok(glints > 50, "creek glints move");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("3D water has its own width, goes under runs and freezes on high ground", async (t) => {
+  const ui = await openPage(t, { width: 800, height: 500 });
+  const river = [
+      [-60, -1900],
+      [-60, 1900],
+    ],
+    pond = (x) => [
+      [x, -30],
+      [x + 50, -30],
+      [x + 50, 30],
+      [x, 30],
+      [x, -30],
+    ];
+  const draw = async (name, height, features, trails = []) => {
+    await ui.page.evaluate(
+      async ({ height, features, trails }) => {
+        window.map?.destroy();
+        // The land falls sideways under the water, like a hillside.
+        const raw = resort(
+          {},
+          { ground: (x, z) => height - 0.02 * z + 0.2 * x, trees: () => 0 },
+        );
+        raw.mountain.elevation = { summit_m: 1000, base_m: 500 };
+        raw.streams.features = features;
+        raw.trails.features = trails;
+        raw.mountain.cameras = [
+          { name: "Water", target: [0, 0], eye: [0, 150, 0.01], width_m: 160 },
+        ];
+        window.map = mountSkiMap(document.querySelector("#host"), raw);
+        await map.ready;
+      },
+      { height, features, trails },
+    );
+    await groundOnly(ui.page);
+    await ui.set({
+      time: "Midday",
+      weather: "Clear",
+      layers: { trees: false, places: false, lifts: false, trails: false },
+    });
+    await ui.frames();
+    return ui.shot("kinds-" + name);
+  };
+  // Open water is much bluer than snow or ice.
+  const wet = ({ data }, x, y) => {
+    const at = (y * 800 + x) * 4;
+    return data[at + 2] > data[at] + 45 && data[at] < 110;
+  };
+  const count = (shot, [west, east], [north, south]) => {
+    let n = 0;
+    for (let y = north; y < south; y++)
+      for (let x = west; x < east; x++) n += wet(shot, x, y);
+    return n / (south - north);
+  };
+  const line = (extra) => ({ path: river, ...extra }),
+    west = [0, 400],
+    all = [60, 440];
+  const wide = await draw("wide", 520, [line({ kind: "river", width_m: 20 })]),
+    narrow = await draw("narrow", 520, [line({ kind: "river", width_m: 6 })]);
+  const [broad, slim] = [wide, narrow].map((shot) => count(shot, west, all));
+  assert.ok(slim > 15 && broad > 2.4 * slim, `${broad} px and ${slim} px wide`);
+  const run = {
+    id: "run",
+    name: "Run",
+    difficulty: "easy",
+    path: [
+      [-300, 0],
+      [300, 0],
+    ],
+  };
+  const creek = line({ kind: "canal", width_m: 7 }),
+    under = await draw("run", 520, [creek], [run]);
+  assert.ok(count(under, west, [235, 265]) < 1, "snow bridges it at the run");
+  assert.ok(count(under, west, [60, 130]) > 8, "and it opens beside it");
+  const buried = await draw("culvert", 520, [{ ...creek, underground: true }]);
+  assert.equal(count(buried, west, all), 0);
+  const lake = (x) => ({ kind: "lake", lake: true, path: pond(x) }),
+    low = await draw("low", 520, [lake(-25)]),
+    high = await draw("high", 900, [lake(-25)]);
+  const middle = (shot) => colorAt(shot, 400, 250, 20);
+  assert.ok(middle(low)[0] < 90, "open in the valley " + middle(low));
+  assert.ok(middle(high)[0] > 110, "frozen high up " + middle(high));
+  const dry = await draw("dry", 900, [{ ...creek, underground: true }]),
+    [snow, ice] = [middle(dry), middle(high)];
+  assert.ok(snow[0] - snow[2] > ice[0] - ice[2] + 8, `${snow} and ${ice}`);
   assert.deepEqual(ui.errors, []);
 });
 

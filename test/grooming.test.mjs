@@ -156,6 +156,31 @@ test("groomer follows the slope, reverses, rests with its clock and leaves at mi
   assert.equal(seen, 0);
 });
 
+test("skiers wear corduroy down through the day, and machines bring it back at night", async () => {
+  const { skiedOut } = await import("../engine/grooming.js");
+  for (const lit of [false, true]) {
+    // Fresh from late at night until the lifts open.
+    for (const hour of [0, 3, 6, 8, 8.5])
+      assert.equal(skiedOut(hour, lit), 0, `${hour}, lit: ${lit}`);
+    const day = [8.5, 10, 11, 12.5, 14, 15.5].map((h) => skiedOut(h, lit));
+    for (let k = 1; k < day.length; k++) assert.ok(day[k] > day[k - 1]);
+    const [midday, end] = [12.5, 15.5].map((h) => skiedOut(h, lit));
+    assert.ok(midday > 0.3 && midday < 0.7, "half gone at midday: " + midday);
+    assert.ok(end > 0.85 && end <= 1, "skied out at the end: " + end);
+    // A drag along the whole day never makes it jump.
+    for (let minute = 0; minute < 1440; minute += 5) {
+      const now = skiedOut(minute / 60, lit),
+        next = skiedOut(((minute + 5) % 1440) / 60, lit);
+      assert.ok(now >= 0 && now <= 1);
+      assert.ok(Math.abs(next - now) < 0.05, `${minute} min, lit: ${lit}`);
+    }
+  }
+  // People still ski under the lights when other mountains are groomed.
+  assert.ok(skiedOut(19.5, true) > 0.85);
+  assert.ok(skiedOut(19.5, false) < 0.4);
+  assert.equal(skiedOut(22, false), 0);
+});
+
 const along = (...path) => ({ path });
 /** Whether corduroy covers each of some points. */
 const covers = (field, points) => points.map(([x, z]) => field(x, z) !== null);

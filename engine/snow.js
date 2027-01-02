@@ -81,28 +81,43 @@ export const grainParsGLSL = `
  * Everything that the ground needs of them later is worked out here, as single
  * numbers. What the shader keeps for later takes up registers until then, and
  * with too many, phones move them to memory and back at every pixel. `map` has
- * the half size of the mask at `level`, see `woodsGLSL`.
+ * the half size of the mask at `level`, see `woodsGLSL`. `streamed` adds the
+ * shapes of the survey to the drift.
  */
-export const grainGLSL = (map, level) => `
+export const grainGLSL = (map, level, streamed) => `
  vec2 blown=downwind(loc.xz);
  vec4 grain=mix(EVEN,texture(grainMap,vec3(blown/14.3,0.)),shaped),swell=mix(EVEN,texture(grainMap,vec3(mat2(.985,.174,-.174,.985)*blown/89.,0.)),shaped);
- // Where needles are darker, how much of a blotch lies here, and woods beside it.
- float fleck=smoothstep(.2,.7,grain.a),scrap=smoothstep(0.,1.,.5*(grain.b+swell.b));
- float beside=textureLod(${map},uv0+(swell.ab-.5)*11./frame.x,${level}.).r;
+ // How much of a blotch lies here, where needles gather, how far tracks weave,
+ // and the woods beside this place.
+ float scrap=.27*grain.a+.53*swell.a+.2*grain.b,weave=swell.a;
+ float beside=textureLod(${map},uv0+(vec2(swell.a,grain.a)-.5)*11./frame.x,${level}.).r;
  // How far drifts turn from a sun that stands low in its own direction.
- vec2 lean=(1.5*(grain.rg-.50196)+1.7*(swell.rg-.50196))*(1.-smoothstep(1.,2.4,pixel));
- float drift=-1.5*dot(lean,downwind(normalize(vec3(toSun.x,.1*toSun.y,toSun.z)).xz));
- // How much wet snow shines toward the eye.
- float gloss=pow(1.-abs(dot(normalize(vViewPosition),normal)),3.5);
+ // Each size goes before its repeats would be close enough together to see.
+ vec2 lean=1.2*(grain.rg-.50196)*(1.-smoothstep(.15,.7,pixel))+1.45*(swell.rg-.50196)*(1.-smoothstep(.45,1.9,pixel));
+ float drift=-1.5*dot(lean,downwind(lowSun.xz));
+${streamed} // What shines toward the eye: wet snow in rain, and else the sun on snow and on
+ // single crystals. Each flashes from some sides only, and stands still while the
+ // eye does. Crystals go before they would be as large as several pixels.
+ vec3 eyeward=normalize(vViewPosition);
+ float shine;
+ if(rainAmount>0.){
+  shine=1.-abs(dot(eyeward,normal));
+  shine*=shine*shine;
+ }else{
+  float flash=abs(2.*fract(7.*grain.a+5.*swell.a+dot(normalize(cameraPosition-loc),vec3(31.,23.,17.)))-1.);
+  flash*=flash;
+  shine=max(dot(normal,normalize(eyeward+directionalLights[0].direction)),0.);
+  shine*=shine;shine*=shine;shine*=shine;
+  shine=sun*(1.-beside)*(.09*shine*(1.-smoothstep(.8,2.4,pixel))+clamp(22.*grain.b-21.,0.,1.)*flash*flash*(1.2+3.*shine)*smoothstep(.015,.035,pixel));
+ }
 `;
 
 /**
- * How much of the ground is needles and twigs under trees. Each texel of the
- * mask is a wood or is not, so close up it would show as squares. Its half size
- * holds plain averages in every texture format. Read those a little aside, and
- * let the blotches of the grain decide, place by place, whether needles or snow
- * lie there. On average that keeps the share of the mask, so nothing changes at
- * once on the way closer. `level` is where `map` has the half size.
+ * The ground under trees: a pool of cool shade on the snow, and needles in it.
+ * Each texel of the mask is a wood or is not, so close up it would show as
+ * squares. Its half size holds plain averages in every texture format. Read
+ * those a little aside, and let both fade out beside the trees. From farther
+ * away it is the mask itself. `level` is where `map` has the half size.
  */
 export const woodsGLSL = (map, level, texel) => `
 #define woodsNear(meters) textureLod(${map},uv0,log2(meters/${(texel * 2 ** (1 - level)).toFixed(4)})).r
@@ -112,26 +127,28 @@ export const woodsGLSL = (map, level, texel) => `
  if(stand>.1&&treesOn>0.){
   coarse=smoothstep(.7,1.7,pixel);
   wood=mix(beside,wood,coarse);
-  timber=max(smoothstep(mix(.55,.72,coarse),1.,wood)*smoothstep(.12,.4,stand),.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood));
-  float soft=.08+.42*smoothstep(.15,1.6,pixel),share=.87*timber,duff=smoothstep(scrap-soft,scrap+soft,share*(1.+2.*soft)-soft);
-  // A thin cover of snow lies around each patch, and trees shade the rest.
-  duff*=.72+.28*smoothstep(scrap,scrap+.45,share);
-  tone=mix(tone,shade*1.04,.5*(1.-coarse)*timber);
-  timber=mix(duff,timber,coarse);
+  float dense=smoothstep(.12,.4,stand);
+  timber=max(smoothstep(mix(.55,.72,coarse),1.,wood)*dense,.27*smoothstep(.4,.66,stand)*smoothstep(.2,.6,wood));
+  // Close up, trees throw a pool of cool shade on the snow that fades out beside
+  // them, and needles gather softly in it.
+  float pool=smoothstep(.08,.9,wood)*dense;
+  tone=mix(tone,shade*vec3(.66,.72,.8),.8*pool*(1.-coarse));
+  timber=mix(.8*pool*smoothstep(-.3,.34,wood-.45-scrap),timber,coarse);
  }
 `;
 
 /**
  * Sunlit snow is almost white and ground in shadow is even, so neither shows
  * small shapes by itself. Shade them by how far they turn from the slope that
- * they lie on, as if the sun stood low in the same direction. `streamed` adds
- * the shapes of the survey.
+ * they lie on, as if the sun stood low in the same direction.
  */
-export const driftGLSL = (streamed = "") => `
+export const driftGLSL = `
  float ripple=drift*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);
  float worn=.5-.5*smoothstep(.8,2.4,pixel);
-${streamed}
  // Almost white snow needs some shade before a slope in the sun can look brighter.
- tone=mix(tone,shade*.97,clamp(.1*sun*worn-ripple,0.,.82));
- tone+=clamp(ripple*.5,0.,.5)*(snow-shade)*(1.-.75*sun);
+ tone=mix(tone,shade,clamp(.16*sun*worn-ripple*(night?1.:1.+.75*sun),0.,.66));
+ // Crests in the shade catch the sky, and turn to the color of the sun only where
+ // it reaches them. Mixing the two outright would be gray.
+ tone+=clamp(ripple*.6,0.,.5)*mix(shade*vec3(.5,.62,.5),(snow-shade)*.5,smoothstep(.05,.7,sun+ripple*.3));
+ if(rainAmount==0.)tone+=(1.-timber)*shine*vec3(1.,.95,.86);
 `;

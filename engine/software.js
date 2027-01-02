@@ -8,6 +8,7 @@ export function software(canvas, state, place, pack, ui) {
   const { radius, size: n, dem: h, demScale, flags, height } = pack,
     { cameras } = pack.mountain,
     { $ } = ui,
+    wet = pack.water.filter((w) => !w.underground),
     lit = pack.trails.filter((t) => t.lit);
   const ctx = canvas.getContext("2d"),
     cover = document.createElement("canvas"),
@@ -47,7 +48,7 @@ export function software(canvas, state, place, pack, ui) {
         ctx.stroke();
       }
     }
-    if (state.layers.water) lines(pack.water, "#42bff5", 1.5);
+    if (state.layers.water) lines(wet, "#42bff5", 1.5);
     if (state.layers.places) lines(pack.buildings, "#ffe599", 2);
     if (state.style === 3) {
       lines(pack.roads, "#ffb462", 2);

@@ -55,8 +55,11 @@ canvas,
   width: 100%;
   height: 100%;
 }
-#map {
+/* Also names and pins, or a pinch on one would zoom the page. */
+main * {
   touch-action: none;
+}
+#map {
   cursor: grab;
 }
 #map:active {
@@ -1656,15 +1659,15 @@ a[role="button"] {
   background: #ffd28b;
   color: #22233b;
 }
-.beta textarea {
-  width: 100%;
-  background: #081628;
-  color: white;
-  border: var(--edge);
-  margin-top: 8px;
-  font: 11px var(--mono);
-  height: 80px;
-  user-select: text;
+/* "Confirm delete" is not where "Delete" was, so a double tap deletes nothing. */
+.beta .own {
+  display: flex;
+  gap: 6px;
+}
+:is(#feature, #lodge) .beta button.sure {
+  margin-left: auto;
+  background: #ffb3bd;
+  color: #3a1220;
 }
 #editor {
   background: linear-gradient(145deg, #233450, #10182c);

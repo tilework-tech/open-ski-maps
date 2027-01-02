@@ -2,7 +2,8 @@
 //
 //   node bench/close-up.mjs ../base .
 //
-// ONLY=peak,floor  DEVICE=desktop,mobile  TIMES=Midday,Night
+// ONLY=peak,floor  DEVICE=desktop,mobile  TIMES=Midday,Night,10:15
+// A time of the clock is one of the previous day.
 // TEXTURES=bc7,eac,plain chooses how the device holds the ground mask.
 // SNOW=usual,8,130 reports a depth in inches, and usual none. RUNS=1 shows runs.
 // OUT=.bench/close-up. SCENES=file.json replaces the list below.
@@ -100,8 +101,11 @@ async function visit(engine, id, kind, slug, names) {
               : window.opening,
           );
           map.camera(0);
+          const [, hour, minute] = /^(\d+):(\d+)$/.exec(time) ?? [];
           map.set({
-            time,
+            ...(hour
+              ? { previous: true, minutes: 60 * hour + +minute, time: "Live" }
+              : { previous: false, time }),
             weather: "Clear",
             layers: { trails: runs || !target },
           });
@@ -112,7 +116,7 @@ async function visit(engine, id, kind, slug, names) {
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(2500);
       const canvas = page.locator("#map"),
-        file = `${out}/${name}-${id}-${kind}-${time.toLowerCase().replaceAll(" ", "-")}${snow === "usual" ? "" : `-${snow}in`}-${engine}.png`;
+        file = `${out}/${name}-${id}-${kind}-${time.toLowerCase().replaceAll(/[ :]/g, "-")}${snow === "usual" ? "" : `-${snow}in`}-${engine}.png`;
       await page.evaluate(() => {
         const root = bench.root();
         if (root.querySelector("#bare")) return;
