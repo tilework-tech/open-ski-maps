@@ -3,7 +3,7 @@ import { deleteApp, getApps } from "firebase/app";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { startAccounts } from "../../web/src/account-service";
 import { startPosts, type Draft } from "../../web/src/posts";
-import { SETTINGS, emulated, empty, mails, put } from "./emulators";
+import { SETTINGS, all, emulated, empty, mails, put } from "./emulators";
 
 const real = globalThis.fetch;
 beforeEach(async () => {
@@ -41,6 +41,13 @@ const draft = (change: Partial<Draft> = {}): Draft => ({
   targetType: "mountain",
   ...change,
 });
+/** How many posts hold each name in the database, whatever the site shows. */
+const stored = async () => {
+  const counts: Record<string, number> = {};
+  for (const { handle } of await all("posts"))
+    counts[handle] = (counts[handle] ?? 0) + 1;
+  return counts;
+};
 const bodies = ({ posts }: { posts: { body: string }[] }) =>
   posts.map((p) => p.body);
 
@@ -78,20 +85,11 @@ test("a taken handle stops the sign-up before there is an account", async () => 
     (await accounts.signUp("bo@example.com", PASSWORD, "bo_skis")).handle,
   ).toBe("bo_skis");
 });
-test("of two people who want a handle at the same time, one gets it", async () => {
-  const first = await open();
-  await first.accounts.signUp("ada@example.com", PASSWORD, "ada_skis");
-  const results = await Promise.allSettled([
-    first.accounts.claim("powder"),
-    first.accounts.claim("powder"),
-  ]);
-  expect(results.some((r) => r.status === "fulfilled")).toBe(true);
-  expect(await first.posts.author("powder")).toBeTruthy();
-  const second = await member("bo_skis");
-  await expect(second.accounts.claim("powder")).rejects.toThrow(
-    "@powder is taken",
-  );
-  expect((await second.accounts.current())!.handle).toBe("bo_skis");
+test("a handle that somebody took leaves the one from before alone", async () => {
+  await member("powder");
+  const { accounts } = await member("bo_skis");
+  await expect(accounts.claim("powder")).rejects.toThrow("@powder is taken");
+  expect((await accounts.current())!.handle).toBe("bo_skis");
 });
 test("what goes wrong is said in plain words, and never whether an address has an account", async () => {
   const { accounts } = await member("ada_skis");
@@ -335,6 +333,7 @@ test("a rename that loses its signal halfway still counts, and every post shows 
   });
   expect((await ada.accounts.claim("ada_rides")).handle).toBe("ada_rides");
   vi.stubGlobal("fetch", stubbed);
+  expect(await stored()).toEqual({ ada_rides: 20, ada_skis: 3 });
   expect((await ada.accounts.current())!.handle).toBe("ada_rides");
   const { posts } = await ada.posts.page({ author: ada.me.uid }, undefined, 50);
   expect(posts).toHaveLength(23);
@@ -346,9 +345,10 @@ test("a new handle follows the author to old posts, and the old one is free agai
   for (let i = 0; i < 23; i++)
     await ada.posts.create(ada.me, draft({ body: "Run " + i }));
   expect((await ada.accounts.claim("ada_rides")).handle).toBe("ada_rides");
-  const all = await ada.posts.page({ author: ada.me.uid }, undefined, 50);
-  expect(all.posts).toHaveLength(23);
-  for (const { handle, createdAt, updatedAt } of all.posts) {
+  expect(await stored()).toEqual({ ada_rides: 23 });
+  const shown = await ada.posts.page({ author: ada.me.uid }, undefined, 50);
+  expect(shown.posts).toHaveLength(23);
+  for (const { handle, createdAt, updatedAt } of shown.posts) {
     expect(handle).toBe("ada_rides");
     expect(updatedAt).toBe(createdAt);
   }

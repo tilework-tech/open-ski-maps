@@ -9,20 +9,30 @@ import {
   type Page,
 } from "@playwright/test";
 import { distribution, groupService } from "../../fixtures/group-service.mjs";
-import { PROJECT, all, emulated, empty, mails, put } from "../emulators";
+import {
+  PROJECT,
+  all,
+  emulated,
+  empty,
+  mails,
+  put,
+  register,
+} from "../emulators";
 
 const SMALL = "saskadena-six",
   PASSWORD = "first tracks",
   proof = process.env.PROOF;
 if (proof) mkdirSync(proof, { recursive: true });
-const shot = async (page: Page, name: string) => {
+const shot = async (page: Page, name: string, settle = 0) => {
+  if (proof) await page.waitForTimeout(settle);
   if (proof)
     await page.screenshot({
       path: `${proof}/${name}-${test.info().project.name}.png`,
     });
 };
-const today = () =>
-  new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+/** The day at the mountains when a test starts, so that midnight changes nothing within it. */
+let started = "";
+const today = () => started;
 const dayBefore = (day: string) =>
   new Date(Date.parse(day) - 86400000).toISOString().slice(0, 10);
 
@@ -31,6 +41,9 @@ let site: ReturnType<typeof distribution>;
 let google: Map<Page, string[]>;
 test.beforeEach(async ({ context }) => {
   await empty();
+  started = new Date().toLocaleDateString("en-CA", {
+    timeZone: "America/New_York",
+  });
   google = new Map();
   site = distribution(
     groupService({
@@ -206,6 +219,28 @@ test("signing in says what is wrong, and a lost password gets a link", async ({
   await box.getByLabel("Password").fill(PASSWORD);
   await box.getByRole("button", { name: "Sign in with email" }).click();
   await expect(page.locator("#page .handle")).toHaveText("@ada_skis");
+});
+test("an account without a username chooses one before anything else", async ({
+  page,
+}) => {
+  // Like the first time with Google, or after somebody else was faster.
+  await register("ada@example.com", PASSWORD);
+  await page.goto("/m/" + SMALL);
+  await drawn(page);
+  await openNotes(page);
+  await panel(page).getByRole("button", { name: "Post shared note" }).click();
+  await dialog(page).getByRole("button", { name: "Sign in", exact: true }).click(); // prettier-ignore
+  await dialog(page).getByLabel("Email").fill("ada@example.com");
+  await dialog(page).getByLabel("Password").fill(PASSWORD);
+  await dialog(page).getByRole("button", { name: "Sign in with email" }).click(); // prettier-ignore
+  await expect(dialog(page)).toContainText("Choose a username");
+  await seed({ handle: "powder" });
+  await dialog(page).getByLabel("Username").fill("powder");
+  await dialog(page).getByRole("button", { name: "Save username" }).click();
+  await expect(dialog(page).getByRole("alert")).toContainText("@powder is taken"); // prettier-ignore
+  await dialog(page).getByLabel("Username").fill("ada_skis");
+  await dialog(page).getByRole("button", { name: "Save username" }).click();
+  await expect(dialog(page)).toContainText("Post shared note");
 });
 test("a password changes only with the current one", async ({ page }) => {
   await member(page);
@@ -453,12 +488,10 @@ test("shared notes stand on the map of a large mountain", async ({ page }) => {
   await expect(page.locator("#feature")).toContainText(
     "Thin cover and a hidden rock",
   );
-  await page.waitForTimeout(4000);
-  await shot(page, "killington-pin");
+  await shot(page, "killington-pin", 4000);
   await openNotes(page);
   await expect(panel(page).getByRole("article")).toHaveCount(3);
-  await page.waitForTimeout(500);
-  await shot(page, "killington-notes");
+  await shot(page, "killington-notes", 500);
   await panel(page)
     .getByRole("article")
     .nth(1)
@@ -541,6 +574,29 @@ test("the feed goes on page by page", async ({ page }) => {
     page.getByRole("button", { name: "Show older notes" }),
   ).toHaveCount(0);
 });
+test("a filter looks further back when the newest notes do not match, and tries again after an error", async ({
+  page,
+}) => {
+  // More than one step reads.
+  await Promise.all(
+    Array.from({ length: 260 }, (_, i) => seed({ body: `Near ${i}.` }, i + 10)),
+  );
+  await seed(
+    { body: "Far away.", mountainSlug: "alta", mountainName: "Alta" },
+    2000,
+  );
+  await page.goto("/feed");
+  const posts = page.locator("#page").getByRole("article");
+  await expect(posts).toHaveCount(20);
+  await page.locator("#page").getByLabel("Region", { exact: true }).selectOption("UT"); // prettier-ignore
+  await expect(page.locator("#page")).toContainText("Nothing among the newest notes"); // prettier-ignore
+  await page.route(/firestore/, (route) => route.abort());
+  await page.getByRole("button", { name: "Look further back" }).click();
+  await expect(page.locator("#page")).toContainText("That did not work");
+  await page.unroute(/firestore/);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(posts).toHaveText([/Far away/]);
+});
 test("people have pages, and an author edits and deletes in place", async ({
   page,
 }) => {
@@ -609,8 +665,8 @@ test("a map opens before anything of Firebase, never loads sign-in for a visitor
     }
   });
   page.on("request", (request) => files.push(new URL(request.url()).pathname));
-  await page.goto("/explore");
-  await page.waitForTimeout(1000);
+  await page.goto("/explore", { waitUntil: "networkidle" });
+  await expect(page.locator("#pins button").first()).toBeVisible();
   expect(
     files.filter((file) => /firebase|account|posts|feed/.test(file)),
   ).toEqual([]);

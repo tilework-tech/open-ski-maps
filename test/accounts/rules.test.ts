@@ -44,6 +44,8 @@ const as = (uid: string) =>
 const visitor = () =>
   env.unauthenticatedContext().firestore() as unknown as Firestore;
 const now = () => serverTimestamp();
+const dayFromNow = (days: number) =>
+  new Date(Date.now() + days * 86400000).toISOString().slice(0, 10);
 
 function claim(db: Firestore, uid: string, handle: string, user: object = {}) {
   const batch = writeBatch(db);
@@ -120,6 +122,16 @@ test("nobody takes a handle that is in use, or claims one for somebody else", as
   await assertFails(claim(as("bo"), "bo", "ada_skis"));
   await assertFails(claim(as("bo"), "cleo", "cleo"));
   await assertFails(claim(visitor(), "bo", "bo_skis"));
+});
+test("of two people who claim a handle at the same time, one gets it", async () => {
+  const results = await Promise.allSettled([
+    claim(as("ada"), "ada", "powder"),
+    claim(as("bo"), "bo", "powder"),
+  ]);
+  expect(results.map((r) => r.status).sort()).toEqual([
+    "fulfilled",
+    "rejected",
+  ]);
 });
 test.each(["ab", "a".repeat(21), "Ada", "ada-skis", "ada skis", "ädä"])(
   'the handle "%s" is refused',
@@ -223,7 +235,7 @@ test.each<[string, object]>([
   ["no mountain name", { mountainName: "" }],
   ["a date in words", { skiDate: "today" }],
   ["a day that does not exist", { skiDate: "2026-02-30" }],
-  ["a day in the far future", { skiDate: "2999-01-01" }],
+  ["a day after tomorrow", { skiDate: dayFromNow(3) }],
   [
     "a date that the author chose for the post",
     { createdAt: Timestamp.fromMillis(0) },
@@ -238,6 +250,11 @@ test.each<[string, object]>([
     ),
   );
   await assertFails(setDoc(doc(db, "posts", "post-1"), fields));
+});
+test("a note can be about today, where it is already tomorrow", async () => {
+  const db = await ada();
+  await assertSucceeds(post(db, { skiDate: dayFromNow(0) }, "today"));
+  await assertSucceeds(post(db, { skiDate: dayFromNow(1) }, "tomorrow"));
 });
 test("a body of 500 characters fits", async () => {
   await assertSucceeds(post(await ada(), { body: "x".repeat(500) }));

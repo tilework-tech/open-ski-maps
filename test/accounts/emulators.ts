@@ -89,3 +89,16 @@ export async function all(name: string): Promise<Record<string, string>[]> {
     ),
   );
 }
+
+/** An account in Firebase Auth alone, without a username. */
+export async function register(email: string, password: string) {
+  const response = await fetch(
+    `${AUTH}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=no-key`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ email, password }),
+    },
+  );
+  if (!response.ok) throw new Error("signUp answered " + response.status);
+}

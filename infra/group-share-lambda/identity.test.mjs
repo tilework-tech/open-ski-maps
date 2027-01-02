@@ -58,13 +58,18 @@ test.each([
   ['signed with a key that nobody published', () => tokenFor({}, { kid: 'stranger' })],
   ['with another algorithm in its header', () => tokenFor({}, { alg: 'HS256' })],
   ['without a signature', () => part({ alg: 'none', kid: 'first' }) + '.' + tokenFor().split('.')[1] + '.'],
-  ['whose text was changed', () => tokenFor().replace(/\.[^.]+\./, '.' + part({ sub: 'bo', aud: PROJECT }) + '.')],
+  // The header and the signature of one good token around the text of another.
+  ['whose text was changed', () => tokenFor().replace(/\.[^.]+\./, '.' + tokenFor({ sub: 'bo' }).split('.')[1] + '.')],
   ['that is no token', () => 'hello'],
   ['that is not JSON', () => 'a.b.c'],
   ['that is empty', () => ''],
   ['that is missing', () => undefined],
 ])('a token %s is refused', async (_, token) => {
   expect(await identity()(token())).toBeNull()
+})
+test('a clock that is half a minute behind Google still takes a fresh token', async () => {
+  const fresh = NOW / 1000 + 30
+  expect(await identity()(tokenFor({ iat: fresh, auth_time: fresh }))).toBe('ada')
 })
 test('the keys are asked for once, until they run out', async () => {
   const whoIs = identity()

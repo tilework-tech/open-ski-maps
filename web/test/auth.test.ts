@@ -122,11 +122,12 @@ test('an account without a username does not count as signed in', () => {
   accounts.remember({ uid: 'u1', handle: null })
   expect(accounts.person()).toBeUndefined()
 })
-test('a sign-out in another tab arrives here', () => {
+test.each(['one key', 'everything'])('a sign-out in another tab arrives here, when it clears %s', (what) => {
   const accounts = open()
   accounts.remember(account())
+  const key = localStorage.key(0)
   localStorage.clear()
-  window.dispatchEvent(new StorageEvent('storage', { key: null }))
+  window.dispatchEvent(new StorageEvent('storage', { key: what === 'one key' ? key : null }))
   expect(accounts.person()).toBeUndefined()
 })
 test.each(['{', '"x"', '{"uid":"u1","handle":"<b>"}', '{"uid":7,"handle":"ada"}'])('what the browser kept is not trusted: %s', (text) => {

@@ -168,7 +168,9 @@ test("text from other people stays text", (t) => {
 });
 
 test("posting from a card says what the note is about", (t) => {
-  const { card, button, asked, pack } = open(t);
+  const { card, button, asked, pack, tell } = open(t);
+  // The day that shows is the day of the note.
+  tell({ day: TODAY });
   button(card("bubble"), "Post shared note").click();
   assert.deepEqual(asked.at(-1), [
     "compose",

@@ -146,11 +146,35 @@ test('older notes come page by page', async () => {
 })
 test('a slow answer for one day never shows on another', async () => {
   posts = [post({ body: 'today' }), post({ body: 'yesterday', skiDate: YESTERDAY })]
+  let answer = () => {}
+  const { page } = store
+  const slow = vi.spyOn(store, 'page').mockImplementationOnce(async (...question) => {
+    await new Promise<void>((resolve) => (answer = resolve))
+    return page(...question)
+  })
   const { community, bodies } = visit()
   community.show(TODAY)
+  await vi.waitFor(() => expect(slow).toHaveBeenCalled())
   community.show(YESTERDAY)
   await settled(community)
+  answer()
+  await new Promise((r) => setTimeout(r, 5))
   expect(bodies()).toEqual(['yesterday'])
+  slow.mockRestore()
+})
+test('the same day is asked for again only after a minute', async () => {
+  const { community, bodies } = visit()
+  community.show(TODAY)
+  await settled(community)
+  posts = [post({ body: 'news' })]
+  community.show(TODAY)
+  await new Promise((r) => setTimeout(r, 5))
+  expect(reads).toBe(1)
+  const later = Date.now() + 61000
+  vi.spyOn(Date, 'now').mockReturnValue(later)
+  community.show(TODAY)
+  await vi.waitFor(() => expect(bodies()).toEqual(['news']))
+  vi.restoreAllMocks()
 })
 test('without a connection the map says so, and the notes come when it returns', async () => {
   posts = [post()]

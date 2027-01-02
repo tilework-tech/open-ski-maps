@@ -144,6 +144,31 @@ test("whoever started the group shares a position only while signed in, and frie
   );
 });
 
+test("a group from before there were accounts goes on for everybody", async () => {
+  const { call, db, wait } = service(),
+    roomId = "0123456789",
+    room = "/api/group/rooms/" + roomId;
+  db.items.set(roomId + "/#room", {
+    roomId: { S: roomId },
+    memberId: { S: "#room" },
+    slug: { S: "testberg" },
+    ttl: { N: String(Date.UTC(2027, 0, 10, 15) / 1000) },
+  });
+  const put = async () =>
+    (
+      await call("PUT", room + "/members/" + ada, {
+        token: adaToken,
+        body: spot,
+      })
+    ).status;
+  assert.equal(await put(), 200);
+  wait(20 * HOUR);
+  assert.equal(await put(), 200);
+  // That extended it.
+  wait(20 * HOUR);
+  assert.equal(await put(), 200);
+});
+
 test("people in a group see each other", async () => {
   const { put, see, roomId } = await withRoom();
   assert.equal((await put(ada, adaToken)).status, 200);
