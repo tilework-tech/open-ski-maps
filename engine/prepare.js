@@ -126,7 +126,7 @@ function reliefPixels({ flags, dem, demScale, size, spacing }, { nx, ny, nz }) {
 const BANK = 10;
 /**
  * Streams are drawn closer to the eye, so this much ground over them does not hide
- * them, and they may hang this high over a gully. Both are in display meters.
+ * them, and they may hang this high over low ground. Both are in display meters.
  */
 const OVER = 2,
   UNDER = 5;
