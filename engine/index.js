@@ -675,7 +675,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     styles[i][name] = value;
     pins[i].style.setProperty(name, value);
   }
-  function place(view, yaw, paths, range) {
+  function place(view, yaw, range) {
     const { project, projectLine } = view;
     if (!boxes) {
       const panel = ui.box(weatherPanel);
@@ -713,7 +713,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
           top < b.bottom + 4 &&
           bottom > b.top - 4,
       );
-    details.project(projectLine, paths, range, w, h);
+    details.project(projectLine, range, w, h);
     if (!gl) me.draw(project, range);
     const occupied = details.markers(project, sizeOf, w, h, controls),
       // Labels make room for friends and stakes, who do not count as labels.
