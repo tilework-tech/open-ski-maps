@@ -36,12 +36,13 @@ The [rules and indexes of Firestore](../docs/accounts.md#publish-the-rules) are 
    | `CLOUDFRONT_DISTRIBUTION_ID` | `DistributionId` |
    | `VITE_POSTHOG_KEY` | PostHog public project key. Without it, the site sends no analytics. |
    | `VITE_POSTHOG_HOST` | `https://us.i.posthog.com` |
-   | `VITE_FIREBASE_PROJECT_ID` | ID of the Firebase project. All four Firebase values come from the settings of its web app. |
+   | `VITE_FIREBASE_PROJECT_ID` | ID of the Firebase project. This value and the next three come from the settings of its web app. |
    | `VITE_FIREBASE_API_KEY` | Web API key |
    | `VITE_FIREBASE_AUTH_DOMAIN` | Domain for the Google window |
    | `VITE_FIREBASE_APP_ID` | ID of the web app |
+   | `VITE_FIREBASE_APP_CHECK_SITE_KEY` | Optional. Site key of reCAPTCHA v3 for App Check. Read [how to switch it on](../docs/accounts.md#roll-out-the-abuse-protections) before you set it. |
 
-   Without all four Firebase variables, the build has [no accounts and no shared notes](../docs/accounts.md#settings), and nobody can start a group. The workflow warns about each missing one.
+   Without all of the first four Firebase variables, the build has [no accounts and no shared notes](../docs/accounts.md#settings), and nobody can start a group. The workflow warns about each missing one of these, but not about the optional one.
 
 4. Add the stack output `DeployRoleArn` as the GitHub Actions repository secret `AWS_DEPLOY_ROLE_ARN`, never as a variable. It contains the AWS account ID, and the Actions logs of this repository are public. GitHub hides only secrets in them.
 
@@ -80,7 +81,7 @@ CloudFront sends `/api/ops/*` to a function that reads one resort's report on de
 CloudFront sends `/api/group/*` to a function that keeps the last position of friends who share a link. [Group sharing](../docs/group-sharing.md) explains the requests and the privacy rules.
 
 - **Access:** only this distribution can call the function. In AWS, the function can read and write its own table and its log, and nothing else. It also reads Google's public keys, to check who is signed in.
-- **Accounts:** only people with an [account](../docs/accounts.md) can start a group. The parameter `FirebaseProjectId` names the project and must match `VITE_FIREBASE_PROJECT_ID`. The function has the same default as the template, so the `deploy` workflow alone is enough to require sign-in. Another project needs a stack update with that parameter.
+- **Accounts:** only people with an [account](../docs/accounts.md) and a confirmed email address can start a group. The parameter `FirebaseProjectId` names the project and must match `VITE_FIREBASE_PROJECT_ID`. The function has the same default as the template, so the `deploy` workflow alone is enough to require both. Another project needs a stack update with that parameter.
 - **Load:** nothing is cached, so every request reaches the function. At most 20 copies of it run at once. The table is billed by request.
 - **Update:** the `deploy` workflow also publishes the `open-ski-maps-group-share` function code on pushes to `main`. It updates a function that the stack already has, and fails without one. Template or IAM changes still use step 2 of [Set up](#set-up).
 - **Check:** this asks for a group without signing in. The answer must be status 401 with "Sign in first", and nothing is stored. The log group is `/aws/lambda/open-ski-maps-group-share`.

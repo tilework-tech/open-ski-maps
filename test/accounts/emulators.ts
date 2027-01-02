@@ -42,6 +42,16 @@ export async function mails(): Promise<
   return (await response.json()).oobCodes ?? [];
 }
 
+/** Opens the newest link that confirms an email address, as its owner does. */
+export async function confirm(email: string) {
+  const mail = (await mails())
+    .filter((m) => m.email === email && m.requestType === "VERIFY_EMAIL")
+    .at(-1);
+  if (!mail) throw new Error("No link was sent to " + email);
+  const { ok, status } = await fetch(mail.oobLink);
+  if (!ok) throw new Error("The link answered " + status);
+}
+
 const value = (v: unknown): object =>
   typeof v === "number"
     ? { doubleValue: v }
@@ -50,10 +60,16 @@ const value = (v: unknown): object =>
       : Array.isArray(v)
         ? { arrayValue: { values: v.map(value) } }
         : { stringValue: String(v) };
-/** Writes a document past the rules, as an administrator does. */
-export async function put(path: string, fields: object) {
+/** Writes a document past the rules, as an administrator does. `only` keeps its other fields. */
+export async function put(path: string, fields: object, { only = false } = {}) {
+  const mask = only
+    ? "?" +
+      Object.keys(fields)
+        .map((name) => "updateMask.fieldPaths=" + name)
+        .join("&")
+    : "";
   const response = await fetch(
-    `${FIRESTORE}/v1/projects/${PROJECT}/databases/(default)/documents/${path}`,
+    `${FIRESTORE}/v1/projects/${PROJECT}/databases/(default)/documents/${path}${mask}`,
     {
       method: "PATCH",
       headers: {
@@ -72,6 +88,13 @@ export async function put(path: string, fields: object) {
       path + " answered " + response.status + " " + (await response.text()),
     );
 }
+/** Lets half a minute go by since the last post of a person. */
+export const pause = (uid: string) =>
+  put(
+    "postLimits/" + uid,
+    { lastPostAt: new Date(Date.now() - 31000) },
+    { only: true },
+  );
 /** All documents of a collection, as an administrator sees them. */
 export async function all(name: string): Promise<Record<string, string>[]> {
   const response = await fetch(

@@ -210,6 +210,12 @@
         "required": ["id", "name", "kind", "coordinates"]
       }
     },
+    "lodgeModels": {
+      "type": "array",
+      "description": "Source building IDs with a mesh in lodges.glb",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
     "lodges": {
       "type": "object",
       "description": "Changes by OSM building name or ID. null removes the lodge. For a building that OSM lacks in the United States, use lodge-ornl- and its BUILD_ID in USA Structures",

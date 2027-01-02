@@ -618,6 +618,23 @@ async function build() {
       hazards: encodeGrid(hazards, size),
     },
   };
+  if (config.lodgeModels?.length) {
+    const old = existing();
+    for (const id of config.lodgeModels) {
+      const path = (layer) => layer.buildings.find((b) => b.model === id)?.path;
+      if (
+        !old.lodgeModels ||
+        !path(pack.lodges) ||
+        JSON.stringify(path(old.lodges)) !== JSON.stringify(path(pack.lodges))
+      )
+        throw Error(
+          "Rebuild the lodge models for changed footprint " +
+            id +
+            " before publishing",
+        );
+    }
+    pack.lodgeModels = old.lodgeModels;
+  }
   // Other packs need not be readable, because a build may be there to repair them.
   if (readJson(join(packDir, "mountain.json"))?.detail) {
     warnings.push(...keepDetail(pack, readPack(packDir)));

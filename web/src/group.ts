@@ -1,4 +1,5 @@
 import type { Group, GroupMember, GroupState } from '../../engine/index.js'
+import { UNVERIFIED } from './auth'
 import { disconnected } from './offline'
 
 /** Friends see each other move about this often, in ms. */
@@ -44,7 +45,7 @@ interface Saved {
 type Identity = Required<Omit<Saved, 'owner'>> & Pick<Saved, 'owner'>
 /** The account of the visitor. Only whoever starts a group needs one. */
 interface Account {
-  /** Whether somebody is signed in, after asking for it if nobody is. */
+  /** Whether somebody with a confirmed email address is signed in, after asking for it if nobody is. */
   require(): Promise<boolean>
   /** An ID token, or undefined when nobody is signed in. */
   token(): Promise<string | undefined>
@@ -333,6 +334,7 @@ export function createGroup({ slug, signal, account }: { slug: string; signal: A
       if (signal.aborted || mine !== decision) return
       if (refusal(error) === 410) stop(ENDED)
       else if (refusal(error) === 401) tell({ phase: back, message: NO_ACCOUNT })
+      else if (refusal(error) === 422) tell({ phase: back, message: UNVERIFIED })
       else tell({ phase: back, message: OFFLINE })
     }
   }
