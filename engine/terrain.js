@@ -646,6 +646,7 @@ ${contourGLSL}`,
         ? (state.treeline ?? 0)
         : 0;
       const colors = groundColors(state.style, state.sky);
+      snow.tone(colors, state.style === 3);
       for (const name of COLORS)
         uniforms[name].value.fromArray(
           zones ? plainGround(colors[name], state) : colors[name],

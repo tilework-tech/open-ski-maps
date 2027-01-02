@@ -156,9 +156,10 @@ export function* bake() {
       const bent = x + 0.07 * sway(x, y) + 0.022 * curl(x, y);
       let high = 0.035 * drift(x, y) + 0.001 * crust(x, y);
       for (const [count, tall, much, where, edge] of waves) {
+        const there = step(-0.22, 0.24, where(x, y));
+        if (!there) continue;
         const at = bent * count + much * 2.4 * edge(x, y),
-          part = at - Math.floor(at),
-          there = step(-0.22, 0.24, where(x, y));
+          part = at - Math.floor(at);
         high +=
           tall *
           there *

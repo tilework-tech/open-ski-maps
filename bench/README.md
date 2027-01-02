@@ -31,14 +31,18 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 
 Corduroy now wears down through the day, close snow has sharper waves and glints, and the forest floor fades softly into the snow.
 
-| Software rendering, phone layout |   Before |    After |
-| -------------------------------- | -------: | -------: |
-| still.mjs, overview              | 243.7 ms | 241.1 ms |
-| still.mjs, woods                 | 419.6 ms | 420.7 ms |
-| still.mjs, snow                  | 337.9 ms | 334.8 ms |
-| still.mjs, corduroy              | 310.5 ms | 307.4 ms |
-| still.mjs, rock at Snowbird      | 261.6 ms | 264.0 ms |
-| Orbit frame, duel.mjs, 6 rounds  | 345.3 ms | 345.3 ms |
+| Software rendering, phone layout                |  Before |   After |
+| ----------------------------------------------- | ------: | ------: |
+| still.mjs, overview                             |  245 ms |  245 ms |
+| still.mjs, woods                                |  416 ms |  426 ms |
+| still.mjs, snow                                 |  347 ms |  348 ms |
+| still.mjs, corduroy                             |  322 ms |  324 ms |
+| still.mjs, rock at Snowbird                     |  263 ms |  270 ms |
+| Orbit frame, duel.mjs, 6 rounds                 |  347 ms |  351 ms |
+| Load to interactive, phone slowed 4×, 11 visits | 9480 ms | 9474 ms |
+| Page blocked during load                        | 1631 ms | 1540 ms |
+
+The first version of this shader had 180 more SPIR-V steps, and the page was blocked for about 150 ms longer during load. Four kinds of ridges now share one calculation with four numbers at once, and what is the same for a whole picture became uniforms.
 
 All numbers are medians, at Killington where no other mountain is named. [Phone shaders](#phone-shaders-1-january-2027) has the cost of the ground shader. No real phone was available.
 
@@ -101,9 +105,9 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | #112               |                2231 |         153 |            138 |
 | #115               |                2233 |        20.4 |              0 |
 | #117               |                2277 |        20.8 |              0 |
-| Now                |                2426 |        22.2 |              0 |
+| Now                |                2460 |        22.1 |              0 |
 
-The shader of the streamed ground went from 22.0 to 23.4 cycles, and still has no fills and 6 waves at once.
+The shader of the streamed ground went from 22.0 to 23.3 cycles, and still has no fills and 6 waves at once.
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 
