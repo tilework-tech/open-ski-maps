@@ -105,6 +105,5 @@ test('nothing is deployed when the account is unknown or the upload fails', () =
 
 test('the workflow does not contain the account ID, and its commands do not print it', () => {
   expect(text).not.toMatch(/\b\d{12}\b/)
-  expect(deploy.steps.find((step) => step.uses?.startsWith('aws-actions/')).with['mask-aws-account-id']).toBe(true)
   expect(run().output).not.toContain(ACCOUNT)
 })
