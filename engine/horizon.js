@@ -83,25 +83,36 @@ export function mend(heights, side, scale) {
 /** Replaces what is odd near the places in `found`. */
 function fill(heights, side, scale, found) {
   const bad = new Uint8Array(side * side),
-    near = (v, far) => [Math.max(0, v - far), Math.min(side - 1, v + far)];
+    // Spikes stand close together, and each place needs only one look.
+    seen = new Uint8Array(side * side),
+    low = (v, far) => Math.max(0, v - far),
+    high = (v, far) => Math.min(side - 1, v + far),
+    some = new heights.constructor(25);
+  /** The usual height within two places of one. */
+  const middle = (i, j) => {
+    const [w, e, n, s] = [low(i, 2), high(i, 2), low(j, 2), high(j, 2)];
+    let count = 0;
+    for (let b = n; b <= s; b++)
+      for (let a = w; a <= e; a++) {
+        const height = heights[b * side + a];
+        let at = count++;
+        for (; at && some[at - 1] > height; at--) some[at] = some[at - 1];
+        some[at] = height;
+      }
+    return some[count >> 1];
+  };
+  const spoil = (i, j) => {
+    for (let b = low(j, 1); b <= high(j, 1); b++)
+      for (let a = low(i, 1); a <= high(i, 1); a++) bad[b * side + a] = 1;
+  };
   for (const [x, z] of found) {
-    const [west, east] = near(x, REACH),
-      [north, south] = near(z, REACH);
-    for (let j = north; j <= south; j++)
-      for (let i = west; i <= east; i++) {
-        const some = [],
-          [w, e] = near(i, 2),
-          [n, s] = near(j, 2);
-        for (let b = n; b <= s; b++)
-          for (let a = w; a <= e; a++) some.push(heights[b * side + a]);
-        some.sort((a, b) => a - b);
-        const odd =
-          Math.abs(heights[j * side + i] - some[some.length >> 1]) * scale;
-        if (odd < ODD && !(i === x && j === z)) continue;
-        const [l, r] = near(i, 1),
-          [t, u] = near(j, 1);
-        for (let b = t; b <= u; b++)
-          for (let a = l; a <= r; a++) bad[b * side + a] = 1;
+    spoil(x, z);
+    for (let j = low(z, REACH); j <= high(z, REACH); j++)
+      for (let i = low(x, REACH); i <= high(x, REACH); i++) {
+        const k = j * side + i;
+        if (seen[k]) continue;
+        seen[k] = 1;
+        if (!(Math.abs(heights[k] - middle(i, j)) * scale < ODD)) spoil(i, j);
       }
   }
   const out = Float32Array.from(heights),

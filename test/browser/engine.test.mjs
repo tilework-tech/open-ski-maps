@@ -5140,6 +5140,34 @@ test("a groomed run is skied out through the day, first in its middle, until mac
   assert.deepEqual(ui.errors, []);
 });
 
+test("corduroy has fine grooves close up", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    shot = await mountRun(ui, [35, 300]);
+  await ui.set({ time: "Morning" });
+  /** How often a line down the picture turns from brighter to darker or back. */
+  const turns = ({ data, width }) => {
+    let count = 0;
+    for (let x = 300; x < 600; x += 10) {
+      let [low, high, up] = [255, 0, null];
+      for (let y = 150; y < 450; y++) {
+        const v = data[4 * (y * width + x)];
+        low = Math.min(low, v);
+        high = Math.max(high, v);
+        if (up !== true && v > low + 5)
+          [up, high, count] = [true, v, count + 1];
+        else if (up !== false && v < high - 5)
+          [up, low, count] = [false, v, count + 1];
+      }
+    }
+    return count / 30;
+  };
+  const [groomed, bare] = [turns(await shot(0, true)), turns(await shot(0, false))], // prettier-ignore
+    far = await shot(1, true);
+  t.diagnostic(JSON.stringify({ groomed, bare, far: turns(far) }));
+  assert.ok(groomed > 1.4 * bare, `${groomed} edges, and ${bare} without`);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("a few stray trees leave corduroy whole", async (t) => {
   const seen = [];
   for (const stray of [false, true]) {
@@ -5303,10 +5331,10 @@ test("bare snow has texture and no hard-edged blocks when seen close", async (t)
  */
 async function mountGround(
   ui,
-  { ground, flags, trees, eye = [0, 420, 60], runs = [] },
+  { ground, flags, trees, eye = [0, 420, 60], at = [500, 500], runs = [] },
 ) {
   await ui.page.evaluate(
-    async ([ground, flags, trees, eye, runs]) => {
+    async ([ground, flags, trees, eye, at, runs]) => {
       const { encodeGrid } = await import("/engine/pack.js"),
         read = (code) => (code ? (0, eval)(`(${code})`) : () => 0),
         raw = resort({}, { ground: read(ground), trees: read(trees) }),
@@ -5336,7 +5364,7 @@ async function mountGround(
       else raw.operations.today.closedTrails = [];
       raw.mountain.cameras[0] = {
         ...raw.mountain.cameras[0],
-        target: [500, 500],
+        target: at,
         eye,
         layers: [],
       };
@@ -5344,7 +5372,7 @@ async function mountGround(
       await map.ready;
       map.set({ time: "Midday", weather: "Clear", layers: { trails: false } });
     },
-    [ground, flags, trees, eye, runs].map((v) =>
+    [ground, flags, trees, eye, at, runs].map((v) =>
       typeof v === "function" ? v.toString() : v,
     ),
   );
@@ -7280,6 +7308,115 @@ for (const renderer of ["3d", "2d"])
     assert.ok(shape > 0.45 && shape < 0.95, "contrast: " + shape);
     assert.deepEqual(ui.errors, []);
   });
+
+/** The mean red, green and blue in part of a picture. */
+function tint({ data, width }, [left, top, wide, high]) {
+  const sum = [0, 0, 0];
+  for (let y = top; y < top + high; y++)
+    for (let x = left; x < left + wide; x++)
+      for (const c of [0, 1, 2]) sum[c] += data[4 * (y * width + x) + c];
+  return sum.map((v) => v / wide / high);
+}
+
+test("a slope in the shade takes warm light from the sunlit snow across the valley", async (t) => {
+  const seen = [];
+  // Two places on one mountain. The evening sun stands in the west, and both lie in
+  // the shade of a slope that falls to the east. Only the one in the south has
+  // another slope across from it.
+  for (const z of [-1200, 1000]) {
+    const ui = await openPage(t, { width: 900, height: 600 });
+    await mountGround(ui, {
+      ground: (x, z) =>
+        600 +
+        0.6 * Math.max(0, 700 - x) +
+        (z > 0 ? 0.6 * Math.max(0, x - 800) * Math.min(1, z / 200) : 0),
+      trees: () => 0,
+      at: [500, z],
+      eye: [190, 160, 40],
+    });
+    await ui.set({ time: "Golden Hour" });
+    await ui.frames();
+    seen.push(tint(await ui.shot("slope at " + z), [350, 200, 200, 200]));
+    assert.deepEqual(ui.errors, []);
+  }
+  t.diagnostic(JSON.stringify(seen));
+  const [[red, , blue], [lit, , cool]] = seen;
+  assert.ok(red < blue, "the slope lies in the shade");
+  assert.ok(lit > red + 8, `red ${red} alone and ${lit} in the valley`);
+  assert.ok(lit - red > 1.5 * (cool - blue), "the light is that of the sun");
+});
+
+test("snow shines toward a low sun and is dull on the other side", async (t) => {
+  const seen = [];
+  for (const side of [1, -1]) {
+    const ui = await openPage(t, { width: 900, height: 600 });
+    // Almost along flat snow, with the evening sun ahead and then behind.
+    await mountGround(ui, { ground: () => 600, trees: () => 0, eye: [260 * side, 34, 105 * side] }); // prettier-ignore
+    await ui.set({ time: "Golden Hour" });
+    await ui.frames();
+    seen.push(
+      tint(await ui.shot("sheen " + seen.length), [150, 250, 600, 200]),
+    );
+    assert.deepEqual(ui.errors, []);
+  }
+  t.diagnostic(JSON.stringify(seen));
+  const [ahead, behind] = seen.map(([r, g, b]) => (r + g + b) / 3);
+  assert.ok(ahead > behind + 8, `${ahead} ahead and ${behind} behind`);
+  // A sheen is not a mirror.
+  assert.ok(seen[0][2] < 250, "blue is not clipped: " + seen[0][2]);
+});
+
+test("a cliff far away has beds of rock, and no pattern that repeats", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  // 52 degrees, all of it rock, from 1.6 km away.
+  await mountGround(ui, {
+    ground: (x) => 600 + 1.28 * (x + 2000),
+    eye: [-1250, 700, 0],
+  });
+  const { data, width } = await ui.shot("far cliff"),
+    [left, top, wide, high] = [200, 150, 500, 300],
+    at = (x, y) => data[4 * ((top + y) * width + left + x) + 1],
+    mean = (list) => list.reduce((a, b) => a + b) / list.length,
+    spread = (list) => {
+      const middle = mean(list);
+      return Math.sqrt(mean(list.map((v) => (v - middle) ** 2)));
+    };
+  const rows = Array.from({ length: high }, (_, y) =>
+      Array.from({ length: wide }, (_, x) => at(x, y)),
+    ),
+    columns = Array.from({ length: wide }, (_, x) =>
+      mean(rows.map((r) => r[x])),
+    ),
+    dark = mean(rows.flat());
+  assert.ok(dark < 130, "it is rock: " + dark);
+  /** How alike the picture is to itself so many pixels to the side. */
+  const alike = (step) => {
+    let both = 0,
+      own = 0;
+    for (const row of rows) {
+      const middle = mean(row);
+      for (let x = 0; x < wide - step; x++) {
+        both += (row[x] - middle) * (row[x + step] - middle);
+        own += (row[x] - middle) ** 2;
+      }
+    }
+    return both / own;
+  };
+  // Beds are long, so a picture is like itself for a while. It repeats where it
+  // becomes more alike again farther on.
+  let most = 0,
+    least = 1;
+  for (let step = 1; step < 200; step++) {
+    const now = alike(step);
+    least = Math.min(least, now);
+    most = Math.max(most, now - least);
+  }
+  const beds = spread(rows.map(mean)) / spread(columns);
+  t.diagnostic(JSON.stringify({ most, beds, dark }));
+  assert.ok(most < 0.25, "it repeats: " + most);
+  assert.ok(beds > 1, "rows differ more than columns: " + beds);
+  assert.deepEqual(ui.errors, []);
+});
 
 test("open snow keeps its relief in soft light", async (t) => {
   const ui = await openPage(t, { width: 900, height: 600 });

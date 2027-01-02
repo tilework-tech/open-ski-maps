@@ -47,6 +47,41 @@ On a phone, the shader of the ramps takes 5.9 cycles (Mali-G57) and has no regis
 
 The first version looked for ways off the decks while the map loaded, which took 500 ms more on the slowed phone. That now waits for idle time. The shader of the ramps compiles with that of the ground. No real phone was available.
 
+## Light in the shade, beds of rock and fine corduroy, 2 January 2027
+
+Shade now gets light from the sky and from sunlit snow around it. Snow has a sheen toward a low sun, distant rock shows beds, and close corduroy has fine grooves. The table shows the ground shaders, as in [Phone shaders](#phone-shaders-1-january-2027), whose numbers are from before this change.
+
+| Ground shader                     | Before | After |
+| --------------------------------- | -----: | ----: |
+| Mali-G57 cycles, near             |   22.2 |  22.3 |
+| Mali-G57 cycles, streamed         |   23.5 |  23.6 |
+| Adreno 630 instructions, near     |   2476 |  2539 |
+| Adreno 630 instructions, streamed |   2510 |  2669 |
+| Register spills and fills         |      0 |     0 |
+
+Adreno still runs 6 waves at once. The texture unit of the Mali goes from 6.0 to 6.75 cycles, and arithmetic (FMA) stays the limit. What is the same for every pixel moved to uniforms, and the broad patches of the near ground come from a texture.
+
+| Medians, phone layout                |  Before |   After |
+| ------------------------------------ | ------: | ------: |
+| Until ready, opening.mjs, Killington | 3397 ms | 3328 ms |
+| Until ready, opening.mjs, Snowbird   | 2228 ms | 2417 ms |
+| Until ready, opening.mjs, Alyeska    | 2828 ms | 2725 ms |
+| Orbit frame, duel.mjs                |  317 ms |  317 ms |
+| The same, engines in the other order |  451 ms |  381 ms |
+
+- The differences are noise. An earlier run of each had Killington 191 ms slower, Snowbird 41 ms faster and Alyeska 116 ms faster.
+- In still.mjs, snow and corduroy take about as long as before. Overviews were noisy: in four of seven runs the version that was opened first took 33 to 56% longer, whichever it was, and the other three differed by at most 5%. A picture full of rock took 9% longer, the median of seven runs from 2% less to 14% more.
+- On lod-sweep.mjs, the worst step is 1.46% of the picture on a cliff (1.49% before) and 0.99% on a groomed run (the same before).
+- The light in the shade takes the worker 18 to 25 ms here. Its RMS error is 0.023 against a march in 180 directions on test ground. The worker saves time elsewhere and makes the same bytes: it looks at each place around a false spike once, and allocates less.
+- GPU textures at Killington under clouds go from 55.5 to 55.7 MB, so the limit in [performance.test.mjs](../test/browser/performance.test.mjs) went from 55.6 to 55.8 MB.
+- No real phone was available.
+
+Tried and dropped:
+
+- **Parallax on rock within 120 m.** It took 0.80 Mali cycles and 2 more reads, and still pictures showed no depth.
+- **Parallax on corduroy, by calculation.** It took 0.28 cycles and changed nothing visible.
+- **A finer grid for the light in the shade.** 401 places a side, 20 m apart, took 71 ms and changed the light by less than 1%.
+
 ## Smooth edges, steady glow and half the light buffer, 2 January 2027
 
 The ground now takes 4 bytes of light per pixel instead of 8. The glow has a chain of its own, and one pass puts the picture on the canvas. Once the view rests, the ground is drawn 8 more times from an eye that stands a part of a pixel off, and the average of all nine stays.
@@ -217,7 +252,7 @@ Stakes first compiled behind the loading cover, which made a start in Backcountr
 
 ## Shaders on phones
 
-Run [phones.mjs](phones.mjs) before and after any change to the ground, forest or sky shaders. The report includes the fragment programs of each ground pass and of the sky, and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
+Run [phones.mjs](phones.mjs) before and after any change to the ground, forest or sky shaders. The report includes the fragment programs of each ground pass and of the sky, and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel. The script exits with 1 when any shader spills or stores, or when a ground shader takes more than 25 Mali cycles.
 
 ```sh
 # Debian: build-essential meson ninja-build flex bison pkg-config python3-mako libdrm-dev

@@ -157,20 +157,16 @@ export function cut({
   for (let j = 0; j <= last; j += root)
     for (let i = 0; i <= last; i += root) need[j * size + i] = Infinity;
   const step = least / PER_LEAST,
-    bins = new Uint32Array(BINS),
-    wanted = [];
+    bins = new Uint32Array(BINS);
   for (let k = 0; k < need.length; k++)
-    if (need[k] >= least) {
-      bins[Math.min(BINS - 1, need[k] / step) | 0]++;
-      wanted.push(k);
-    }
+    if (need[k] >= least) bins[Math.min(BINS - 1, need[k] / step) | 0]++;
   let bin = BINS - 1;
   for (let sum = bins[bin]; bin > PER_LEAST; bin--) {
     sum += bins[bin - 1];
     if (sum > most) break;
   }
   const limit = bin * step;
-  for (const k of wanted) if (need[k] >= limit) plan[k] |= NODE;
+  for (let k = 0; k < need.length; k++) if (need[k] >= limit) plan[k] |= NODE;
   return { plan, size, tile, root };
 }
 /**
@@ -225,8 +221,10 @@ export function drawnLevels({ plan, size }, heights, [unit, base]) {
     for (let i = 0; i < size; i++, k++) {
       let falls = (i + j + 1) & 1;
       if (plan[k] & TURNED_SQUARE) {
-        const [a, b] = falls ? [k + 1, k + size] : [k, k + size + 1];
-        if (plan[a] & plan[b] & NODE) falls = 1 - falls;
+        const turned = falls
+          ? plan[k + 1] & plan[k + size]
+          : plan[k] & plan[k + size + 1];
+        if (turned & NODE) falls = 1 - falls;
       }
       levels[k] = (((heights[k] - low) * per + 0.5) << 1) | falls;
     }

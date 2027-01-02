@@ -33,8 +33,9 @@ export const bumpsGLSL = `
  float pixel=length(vViewPosition)*abs(dFdx(vViewPosition.x/vViewPosition.z));
  vec3 even=(vec4(normal,0.)*viewMatrix).xyz,up=even;
  up.xz+=vec2(bump(cells>>4,share),bump(cells>>9,share))*(1.-smoothstep(8.,24.,pixel));
- up=normalize(vec3(up.xz,sqrt(max(.01,1.-dot(up.xz,up.xz)))).xzy);
- normal=normalize((viewMatrix*vec4(up,0.)).xyz);
+ // Both stay as long as 1.
+ up.y=sqrt(max(.01,1.-dot(up.xz,up.xz)));
+ normal=(viewMatrix*vec4(up,0.)).xyz;
  // Finish with the cells and normals early. What waits until the end takes up
  // registers until then, and phones have few.
  vec3 steep=warnings(cells,share);
@@ -68,7 +69,7 @@ export const rockParsGLSL = `
   float steep=degrees(atan(sqrt(climb),run))+4.*cliff-keeps;
   if(steep<33.)return vec4(0.);
   float start=smoothstep(33.,37.,steep),fray=11.*(blot.x-.5)+13.*(blot.y-.5),edge=min(.9+1.6*pixel,3.5);
-  if(steep-36.5+(fray+16.)*start<-edge)return vec4(0.);
+  if(steep-36.5+(fray+19.)*start<-edge)return vec4(0.);
   // Read it from the side that the slope faces, and from both in between.
   float side=abs(up.x)-abs(up.z),much=smoothstep(-.06,.06,side);
   const vec2 dip=vec2(.16,-.11);
@@ -81,17 +82,24 @@ export const rockParsGLSL = `
   if(much>0.)other=broken(vec2(at.z,high),right.zy,down.zy);
   vec3 lean=mix(vec3(cut.rg-.50196,0.),vec3(0.,other.gr-.50196),much);
   cut=mix(cut,other,much);
+  // Beds run through the whole mountain, each as long as a cliff. From afar they
+  // take over from the broken stone, which would show that it repeats.
+  vec4 bed=mix(EVEN,textureLod(grainMap,vec3((at.x+at.z)/810.,high/230.,1.),log2(pixel)+.3),shaped);
+  float afar=smoothstep(.4,2.6,pixel);
+  cut.ba=mix(cut.ba+.5*(bed.ba-.5),bed.ba+.5*(cut.ba-.5),afar);
+  lean.xz*=1.-.8*afar;
+  lean.y+=(bed.g-.50196)*(.4+.6*afar);
   float free=steep-36.5+(fray+24.*(cut.b-.5)+.5)*start,bare=smoothstep(-edge,edge,free);
   if(bare<=0.)return vec4(0.);
   // Only what turns a face to the side tilts it.
   lean-=up*dot(lean,up);
   vec3 face=normalize(up-7.*lean);
   // The light of the sun is already shaded. Turn it to each face.
-  float lit=clamp(sun*max(dot(face,toSun),0.)/max(dot(up,toSun),.25),0.,1.);
+  float lit=clamp(sun*dot(face,toSun)/max(dot(up,toSun),.25),0.,1.);
   vec3 tone=mix(shade*vec3(.44,.41,.42),snow*vec3(.35,.375,.43),lit);
   // Faces keep their form in the shade too, where the sky lights what looks up.
-  tone*=1.+.6*dot(face-up,normalize(vec3(toSun.x,.9,toSun.z)));
-  tone*=(.3+1.3*cut.a)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),blot.y);
+  tone*=1.+.6*dot(face-up,skyward.xyz);
+  tone*=(.19+1.3*cut.a+.22*cut.b)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),blot.y);
   float close=1.-smoothstep(.6,1.8,pixel);
   // Wind leaves snow where the rock looks up, and rock is darker beside it.
   float settled=smoothstep(.1,.3,face.y-up.y+.3*(.5-cut.b))*(1.-smoothstep(46.,62.,steep))*close;

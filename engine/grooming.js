@@ -556,15 +556,14 @@ export function corduroy(pack) {
 }
 
 // `ridges` gives the lit and shaded sides of four kinds of ridges at once, which
-// are `size` m apart. `light` points to the sun from across the run. The contrast
-// goes before a pixel holds half a ridge.
+// are `size` m apart. `turned` is how high over the snow the sun stands, as seen
+// along the run. The contrast goes before a pixel holds half a ridge.
 export const ribsParsGLSL = `
  uniform highp isampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed; uniform float skied; uniform vec3 ribTint;
  // The rest of a negative whole number is undefined, so move them all above 0.
  int ribAt(ivec2 cell){return texelFetch(ribs,(cell+${side * 64})%${side},0).r;}
- vec4 ridges(vec4 across,vec4 size,vec2 light,vec4 footprint){
-  vec4 turn=across*6.2832/size,fine=footprint/size;
-  vec4 side=cos(turn)*light.x+sin(turn)*light.y;
+ vec4 ridges(vec4 across,vec4 size,float turned,vec4 footprint){
+  vec4 fine=footprint/size,side=cos(across*6.2832/size-turned);
   vec4 crisp=.3+.9*smoothstep(.02,.16,fine);
   crisp*=crisp;
   return side*sqrt((1.+crisp)/(side*side+crisp))*(1.-smoothstep(.22,.46,fine));
@@ -598,15 +597,19 @@ export const groomedGLSL = `
    *inside.x*inside.y*(1.-smoothstep(${SEEN - 500}.,${SEEN}.,dist));
   rock.a*=1.-groomed;
   if(groomed>0.){
-   vec2 light=normalize(vec2(.45,dot(slope,toSun.xz)));
+   // Close to the arctangent of light / .45.
+   float light=dot(slope,toSun.xz);
+   light*=2.04/(.775+abs(light));
    // Ridges join into wider ones, and those into the lanes of the machines, as
-   // they grow small.
+   // they grow small. Close up there are the fine grooves of the tiller. They take
+   // the place of the lanes, which are faint by then and go first.
+   bool fine=footprint<.23;
    float near=1.-smoothstep(.2,.42,footprint/2.),middle=1.-smoothstep(.2,.42,footprint/4.);
    // Most people ski down the middle, so corduroy lasts along the edges. It goes
    // in patches, and what is left are tracks that weave down the run.
    float gone=clamp(skied*(1.5-.85*smoothstep(5.,22.,abs(across))+.9*(scrap-.5)),0.,1.);
-   vec4 much=vec4(vec3(.24,mix(.32,.07,near),mix(.44,.12,middle))*(1.-.94*gone),.42*gone*smoothstep(.3,.7,scrap));
-   pattern=dot(much,ridges(vec4(vec3(across),across+6.*weave),vec4(2.,4.,12.,3.4),light,footprint*vec4(1.,1.,1.,1.5)));
+   vec4 much=vec4(vec3(.24,mix(.32,.07,near),fine?.2:mix(.44,.12,middle)*smoothstep(.23,.5,footprint))*(1.-.94*gone),.42*gone*smoothstep(.3,.7,scrap));
+   pattern=dot(much,ridges(vec4(vec3(across),across+6.*weave),vec4(2.,4.,fine?.5:12.,3.4),light,footprint*vec4(1.,1.,1.,1.5)));
    groomed*=1.-.76*gone;
   }
  }
