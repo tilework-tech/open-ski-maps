@@ -3,20 +3,23 @@
 import * as T from "three";
 import { swap } from "./shader.js";
 
-// Keep the village snow, masonry, shadow and fog paths. Only the vertical
-// boards and the horizontal grain left by concrete formwork differ.
+// The finish byte selects vertical boards or horizontal formwork.
+// Blue-grey swatches also pick up the village metal seams and gloss.
 function finishes(source) {
   return swap(
     source,
     "outgoingLight*=paint;",
     `
-    vec2 board=vec2((site.x+site.z*.71)*2.7,site.y*2.3);
-    vec2 fine=1.-smoothstep(vec2(.12),vec2(.8),fwidth(board));
-    vec2 edge=smoothstep(vec2(.39),vec2(.49),abs(fract(board)-.5));
-    vec2 grain=fract(floor(board)*.618)-.5;
+    // Blue-grey zinc, slate and steel are colder than the timber swatches.
+    metal=step(paint.r+.012,paint.b)*(1.-cap);
+    bool wood=vColor.a<.5;
+    float board=wood?(site.x+site.z*.71)*2.7:site.y*2.3;
+    float filterWidth=saturate(1.18-1.47*fwidth(board));
+    float edge=saturate(10.*abs(fract(board)-.5)-3.9);
+    float tint=fract(floor(board)*.618)-.5;
     if (vColor.a>.2 && vColor.a<.8) {
-      vec2 shade=fine*(grain*.18-edge*.32);
-      paint*=1.+(vColor.a<.5?shade.x:shade.y*.62);
+      paint*=1.+filterWidth*(tint*.18-edge*.32)*(wood?1.:.62);
+      alpha=wood?.56:.78;
     }
     outgoingLight*=paint;
   `,
@@ -140,6 +143,34 @@ function floor(path, surface) {
   return { y: high - 0.35, low };
 }
 
+// Index the corners of snow lips and lower window edges once per model.
+// The 3 x 2 x 3 m cells cover the reach of a deck or projecting eave.
+function overhangs(data, rgba, count, panes) {
+  const lips = new Set(),
+    sills = new Set();
+  const row = 1024,
+    level = row * row;
+  const key = (x, y, z) =>
+    Math.round(x / 3) + row * Math.round(z / 3) + level * Math.round(y / 2);
+  for (let i = 0; i < count + panes * 4; i++) {
+    if (i < count ? rgba[i * 4 + 2] < 204 : (i - count) % 4 > 1) continue;
+    const cell = key(
+      data[6 * i] * UNIT,
+      data[6 * i + 1] * UNIT,
+      data[6 * i + 2] * UNIT,
+    );
+    const marks = i < count ? lips : sills;
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dz = -1; dz <= 1; dz++) marks.add(cell + dx + row * dz);
+  }
+  return (x, y, z, blue) => {
+    const cell = key(x, y, z);
+    if (sills.has(cell) || sills.has(cell + level)) return 0;
+    if (blue < 204 && (lips.has(cell) || lips.has(cell + level))) return 2;
+    return 1;
+  };
+}
+
 function place(
   { name, x, z, path, data, colors, solid, count, panes },
   surface,
@@ -163,10 +194,29 @@ function place(
       );
   }
   check(Number.isFinite(depth) && y - depth < 250);
-  for (let i = 1; i < positions.length; i += 4)
-    if (positions[i] === FOOT) positions[i] = Math.floor((depth - y) / UNIT);
+  const light = overhangs(data, rgba, count, panes);
+  for (let i = 0; i < positions.length; i += 4) {
+    if (positions[i + 1] === FOOT)
+      positions[i + 1] = Math.floor((depth - y) / UNIT);
+    const u = positions[i] * UNIT,
+      v = positions[i + 2] * UNIT,
+      h = positions[i + 1] * UNIT;
+    const clearance = y + h - surface(x + u, z + v);
+    // Signed height at 1/32 m, with two low bits for shelter and spill.
+    positions[i + 3] =
+      4 * T.MathUtils.clamp(Math.round(clearance * 32), -8192, 8191) +
+      light(u, h, v, rgba[i + 2]);
+  }
   const geometry = new T.BufferGeometry();
-  geometry.setAttribute("position", new T.BufferAttribute(positions, 4));
+  const vertices = new T.InterleavedBuffer(positions, 4);
+  geometry.setAttribute(
+    "position",
+    new T.InterleavedBufferAttribute(vertices, 4, 0),
+  );
+  geometry.setAttribute(
+    "gradePair",
+    new T.InterleavedBufferAttribute(vertices, 2, 2),
+  );
   geometry.setAttribute("color", new T.BufferAttribute(rgba, 4, true));
   geometry.setIndex(new T.BufferAttribute(solid.slice(), 1));
   const mesh = new T.Mesh(geometry, paint);
