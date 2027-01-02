@@ -1,0 +1,113 @@
+rules_version = '2';
+
+// Everything that the browser may do with accounts, shared notes and reports. docs/accounts.md
+// explains the data, and test/accounts/rules.test.ts asks these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isMe(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+    function user(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+    function username(handle) {
+      return /databases/$(database)/documents/usernames/$(handle);
+    }
+    function isText(value, longest) {
+      return value is string && value.size() <= longest && value.trim().size() > 0;
+    }
+
+    // A handle belongs to one person. It comes and goes only together with the profile that names it.
+    match /usernames/{handle} {
+      allow get: if true;
+      allow create: if isMe(request.resource.data.uid)
+        && handle.matches('[a-z0-9_]{3,20}')
+        && request.resource.data.keys().hasOnly(['uid', 'createdAt'])
+        && request.resource.data.createdAt == request.time
+        && getAfter(user(request.auth.uid)).data.handle == handle;
+      allow delete: if isMe(resource.data.uid)
+        && getAfter(user(request.auth.uid)).data.handle != handle;
+    }
+
+    match /users/{uid} {
+      function isProfile() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['handle', 'createdAt', 'updatedAt'])
+          && data.keys().hasOnly(['handle', 'displayName', 'createdAt', 'updatedAt'])
+          && (!('displayName' in data) || isText(data.displayName, 50))
+          && data.updatedAt == request.time
+          && getAfter(username(data.handle)).data.uid == uid;
+      }
+      allow get: if true;
+      allow create: if isMe(uid) && isProfile() && request.resource.data.createdAt == request.time;
+      allow update: if isMe(uid) && isProfile()
+        && request.resource.data.createdAt == resource.data.createdAt
+        && (request.resource.data.handle == resource.data.handle
+          || !existsAfter(username(resource.data.handle)));
+    }
+
+    match /posts/{postId} {
+      function isDay(day) {
+        // A day that does not exist is an error here, which refuses the post.
+        return day is string && day.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
+          && timestamp.date(int(day[0:4]), int(day[5:7]), int(day[8:10])) <= request.time + duration.value(1, 'd');
+      }
+      function isPlace(at) {
+        return at is list && at.size() == 2
+          && at[0] is number && at[0] >= -90 && at[0] <= 90
+          && at[1] is number && at[1] >= -180 && at[1] <= 180;
+      }
+      function isTarget(data) {
+        return (data.targetType == 'mountain' && !('targetId' in data) && !('targetName' in data) && !('coordinates' in data))
+          || (data.targetType == 'pin' && !('targetId' in data) && !('targetName' in data) && isPlace(data.coordinates))
+          || (data.targetType in ['trail', 'lift', 'lodge'] && isText(data.targetId, 200)
+            && (!('targetName' in data) || isText(data.targetName, 200)) && !('coordinates' in data));
+      }
+      // What an author can change later.
+      function isWritten(data) {
+        return isText(data.body, 500)
+          && data.category in ['conditions', 'hazard', 'powder', 'park', 'vibe', 'note']
+          && isDay(data.skiDate);
+      }
+      function hasMyHandle() {
+        return request.resource.data.handle == getAfter(user(request.auth.uid)).data.handle;
+      }
+
+      allow get: if true;
+      allow list: if request.query.limit <= 50;
+      allow create: if isMe(request.resource.data.authorId)
+        && request.resource.data.keys().hasAll(['authorId', 'handle', 'mountainSlug', 'mountainName', 'skiDate', 'body', 'category', 'targetType', 'createdAt', 'updatedAt'])
+        && request.resource.data.keys().hasOnly(['authorId', 'handle', 'mountainSlug', 'mountainName', 'skiDate', 'body', 'category', 'targetType', 'targetId', 'targetName', 'coordinates', 'createdAt', 'updatedAt'])
+        && request.resource.data.mountainSlug is string
+        && request.resource.data.mountainSlug.matches('[a-z0-9-]{1,80}')
+        && isText(request.resource.data.mountainName, 120)
+        && isWritten(request.resource.data)
+        && isTarget(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time
+        && hasMyHandle();
+      allow update: if isMe(resource.data.authorId) && hasMyHandle() && (
+        // After a rename, only the handle changes, and the post does not count as edited.
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['handle'])
+        || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['handle', 'body', 'category', 'skiDate', 'updatedAt'])
+          && isWritten(request.resource.data)
+          && request.resource.data.updatedAt == request.time));
+      allow delete: if isMe(resource.data.authorId);
+    }
+
+    // One report for each person and post. Only the project's owners read them, in the console.
+    match /reports/{reportId} {
+      allow create: if isMe(request.resource.data.reporterId)
+        && request.resource.data.keys().hasAll(['postId', 'reporterId', 'reason', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['postId', 'reporterId', 'reason', 'createdAt'])
+        && request.resource.data.postId is string
+        && reportId == request.resource.data.postId + '_' + request.auth.uid
+        && isText(request.resource.data.reason, 300)
+        && request.resource.data.createdAt == request.time
+        && exists(/databases/$(database)/documents/posts/$(request.resource.data.postId));
+    }
+  }
+}

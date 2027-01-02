@@ -59,6 +59,24 @@ jobs:
           python3 -m venv .venv
           .venv/bin/pip install --quiet -r pipeline/raster/requirements.txt
           .venv/bin/python -m unittest discover -s pipeline/raster -p 'test_*.py'
+  # The rules of the database, and accounts on the built site, over the Firebase emulators.
+  accounts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CHROME: /usr/bin/google-chrome
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      # The emulators need Java 25, which the runner has beside its default.
+      - run: echo "$JAVA_HOME_25_X64/bin" >> "$GITHUB_PATH"
+      - run: npm ci
+      - run: npm run test:accounts
   # A pull request that only touches maps and reports runs fewer browser tests. See tools/ci-matrix.mjs.
   scope:
     runs-on: ubuntu-latest

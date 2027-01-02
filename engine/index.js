@@ -29,6 +29,7 @@ import {
   routeGroup,
   routeStyles,
 } from "./routes.js";
+import { communityPanel } from "./community.js";
 import { offlineControl } from "./offline.js";
 import { navigationBar, navigationParts, wayOut } from "./sidecountry.js";
 import { weatherReport } from "./report.js";
@@ -59,6 +60,7 @@ const layerNames = {
   lifts: "Lifts",
   trees: "Tree Cover",
   steepness: "Steepness Warning",
+  contours: "Contour lines",
   treeline: "Treeline",
   places: "Lodges/POIs",
   water: "Rivers",
@@ -71,6 +73,7 @@ const defaults = {
   lifts: true,
   trees: true,
   steepness: false,
+  contours: true,
   treeline: false,
   places: true,
   water: true,
@@ -84,6 +87,9 @@ const defaults = {
   // There can be hundreds, so they wait until somebody asks for them.
   tracks: false,
 };
+
+/** The layers that only Backcountry shows. */
+const PARTS = ["routes", "zones", "corridors", "density", "tracks"];
 
 /** Where the label of the summit may stand, from its middle to either end. */
 const SLIDES = [0, 0.25, -0.25, 0.5, -0.5, 0.75, -0.75, 1, -1];
@@ -182,7 +188,7 @@ export function mountSkiMap(container, source, options = {}) {
   return {
     ready,
     destroy,
-    /** Pin a trail, lift, lodge, place or off-map feature by its pack ID. */
+    /** Pin a trail, lift, lodge, place or off-map feature by its pack ID, or a shared note by its own. */
     select: (id) => map?.select(id) ?? false,
     /** Fly to a camera view by index or name. */
     camera: (view) => map?.camera(view) ?? false,
@@ -284,7 +290,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     minutes: MARKS[1].minutes,
     instant: 0,
     view: 0,
-    layers: { ...defaults, ...options.layers },
+    layers: { ...defaults, ...options.savedLayers },
     /** Whether the map has backcountry worth showing. Older packs do not say. */
     offered: mountain.backcountry?.available ?? true,
     /** Whether only groomed runs stand out now. */
@@ -299,7 +305,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     canvas.setAttribute(name, value);
   $("#map").replaceWith(canvas);
   shareTouches($("main"), canvas);
-  let engine, friends;
+  let engine, friends, shared;
 
   // Controls
   const views = cameras.map((view, i) => {
@@ -357,6 +363,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       : "") +
     '<small class="routeTitle">Map layers</small>' +
     Object.entries(layerNames)
+      // The flat relief draws no contour lines.
+      .filter(([key]) => gl || key !== "contours")
       .map(([key, name]) => row(key, name))
       .join("") +
     '<button id="placeNote" data-icon="drop">Drop personal note</button>';
@@ -380,8 +388,26 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   const backcountry = $("#backcountry");
   // Roads alone are not backcountry skiing.
   backcountry.hidden = !mapped.length && !guides.length;
+  /** The parts of Backcountry here, as they first are. */
+  const fresh = () =>
+      Object.fromEntries(parts.map(([part]) => [part, defaults[part]])),
+    some = (layers, list = parts.map(([part]) => part)) =>
+      list.some((part) => layers[part]);
+  // The choices can come from a map with other parts. A view that they leave
+  // empty here opens as it first did.
+  if (!some(state.layers) && (!computed || some(state.layers, PARTS)))
+    Object.assign(state.layers, fresh());
+  // Without its button, the view is there for the roads alone.
+  if (backcountry.hidden) state.layers.backcountry = some(state.layers);
+  Object.assign(state.layers, options.layers);
+  /** Layers as the visitor wants them, here and on the next map. */
+  function want(change) {
+    Object.assign(state.layers, change);
+    for (const key in change) borrowed.delete(key);
+    options.onLayers?.(change);
+  }
   backcountry.onclick = () => {
-    state.layers.backcountry = !state.layers.backcountry;
+    want({ backcountry: !state.layers.backcountry });
     explain(false);
     update();
     if (!$("#search").hidden) details.refreshSearch();
@@ -389,19 +415,24 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   /** Switch one layer. Parts of Backcountry bring the view with them. */
   function choose(key, on) {
     const { layers } = state,
-      part = parts.some(([part]) => part === key);
-    if (part && !layers.backcountry) {
-      for (const [other] of parts) layers[other] = false;
-      layers.backcountry = true;
+      change = { [key]: on };
+    // These show among the trails.
+    if (["closed", "groomed"].includes(key) && on) change.trails = true;
+    if (parts.some(([part]) => part === key)) {
+      const opens = !layers.backcountry;
+      // The host may have kept other parts than this map opened with, so it
+      // gets all of them.
+      for (const [part] of parts)
+        if (part !== key) change[part] = !opens && layers[part];
+      // With nothing left to show, the view would be an empty promise, unless
+      // its bar offers more. It opens again as it first did.
+      const closes = !computed && !some(change);
+      if (closes) Object.assign(change, fresh());
+      // A view without a button is not for other maps.
+      if (opens || closes)
+        (backcountry.hidden ? layers : change).backcountry = !closes;
     }
-    layers[key] = on;
-    borrowed.delete(key);
-    // With nothing left to show, the view would be an empty promise, unless
-    // its bar offers more. It opens again as it first did.
-    if (part && !computed && !parts.some(([other]) => layers[other])) {
-      layers.backcountry = false;
-      for (const [other] of parts) layers[other] = defaults[other];
-    }
+    want(change);
   }
   const bar = $("#terrain"),
     chips = [];
@@ -463,7 +494,10 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
 
   ui.dayOf = weather.day;
   // The notes of the day change with a note, and the card of a deleted pin goes.
-  ui.notesChanged = (gone) => conditions(!gone);
+  ui.notesChanged = (gone) => {
+    conditions(!gone);
+    shared?.update();
+  };
   const details = inspection({
     state,
     pack,
@@ -490,6 +524,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     engine: () => engine,
     openLink: options.openLink,
     gl,
+    community: options.community,
   });
   // Sources and credits are links too, so they follow the host's rule for leaving the page.
   function leave(a) {
@@ -787,6 +822,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     info: "notes",
     find: "search",
     ...(options.group && { people: "company" }),
+    ...(options.community && { community: "shared" }),
   };
   function close(except) {
     for (const [id, panel] of Object.entries(menus)) {
@@ -841,7 +877,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   // One beside the time, and one in the report, where a phone keeps it.
   for (const b of $$(".veil"))
     b.onclick = () => {
-      state.layers.weather = !state.layers.weather;
+      want({ weather: !state.layers.weather });
       conditions(true);
     };
   const scrubber = timeline(ui, (minutes) => {
@@ -931,6 +967,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     for (const b of $$(".veil"))
       b.textContent = state.layers.weather ? "Hide weather" : "Show weather";
     report.render(w, data, live, readAt);
+    shared?.follow(previous ? state.day : weather.day(now));
     $("#astro").textContent = ["sun", "moon"]
       .map(
         (k, i) =>
@@ -971,8 +1008,6 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
       const { layer } = s.dataset;
       choose(layer, s.checked);
       if (layer === "weather") return conditions();
-      if (["closed", "groomed"].includes(layer) && s.checked)
-        state.layers.trails = true;
       update();
     };
   $("#zin").onclick = () => engine.zoom(0.75);
@@ -1225,6 +1260,20 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     if (options.group.state().phase === "invited") close("people");
   }
 
+  if (options.community) {
+    shared = communityPanel({
+      community: options.community,
+      pack,
+      ui,
+      details,
+      close,
+      today: () => weather.day(new Date()),
+      yesterday: () =>
+        weather.day(weather.instant(weather.day(new Date()), -720)),
+    });
+    shared.follow(state.previous ? state.day : weather.day(new Date()));
+  }
+
   let lastStatus, lastHow;
   function showStatus(status, how) {
     lastStatus = status;
@@ -1284,7 +1333,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   return {
     select(id) {
       const f = pack.find(id);
-      return !!f && details.open(f);
+      return f ? details.open(f) : !!shared?.focus(id);
     },
     camera(view) {
       const i =
