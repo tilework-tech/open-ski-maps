@@ -26,15 +26,20 @@ The `deploy` workflow publishes the mountain pages but not this function, which 
    - **After a failure:** CloudFormation rolls the stack back, which can also restore older function code. Run the `deploy` workflow to publish the current code again.
    - **Waiting:** the workflow shares a queue with `deploy`. GitHub keeps only the newest waiting run and cancels the older one, so start it when no `deploy` run is waiting. If a merge cancels it, start it again.
 
-3. Add these GitHub Actions repository variables. The first three are stack outputs.
+3. Add these GitHub Actions repository variables. The first two are stack outputs.
 
    | Variable | Value |
    | --- | --- |
    | `SITE_BUCKET` | `SiteBucketName` |
    | `CLOUDFRONT_DISTRIBUTION_ID` | `DistributionId` |
-   | `AWS_DEPLOY_ROLE_ARN` | `DeployRoleArn` |
    | `VITE_POSTHOG_KEY` | PostHog public project key. Without it, the site sends no analytics. |
    | `VITE_POSTHOG_HOST` | `https://us.i.posthog.com` |
+
+4. Add the stack output `DeployRoleArn` as the GitHub Actions repository secret `AWS_DEPLOY_ROLE_ARN`, never as a variable. It contains the AWS account ID, and the Actions logs of this repository are public. GitHub hides only secrets in them.
+
+   ```sh
+   gh secret set AWS_DEPLOY_ROLE_ARN --repo OWNER/REPO
+   ```
 
 ## Deploy
 
@@ -55,7 +60,7 @@ A deploy also removes files that are not in the build.
 CloudFront sends `/api/ops/*` to a function that reads one resort's report on demand, and counts what is open at all of them for `/api/ops/summary`. A daily schedule starts the same function to read every resort. [Live lift and trail status](../docs/live-feeds.md) explains what it reads and answers.
 
 - **History protection:** the [deploy workflow](../.github/workflows/deploy.yml) passes `--exclude "ops-history/*"` to `aws s3 sync ... --delete` so site deploys do not delete saved history.
-- **Daily visit:** the rule `LiveOpsDailyRule` starts the function at 17:00 UTC. The rule, its permission and the function's timeout of 300 seconds change only with a stack update (step 2 of [Set up](#set-up)). Visits on demand still end after 18 seconds.
+- **Daily visit:** the rule `LiveOpsDailyRule` starts the function at 17:00 UTC. The rule, its permission and the function's timeout of 300 seconds change only with a stack update (step 2 of [Set up](#set-up)). Visits on demand still end after 18 seconds. A row of the table lasts [six hours at most](../docs/live-feeds.md#summary), so in the evening the table shows dashes for each resort whose map nobody opened since. A second visit in the evening needs a change of `LiveOpsDailyRule` in [site.cfn.yaml](site.cfn.yaml) and a run of the [deploy-stack workflow](../.github/workflows/deploy-stack.yml).
 - **Access:** only this distribution and the daily rule can call the function. The function can read and write `ops-history/` in the site bucket and nothing else, and CloudFront cannot serve that folder. Its files expire after 30 days.
 - **Load:** queries and headers do not reach the function or the cache key, so they cannot get past the cache. At most 20 copies of the function run at once.
 - **Update:** the `deploy` workflow publishes both the site and the `open-ski-maps-live-ops` function code on pushes to `main`. Template or IAM changes still use step 2 of [Set up](#set-up).

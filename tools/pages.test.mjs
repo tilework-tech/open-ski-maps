@@ -85,6 +85,7 @@ test('every mountain has a page of its own that starts the app from any address'
   for (const [m, page] of read) {
     expect(page.canonical).toBe(`${site}/m/${m.slug}`)
     expect(page.title).toContain(m.name)
+    for (const key of ['description', 'og:description']) expect(page[key]).toContain(m.name)
     expect(page.description.length, page.description).toBeLessThan(200)
     expect(page.scripts.length).toBeGreaterThan(0)
     for (const src of page.scripts) expect(src).toMatch(/^\//)
@@ -98,7 +99,14 @@ test('an older address names the current one as the original', () => {
 })
 
 test('the homepage keeps its own introduction', () => {
-  expect(head('')).toMatchObject({ canonical: site + '/', 'og:url': site + '/', 'og:title': 'Open Ski Maps' })
+  const introduction = 'AllTrails for skiing — open-source 3D terrain, backcountry routes, and weather snapshots.'
+  expect(head('')).toMatchObject({
+    canonical: site + '/',
+    'og:url': site + '/',
+    'og:title': 'Open Ski Maps',
+    description: introduction,
+    'og:description': introduction,
+  })
 })
 
 test('robots.txt leads to a sitemap of the homepage and every mountain, each once', () => {
