@@ -6,25 +6,49 @@ import { localDate } from '../../pipeline/live/ops/dates.mjs'
 
 const EMPTY = { lifts: {}, closedTrails: [], unreportedTrails: [] }
 
-/** A report as the map reads it, or null when the map would refuse it. */
+/** A report as the map reads it, or null when the map would refuse it or it is of an earlier day. */
 function reading({ fetchedAt, reportedOn, today }, { timeZone }, now) {
   const ops = operations(null)
-  return ops.use({ fetchedAt, reportedOn, today }, now, (time) => localDate(new Date(time), timeZone)) ? ops : null
+  const isUsed = ops.use({ fetchedAt, reportedOn, today }, now, (time) => localDate(new Date(time), timeZone))
+  return isUsed && !ops.outdated ? ops : null
 }
 
 const SECOND = 1000
-const DAY = 24 * 60 * 60 * SECOND
-/** The map uses a report for half a day at most, and never past midnight at the resort. */
-function endOf(fetchedAt, { timeZone }) {
+const HOUR = 60 * 60 * SECOND
+const DAY = 24 * HOUR
+/**
+ * Most resorts are read once a day, so a row must not carry the counts of midday into the night. A
+ * map is different: it reads the resort again when somebody opens it.
+ */
+const LONGEST = 6 * HOUR
+/** A lift that closes at 02:00 or earlier does so after midnight. */
+const AFTER_MIDNIGHT = '02:00'
+
+/** The time since midnight of a clock such as 16:00 or 16:00:30. */
+const sinceMidnight = (clock) => {
+  const [hours, minutes, seconds = 0] = clock.split(':').map(Number)
+  return ((hours * 60 + minutes) * 60 + seconds) * SECOND
+}
+/**
+ * When a row stops describing the day: after six hours, at midnight at the resort, or when the last
+ * open lift closes. `closes` holds the closing times in the report. Those that had already passed do
+ * not count, because the resort still reported an open lift.
+ */
+function endOf(fetchedAt, { timeZone }, closes = []) {
   const start = Math.floor(Date.parse(fetchedAt) / SECOND) * SECOND
-  const clock = new Intl.DateTimeFormat('en-GB', { timeZone, timeStyle: 'medium' }).format(start)
-  const [hours, minutes, seconds] = clock.split(':').map(Number)
-  const sinceMidnight = ((hours * 60 + minutes) * 60 + seconds) * SECOND
-  return new Date(start + Math.min(DAY / 2, DAY - sinceMidnight)).toISOString()
+  const read = sinceMidnight(new Intl.DateTimeFormat('en-GB', { timeZone, timeStyle: 'medium' }).format(start))
+  // At noon 01:00 is still to come after midnight, but at 00:30 it is half an hour away.
+  const ends = (time) => (time <= AFTER_MIDNIGHT && sinceMidnight(time) <= read ? DAY : sinceMidnight(time))
+  const last = Math.max(...closes.map(ends))
+  return new Date(start + Math.min(LONGEST, DAY - read, last > read ? last - read : DAY)).toISOString()
 }
 
-/** Whether a row still says something about today. */
-export const isCurrent = ({ fetchedAt, reportedOn }, map, now) => !!reading({ fetchedAt, reportedOn, today: EMPTY }, map, now)
+/** A saved row with the end of its life, or null when it says nothing about the day any more. */
+export function current(row, map, now) {
+  if (!reading({ ...row, today: EMPTY }, map, now)) return null
+  const validUntil = [row.validUntil, endOf(row.fetchedAt, map)].sort()[0]
+  return now < new Date(validUntil) ? { ...row, validUntil } : null
+}
 
 /**
  * The row of one snapshot, or null when it says nothing about today. A total counts what the resort
@@ -58,6 +82,10 @@ export function summarize({ at: fetchedAt, reportedOn, ...today }, map, now) {
     ...acres,
     reportedOn,
     fetchedAt,
-    validUntil: endOf(fetchedAt, map),
+    validUntil: endOf(
+      fetchedAt,
+      map,
+      lifts.map((lift) => ops.closes(lift)).filter(Boolean),
+    ),
   }
 }

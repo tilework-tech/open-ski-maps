@@ -4,7 +4,6 @@ const paths = {
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   external: 'M5 19 19 5M6 5h13v13',
   mountain: 'M2 19 10 5l5 9 3-5 5 10zM7 11l3 1 2-2',
-  cube: 'M12 2 3 7v10l9 5 9-5V7L12 2zM3 7l9 5 9-5m-9 5v10M8 5l9 5',
   locate: 'M21 3 3 10l8 3 3 8z',
   pin: 'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0m-5 0a2 2 0 1 0-4 0 2 2 0 0 0 4 0',
   download: 'M12 3v12m-5-5 5 5 5-5M4 20h16',

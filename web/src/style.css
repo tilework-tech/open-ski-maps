@@ -223,6 +223,15 @@ p {
 .title {
   margin-right: auto;
 }
+/* On a wide screen the count fits beside the title. */
+@media (min-width: 1440px) {
+  .title {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    white-space: nowrap;
+  }
+}
 #regions,
 #states {
   display: flex;
@@ -261,9 +270,8 @@ p {
   color: #8fe3c0;
 }
 #live-count {
-  display: flex;
-  align-items: center;
-  gap: 7px;
+  /* Keeps its line while empty, so that a search does not move the page. */
+  min-height: 1lh;
   margin-top: 5px;
   color: #d9d7e4;
   font-size: 14px;
@@ -407,8 +415,7 @@ p {
 #pins button.queued {
   background: #ffcf8c;
 }
-#pins button.live,
-.dot.live {
+#pins button.live {
   background: #ff8151;
   box-shadow:
     0 0 0 6px #ff865542,
@@ -466,14 +473,6 @@ p {
   font-size: 14px;
   line-height: 1.6;
   padding: 12px 15px;
-}
-.dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-#live-count .dot {
-  box-shadow: none;
 }
 .zoom {
   right: 18px;
@@ -1030,10 +1029,6 @@ th span {
   #atlas,
   #site.compact #atlas {
     height: clamp(440px, 67dvh, 690px);
-  }
-  .dot {
-    height: 8px;
-    width: 8px;
   }
   .zoom {
     right: 9px;

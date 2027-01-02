@@ -102,7 +102,7 @@ function pageAt(path: string) {
 const live = mountains.filter((m) => m.status === 'live')
 const here = live.filter((m) => !m.opens).sort((a, b) => a.name.localeCompare(b.name))
 get('#stats').innerHTML =
-  `<span>${icon('mountain')}<b>${mountains.length}</b> mountains</span><span>${icon('map')}<b>${Object.keys(regions).length}</b> regions</span><span>${icon('cube')}<b>${live.length}</b> live 3D ${live.length === 1 ? 'map' : 'maps'}</span>`
+  `<span>${icon('mountain')}<b>${mountains.length}</b> mountains</span><span>${icon('map')}<b>${Object.keys(regions).length}</b> regions</span>`
 
 function info(m?: Mountain) {
   const box = get('#details')
@@ -154,10 +154,11 @@ const search = searchBox({
   },
   choose,
 })
+/** Says how many mountains a region or a search leaves. The element stays, because screen readers announce only its changes. */
 function count() {
   const matches = searcher(query),
     n = live.filter((m) => inPlace(m, region) && matches(m) !== undefined).length
-  get('#live-count').innerHTML = `<i class="dot live"></i><b>${n}</b> live 3D ${n === 1 ? 'map' : 'maps'}`
+  get('#live-count').innerHTML = n === live.length ? '' : `<b>${n}</b> ${n === 1 ? 'mountain' : 'mountains'}`
 }
 function pill(place: string, text: string) {
   const b = document.createElement('button')
