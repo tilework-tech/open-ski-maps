@@ -2,7 +2,7 @@
 // between its banks, where ice covers it and how high each lake stands. No DOM or
 // WebGL. Only packs whose water has a `kind` get this. See channels.js.
 import { contains } from "./geometry.js";
-import { drawnGround } from "./lines.js";
+import { evenGround } from "./lines.js";
 import { EXAGGERATION } from "./pack.js";
 
 /** Whether the pack tells what its water is. */
@@ -372,7 +372,7 @@ function breadth({ kind, width_m, intermittent }, above, slope) {
  */
 export function courses(pack) {
   const { water, radius, base, vertical } = pack,
-    surface = drawnGround(pack),
+    surface = evenGround(pack),
     lines = water
       .filter((w) => !w.lake && w.path.length > 1)
       // Maps draw water the way it flows. Only a clear climb says otherwise.
@@ -524,7 +524,7 @@ function fill(ring, step, radius, visit) {
  */
 export function survey(pack) {
   const { radius, spacing } = pack,
-    ground = drawnGround({ ...pack, dem: pack.dem.slice() }),
+    ground = evenGround({ ...pack, dem: pack.dem.slice() }),
     flows = courses(pack),
     find = finder(flows.map((c) => c.path)),
     along = flows.map((c) => measure(c.path)),

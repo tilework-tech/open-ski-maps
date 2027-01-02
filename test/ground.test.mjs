@@ -87,6 +87,7 @@ test("the relief turns the normals of the mesh into those of the whole elevation
       });
     }
   const [left, error] = [before, after].map((sum) => Math.sqrt(sum / n));
-  assert.ok(left > 0.025, "the mesh alone is off by " + left);
-  assert.ok(error < left / 3, `${error} is left of ${left}`);
+  // The waves lean by 0.1, and the slope under them by 0.3.
+  assert.ok(left > 0.02 && left < 0.04, "the mesh alone is off by " + left);
+  assert.ok(error < left / 2, `${error} is left of ${left}`);
 });

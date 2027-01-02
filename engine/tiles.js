@@ -15,8 +15,6 @@ const NODE = 1;
 const TURNED = 2;
 /** The same for the smallest square whose north-west corner is this node. */
 const TURNED_SQUARE = 4;
-/** How much more an error counts where the mesh has to be exact. */
-const STRICT = 5;
 /** How finely `cut` tells errors apart while it looks for its limit. */
 const BINS = 4096,
   PER_LEAST = 64;
@@ -27,7 +25,7 @@ const BINS = 4096,
  * largest triangles span `root` cells, a power of two, and no side crosses from one
  * tile into the next. `unit` is the size of a step of `heights`. `weigh(k, error)`
  * says how much an error at place `k` counts, and never more than in full. Only
- * where `strict` is 1, it counts `STRICT` times. Squares between such places keep
+ * where `strict` has a number, it counts that many times. Squares between such places keep
  * the side that larger triangles have there.
  */
 export function cut({
@@ -49,7 +47,7 @@ export function cut({
     slight = (2 * least) / unit,
     half = unit / 2,
     counted = (k, off) =>
-      strict && strict[k] ? STRICT * off * half : weigh(k, off * half);
+      strict && strict[k] ? strict[k] * off * half : weigh(k, off * half);
   const ask = (k, error) => {
     if (need[k] < error) need[k] = error;
   };
@@ -65,7 +63,10 @@ export function cut({
       if (off < slight / 2) continue;
       if (
         strict &&
-        strict[k] & strict[k + 1] & strict[k + size] & strict[k + size + 1]
+        strict[k] &&
+        strict[k + 1] &&
+        strict[k + size] &&
+        strict[k + size + 1]
       )
         continue;
       const falls = Math.abs(
@@ -125,8 +126,8 @@ export function cut({
       down = s * size;
     for (let j = 0; j <= last; j += t) {
       // No side is turned across the border between two tiles.
-      const north = j > 0,
-        south = j < last,
+      const north = j >= s,
+        south = j + s <= last,
         turns = j % tile > 0 && south;
       for (let i = s, k = j * size + s; i <= last; i += t, k += t)
         if (i + s > last) halve(k, down, north, south);
@@ -134,9 +135,11 @@ export function cut({
     }
     for (let j = s; j <= last; j += t)
       for (let i = 0, k = j * size; i <= last; i += t, k += t)
-        if (j + s > last) halve(k, s, i > 0, i < last);
-        else if (!fine(k, down))
-          judge(k, down, s, i > 0, i < last, i % tile > 0 && i < last);
+        if (j + s > last) halve(k, s, i >= s, i + s <= last);
+        else if (!fine(k, down)) {
+          const east = i + s <= last;
+          judge(k, down, s, i >= s, east, i % tile > 0 && east);
+        }
     for (let j = s; j <= last; j += t)
       for (let i = s, k = j * size + s; i <= last; i += t, k += t) {
         const even = !(((i - s) / t + (j - s) / t) & 1),
@@ -150,6 +153,9 @@ export function cut({
           halve(k, other, even ? east : true, even ? south : east && south);
       }
   }
+  // The corners of the largest triangles are always there.
+  for (let j = 0; j <= last; j += root)
+    for (let i = 0; i <= last; i += root) need[j * size + i] = Infinity;
   const step = least / PER_LEAST,
     bins = new Uint32Array(BINS),
     wanted = [];
@@ -165,8 +171,6 @@ export function cut({
   }
   const limit = bin * step;
   for (const k of wanted) if (need[k] >= limit) plan[k] |= NODE;
-  for (let j = 0; j <= last; j += root)
-    for (let i = 0; i <= last; i += root) plan[j * size + i] |= NODE;
   return { plan, size, tile, root };
 }
 /**

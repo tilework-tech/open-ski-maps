@@ -24,6 +24,32 @@ export function drawnNodes(pack) {
       pack.drawn ? pack.drawn.levels[j * size + i] & 1 : (i + j + 1) & 1,
   };
 }
+/**
+ * The height on even cells of 20 m, from every second height of the grid. Water and
+ * roads are drawn on those, so their levels and courses have to fit them.
+ */
+export function evenGround(pack) {
+  const { spacing, radius, size, datum, demScale } = pack,
+    step = spacing * 2,
+    // The last place that still lies in a cell.
+    end = (size - 1) / 2 - 1e-9,
+    within = (v) => Math.max(0, Math.min(end, (v + radius) / step));
+  return (x, z) => {
+    const { dem } = pack,
+      u = within(x),
+      v = within(z),
+      i = u - Math.floor(u),
+      j = v - Math.floor(v),
+      k = 2 * (Math.floor(v) * size + Math.floor(u)),
+      level =
+        dem[k + 2] * Math.min(i, 1 - j) +
+        dem[k + 2 * size] * Math.min(j, 1 - i) +
+        (i + j < 1
+          ? dem[k] * (1 - i - j)
+          : dem[k + 2 * size + 2] * (i + j - 1));
+    return (level * demScale - datum) * EXAGGERATION;
+  };
+}
 /** The height of the ground as its triangles draw it, at any place. */
 export function drawnGround(pack) {
   const { spacing, radius, size } = pack,

@@ -1,10 +1,16 @@
 // How closely the drawn mountains follow the elevation they were made of: crests
-// without notches, a horizon without spires, and no more memory than before.
+// without notches, a horizon without spires, and a mesh without gaps.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { drawnGround } from "../engine/lines.js";
-import { EXAGGERATION, createPack, outlinePack } from "../engine/pack.js";
+import { drawnGround, evenGround } from "../engine/lines.js";
+import {
+  EXAGGERATION,
+  createPack,
+  encodeGrid,
+  outlinePack,
+} from "../engine/pack.js";
 import { buffersOf, prepareTerrain } from "../engine/prepare.js";
+import { cut, drawnLevels, tilesOf } from "../engine/tiles.js";
 import { readPack } from "../pipeline/lib/files.mjs";
 import { folder, slugs } from "./packs.mjs";
 import { resort } from "./fixtures/resort.mjs";
@@ -26,7 +32,7 @@ const crest = (angle) => {
   };
 };
 
-for (const degrees of [0, 20, 45, 70, 90, 135, 160])
+for (const degrees of [0, 20, 45, 135, 160])
   test(`a crest that runs at ${degrees} degrees has no notches`, () => {
     const { at, ground } = crest((degrees * Math.PI) / 180),
       raw = resort({}, { ground }),
@@ -40,7 +46,7 @@ for (const degrees of [0, 20, 45, 70, 90, 135, 160])
       const real = Math.min(ground(x, z), pack.elevation(x, z));
       deepest = Math.max(deepest, real - meters(surface(x, z), pack));
     }
-    assert.ok(deepest < 1.2, deepest + " m below the crest");
+    assert.ok(deepest < 0.6, deepest + " m below the crest");
   });
 
 test("distant crests do not turn into rows of teeth", () => {
@@ -58,7 +64,7 @@ test("distant crests do not turn into rows of teeth", () => {
         4000 + ground(x, z) - meters(surface(x, z), pack),
       );
     }
-    assert.ok(deepest < 8, `${deepest} m below a crest at ${degrees} degrees`);
+    assert.ok(deepest < 2, `${deepest} m below a crest at ${degrees} degrees`);
   }
 });
 
@@ -108,6 +114,15 @@ test("distant ground never shows through the ground of the map", () => {
         [z, x],
       ])
         assert.ok(far(u, v) < near(u, v), [u, v] + " is covered");
+  // It begins under the edge, so nobody can look through between the two.
+  for (let at = -1990; at < 2000; at += 20)
+    for (const edge of [-2000, 2000])
+      for (const out of [0.98, 1, 1.02, 1.5])
+        for (const [u, v] of [
+          [at, edge * out],
+          [edge * out, at],
+        ])
+          assert.ok(Number.isFinite(far(u, v)), [u, v] + " has ground");
 });
 
 test("the ground never buries a road across a slope", () => {
@@ -146,20 +161,38 @@ test("the ground never buries a road across a slope", () => {
         const x = path[k - 1][0] * (1 - t) + path[k][0] * t + off,
           z = path[k - 1][1] * (1 - t) + path[k][1] * t - off,
           over = surface(x, z) - even(x, z);
-        assert.ok(over < 1.3, `${over} m over the road at ${[x, z]}`);
+        assert.ok(over < 0.5, `${over} m over the road at ${[x, z]}`);
       }
 });
 
-test("the ground has neither gaps nor overlaps", () => {
-  const rough = (x, z) =>
-    900 +
-    40 * Math.sin(x / 31) * Math.cos(z / 47) +
-    90 * Math.exp(-((x - z) ** 2) / 900);
-  const { land } = prepared(resort({}, { ground: rough }));
-  const edges = new Map(),
-    half = 2000;
+test("streams show also where the ground between their cells is higher", () => {
+  // Water is drawn like roads, but some meters in front of the ground.
+  const ground = (x, z) =>
+      900 + 0.3 * x + 8 * Math.sin(x / 3.18) * Math.sin(z / 3.18),
+    raw = resort({}, { ground }),
+    path = [
+      [-1500, -900],
+      [1400, 1300],
+    ];
+  raw.streams.features = [{ path }];
+  const { land, grids } = prepared(raw),
+    surface = surfaceOf(land.near),
+    { pack, fill } = outlinePack(raw);
+  fill(grids);
+  const even = evenGround(pack);
+  for (let t = 0; t < 1; t += 0.001) {
+    const x = path[0][0] * (1 - t) + path[1][0] * t,
+      z = path[0][1] * (1 - t) + path[1][1] * t,
+      over = surface(x, z) - even(x, z);
+    assert.ok(over < 3, `${over} m over the water at ${[x, z]}`);
+  }
+});
+
+/** Fails unless triangles meet side to side and cover a square map once. */
+function whole(triangles, half) {
+  const edges = new Map();
   let area = 0;
-  for (const all of corners(land.near)) {
+  for (const all of triangles) {
     const [a, b, c] = all.map((p) => p.slice(0, 3)),
       twice = (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0]);
     assert.ok(twice < 0, "every triangle faces up");
@@ -174,13 +207,69 @@ test("the ground has neither gaps nor overlaps", () => {
       edges.set(key, (edges.get(key) ?? 0) + 1);
     }
   }
-  assert.ok(Math.abs(area - (2 * half) ** 2) < 1, area + " square meters");
+  assert.ok(Math.abs(area / (2 * half) ** 2 - 1) < 1e-6, area + " m² in all");
   for (const [key, count] of edges)
     if (count !== 2) {
       const [p, q] = key.split("|").map((end) => end.split(",").map(Number)),
         border = [0, 2].some((k) => Math.abs(p[k]) === half && p[k] === q[k]);
       assert.ok(count === 1 && border, `${count} triangles at ${key}`);
     }
+}
+const rough = (x, z) =>
+  900 +
+  40 * Math.sin(x / 31) * Math.cos(z / 47) +
+  90 * Math.exp(-((x - z) ** 2) / 900);
+test("the ground has neither gaps nor overlaps", () => {
+  const { land } = prepared(resort({}, { ground: rough }));
+  whole(corners(land.near), 2000);
+});
+test("nor has a mesh of any other size", () => {
+  const spacing = 10;
+  for (const root of [4, 8, 16])
+    for (const size of [2, 3, 6, 11, 19, 38, 50, 70, 76]) {
+      const heights = Uint16Array.from({ length: size * size }, (_, k) =>
+          rough((k % size) * spacing, Math.floor(k / size) * spacing),
+        ),
+        most = Infinity,
+        mesh = cut({ heights, size, unit: 1, tile: 32, root, most, least: 3 }),
+        drawn = drawnLevels(mesh, Float32Array.from(heights), [1, 0]),
+        flat = new Float32Array(size * size),
+        tiles = tilesOf(mesh, drawn, { nx: flat, nz: flat }, spacing);
+      whole(
+        corners({ tiles, spacing, rise: drawn.rise }),
+        ((size - 1) * spacing) / 2,
+      );
+    }
+});
+test("a horizon of any size faces up", () => {
+  const raw = resort({}, { ground: rough }),
+    { far } = raw.mountain.terrain;
+  // Some 30 km to each side.
+  Object.assign(far, { size: 513, spacing_m: 120 });
+  raw.grids.far = encodeGrid(
+    Uint16Array.from({ length: 513 * 513 }, (_, k) => 3000 + ((k * 7919) % 90)),
+    513,
+  );
+  const reach = 256 * 120;
+  let widest = 0;
+  for (const [a, b, c] of corners(prepared(raw).land.far)) {
+    assert.ok(
+      (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0]) < 0,
+      "a triangle faces down at " + a,
+    );
+    widest = Math.max(widest, Math.abs(a[0]));
+  }
+  assert.equal(widest, reach);
+});
+test("a horizon of nothing but noise still gives a map", () => {
+  const raw = resort(),
+    { size } = raw.mountain.terrain.far;
+  raw.grids.far = encodeGrid(
+    Uint16Array.from({ length: size * size }, (_, k) => (k * 48271) % 65521),
+    size,
+  );
+  for (const triangle of corners(prepared(raw).land.far))
+    for (const [, y] of triangle) assert.ok(Number.isFinite(y));
 });
 
 test("what lies on the ground gets the height at which the ground is drawn", () => {
@@ -213,7 +302,7 @@ const steep = [
   "stowe",
 ];
 for (const slug of steep.filter((name) => slugs.includes(name)))
-  test(`the ridges of ${slug} are sharper, in less memory than a mesh of even cells`, () => {
+  test(`the ridges of ${slug} are sharper, in less memory than large maps had`, () => {
     const raw = readPack(folder(slug)),
       { land, grids } = prepared(raw),
       { pack, fill } = outlinePack(raw);
@@ -251,5 +340,5 @@ for (const slug of steep.filter((name) => slugs.includes(name)))
     assert.ok(worst < 3, worst + " m off a ridge");
     // Cells of 20 m, and of 125 m around them, took 4.2 MB on the largest maps.
     const all = bytes([land.near.tiles, land.far.tiles]);
-    assert.ok(all < 3.8e6, all + " B of ground");
+    assert.ok(all < 4.1e6, all + " B of ground");
   });

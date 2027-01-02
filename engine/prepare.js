@@ -17,12 +17,12 @@ export const BUMP = 0.6;
 /** It holds this many steps of a change to each side of 0. */
 export const STEPS = 15;
 /**
- * The most corners of the ground, for 2.7 MB of memory with its triangles. Large
- * maps may have as much as cells of 20 m would take there: for each place of the
- * elevation grid, this many.
+ * The most corners of the ground, for 2.6 MB of memory with its triangles. Large
+ * maps may have more, for each place of the elevation grid this many. That is less
+ * memory than even cells of 20 m took there.
  */
 const CORNERS = 130000,
-  SHARE = 0.1;
+  SHARE = 0.115;
 /** Up to this size, in places along a side, the largest triangles can be small. */
 const ROOMY = 801;
 /** Most maps then come this close to all heights, in display meters. */
@@ -32,7 +32,8 @@ const FAR_CORNERS = 30000,
   FAR_CLOSE = 3,
   VIEW = 6000;
 /** Cells along a tile of ground, at most. A vertex has one byte to count them. */
-const TILE = 200;
+const TILE = 200,
+  FAR_TILE = 160;
 
 /** As many cells to a tile as fit evenly, in whole blocks of `root`. */
 const tileFor = (cells, most, root) =>
@@ -128,11 +129,14 @@ const BANK = 10;
  * Streams are drawn closer to the eye, so this much ground over them does not hide
  * them, and they may hang this high over low ground. Both are in display meters.
  */
-const OVER = 2,
+const OVER = 1.5,
   UNDER = 5;
+/** How many times an error counts in graded cells, and in others with a stream. */
+const EXACT = 5,
+  CLOSER = 2;
 /**
- * The elevation with its roads and streams graded, and in `graded` where it has to
- * be exact. Both are drawn on even cells of 20 m, from every second height, so the
+ * The elevation with its roads and streams graded, and in `graded` how many times
+ * an error counts there. Both are drawn on even cells of 20 m, from every second height, so the
  * ground takes that shape under roads, and under streams where it differs much.
  */
 function grade({ dem, demScale, size, spacing, radius, roads, water }) {
@@ -147,6 +151,12 @@ function grade({ dem, demScale, size, spacing, radius, roads, water }) {
     return off > over || off < under;
   };
   const level = (k, a, b) => (heights[k] = (dem[a] + dem[b] + 1) >> 1);
+  const mark = (nw, many) => {
+    for (let n = 0; n < 9; n++) {
+      const k = nw + Math.floor(n / 3) * size + (n % 3);
+      if (graded[k] < many) graded[k] = many;
+    }
+  };
   const flatten = (i, j, road) => {
     if (i < 0 || j < 0 || i >= cells || j >= cells) return;
     const done = road ? 2 : 1;
@@ -164,13 +174,13 @@ function grade({ dem, demScale, size, spacing, radius, roads, water }) {
       !far(ne + size, ne, se) &&
       !far(sw + 1, sw, se)
     )
-      return;
+      return mark(nw, CLOSER);
     level(nw + 1, nw, ne);
     level(nw + size, nw, sw);
     level(nw + size + 1, ne, sw);
     level(ne + size, ne, se);
     level(sw + 1, sw, se);
-    if (road) for (let k = nw; k <= sw; k += size) graded.fill(1, k, k + 3);
+    mark(nw, EXACT);
   };
   const along = (path, road) => {
     for (let n = 1; n < path.length; n++) {
@@ -291,7 +301,7 @@ function shapeHorizon(pack) {
       heights,
       size,
       unit,
-      tile: tileFor(size - 1, Math.max(root, (size - 1) / 4), root),
+      tile: tileFor(size - 1, FAR_TILE, root),
       root,
       most: FAR_CORNERS,
       least: FAR_CLOSE,

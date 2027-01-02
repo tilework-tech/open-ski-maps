@@ -1,5 +1,5 @@
 // Bumps and rock: what the ground shader makes of the whole elevation grid.
-// The mesh leaves out every second height.
+// The mesh leaves out heights that hardly change its shape.
 import { BUMP, STEPS } from "./prepare.js";
 import { EXAGGERATION } from "./pack.js";
 import { COMBED, USUAL } from "./snowpack.js";

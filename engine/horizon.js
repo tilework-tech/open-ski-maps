@@ -53,7 +53,10 @@ export function mend(heights, side, scale) {
   if (!spikes(heights, side, scale, SPIKE).length) return heights;
   const bad = new Uint8Array(side * side),
     near = (v, far) => [Math.max(0, v - far), Math.min(side - 1, v + far)];
-  for (const [x, z] of spikes(heights, side, scale, BUMP)) {
+  const found = spikes(heights, side, scale, BUMP);
+  // That many are noise and not mistakes.
+  if (found.length > bad.length / 50) return heights;
+  for (const [x, z] of found) {
     const [west, east] = near(x, REACH),
       [north, south] = near(z, REACH);
     for (let j = north; j <= south; j++)
@@ -79,6 +82,8 @@ export function mend(heights, side, scale) {
   for (let k = 0; k < bad.length; k++)
     if (bad[k]) holes.push(k);
     else sum += out[k];
+  // Without much good ground there is nothing to mend it with.
+  if (holes.length > bad.length / 4) return heights;
   for (const k of holes) out[k] = sum / (bad.length - holes.length);
   // Let each hole settle into the ground around it.
   for (let round = 0; round < 60; round++)
