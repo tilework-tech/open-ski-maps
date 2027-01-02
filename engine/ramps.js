@@ -164,10 +164,11 @@ export function rampGeometry(ways, snow) {
 }
 
 /**
- * All ramps of a map, for the scene of the ground. `air` has the uniforms, the haze
+ * The mesh for all ramps of a map, in the scene of the ground. It has no shape
+ * until somebody gives it a `rampGeometry`. `air` has the uniforms, the haze
  * and the light of the ground, from `landscape`.
  */
-export function createRamps(ways, snow, air) {
+export function createRamps(air) {
   const material = new T.MeshLambertMaterial({
     transparent: true,
     forceSinglePass: true,
@@ -222,9 +223,9 @@ ${noiseGLSL}
 `,
       );
   };
-  const mesh = new T.Mesh(rampGeometry(ways, snow), material);
+  const mesh = new T.Mesh(rampGeometry([]), material);
   mesh.name = "Ramps";
   mesh.castShadow = mesh.receiveShadow = true;
-  mesh.frustumCulled = false;
+  mesh.frustumCulled = mesh.visible = false;
   return mesh;
 }

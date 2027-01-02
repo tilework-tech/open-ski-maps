@@ -9,8 +9,15 @@ import * as T from "three";
  * three.js then starts over with a new shadow map.
  */
 export function createCasters(scene, renderer) {
-  const group = new T.Group();
+  const group = new T.Group(),
+    dot = new T.BoxGeometry(0, 0, 0);
   group.name = "Casters";
+  // Casters that come later find their shaders ready, because these two dots need
+  // them for the first picture, behind the loading cover.
+  const plain = new T.Mesh(dot, new T.MeshBasicMaterial());
+  plain.castShadow = true;
+  plain.frustumCulled = false;
+  group.add(plain, caster(dot, [new T.Matrix4()], "Dot"));
   function attach() {
     const { shadowMap } = renderer,
       { render } = shadowMap;

@@ -37,15 +37,15 @@ Ramps of graded snow replaced the flat boards between lifts and the ground, and 
 
 | Software rendering, Killington where no other map is named |         Before |      After |
 | ---------------------------------------------------------- | -------------: | ---------: |
-| Median orbit frame, phone, duel.mjs, 6 rounds              |         337 ms |     339 ms |
-| Load to interactive, phone slowed 4×, 5 visits             |        9418 ms |    9308 ms |
-| Load to interactive, desktop, 5 visits                     |        4049 ms |    4015 ms |
-| Peak geometry at Whistler Blackcomb, 22 s a stop           |       15.72 MB |   15.91 MB |
+| Median orbit frame, phone, duel.mjs, 6 rounds              |         261 ms |     263 ms |
+| Load to interactive, phone slowed 4×, 7 visits             |        7442 ms |    7433 ms |
+| Load to interactive, desktop, 7 visits                     |        3699 ms |    3751 ms |
+| Peak geometry at Whistler Blackcomb, 22 s a stop           |       15.56 MB |   15.74 MB |
 | Ramps that meet a station, building or lake, all maps      | 1,140 of 4,882 | 0 of 4,666 |
 
 On a phone, the shader of the ramps takes 5.9 cycles (Mali-G57) and has no register fills. The shaders of ground and trees did not change. [phones.mjs](phones.mjs) now lists ramps too. In lod-sweep.mjs, netting and patches of shade fade in over the same distances as the skiers beside them, without a spike. The largest step in the middle of the picture goes from 0.18 to 0.29% on the desktop, and from 0.33 to 0.41% on a phone at Whistler Blackcomb.
 
-The first version looked for ways off the decks and compiled the shader while the map loaded, which took 500 ms more on the slowed phone. Both now wait for idle time. No real phone was available.
+The first version looked for ways off the decks while the map loaded, which took 500 ms more on the slowed phone. That now waits for idle time. The shader of the ramps compiles with that of the ground. No real phone was available.
 
 ## A faster start and fewer pixels in a turn, 2 January 2027
 

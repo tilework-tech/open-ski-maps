@@ -12,7 +12,7 @@ import { descents } from "./descents.js";
 import { snowcats } from "./snowcats.js";
 import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
-import { createRamps } from "./ramps.js";
+import { createRamps, rampGeometry } from "./ramps.js";
 import { createCasters } from "./shades.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
@@ -188,7 +188,7 @@ export async function world(
       renderer.setRenderTarget(null);
     },
   };
-  let land, lines, streets; // They wait for the workers.
+  let land, lines, streets, ramps; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   await carryOn();
@@ -327,8 +327,7 @@ export async function world(
     renderer.autoClear = true;
     repaint = false;
   }
-  let graded = null, // The ramps, once their shader is ready.
-    navigating = false,
+  let navigating = false,
     planted; // What the stakes that stand now are about.
   let w,
     h,
@@ -339,6 +338,7 @@ export async function world(
     flight = null,
     style = -1,
     shadowKey = "",
+    graded = false, // Whether the ramps have their shape.
     near, // The streamed ground in view, and that in the shadow map.
     shadowNear,
     still = 0,
@@ -649,7 +649,7 @@ export async function world(
     };
     lifts.sun(light.position, shade);
     riders.tint(shade);
-    if (graded) graded.visible = state.layers.lifts;
+    ramps.visible = graded && state.layers.lifts;
     liftShadows.visible = state.layers.lifts;
     light.color.setHex(
       night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
@@ -894,7 +894,6 @@ export async function world(
     preparing = false,
     marksReady = false,
     stakesReady = false,
-    grading = false,
     raised = false;
   const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
   /** Compile the shader of marks, so that the first tap does not wait for it. */
@@ -963,25 +962,14 @@ export async function world(
     repaint = true;
   }
   /**
-   * Build the ramps of the lifts and their shadows. From the opening view they are
-   * a few pixels, so the start of a map does not wait for them.
+   * Shape the ramps of the lifts and add their shadows. From the opening view they
+   * are a few pixels, so the start of a map does not wait for them.
    */
-  async function grade() {
-    grading = true;
-    const ramps = createRamps(lifts.ways, snow, land.air);
-    renderer.setRenderTarget(rt);
-    renderer.compile(ramps, cam, scene);
-    renderer.setRenderTarget(null);
-    await caughtUp();
-    if (disposed) {
-      ramps.geometry.dispose();
-      ramps.material.dispose();
-      return;
-    }
-    readInputs();
-    graded = ramps;
+  function grade() {
+    graded = true;
+    ramps.geometry.dispose();
+    ramps.geometry = rampGeometry(lifts.ways, snow);
     ramps.visible = state.layers.lifts;
-    scene.add(ramps);
     liftShadows.add(lifts.casters());
     dirty = renderer.shadowMap.needsUpdate = true;
   }
@@ -994,7 +982,7 @@ export async function world(
       readyMarks();
       plant();
       const busy = flight || navigating || keys.size;
-      if (!grading && !busy) grade();
+      if (!graded && !busy) grade();
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
     });
@@ -1077,6 +1065,8 @@ export async function world(
       stand.fine,
       orbit,
     );
+    // Ramps get their shape later, and their shader now.
+    stage.add(createRamps(stand.air));
     compileGround(stage, stand);
     return () => {
       for (const root of [stage, stand.ripples])
@@ -1104,6 +1094,8 @@ export async function world(
     const { points } = prepared.lines;
     streets = roads(stage, pack, { spans, points }, light, fine, orbit);
     lines = snowLines(pack, prepared.lines, fine);
+    ramps = createRamps(land.air);
+    stage.add(ramps);
     compileGround(stage, land);
     renderer.compile(lines.scene, cam);
     // A context that came back has none of the shaders from before.
