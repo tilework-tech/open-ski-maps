@@ -70,11 +70,14 @@ function darkroom() {
   });
   const native = window.requestAnimationFrame.bind(window);
   let drawn = 0,
-    ticks = 0;
+    ticks = 0,
+    last;
   window.requestAnimationFrame = (callback) =>
-    native(() => {
+    native((now) => {
       // A graphics card would keep up with the screen.
-      callback(++ticks * 16);
+      if (now !== last) ticks++;
+      last = now;
+      callback(ticks * 16);
       const { draws } = window.__probe ?? {};
       if (!window.developing || draws === drawn) return;
       drawn = draws;
@@ -381,5 +384,45 @@ test("close trees have smooth needles at once, and everything is smooth at rest"
   });
   t.diagnostic(`steps between neighbors: ${after / before}`);
   assert.ok(after > 0.8 * before, after / before + " of the contrast");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("skiers keep moving while the edges around them get smooth, and labels leave the ground alone", async (t) => {
+  const ui = await openMap(t, { card: true });
+  await ui.page.evaluate(() => {
+    map.set({ layers: { trails: true } });
+    map.camera(1);
+  });
+  await ui.quiet();
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  const { smoothing, still } = await ui.page.evaluate(async () => {
+    const probe = window.__probe,
+      frames = [];
+    window.dispatchEvent(new Event("blur"));
+    for (let i = 0; i < 40; i++) {
+      const before = [window.grounds, probe.uploaded];
+      await new Promise(probe.native);
+      frames.push([window.grounds - before[0], probe.uploaded - before[1]]);
+    }
+    // Without the picture that the event asked for.
+    const smoothing = frames.filter(([grounds]) => grounds).slice(1);
+    return {
+      smoothing: smoothing.length,
+      still: smoothing.filter(([, moved]) => !moved).length,
+    };
+  });
+  t.diagnostic(
+    `${smoothing} frames got smoother, and nobody moved in ${still}`,
+  );
+  assert.equal(smoothing, 8);
+  assert.ok(still <= 2, `nobody moved in ${still} of them`);
+  // A panel over the map changes its size.
+  const drawn = await ui.page.evaluate(async () => {
+    const before = window.grounds;
+    window.bench.root().querySelector("output").style.width = "171px";
+    for (let i = 0; i < 20; i++) await new Promise(window.__probe.native);
+    return window.grounds - before;
+  });
+  assert.equal(drawn, 0);
   assert.deepEqual(ui.errors, []);
 });

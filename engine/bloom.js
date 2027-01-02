@@ -60,8 +60,8 @@ export function createBloom(target, portion) {
       }),
   );
   // Every pixel counts by itself. Averages of several would dim a small light until
-  // it does not glow, and then it would flicker as it moves. `max` comes first
-  // because it also turns a broken number into none, which would otherwise spread
+  // it does not glow, and then it would flicker as it moves. `clamp`
+  // also makes numbers of what is broken or endless, which would otherwise spread
   // over the whole screen.
   const gather = pass(
       `
@@ -71,7 +71,7 @@ void main(){
  ivec2 end=ivec2(portion.xy*size)-1,corner=ivec2(floor(spot*portion.xy*size-1.5));
  vec3 sum=vec3(0.);
  for(int i=0;i<16;i++){
-  vec3 c=max(texelFetch(source,clamp(corner+ivec2(i&3,i>>2),ivec2(0),end),0).rgb,vec3(0.));
+  vec3 c=clamp(texelFetch(source,clamp(corner+ivec2(i&3,i>>2),ivec2(0),end),0).rgb,0.,99.);
   float level=dot(c,vec3(.2126,.7152,.0722));
   sum+=c*clamp((level-${DIM.toFixed(2)})*${(1 / (BRIGHT - DIM)).toFixed(3)},0.,1.)*min(1.,${LAMP.toFixed(1)}/max(level,.001));
  }

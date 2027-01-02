@@ -73,7 +73,7 @@ void main(){
 uniform sampler2D ground;
 out highp vec4 color;
 void main(){
- vec3 light=max(texelFetch(ground,ivec2(gl_FragCoord.xy),0).rgb,vec3(0.));
+ vec3 light=clamp(texelFetch(ground,ivec2(gl_FragCoord.xy),0).rgb,0.,99.);
  color=vec4(light,1.)/(1.+max(light.r,max(light.g,light.b)));
 }`,
       {

@@ -6,9 +6,9 @@
 /** The least share of the width and the height. Less would look blurred. */
 const LEAST = 0.6;
 /** A frame that takes longer than this missed a beat of a common screen, in ms. */
-export const SLOW = 22;
-/** And about this long is what a frame should take. */
-const AIM = 16;
+const SLOW = 22,
+  /** And about this long is what a frame should take. */
+  AIM = 16;
 /** No frame takes this many ms. The page was away, or the computer slept. */
 const PAUSE = 1000;
 /**
@@ -99,6 +99,43 @@ export function pacer() {
       const was = share;
       judge(middle);
       skip = share === was ? 0 : BEHIND;
+    },
+  };
+}
+
+/** So many late frames end the work that a rest is used for. */
+const LATE = 3;
+/**
+ * Once the view rests, a quick device draws the ground some more times to make it
+ * smoother. Ask `takes` before each of them, with the time of the frame. A device
+ * that is late too often stops, and leaves the next rests alone: first one of them,
+ * then two, then four. Tell `begin` about every other picture of the ground.
+ */
+export function breather() {
+  let before = 0, // The time of the last such frame, if this rest had one.
+    late = 0,
+    asked = false,
+    skip = 0,
+    penalty = 1;
+  return {
+    begin() {
+      if (asked && skip) skip--;
+      else if (asked && !late) penalty = 1;
+      before = late = 0;
+      asked = false;
+    },
+    takes(time) {
+      const resumes = !asked;
+      asked = true;
+      if (skip || late >= LATE) return false;
+      if (!resumes && time - before > SLOW && ++late >= LATE) {
+        // This rest ends too, and is not one of those that are left alone.
+        skip = penalty + 1;
+        penalty *= 2;
+        return false;
+      }
+      before = time;
+      return true;
     },
   };
 }

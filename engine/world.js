@@ -25,7 +25,7 @@ import { remoteness } from "./ribbons.js";
 import { snowLines } from "./snowlines.js";
 import { createMarks } from "./snowmarks.js";
 import { createPicture } from "./picture.js";
-import { SLOW, pacer } from "./pace.js";
+import { breather, pacer } from "./pace.js";
 
 /** Let the browser answer the visitor between two long steps. */
 const breathe = () =>
@@ -42,8 +42,6 @@ const breathe = () =>
 const SETTLED = 100;
 /** The ground that streamed in is lit when the view held still for so many frames. */
 const LIT = 8;
-/** After so many slow frames, the picture at rest stays as smooth as it is. */
-const LATE = 2;
 /** After this many pictures with the same ground, a copy of it earns its memory. */
 const KEPT = 3;
 /** Whether the device has memory for smooth edges. Safari does not say. */
@@ -365,13 +363,12 @@ export async function world(
     movedAt = 0, // When the camera last moved between two pictures.
     began = false, // Whether that picture was the first of a movement.
     drawnAt = 0, // When the last picture of the ground came, if it just did.
-    smoothedAt = 0, // When a picture at rest last got smoother.
-    late = 0, // How many of those took too long.
     pushed = 0; // How far the ground has moved the eye from the focus.
   const ray = new T.Raycaster(),
     v = new T.Vector3(),
     pointer = new T.Vector2();
   const pace = pacer(),
+    calm = breather(),
     seenFrom = new T.Matrix4(); // The camera of the last picture of the ground.
   const viewProjection = new T.Matrix4(),
     sight = new T.Frustum(),
@@ -466,7 +463,7 @@ export async function world(
       movedAt = t;
     }
     drawnAt = moved ? t : 0;
-    smoothedAt = late = 0;
+    calm.begin();
     // A finger that pauses for a moment does not ask for a sharp picture yet.
     if (moved) sharpen(pace.share);
     else if (t - movedAt > SETTLED) sharpen(1);
@@ -515,12 +512,14 @@ export async function world(
    * picture got better.
    */
   function smooth(t) {
-    if (!card || still <= LIT || navigating || !picture.wanting) return false;
-    // A device that cannot draw the ground in every frame of a turn would hold up
-    // the lifts.
-    if (pace.share < 1 || share < 1 || late > LATE) return false;
-    if (smoothedAt && t - smoothedAt > SLOW) late++;
-    smoothedAt = t;
+    if (!card || !hdr || !picture.wanting) return false;
+    // Work in idle time would make these frames late.
+    if (navigating || preparing) return false;
+    // Streamed ground may still get its light, and a finger may only pause.
+    if ((near !== shadowNear && still <= LIT) || t - movedAt < SETTLED)
+      return false;
+    // A device that cannot draw the ground in every frame would hold up the lifts.
+    if (pace.share < 1 || share < 1 || !calm.takes(t)) return false;
     picture.smooth(renderer, cam, () => {
       renderer.setRenderTarget(rt);
       renderer.render(scene, cam);
@@ -664,17 +663,11 @@ export async function world(
       draw(t);
     } else {
       drawnAt = 0;
-      const smoother = smooth(t);
-      // None of these may draw the ground again. That picture takes many times
-      // longer than all that moves over it.
-      if (
-        smoother ||
-        riders.tick(clock, cam, orbit.getDistance(), false) ||
-        changed ||
-        marked ||
-        rippled ||
-        repaint
-      )
+      const skied = riders.tick(clock, cam, orbit.getDistance(), false),
+        smoother = smooth(t);
+      // Apart from a rest that just began, nothing here draws the ground again.
+      // That picture takes many times longer than all that moves over it.
+      if (smoother || skied || changed || marked || rippled || repaint)
         composite(!smoother && !marked && !repaint);
       if (relabel) overlay();
     }
@@ -1288,7 +1281,8 @@ export async function world(
   return {
     start,
     drop,
-    redraw: () => (dirty = true),
+    /** Something over the map changed. Labels find new places, and the ground stays. */
+    redraw: () => (relabel = true),
     /** Put the ring at a place, as [x, z], or take it away. */
     spot(place) {
       if (marks.choose(place)) repaint = true;
