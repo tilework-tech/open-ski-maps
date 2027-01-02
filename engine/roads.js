@@ -108,26 +108,16 @@ function ribbon(fine) {
     p.setZ(i, across[Math.floor(i / (along + 1))]);
   g.deleteAttribute("normal");
   g.deleteAttribute("uv");
-  // Keep the center, asphalt edges and outside of each bank. Once all
-  // other vertices have reached those columns and the nearest half panel,
-  // the two sets of triangles cover precisely the same surface.
-  const coarse = (rows, step) => {
-    const indices = [];
-    for (const row of rows)
-      for (const t of [0, along / 2]) {
-        const a = row * (along + 1) + t,
-          b = a + step * (along + 1),
-          h = along / 2;
-        indices.push(a, b, a + h, b, b + h, a + h);
-      }
-    return indices;
-  };
-  return {
-    g,
-    side: 2 * along * 6,
-    asphalt: coarse([2, 2 + lanes / 2], lanes / 2),
-    banks: coarse([0, 2 + lanes], 2),
-  };
+  // In the overview the ridge and center samples have converged on
+  // the asphalt edges. Two quads preserve each panel's bend.
+  const asphalt = [];
+  for (const t of [0, along / 2]) {
+    const a = 2 * (along + 1) + t,
+      b = a + lanes * (along + 1),
+      h = along / 2;
+    asphalt.push(a, b, a + h, b, b + h, a + h);
+  }
+  return { g, side: 2 * along * 6, asphalt };
 }
 
 function model(ski) {
@@ -239,8 +229,7 @@ const vertex = (pack, fine) => `
  vec2 across=normalize(vec2(ends.y-ends.w,ends.z-ends.x));
  #else
  t=mix(t,floor(t*2.+.5)*.5,wide);
- float side=abs(z);
- z=mix(z,side<3.?0.:side<5.?sign(z)*3.95:z,wide);
+ z=mix(z,z<0.?-3.95:3.95,wide);
  vec2 across=mix(turn.xy,turn.zw,t);
  #endif
  vec2 at=mix(ends.xy,ends.zw,t)+across*z;
@@ -414,7 +403,7 @@ export function roads(scene, pack, prepared, sun, fine, orbit) {
       };
     }
     if (grid) {
-      const { side, banks: outer, asphalt } = grid;
+      const { side, asphalt } = grid;
       const margins = new T.InstancedBufferGeometry();
       margins.attributes = g.attributes;
       margins.instanceCount = g.instanceCount;
@@ -425,13 +414,13 @@ export function roads(scene, pack, prepared, sun, fine, orbit) {
         const geo = object.geometry;
         geo.setIndex([...near, ...far]);
         object.onBeforeRender = () => {
-          const wide = T.MathUtils.smoothstep(orbit.getDistance(), 700, 1250);
+          const wide = T.MathUtils.smoothstep(orbit.getDistance(), 1000, 2100);
           uniforms.wide.value = wide;
           if (wide === 1) geo.setDrawRange(near.length, far.length);
           else geo.setDrawRange(0, near.length);
         };
       }
-      simplify(banks, [...index.slice(0, side), ...index.slice(-side)], outer);
+      simplify(banks, [...index.slice(0, side), ...index.slice(-side)], []);
       simplify(mesh, index.slice(side, -side), asphalt);
       banks.frustumCulled = false;
       banks.receiveShadow = true;
