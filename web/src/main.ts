@@ -7,6 +7,7 @@ import { directory, feet, badge } from './directory'
 import { findMountains, searcher } from './explorer'
 import { icon } from './icons'
 import { createGroup, invitation } from './group'
+import { keepLayers, savedLayers } from './layers'
 import { keepLive, readOpenToday } from './live-ops'
 import { SITE, mountainTitle } from './meta'
 import { disconnected, startOffline } from './offline'
@@ -343,6 +344,8 @@ async function render() {
       weatherFeed: import.meta.env.VITE_WEATHER_FEED || undefined,
       avalanche: !sandbox,
       savedWeather,
+      savedLayers: savedLayers(),
+      onLayers: keepLayers,
       onWeather: (report) => void keeper?.note(slug, 'weather', report),
       offline: copy && accounts ? gatedCopy(copy, accounts) : copy,
       fetch: reach,
