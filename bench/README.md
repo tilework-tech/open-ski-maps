@@ -27,6 +27,22 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Snow ramps and lift shadows, 2 January 2027
+
+Ramps of graded snow replaced the flat boards between lifts and the ground, and lifts and parks now cast shadows.
+
+| Killington in software rendering                      |       Before |     After |
+| ----------------------------------------------------- | -----------: | --------: |
+| Median orbit frame, phone, duel.mjs, 8 rounds         |       339 ms |    341 ms |
+| Load to interactive, phone slowed 4×, 5 visits        |      9242 ms |   9234 ms |
+| Load to interactive, desktop, 5 visits                |      3960 ms |   3909 ms |
+| Ramps that meet a station, building or lake, all maps | 1144 of 4890 | 0 of 4668 |
+| Peak geometry at Whistler Blackcomb, 22 s a stop      |     15.80 MB |  15.96 MB |
+
+On a phone, the shader of the ramps takes 5.8 cycles (Mali-G57) and has no register fills. The shaders of ground and trees did not change. [phones.mjs](phones.mjs) now lists ramps too.
+
+The first version looked for ways off the decks and compiled the shader while the map loaded, which took 500 ms more on the slowed phone. Both now wait for idle time. No real phone was available.
+
 ## Skied-out corduroy and crisp snow, 2 January 2027
 
 Corduroy now wears down through the day, close snow has sharper waves and glints, and the forest floor fades softly into the snow.

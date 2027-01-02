@@ -1,0 +1,65 @@
+// Shadows of what stands on the ground or hangs over it. Lifts are drawn apart
+// from the ground, so plain models cast their shadows for them.
+import * as T from "three";
+
+/**
+ * Things that only cast shadows. They join the scene while the shadow map is
+ * drawn, which happens when the light or something in the list changes, and never
+ * while the view turns.
+ */
+export function createCasters(scene, renderer) {
+  const group = new T.Group(),
+    { shadowMap } = renderer,
+    { render } = shadowMap;
+  group.name = "Casters";
+  shadowMap.render = function (...all) {
+    if (!shadowMap.needsUpdate) return;
+    group.updateMatrixWorld();
+    scene.add(group);
+    render.apply(shadowMap, all);
+    scene.remove(group);
+  };
+  return group;
+}
+/** Copies of one model that only cast shadows. */
+export function caster(geometry, poses, name) {
+  const mesh = new T.InstancedMesh(
+    geometry,
+    new T.MeshBasicMaterial(),
+    Math.max(1, poses.length),
+  );
+  mesh.name = name;
+  mesh.count = poses.length;
+  mesh.castShadow = true;
+  poses.forEach((pose, i) => mesh.setMatrixAt(i, pose));
+  mesh.frustumCulled = false;
+  return mesh;
+}
+
+/** Soft patches of shade for what moves. They take no part in the shadow map. */
+export function patches(geometry, count) {
+  const colors = new Float32Array(geometry.attributes.position.count * 4).fill(
+    1,
+  );
+  // Only the middle of the disc is dark.
+  for (let i = 7; i < colors.length; i += 4) colors[i] = 0;
+  geometry.setAttribute("color", new T.BufferAttribute(colors, 4));
+  const mesh = new T.InstancedMesh(
+    geometry,
+    new T.MeshBasicMaterial({
+      color: 0x162955,
+      vertexColors: true,
+      transparent: true,
+      opacity: 0.48,
+      depthWrite: false,
+      toneMapped: false,
+    }),
+    count,
+  );
+  mesh.frustumCulled = false;
+  mesh.count = 0;
+  mesh.instanceMatrix.setUsage(T.DynamicDrawUsage);
+  return mesh;
+}
+/** A flat disc of one meter, for `patches`. */
+export const disc = () => new T.CircleGeometry(1, 12).rotateX(-Math.PI / 2);

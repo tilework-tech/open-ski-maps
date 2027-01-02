@@ -1,6 +1,8 @@
 import * as T from "three";
 import { prop } from "./astra/prop.js";
+import { ACROSS, APART, BERM, GAP, RAMP, openWay } from "./approach.js";
 import { show } from "./instances.js";
+import { disc, patches } from "./shades.js";
 
 // Local +X is uphill. Match the riders' taper, helmet and visor, with
 // bent elbows and upright poles for a standing, shuffling stance.
@@ -90,28 +92,81 @@ const NEAR = 750,
   FAR = 1100;
 /** The most skiers that one line has room for. */
 const LONGEST = 36;
+/** The most skiers that stand around all lifts in reach. */
+const CROWD = 640;
 /** The most meters that a waiting skier moves in a second. */
 export const SWAY = SHUFFLE * PACE;
-/** Returns an update that gives the squared distance to the closest skier. */
-export function corral(group, paths, snow, fresh) {
+/** A way straight off the line, for a path that has none. */
+function straight({ points: [a, b], lift }) {
+  const d = Math.hypot(b.x - a.x, b.z - a.z),
+    [ux, uz] = [(a.x - b.x) / d, (a.z - b.z) / d];
+  return openWay({
+    lift,
+    x: a.x,
+    z: a.z,
+    ux,
+    uz,
+    wx: uz,
+    wz: -ux,
+    ahead: 46,
+    queue: true,
+  });
+}
+/** The most sections of netting along one ramp. */
+const NETS = 2 * Math.floor((RAMP - 3.6) / APART);
+/** Netting along the edges of a ramp, wherever it is high over the snow. */
+function netting(way, snow) {
+  const out = [],
+    from = {},
+    to = {};
+  for (const side of [-1, 1].map((v) => v * (BERM * way.slim - 0.5)))
+    for (let at = way.edge + 0.6; at + APART < way.foot - 3; at += APART) {
+      way.place(at, side, from);
+      way.place(at + APART, side, to);
+      const y = way.rise(at, from.x, from.z),
+        next = way.rise(at + APART, to.x, to.z);
+      if (y - snow(from.x, from.z) < 2) continue;
+      const long = Math.hypot(to.x - from.x, to.z - from.z) / 6,
+        matrix = new T.Matrix4()
+          .makeRotationY(Math.atan2(from.z - to.z, to.x - from.x))
+          .scale(new T.Vector3(long, 1, 1))
+          .setPosition(from.x, y + 0.3, from.z);
+      matrix.elements[1] = (next - y) / 6;
+      out.push(matrix);
+    }
+  return out.map((matrix) => ({ matrix, foot: way.middle }));
+}
+/**
+ * The lines at the base of each path, on the `way` that it has, and the netting
+ * beside as many `ramps`, which `net` gets. Returns an update that gives the
+ * squared distance to the closest skier.
+ */
+export function corral(group, paths, snow, fresh, ramps = 0) {
   const material = new T.MeshLambertMaterial({ vertexColors: true });
-  const create = (g, capacity = LONGEST) => {
-    const m = new T.InstancedMesh(g, material, paths.length * capacity);
+  const most = Math.min(CROWD, paths.length * LONGEST);
+  const create = (g, capacity = most) => {
+    const m = new T.InstancedMesh(g, material, capacity);
     m.frustumCulled = false;
     m.count = 0;
     group.add(m);
     return m;
   };
+  let nets = [];
   const jackets = create(shape(true)),
     equipment = create(shape(false)),
-    fence = create(barrier(), 16);
+    fence = create(barrier(), paths.length * 16 + ramps * NETS),
+    shade = patches(disc().scale(2.6, 1, 1.25).translate(0, 0.07, 0), most);
+  shade.instanceMatrix = jackets.instanceMatrix;
+  shade.name = "Corral shade";
+  group.add(shade);
   equipment.instanceMatrix = jackets.instanceMatrix;
   fence.name = "Corral fence";
   jackets.name = "Corral jackets";
   equipment.name = "Corral equipment";
   // Add the color buffer now. Adding it later compiles the shader again.
   jackets.setColorAt(0, jacketColors[0]);
-  const dummy = new T.Object3D();
+  const dummy = new T.Object3D(),
+    spot = {};
   const low = Math.min(...paths.map(({ points }) => points[0].y)),
     high = Math.max(...paths.map(({ points }) => points[0].y));
   // A few groups at the entrance, never a queue inferred from a missing wait.
@@ -137,16 +192,16 @@ export function corral(group, paths, snow, fresh) {
     let count = 0,
       fences = 0,
       closest = Infinity;
-    for (const {
-      lift,
-      points,
-      closed,
-      minutes,
-      stopped,
-      open,
-      empty,
-      hour,
-    } of paths) {
+    for (const { matrix, foot } of nets) {
+      const range = camera.distanceTo(foot);
+      if (range >= FAR) continue;
+      dummy.matrix.copy(matrix);
+      dummy.matrix.elements[5] = 1 - T.MathUtils.smoothstep(range, NEAR, FAR);
+      fence.setMatrixAt(fences++, dummy.matrix);
+    }
+    for (const path of paths) {
+      const { lift, points, closed, minutes, stopped, open, empty, hour } =
+        path;
       if (
         closed ||
         stopped ||
@@ -156,66 +211,58 @@ export function corral(group, paths, snow, fresh) {
       )
         continue;
       const shown =
-        1 - T.MathUtils.smoothstep(camera.distanceTo(points[0]), NEAR, FAR);
-      const [a, b] = points,
-        angle = Math.atan2(b.z - a.z, b.x - a.x),
-        u = Math.cos(angle),
-        v = Math.sin(angle);
-      const side = lift.queue === "left" ? -1 : 1;
-      const ambient = minutes == null;
-      const n = ambient
-        ? visitors(lift, a, hour)
-        : Math.min(LONGEST, 4 + Math.round(2 * minutes));
-      const lead =
-        open && lift.archetype !== "surface" && lift.archetype !== "carpet"
-          ? 49
-          : 13;
+          1 - T.MathUtils.smoothstep(camera.distanceTo(points[0]), NEAR, FAR),
+        { place, begin, side, rows, lanes } = (path.way ??= straight(path)),
+        ambient = minutes == null,
+        // Groups stand around four by four, and a line fills its lanes.
+        deep = Math.min(4, rows),
+        n = ambient
+          ? Math.min(deep * lanes, visitors(lift, points[0], hour))
+          : Math.min(LONGEST, rows * lanes, 4 + Math.round(2 * minutes));
+      // Nobody waits where there is no room.
+      if (!n || count + n > most) continue;
       if (!ambient) {
-        const lanes = Math.ceil(n / 8),
-          sections = Math.min(8, n);
-        for (const edge of [0, lanes]) {
-          const across = side * (9.8 + edge * 4.4);
-          let x = a.x - u * (lead - 2.85) - v * across,
-            z = a.z - v * (lead - 2.85) + u * across;
-          let y = snow(x, z);
-          for (let i = 0; i < sections; i++) {
-            const nextX = x - 5.7 * u,
-              nextZ = z - 5.7 * v,
-              nextY = snow(nextX, nextZ);
+        const sections = Math.min(rows, n);
+        for (const edge of [0, Math.ceil(n / rows)]) {
+          const across = side * (edge * ACROSS - 1);
+          let { x, z } = place(begin + 0.15, across, spot),
+            y = snow(x, z);
+          for (let i = 1; i <= sections; i++) {
+            const next = place(begin + 0.15 + i * APART, across, spot),
+              nextY = snow(next.x, next.z);
             dummy.position.set(x, y, z);
-            dummy.rotation.set(0, -angle + Math.PI, 0);
+            dummy.rotation.set(0, Math.atan2(-spot.dz, spot.dx), 0);
             dummy.scale.set(0.95, shown, shown);
             dummy.updateMatrix();
             // Shear the tape to the next foot while keeping posts vertical.
             dummy.matrix.elements[1] = (nextY - y) / 6;
             fence.setMatrixAt(fences++, dummy.matrix);
-            x = nextX;
-            z = nextZ;
+            x = next.x;
+            z = next.z;
             y = nextY;
           }
         }
       }
       for (let i = 0; i < n; i++) {
-        const lane = Math.floor(i / 8),
+        const lane = Math.floor(i / rows),
           back = lane % 2,
           phase = i * 8.31 + time * PACE;
         const along = ambient
-          ? -lead -
-            (i % 4) * 5.1 +
-            Math.sin(i * 4) * 1.5 +
-            SHUFFLE * Math.sin(phase)
-          : -lead -
-            (back ? 7 - (i % 8) : i % 8) * 5.7 +
-            (back ? -1 : 1) * SHUFFLE * Math.sin(phase);
+          ? (i % deep) * 5.1 - Math.sin(i * 4) * 1.5 - SHUFFLE * Math.sin(phase)
+          : (back ? rows - 1 - (i % rows) : i % rows) * APART +
+            (back ? 1 : -1) * SHUFFLE * Math.sin(phase);
         const across = ambient
-          ? side * (14 + Math.floor(i / 4) * 4 + Math.sin(i * 8) * 1.4)
-          : side * (12 + lane * 4.4 + 0.37 * Math.sin(i * 71));
-        const x = a.x + u * along - v * across,
-          z = a.z + v * along + u * across;
+          ? 3.2 + Math.floor(i / deep) * 4 + Math.sin(i * 8) * 1.4
+          : 1.2 + lane * ACROSS + 0.37 * Math.sin(i * 71);
+        const { x, z, dx, dz } = place(
+          begin + GAP + along,
+          side * across,
+          spot,
+        );
         dummy.position.set(x, snow(x, z) + 0.12, z);
         dummy.rotation.set(
           0,
-          -angle +
+          Math.atan2(dz, -dx) +
             (ambient ? 0.63 * Math.sin(i * 3.7) : back ? Math.PI : 0) +
             0.08 * Math.sin(i * 9),
           0.023 * Math.cos(phase),
@@ -238,10 +285,18 @@ export function corral(group, paths, snow, fresh) {
     }
     fence.count = fences;
     show(fence, fresh);
-    jackets.count = equipment.count = count;
+    jackets.count = count;
     show(jackets, fresh);
-    equipment.visible = fresh.delete(equipment) || count > 0;
+    for (const mesh of [equipment, shade]) {
+      mesh.count = count;
+      mesh.visible = fresh.delete(mesh) || count > 0;
+    }
     return closest;
   }
-  return { update, meshes: [jackets, equipment, fence] };
+  return {
+    update,
+    shade,
+    net: (ways) => (nets = ways.flatMap((way) => netting(way, snow))),
+    meshes: [jackets, equipment, fence, shade],
+  };
 }

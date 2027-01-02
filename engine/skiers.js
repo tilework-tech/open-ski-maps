@@ -6,6 +6,7 @@ import { descents, sample } from "./descents.js";
 import { upload } from "./instances.js";
 import { PEOPLE, PERSON } from "./passengers.js";
 import { random } from "./random.js";
+import { disc, patches } from "./shades.js";
 import { swap } from "./shader.js";
 
 const LIMIT = 96,
@@ -113,25 +114,8 @@ function pool(geometry, material) {
 }
 
 // A soft patch of shade under the edges anchors both silhouettes to the slope.
-function shadows() {
-  const disc = new T.CircleGeometry(1, 12)
-    .rotateX(-Math.PI / 2)
-    .scale(3.4, 1, 1.45)
-    .translate(-0.35, 0.06, 0);
-  const colors = new Float32Array(disc.attributes.position.count * 4).fill(1);
-  for (let i = 7; i < colors.length; i += 4) colors[i] = 0;
-  disc.setAttribute("color", new T.BufferAttribute(colors, 4));
-  return pool(
-    disc,
-    new T.MeshBasicMaterial({
-      color: 0x162955,
-      vertexColors: true,
-      transparent: true,
-      opacity: 0.48,
-      depthWrite: false,
-    }),
-  );
-}
+const shadows = () =>
+  patches(disc().scale(3.4, 1, 1.45).translate(-0.35, 0.06, 0), LIMIT);
 
 /** People who loop down a run, spread over its length. */
 function crowd({ length }, rand) {

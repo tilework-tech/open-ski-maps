@@ -10,6 +10,8 @@ import { descents } from "./descents.js";
 import { snowcats } from "./snowcats.js";
 import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
+import { createRamps } from "./ramps.js";
+import { createCasters } from "./shades.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
@@ -145,6 +147,9 @@ export function world(
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
   const snow = drawnGround(pack),
+    { fine } = land,
+    /** The surface under what moves, which follows streamed ground close up. */
+    surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow,
     transport = new T.Scene(),
     slopes = descents(pack, snow, state),
     lifts = createLifts(
@@ -155,18 +160,29 @@ export function world(
         brand: name,
         accent: brand?.accent,
       },
-      { snow, exits: slopes.exits },
+      {
+        snow,
+        surface,
+        exits: slopes.exits,
+        around: pack,
+      },
     );
+  // Lifts are drawn after the ground, apart from their ramps and shadows.
+  const casters = createCasters(scene, renderer),
+    liftShadows = new T.Group();
+  casters.add(liftShadows);
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
-  const { fine } = land;
   transport.add(land.ripples);
-  /** The surface under what moves, which follows streamed ground close up. */
-  const surface = fine ? (x, z) => snow(x, z) + fine.rise(x, z) : snow;
+  // Ramps stand on the drawn ground, also where stations moved a little.
+  fine?.keep(lifts.footings);
   const cats = snowcats(transport, surface),
     riders = skiers(transport, pack, surface, state, { slopes, lifts }),
-    updateParks = parks(scene, pack, snow),
+    updateParks = parks(scene, pack, snow, {
+      casters,
+      relight: () => (renderer.shadowMap.needsUpdate = true),
+    }),
     lines = snowLines(pack, prepared.lines, fine);
   /** Show the status and the chosen feature on lines, lifts and stakes. */
   function highlight() {
@@ -262,7 +278,8 @@ export function world(
     renderer.autoClear = true;
     repaint = false;
   }
-  let navigating = false,
+  let graded = null, // The ramps, once their shader is ready.
+    navigating = false,
     planted; // What the stakes that stand now are about.
   let w,
     h,
@@ -541,6 +558,14 @@ export function world(
     scene.children
       .find((o) => o.isAmbientLight)
       .color.setHex(night ? 0x5371b0 : 0xffdfec);
+    // The color of snow in the shade, in each light.
+    lifts.sun(
+      light.position,
+      [0x6a5aa8, 0x1c6fce, 0x6a3f9c, 0x0c1a48][state.style],
+      0.52 * (1 - a.cloudiness * 0.65),
+    );
+    if (graded) graded.visible = state.layers.lifts;
+    liftShadows.visible = state.layers.lifts;
     light.color.setHex(
       night ? 0xf0f6ff : a.time === "Morning" ? 0xffd9b8 : 0xffffff,
     );
@@ -551,6 +576,7 @@ export function world(
       state.style,
       state.layers.trees,
       state.layers.places,
+      state.layers.lifts,
     ].join();
     if (shadowKey !== key) {
       renderer.shadowMap.needsUpdate = true;
@@ -779,6 +805,7 @@ export function world(
     preparing = false,
     marksReady = false,
     stakesReady = false,
+    grading = false,
     raised = false;
   const later = window.requestIdleCallback ?? ((f) => setTimeout(f, 200));
   /** Compile the shader of marks, so that the first tap does not wait for it. */
@@ -840,6 +867,28 @@ export function world(
     transport.add(stakes.group);
     repaint = true;
   }
+  /**
+   * Build the ramps of the lifts and their shadows. From the opening view they are
+   * a few pixels, so the start of a map does not wait for them.
+   */
+  async function grade() {
+    grading = true;
+    const ramps = createRamps(lifts.ways, snow, land.air);
+    renderer.setRenderTarget(rt);
+    renderer.compile(ramps, cam, scene);
+    renderer.setRenderTarget(null);
+    while (!disposed && compiling()) await new Promise((r) => setTimeout(r, 8));
+    if (disposed) {
+      ramps.geometry.dispose();
+      ramps.material.dispose();
+      return;
+    }
+    graded = ramps;
+    ramps.visible = state.layers.lifts;
+    scene.add(ramps);
+    liftShadows.add(lifts.casters());
+    dirty = renderer.shadowMap.needsUpdate = true;
+  }
   /** Get close-up lifts and the ways down from them ready in idle time. */
   function prepare() {
     if (!started || preparing) return;
@@ -848,6 +897,7 @@ export function world(
       if (disposed) return;
       readyMarks();
       plant();
+      if (!grading) grade();
       const busy = flight || navigating || keys.size;
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
@@ -945,7 +995,7 @@ export function world(
       disposed = true;
       cancelAnimationFrame(frame);
       orbit.dispose();
-      for (const root of [scene, lines.scene, transport])
+      for (const root of [scene, casters, lines.scene, transport])
         root.traverse((o) => {
           o.geometry?.dispose();
           o.material?.dispose();
