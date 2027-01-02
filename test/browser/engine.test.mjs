@@ -5426,10 +5426,10 @@ test("machines wait until the last skiers under the lights are down", async (t) 
 });
 
 /** How many pixels have the warm light of a machine, which no snow has at night. */
-const warmth = ({ data }, from = 0) => {
+const warmth = ({ data }, much = 30) => {
   let n = 0;
-  for (let i = 4 * from; i < data.length; i += 4)
-    if (data[i] > 90 && data[i] > data[i + 2] + 30) n++;
+  for (let i = 0; i < data.length; i += 4)
+    if (data[i] > 90 && data[i] > data[i + 2] + much) n++;
   return n;
 };
 /**
@@ -5514,19 +5514,22 @@ test("the light of a machine lies on uneven snow as on even snow", async (t) => 
     lit = [];
   for (const [name, ground] of Object.entries({
     even: (x) => 600 + 0.25 * x,
-    // Waves of 4 m in height across the run.
-    waves: (x) => 600 + 0.25 * x + 2 * Math.sin(x / 9),
+    // Ridges along the run, which a flat pool of light would cut through.
+    ridges: (x, z) => 600 + 0.25 * x + 1.5 * Math.sin(z / 6),
   })) {
     const ui = await openPage(t, size),
       shot = await mountMachine(ui, [150], { ground });
-    lit.push(warmth(await shot(0, "light on " + name)));
+    // Snow some way ahead of the machine, where no halo of a lamp reaches.
+    const { data, width } = await shot(0, "light on " + name),
+      ahead = data.filter((_, k) => (k >> 2) % width >= 470);
+    // Snow under the moon is always blue.
+    lit.push(warmth({ data: ahead }, 5));
     assert.deepEqual(ui.errors, []);
   }
   t.diagnostic(JSON.stringify(lit));
-  const [even, waves] = lit;
-  assert.ok(even > 4000, even + " lit pixels");
-  // The far side of a wave faces away from the lamps, so it stays darker.
-  assert.ok(waves > 0.6 * even, `${waves} of ${even} on waves`);
+  const [even, ridges] = lit;
+  assert.ok(even > 1200, even + " lit pixels");
+  assert.ok(ridges > 0.6 * even, `${ridges} of ${even} on ridges`);
 });
 
 test("a hill between the eye and a machine hides its lights", async (t) => {
@@ -5537,6 +5540,9 @@ test("a hill between the eye and a machine hides its lights", async (t) => {
     });
   assert.equal(warmth(await shot(0, "machine behind a hill")), 0);
   assert.deepEqual(ui.errors, []);
+  const open = await openPage(t, { width: 900, height: 600 }),
+    free = await mountMachine(open, [1600], { ground: () => 600 });
+  assert.ok(warmth(await free(0, "machine without a hill")) > 100);
 });
 
 test("the beacon of a machine flashes while the map rests", async (t) => {
@@ -5545,11 +5551,12 @@ test("the beacon of a machine flashes while the map rests", async (t) => {
     seen = [];
   const end = Date.now() + 60000;
   // Pictures come at any time, so wait for one of each kind.
-  while (Math.max(...seen) < 1.3 * Math.min(...seen) || seen.length < 2) {
+  while (seen.length < 2 || Math.max(...seen) < 1.3 * Math.min(...seen)) {
     assert.ok(Date.now() < end, "no flash: " + seen);
     seen.push(warmth(await shot(0, "beacon")));
     await ui.page.waitForTimeout(170);
   }
+  assert.ok(Math.min(...seen) > 50, "its lamps stay lit: " + seen);
   assert.deepEqual(ui.errors, []);
 });
 

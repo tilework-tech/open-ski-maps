@@ -17,10 +17,12 @@ const MOST = 12,
   EACH = 4000;
 /** A run does not get better for a machine beyond this length, in meters. */
 const LONG = 1200;
+/** A machine needs at least this much of a run, in meters. */
+export const SHORTEST = 40;
 /** Farther than this only the lights of a machine show, in meters. */
 const SMALL = 3200;
 /** How long a beacon is lit. Three groups of machines take turns. */
-const FLASH = 480,
+const FLASH = 560,
   GROUPS = 3;
 /** Where the lamps are on a machine, as [ahead, up, aside]. */
 const LAMPS = [
@@ -147,7 +149,7 @@ void main(){
  mat3 turn=mat3(viewMatrix)*mat3(instanceMatrix)/${SCALE};
  vAhead=turn[0];vUp=turn[1];vAside=turn[2];
  vFrom=(viewMatrix*vec4(instanceMatrix[3].xyz,1.)).xyz;
- gl_Position=projectionMatrix*vec4(vFrom+turn*(position*vec3(42.,11.,21.)+vec3(16.,0.,0.)),1.);
+ gl_Position=projectionMatrix*vec4(vFrom+turn*(position*vec3(42.,20.,21.)+vec3(16.,0.,0.)),1.);
 }`;
 const snowFragment = `
 ${placeGLSL}
@@ -163,18 +165,19 @@ void main(){
  float ahead=dot(off,vAhead),up=abs(dot(off,vUp)),aside=abs(dot(off,vAside));
  // Two beams begin in front of the blade and spread.
  float beam=(aside-1.5-.1*ahead)/(3.4+.17*max(ahead,0.)),range=clamp(1.-ahead/56.,0.,1.);
- float front=smoothstep(7.,13.,ahead)*range*sqrt(range)*exp(-beam*beam);
+ float front=1.25*smoothstep(7.,13.,ahead)*range*sqrt(range)*exp(-beam*beam);
  // Snow that faces the lamps is brighter. Far away depth is too coarse to tell.
  vec3 facing=cross(dFdx(place),dFdy(place)),toLamp=vFrom+5.*vAhead+6.5*vUp-place;
  float steep=clamp(.45+1.3*dot(facing,toLamp)/max(length(facing)*length(toLamp),1e-6),.25,1.2);
  front*=mix(steep,.85,smoothstep(250.,700.,far));
  float back=smoothstep(8.,10.5,-ahead)*(1.-smoothstep(11.,25.,-ahead))*exp(-aside*aside/42.);
  float around=1.-smoothstep(3.,15.,length(vec2(ahead,aside)));
- float light=min(front+.5*back+.16*around,1.)*(1.-smoothstep(4.,10.5,up))*night*clearAir(far);
+ float light=min(front+.5*back+.16*around,1.)*(1.-smoothstep(4.,10.5,up-.24*max(ahead,0.)))*night*clearAir(far);
  float shade=(1.-smoothstep(-.5,1.9,max(abs(ahead)-5.4,aside-4.5)))*(1.-smoothstep(2.,5.,up));
  if(light+shade<.004)discard;
- vec3 tint=mix(vec3(1.,.46,.13),vec3(1.,.84,.56),light);
- gl_FragColor=vec4(tint*light*.92,(1.-.8*light)*(1.-.55*shade));
+ vec3 tint=mix(vec3(1.,.6,.22),vec3(1.,.85,.54),light);
+ // Warm light hides the blue of the snow, but never makes moonlit snow darker.
+ gl_FragColor=vec4(tint*light*.92,(1.-.85*pow(light,1.2))*(1.-.55*shade));
 }`;
 const haloVertex = `
 ${placeGLSL}
@@ -206,7 +209,7 @@ void main(){
  // Pixels that the halo takes by its size in meters, and the least that shows.
  float whole=mix(8.,10.,beacon)*projectionMatrix[1][1]*.5*frame.y/at.w;
  float least=mix(10.,12.,beacon)*frame.z*(1.-.3*smoothstep(4000.,11000.,at.w));
- float size=max(whole,least),small=smoothstep(1.6,.9,whole/least);
+ float size=max(whole,least),small=1.-smoothstep(.9,1.6,whole/least);
  if(beacon>.5)vInk=vec4(1.,.47,.05,mix(mix(.3,.5,small),1.,step(abs(turn-beat),.5)));
  else{
   // Lamps shine ahead. From behind, those of the tiller show. From afar, both
@@ -279,53 +282,42 @@ function route({ path }) {
   return line;
 }
 /**
- * Pick runs for machines. Long falls come first, because roads that cross the
- * mountain are longer still, but lie hidden in the woods. Each next machine then
+ * Pick runs for machines. Long drops come first, because roads that cross the
+ * mountain are longer still, but lie hidden among trees. Each next machine then
  * prefers a run away from the others, so that every part of a mountain has some.
  */
 function choose(runs, height) {
-  const options = runs
-      .map(route)
-      .filter((line) => line.curves.length && line.getLength() > 40)
-      .map((line) => {
-        const { x, z } = line.getPoint(0.5),
-          { v1 } = line.curves[0],
-          { v2 } = line.curves.at(-1),
-          length = line.getLength(),
-          fall = Math.abs(height(v1.x, v1.z) - height(v2.x, v2.z)) / length;
-        return {
-          line,
-          x,
-          z,
-          length,
-          apart: 1,
-          worth: Math.min(length, LONG) * (0.02 + Math.min(fall, 0.6)) ** 2,
-        };
-      }),
-    count = Math.min(
-      MOST,
-      FEW +
-        Math.floor(options.reduce((sum, { length }) => sum + length, 0) / EACH),
-      options.length,
-    );
+  let left = runs
+    .map(route)
+    .filter((line) => line.curves.length && line.getLength() > SHORTEST)
+    .map((line) => {
+      const { x, z } = line.getPoint(0.5),
+        { v1 } = line.curves[0],
+        { v2 } = line.curves.at(-1),
+        length = line.getLength(),
+        grade = Math.abs(height(v1.x, v1.z) - height(v2.x, v2.z)) / length,
+        worth = Math.min(length, LONG) * (0.02 + Math.min(grade, 0.6)) ** 2;
+      return { line, x, z, length, worth, apart: 1 };
+    });
   const wide = (key) => {
-    const all = options.map((o) => o[key]);
+    const all = left.map((o) => o[key]);
     return Math.max(...all) - Math.min(...all);
   };
-  const room = Math.hypot(wide("x"), wide("z")) / Math.sqrt(count) || 1,
+  const meters = left.reduce((sum, { length }) => sum + length, 0),
+    count = Math.min(MOST, FEW + Math.floor(meters / EACH), left.length),
+    room = Math.hypot(wide("x"), wide("z")) / Math.sqrt(count) || 1,
     chosen = [];
   while (chosen.length < count) {
-    const next = options.reduce((a, b) =>
+    const next = left.reduce((a, b) =>
       b.worth * b.apart > a.worth * a.apart ? b : a,
     );
     chosen.push(next.line);
-    for (const o of options)
+    left = left.filter((o) => o !== next);
+    for (const o of left)
       o.apart = Math.min(
         o.apart,
         Math.hypot(o.x - next.x, o.z - next.z) / room,
       );
-    // Two sections of a run can have the same middle, but one line has one machine.
-    next.worth = -1;
   }
   return chosen;
 }
@@ -409,6 +401,9 @@ export function snowcats(scene, height) {
     { instanceMatrix } = machines,
     turns = new T.InstancedBufferAttribute(new Float32Array(MOST), 1);
   snow.renderOrder = -1;
+  // After the glass of cabins, which leaves no depth.
+  lights.renderOrder = 1;
+  machines.name = "Snowcat bodies";
   for (const mesh of meshes) {
     // All of them stand in the same places. `tick` leaves out what is not in view.
     mesh.instanceMatrix = instanceMatrix;
@@ -429,13 +424,13 @@ export function snowcats(scene, height) {
   let routes,
     fleet = [],
     last;
-  /** Find where a machine is at a time, and which way it goes. */
-  function drive(cat, i, t) {
-    const span = cat.line.getLength() - 22,
+  /** Find where a machine is at a time, and whether it goes back. */
+  function drive(one, i, t) {
+    const span = one.line.getLength() - 22,
       phase = (t * 0.003 + span * (0.35 + i * 0.52)) % (2 * span);
-    cat.back = phase > span;
-    cat.d = 11 + Math.min(phase, 2 * span - phase);
-    sample(cat.line, cat.d, cat.at);
+    one.back = phase > span;
+    one.d = 11 + Math.min(phase, 2 * span - phase);
+    sample(one.line, one.d, one.at);
   }
   function stand({ line, d, at, back }) {
     sample(line, d - 6, a);
@@ -479,7 +474,7 @@ export function snowcats(scene, height) {
      */
     tick(t, eye, focal, sight) {
       if (!group.visible || (focal && t === last)) return false;
-      fleet.forEach((cat, i) => drive(cat, i, t));
+      fleet.forEach((one, i) => drive(one, i, t));
       const beat = Math.floor(t / FLASH) % GROUPS,
         flashes = beat !== uniforms.beat.value,
         seen = fleet.filter(({ at }) => {
@@ -498,14 +493,14 @@ export function snowcats(scene, height) {
         return false;
       last = t;
       uniforms.beat.value = beat;
-      for (const cat of fleet) cat.away = eye ? cat.at.distanceTo(eye) : 0;
+      for (const one of fleet) one.away = eye ? one.at.distanceTo(eye) : 0;
       // The nearest come first, and only those show more than their lights.
       seen.sort((a, b) => a.away - b.away);
-      seen.forEach((cat, i) => {
-        stand(cat);
-        cat.drawn.copy(cat.at);
+      seen.forEach((one, i) => {
+        stand(one);
+        one.drawn.copy(one.at);
         pose.matrix.toArray(instanceMatrix.array, 16 * i);
-        turns.setX(i, cat.turn);
+        turns.setX(i, one.turn);
       });
       instanceMatrix.needsUpdate = turns.needsUpdate = true;
       snow.count = lights.count = seen.length;

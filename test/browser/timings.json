@@ -169,7 +169,12 @@
     "the line of a lift fades on the way in and leaves the models alone": 10,
     "pointing at a mountain does not find the lift behind it": 20,
     "the 3D map has nothing on the canvas over it, and the flat map still draws there": 10,
-    "a crest right before a lift hides its stations too, with their light": 6
+    "a crest right before a lift hides its stations too, with their light": 6,
+    "machines shine at night from close up to an overview, wherever the map has its middle, on desktop": 14,
+    "machines shine at night from close up to an overview, wherever the map has its middle, on phone": 14,
+    "the light of a machine lies on uneven snow as on even snow": 9,
+    "a hill between the eye and a machine hides its lights": 8,
+    "the beacon of a machine flashes while the map rests": 5
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,
@@ -262,6 +267,7 @@
     "water ripples over a picture of the ground that is never drawn again": 8,
     "shaders stay small enough for the compilers and registers of phones": 14,
     "opening a large map keeps the page busy only briefly": 16,
-    "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60
+    "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60,
+    "machines at night cost a picture only where one can see them, and never one of the ground": 18
   }
 }

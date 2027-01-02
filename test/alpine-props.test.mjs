@@ -140,23 +140,19 @@ test("a groomer banks across a side slope so both tracks meet the snow", () => {
   fleet.tick(0);
   const clearance = [Infinity, Infinity],
     p = new T.Vector3(),
-    m = new T.Matrix4();
-  scene.traverseVisible((o) => {
-    // Lights and shade on the snow have no tracks.
-    if (!o.isMesh || !o.geometry.attributes.normal?.array.length) return;
-    if (o.geometry.index.count < 999) return;
-    o.getMatrixAt(0, m);
-    const a = o.geometry.attributes.position;
-    for (let i = 0; i < a.count; i++) {
-      p.fromBufferAttribute(a, i);
-      if (Math.abs(p.x) > 2 || Math.abs(p.z) < 1.2 || Math.abs(p.z) > 2.4)
-        continue;
-      const side = +(p.z > 0);
-      p.applyMatrix4(m);
-      p.y -= 0.3 * p.z;
-      clearance[side] = Math.min(clearance[side], p.y);
-    }
-  });
+    m = new T.Matrix4(),
+    bodies = scene.getObjectByName("Snowcat bodies"),
+    a = bodies.geometry.attributes.position;
+  bodies.getMatrixAt(0, m);
+  for (let i = 0; i < a.count; i++) {
+    p.fromBufferAttribute(a, i);
+    if (Math.abs(p.x) > 2 || Math.abs(p.z) < 1.2 || Math.abs(p.z) > 2.4)
+      continue;
+    const side = +(p.z > 0);
+    p.applyMatrix4(m);
+    p.y -= 0.3 * p.z;
+    clearance[side] = Math.min(clearance[side], p.y);
+  }
   for (const y of clearance) assert.ok(y > -0.25 && y < 0.4, y);
   assert.ok(bytes(scene) < 100000);
 });

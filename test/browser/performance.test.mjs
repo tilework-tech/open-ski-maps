@@ -342,7 +342,12 @@ test("machines at night cost a picture only where one can see them, and never on
       layers: { lifts: false, water: false },
     });
   });
-  const look = async (target, eye) => {
+  const settle = async () => {
+      await ui.quiet();
+      await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+      await ui.frames(6);
+    },
+    look = async (target, eye) => {
       await ui.page.emulateMedia({ reducedMotion: "reduce" });
       await ui.page.evaluate(
         ([target, eye]) => {
@@ -356,9 +361,7 @@ test("machines at night cost a picture only where one can see them, and never on
         },
         [target, eye],
       );
-      await ui.quiet();
-      await ui.page.emulateMedia({ reducedMotion: "no-preference" });
-      await ui.frames(6);
+      await settle();
     },
     /** What two seconds at rest draw. */
     rest = async () => {
@@ -378,8 +381,9 @@ test("machines at night cost a picture only where one can see them, and never on
   const [draws, cached] = await rest();
   assert.ok(draws > 0, "a machine works");
   assert.equal(cached, 0, "the ground rests");
+  await ui.page.emulateMedia({ reducedMotion: "reduce" });
   await ui.set({ time: "Midday" });
-  await ui.frames(6);
+  await settle();
   assert.deepEqual(await rest(), [0, 0]);
   assert.deepEqual(ui.errors, []);
 });
