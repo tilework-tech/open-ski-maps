@@ -262,6 +262,11 @@
     "water ripples over a picture of the ground that is never drawn again": 8,
     "shaders stay small enough for the compilers and registers of phones": 14,
     "opening a large map keeps the page busy only briefly": 16,
-    "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60
+    "a trail line stays whole on the map's ground and on surveyed ground, from near to far": 60,
+    "the page gets ahead while a worker still paints the ground": 4,
+    "a graphics context that is lost while a worker paints only delays the map": 31,
+    "a map can leave while it waits for a worker": 3,
+    "a slow device draws the ground with fewer pixels in a turn, and sharp at rest": 90,
+    "at rest, moving lifts do not draw the trail lines again": 23
   }
 }

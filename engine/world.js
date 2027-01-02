@@ -1018,6 +1018,15 @@ export async function world(
         light,
         { ...means, add() {}, wake() {} },
       );
+    // One road and one bridge have the shaders of all.
+    const sample = roads(
+      stage,
+      { ...pack, roads: pack.roads.slice(0, 1) },
+      { spans: spans.slice(0, 1), points: [] },
+      light,
+      stand.fine,
+      orbit,
+    );
     compileGround(stage, stand);
     return () => {
       for (const root of [stage, stand.ripples])
@@ -1026,6 +1035,7 @@ export async function world(
           o.material?.dispose();
         });
       stand.dispose();
+      sample.dispose();
     };
   }
   try {

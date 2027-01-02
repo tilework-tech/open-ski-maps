@@ -48,8 +48,12 @@ const hasLights = (pack) =>
 /** The most instructions in the shader of the ground, and in any other. */
 const GROUND_STEPS = 3800,
   OTHER_STEPS = 1300;
-/** The most script for opening a map, compared to a fixed amount of arithmetic. */
-const OPENING_WORK = 1.8;
+/**
+ * The most work of the page for opening a map, compared to a fixed amount of
+ * arithmetic. A usual computer needs 1.3, and those of GitHub 1.9. An engine that
+ * was too slow for phones needed half as much again.
+ */
+const OPENING_WORK = 2.4;
 
 /**
  * What a fragment shader costs, from the SPIR-V that Chrome makes of it here:
@@ -625,7 +629,7 @@ test("a slow device draws the ground with fewer pixels in a turn, and sharp at r
     ["fast", 0],
     ["slow", 60],
   ]) {
-    const ui = await openPage(t, upright);
+    const ui = await openPage(t, { width: 390, height: 560 });
     await ui.page.addInitScript(paced, more);
     await ui.page.reload();
     await ui.page.waitForFunction(() => window.bench);
