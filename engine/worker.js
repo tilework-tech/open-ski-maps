@@ -30,13 +30,16 @@ const parts = {
     };
     link.onmessage = ({ data }) => {
       const made = finish(data),
-        // The answer takes the grid away. Lay the lines out while the page goes
+        // The answer takes the grids away. Lay the lines out while the page goes
         // on without them.
-        dem = made.grids.dem.slice();
+        grids = structuredClone({
+          dem: made.grids.dem,
+          drawn: made.grids.drawn,
+        });
       answer(made);
       let lines = null; // Then the page tries, and can say what is wrong.
       try {
-        lines = prepareLines(raw, { dem });
+        lines = prepareLines(raw, grids);
       } finally {
         answer({ lines });
       }

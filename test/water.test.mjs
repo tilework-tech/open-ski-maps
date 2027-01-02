@@ -4,7 +4,8 @@ import { groundColors } from "../engine/palette.js";
 import { DirectionalLight } from "three";
 import { BUNDLE, PIECE, downhill, shapeWater } from "../engine/channels.js";
 import { contains } from "../engine/geometry.js";
-import { createPack } from "../engine/pack.js";
+import { outlinePack } from "../engine/pack.js";
+import { prepareTerrain } from "../engine/prepare.js";
 import { water } from "../engine/water.js";
 import { resort } from "./fixtures/resort.mjs";
 import { load, slugs } from "./packs.mjs";
@@ -183,13 +184,14 @@ test("ripples wake close water but rest on dry ground and at overview", () => {
       ],
     },
   ];
-  const pack = createPack(raw),
-    surface = water(pack, shapeWater(pack), {
-      uniforms: {},
-      sun: new DirectionalLight(),
-      pars: "",
-      air: "",
-    });
+  const { pack, fill } = outlinePack(raw);
+  fill(prepareTerrain(raw)(new Uint8Array(1)).grids);
+  const surface = water(pack, shapeWater(pack), {
+    uniforms: {},
+    sun: new DirectionalLight(),
+    pars: "",
+    air: "",
+  });
   const tick = (clock, x, z, distance) =>
     surface.tick(clock, { x, z }, distance);
   assert.equal(tick(1000, 0, 0, 8000), false);

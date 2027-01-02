@@ -2,6 +2,7 @@
 // shaping the terrain and planting the forest. It has no DOM and no WebGL, so
 // workers can do it, and the page does the same when it cannot have them.
 import { shapeWater } from "./channels.js";
+import { mend, refine } from "./horizon.js";
 import { noisePixels } from "./noise.js";
 import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
@@ -9,42 +10,89 @@ import { random } from "./random.js";
 import { steepRuns } from "./snowpack.js";
 import { seat } from "./streams.js";
 import { coverTexture, litTexture } from "./surface.js";
-import { surface, tileData } from "./tiles.js";
+import { cut, drawnLevels, spread, tilesOf } from "./tiles.js";
 
-// The mesh of the ground uses every second height of the grid.
-const STRIDE = 2;
 /** The largest change to one part of a normal that `reliefPixels` can hold. */
 export const BUMP = 0.6;
 /** It holds this many steps of a change to each side of 0. */
 export const STEPS = 15;
+/**
+ * The most corners of the ground, for 2.7 MB of memory with its triangles. Large
+ * maps may have as much as cells of 20 m would take there: for each place of the
+ * elevation grid, this many.
+ */
+const CORNERS = 130000,
+  SHARE = 0.1;
+/** Most maps then come this close to all heights, in display meters. */
+const CLOSE = 0.8;
+/** The same for the mountains around it, where errors shrink with the distance. */
+const FAR_CORNERS = 30000,
+  FAR_CLOSE = 3,
+  VIEW = 6000;
+/** Cells along a tile of ground, at most. A vertex has one byte to count them. */
+const TILE = 200;
+
+/** As many cells to a tile as fit evenly, in whole blocks of `root`. */
+const tileFor = (cells, most, root) =>
+  Math.ceil(cells / Math.ceil(cells / most) / root) * root;
+
+/**
+ * The heights and normals of a mesh everywhere on the grid, as the GPU blends them
+ * from its corners. Those have normals from the heights `arm` cells around them.
+ */
+function shade(mesh, heights, unit, spacing, arm) {
+  const { plan, size } = mesh,
+    last = size - 1,
+    drawn = Float32Array.from(heights),
+    [nx, ny, nz] = [0, 1, 2].map(() => new Float32Array(size * size));
+  for (let j = 0, k = 0; j < size; j++) {
+    const north = j < arm ? -j : -arm,
+      south = j + arm > last ? last - j : arm;
+    for (let i = 0; i < size; i++, k++) {
+      if (!(plan[k] & 1)) continue;
+      const west = i < arm ? -i : -arm,
+        east = i + arm > last ? last - i : arm,
+        up = k + north * size,
+        down = k + south * size,
+        nw = heights[up + west],
+        ne = heights[up + east],
+        sw = heights[down + west],
+        se = heights[down + east],
+        x =
+          ((nw + 2 * heights[k + west] + sw - ne - 2 * heights[k + east] - se) *
+            unit) /
+          (4 * (east - west) * spacing),
+        z =
+          ((nw + 2 * heights[up] + ne - sw - 2 * heights[down] - se) * unit) /
+          (4 * (south - north) * spacing),
+        long = Math.sqrt(x * x + 1 + z * z);
+      nx[k] = x / long;
+      ny[k] = 1 / long;
+      nz[k] = z / long;
+    }
+  }
+  spread(mesh, [drawn, nx, ny, nz]);
+  return { drawn, nx, ny, nz };
+}
+
+// A change to a normal is at most 2. This has the five bits for each of them,
+// because millions of square roots would take longer.
+const FINE = 8191,
+  MIDDLE = 16384,
+  CHANGES = Uint8Array.from({ length: 32768 }, (_, at) => {
+    const change = (at + 0.5 - MIDDLE) / FINE,
+      root = Math.sqrt(Math.min(1, Math.abs(change) / BUMP));
+    return STEPS + 1 + Math.round(STEPS * Math.sign(change) * root);
+  });
 /**
  * What the ground shader reads for each place of the elevation grid, as 16 bits.
  * The low four are the warning flags. The next ten say how the normal there
  * differs from that of the mesh: five each for x and z, as signed square roots,
  * so that small bumps keep their shape. `steepRuns` fills the last two.
  */
-export function reliefPixels({ flags, dem, demScale, size, spacing }) {
+function reliefPixels({ flags, dem, demScale, size, spacing }, { nx, ny, nz }) {
   const out = new Uint16Array(flags.length),
-    up = demScale * EXAGGERATION,
-    { side, nx, ny, nz } = surface({
-      n: (size - 1) / STRIDE,
-      spacing: STRIDE * spacing,
-      elevation: (i, j) => dem[(j * size + i) * STRIDE] * up,
-    });
-  for (let k = 0; k < nx.length; k++) {
-    const long = Math.hypot(nx[k], ny[k], nz[k]);
-    nx[k] /= long;
-    ny[k] /= long;
-    nz[k] /= long;
-  }
-  const bits = (change) =>
-    STEPS +
-    1 +
-    Math.round(
-      STEPS *
-        Math.sign(change) *
-        Math.sqrt(Math.min(1, Math.abs(change) / BUMP)),
-    );
+    up = demScale * EXAGGERATION;
   for (let j = 0, k = 0; j < size; j++) {
     const north = j ? -size : 0,
       south = j < size - 1 ? size : 0;
@@ -61,21 +109,129 @@ export function reliefPixels({ flags, dem, demScale, size, spacing }) {
         z =
           ((nw + 2 * dem[k + north] + ne - sw - 2 * dem[k + south] - se) * up) /
           ((4 * (south - north) * spacing) / size),
-        long = Math.sqrt(x * x + 1 + z * z);
-      // The mesh at this place lies between two of its corners. Inside a cell
-      // they are the ends of the edge that divides it.
-      const a = ((j + (j % 2)) / 2) * side + (i - (i % 2)) / 2,
-        b = ((j - (j % 2)) / 2) * side + (i + (i % 2)) / 2,
-        u = nx[a] + nx[b],
-        v = nz[a] + nz[b],
-        mesh = Math.hypot(u, ny[a] + ny[b], v);
+        long = 1 / Math.sqrt(x * x + 1 + z * z),
+        mesh = 1 / Math.sqrt(nx[k] * nx[k] + ny[k] * ny[k] + nz[k] * nz[k]);
       out[k] =
         (flags[k] & 15) |
-        (bits(x / long - u / mesh) << 4) |
-        (bits(z / long - v / mesh) << 9);
+        (CHANGES[((x * long - nx[k] * mesh) * FINE + MIDDLE) & 32767] << 4) |
+        (CHANGES[((z * long - nz[k] * mesh) * FINE + MIDDLE) & 32767] << 9);
     }
   }
   return out;
+}
+
+/**
+ * The ground of the map: its tiles and its `relief`. `drawn` says how high it is
+ * drawn at each place of the elevation grid, and for a map with streamed ground
+ * `lean` has the normals there.
+ */
+export function shapeGround(pack) {
+  const { size, dem, demScale, datum, spacing, detail } = pack,
+    unit = demScale * EXAGGERATION,
+    // Where streamed ground takes over, a large triangle would reach too far.
+    root = detail ? 4 : 8,
+    mesh = cut({
+      heights: dem,
+      size,
+      unit,
+      tile: tileFor(size - 1, TILE, root),
+      root,
+      most: Math.max(CORNERS, SHARE * size * size),
+      least: CLOSE,
+      // On a cliff, the ground moves less than its height changes.
+      weigh(k, error) {
+        if (k < size || k >= dem.length - size) return error;
+        const x = (dem[k + 1] - dem[k - 1]) * unit,
+          z = (dem[k + size] - dem[k - size]) * unit,
+          wide = 4 * spacing * spacing;
+        return error * Math.sqrt(Math.sqrt(wide / (wide + x * x + z * z)));
+      },
+    }),
+    made = shade(mesh, dem, unit, spacing, 2),
+    drawn = drawnLevels(mesh, made.drawn, [unit, -datum * EXAGGERATION]),
+    near = {
+      tiles: tilesOf(mesh, drawn, made, spacing),
+      spacing,
+      rise: drawn.rise,
+    };
+  if (detail) {
+    const { nx, nz } = made,
+      lean = (near.lean = new Int8Array(2 * nx.length));
+    for (let k = 0; k < nx.length; k++) {
+      lean[2 * k] = Math.round(nx[k] * 127);
+      lean[2 * k + 1] = Math.round(nz[k] * 127);
+    }
+  }
+  return { drawn, near, relief: reliefPixels(pack, made) };
+}
+/** The mountains around the map, with a hole under its own ground. */
+function shapeHorizon(pack) {
+  const { radius, far, height, datum } = pack,
+    { spacing_m, scale, size: side } = pack.mountain.terrain.far,
+    fine = refine(mend(far, side, scale), side),
+    size = 2 * side - 1,
+    heights = new Uint16Array(size * size),
+    spacing = spacing_m / 2,
+    middle = (size - 1) / 2,
+    hole = radius - spacing_m,
+    root = 16;
+  /** How far a place is from the middle, along the longer way. */
+  const from = (i, j) =>
+    Math.max(Math.abs(i - middle), Math.abs(j - middle)) * spacing;
+  /** The lowest ground between a place and the ones around it. */
+  const beneath = (i, j) => {
+    const { dem, demScale, size: wide } = pack,
+      range = (v) =>
+        [-1, 1].map((by) => {
+          const at = ((v - middle + by) * spacing + radius) / pack.spacing;
+          return Math.max(0, Math.min(wide - 1, Math.round(at + by / 2)));
+        }),
+      [west, east] = range(i),
+      [north, south] = range(j);
+    let low = Infinity;
+    for (let b = north; b <= south; b++)
+      for (let a = west; a <= east; a++) low = Math.min(low, dem[b * wide + a]);
+    return (low * demScale - datum) * EXAGGERATION;
+  };
+  let low = Infinity,
+    high = -Infinity;
+  for (let j = 0, k = 0; j < size; j++)
+    for (let i = 0; i < size; i++, k++) {
+      const away = from(i, j);
+      let level = (fine[k] * scale - datum) * EXAGGERATION;
+      // Under the edge of the map, and then steeply down.
+      if (away < hole)
+        level =
+          height((i - middle) * spacing, (j - middle) * spacing) -
+          2 * Math.min(300, hole - away);
+      else if (away <= radius) level = beneath(i, j) - 8;
+      fine[k] = level;
+      if (level < low) low = level;
+      if (level > high) high = level;
+    }
+  const unit = (high - low) / 65535 || 1;
+  for (let k = 0; k < fine.length; k++)
+    heights[k] = (fine[k] - low) / unit + 0.5;
+  const mesh = cut({
+      heights,
+      size,
+      unit,
+      tile: tileFor(size - 1, Math.max(root, (size - 1) / 4), root),
+      root,
+      most: FAR_CORNERS,
+      least: FAR_CLOSE,
+      weigh(k, error) {
+        const away = from(k % size, Math.floor(k / size));
+        return away < hole ? 0 : (error * VIEW) / away;
+      },
+    }),
+    made = shade(mesh, heights, unit, spacing, 1),
+    drawn = drawnLevels(mesh, made.drawn, [unit, low]);
+  return {
+    tiles: tilesOf(mesh, drawn, made, spacing, (i, j) => from(i, j) > hole),
+    spacing,
+    rise: drawn.rise,
+  };
 }
 
 /** Pick a place for every tree, in random order. */
@@ -203,45 +359,6 @@ export function arrange(points, block = 1000) {
   };
 }
 
-function ground(pack) {
-  const { radius, size, dem, demScale, far, height, datum, spacing } = pack,
-    { spacing_m: d, scale, size: side } = pack.mountain.terrain.far,
-    shown = (meters) => (meters - datum) * EXAGGERATION,
-    n = side - 1,
-    hole = radius - d,
-    farSpan = Math.min(254, Math.ceil(n / 4)),
-    cells = (size - 1) / STRIDE;
-  // Equal tiles reuse one index and cell buffer, including at the map edges.
-  let span = Math.min(cells, 110);
-  while (span > 80 && cells % span) span--;
-  const shape = (grid) => ({ tiles: tileData(grid), spacing: grid.spacing });
-  return {
-    far: shape({
-      n,
-      spacing: d,
-      // Square tiles share one smaller grid outside the central opening.
-      tile: [farSpan, farSpan],
-      elevation(i, j) {
-        const x = (i - n / 2) * d,
-          z = (j - n / 2) * d;
-        return Math.max(Math.abs(x), Math.abs(z)) <= radius
-          ? height(x, z) - 8
-          : shown(far[j * side + i] * scale);
-      },
-      // Leave a hole under the detailed terrain.
-      solid: (i, j) =>
-        Math.max(Math.abs(i + 0.5 - n / 2), Math.abs(j + 0.5 - n / 2)) * d >=
-        hole,
-    }),
-    near: shape({
-      n: cells,
-      spacing: STRIDE * spacing,
-      tile: [span, span],
-      elevation: (i, j) => shown(dem[(j * size + i) * STRIDE] * demScale),
-    }),
-  };
-}
-
 /** Only the masks, for a graphics context that lost them. */
 export const masks = (pack, { mask, previous }, createCanvas, sendDensity) => {
   const { density, cover } = coverTexture(
@@ -280,23 +397,28 @@ export function prepareTerrain(raw) {
   fill(grids);
   // Everything else here stands on the ground, so fit it to the water first.
   const seated = seat(pack),
-    relief = reliefPixels(pack),
-    land = {
-      relief,
-      runs: steepRuns(relief, pack),
-      ...ground(pack),
-      water: shapeWater(pack, seated),
-      noise: noisePixels(),
-    };
+    { drawn, near, relief } = shapeGround(pack);
+  grids.drawn = pack.drawn = drawn;
+  const land = {
+    relief,
+    runs: steepRuns(relief, pack),
+    near,
+    far: shapeHorizon(pack),
+    water: shapeWater(pack, seated),
+    noise: noisePixels(),
+  };
   return (density) => ({
     grids,
     land: { ...land, forest: arrange(plant(pack, density)) },
   });
 }
-/** The lines on the terrain. The map needs them last, when the GPU is ready. */
-export function prepareLines(raw, grids) {
+/**
+ * The lines on the terrain. The map needs them last, when the GPU is ready. They
+ * need the elevation in `grids`, and how the ground is drawn.
+ */
+export function prepareLines(raw, { dem, drawn }) {
   const { pack, fill } = outlinePack(raw);
-  fill({ dem: grids.dem });
+  fill({ dem, drawn });
   return layLines(pack);
 }
 export const join = (a, b) => ({

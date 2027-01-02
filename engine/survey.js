@@ -202,25 +202,23 @@ export function survey(
   const share = (distance) =>
     strength.value *
     (1 - T.MathUtils.smoothstep(distance, disc.z - FADE[0], disc.z - FADE[1]));
-  /** Height and normal of the drawn ground, as its own vertices have them. */
+  /** The drawn ground: a level below, and x and z of its normal above. */
   function drawnGround() {
-    const last = (pack.size - 1) / 2,
-      wide = last + 1,
-      data = new Uint32Array(2 * wide * wide),
-      levels = new Float32Array(data.buffer),
-      tilts = new Int16Array(data.buffer);
-    for (const { level, tilt, cell, corner } of near.tiles)
-      for (let k = 0; k < level.length; k++) {
-        const at =
-          (corner[1] + last / 2 + cell[k * 2 + 1]) * wide +
-          corner[0] +
-          last / 2 +
-          cell[k * 2];
-        levels[at * 2] = level[k];
-        tilts[at * 4 + 2] = tilt[k * 2];
-        tilts[at * 4 + 3] = tilt[k * 2 + 1];
-      }
-    return whole(data, wide, wide, T.RGIntegerFormat, T.UnsignedIntType);
+    const { levels } = pack.drawn,
+      { lean } = near,
+      data = new Uint32Array(levels.length);
+    for (let k = 0; k < data.length; k++)
+      data[k] =
+        levels[k] |
+        ((lean[2 * k] + 128) << 16) |
+        ((lean[2 * k + 1] + 128) << 24);
+    return whole(
+      data,
+      pack.size,
+      pack.size,
+      T.RedIntegerFormat,
+      T.UnsignedIntType,
+    );
   }
   /** Storage without any pixels. Tiles fill it. */
   function storage(format, type, size = side) {
@@ -401,7 +399,7 @@ export function survey(
     },
     /** Let a shader read the blocks of fine ground. */
     lay(shader) {
-      const { spacing } = near;
+      const { spacing, rise } = near;
       Object.assign(shader.uniforms, uniforms);
       shader.vertexShader =
         `${discGLSL}${liftGLSL}
@@ -409,9 +407,9 @@ export function survey(
  attribute vec4 cell;
  attribute vec3 corner;
  vec4 drawnAt(ivec2 node){
-  uvec2 t=texelFetch(drawnMap,min(node,ivec2(${(2 * radius) / spacing})),0).rg;
-  vec2 tilt=unpackSnorm2x16(t.g);
-  return vec4(tilt.x,sqrt(max(0.,1.-dot(tilt,tilt))),tilt.y,uintBitsToFloat(t.r));
+  uint t=texelFetch(drawnMap,min(node,ivec2(${(2 * radius) / spacing})),0).r;
+  vec2 tilt=(vec2(t>>16&255u,t>>24)-128.)/127.;
+  return vec4(tilt.x,sqrt(max(0.,1.-dot(tilt,tilt))),tilt.y,float((t&65535u)>>1)*${rise[0].toExponential(8)}+${rise[1].toExponential(8)});
  }
 ` +
         swap(
@@ -425,11 +423,15 @@ export function survey(
  vec2 node=min(corner.xy+cell.xy,vec2(${2 * radius})),at=node/${spacing}.;
  ivec2 from=ivec2(floor(at));
  vec2 part=at-vec2(from);
- // On the same triangles as the drawn ground.
+ // On the same triangles as the drawn ground. Where the first and last corner
+ // share a side, turn the square so that they do not.
+ bool falls=(texelFetch(drawnMap,min(from,ivec2(${(2 * radius) / spacing})),0).r&1u)>0u;
+ ivec2 start=falls?ivec2(0,1):ivec2(0),turnedX=falls?ivec2(1,1):ivec2(1,0),turnedY=falls?ivec2(0,0):ivec2(0,1);
+ if(falls)part.y=1.-part.y;
  bool lower=part.x+part.y>=1.;
- vec4 drawn=(lower?drawnAt(from+1)*(part.x+part.y-1.):drawnAt(from)*(1.-part.x-part.y))
-  +drawnAt(from+ivec2(1,0))*(lower?1.-part.y:part.x)
-  +drawnAt(from+ivec2(0,1))*(lower?1.-part.x:part.y);
+ vec4 drawn=(lower?drawnAt(from+turnedX+turnedY-start)*(part.x+part.y-1.):drawnAt(from+start)*(1.-part.x-part.y))
+  +drawnAt(from+turnedX)*(lower?1.-part.y:part.x)
+  +drawnAt(from+turnedY)*(lower?1.-part.x:part.y);
 `,
             ),
             "#include <beginnormal_vertex>",

@@ -4283,32 +4283,54 @@ const levels = (pixels, k) => pixels.filter((_, i) => i % 4 === k);
 
 test("ground tiles have the surface, slopes and shadow depth of one mesh", async (t) => {
   const [slopes, slopesOfOne, depth, depthOfOne] = await drawn(t, async (T) => {
-    const [{ groundTiles, placeGround }, { tileData }] = await Promise.all([
+    const [{ groundTiles, placeGround }, tiles] = await Promise.all([
       import("/engine/ground.js"),
       import("/engine/tiles.js"),
     ]);
-    const n = 24,
-      spacing = 20,
-      elevation = (i, j) =>
-        40 * Math.sin(i * 0.5) + 30 * Math.cos(j * 0.7) + 2 * i;
+    const n = 48,
+      size = n + 1,
+      spacing = 10,
+      unit = 0.25,
+      heights = new Uint16Array(size * size).map((_, k) => {
+        const [i, j] = [k % size, Math.floor(k / size)];
+        return (
+          400 + 160 * Math.sin(i * 0.25) + 120 * Math.cos(j * 0.35) + 4 * i
+        );
+      });
     const camera = new T.PerspectiveCamera(50, 4 / 3, 250, 900);
-    camera.position.set(130, 420, 380);
-    camera.lookAt(0, 0, 0);
-    const tiles = groundTiles(
-      tileData({ n, spacing, elevation, tile: [7, 10] }),
-    );
-    const g = new T.PlaneGeometry(n * spacing, n * spacing, n, n).rotateX(
+    camera.position.set(130, 520, 380);
+    camera.lookAt(0, 100, 0);
+    // Near enough to all heights that an even mesh looks the same.
+    const mesh = tiles.cut({
+        heights,
+        size,
+        unit,
+        tile: 24,
+        root: 8,
+        most: Infinity,
+        least: 0.05,
+      }),
+      g = new T.PlaneGeometry(n * spacing, n * spacing, n, n).rotateX(
         -Math.PI / 2,
       ),
       p = g.attributes.position;
-    for (let k = 0; k < p.count; k++)
-      p.setY(k, elevation(k % (n + 1), Math.floor(k / (n + 1))));
+    for (let k = 0; k < p.count; k++) p.setY(k, heights[k] * unit);
     g.computeVertexNormals();
+    const [nx, ny, nz] = [0, 1, 2].map((axis) =>
+        Float32Array.from(heights, (_, k) =>
+          g.attributes.normal.getComponent(k, axis),
+        ),
+      ),
+      level = Float32Array.from(heights);
+    tiles.spread(mesh, [level, nx, ny, nz]);
+    const drawn = tiles.drawnLevels(mesh, level, [unit, 0]),
+      ground = { spacing, rise: drawn.rise },
+      parts = groundTiles(tiles.tilesOf(mesh, drawn, { nx, nz }, spacing));
     return [T.MeshNormalMaterial, T.MeshDepthMaterial].flatMap((Material) => {
       const placed = new Material();
-      placed.onBeforeCompile = (s) => placeGround(s, spacing);
+      placed.onBeforeCompile = (s) => placeGround(s, ground);
       return [
-        [tiles, placed],
+        [parts, placed],
         [[g], new Material()],
       ].map(([shapes, material]) => {
         const scene = new T.Scene();

@@ -9,25 +9,61 @@ export const ROW = 512;
 const WITHIN = 0.4;
 /** Lines this close to a building never shine through anything, in meters. */
 const GUARD = [110, 60];
+/** How far the shade of an area may miss the ground, in display meters. */
+const MISS = 2;
 /** Meters between two places where a glade can have a tree, and its picture. */
 export const STEP = 12;
 
+/** The four quarters of a square. */
+const HALVES = [
+  [0, 0],
+  [0.5, 0],
+  [0, 0.5],
+  [0.5, 0.5],
+];
 const smooth = (from, to, v) => {
   const t = Math.max(0, Math.min(1, (v - from) / (to - from)));
   return t * t * (3 - 2 * t);
 };
 /**
  * The inside of an area as triangles on the drawn ground. `outline` is a closed
- * ring of [x, z], and `ground` is straight within the halves of squares `step`
- * wide that start at `origin`. Returns points as x, y and z, and an index.
+ * ring of [x, z]. The triangles are halves of squares `step` wide that start at
+ * `origin`, and of four smaller ones where those would miss `ground`. Returns
+ * points as x, y and z, and an index.
  */
 export function patch(outline, ground, step, origin) {
   const position = [],
     index = [],
     nodes = new Map(); // Corners of whole squares, by column and row.
+  /** Whether the ground bends within the two halves of a square. */
+  const bent = (i, j) => {
+    const x = origin + i * step,
+      z = origin + j * step,
+      at = (a, b) => ground(x + (a * step) / 2, z + (b * step) / 2),
+      [nw, ne, sw, se] = [at(0, 0), at(2, 0), at(0, 2), at(2, 2)];
+    return [
+      [at(1, 1), ne, sw],
+      [at(1, 0), nw, ne],
+      [at(0, 1), nw, sw],
+      [at(2, 1), ne, se],
+      [at(1, 2), sw, se],
+    ].some(([y, a, b]) => Math.abs(y - (a + b) / 2) > MISS);
+  };
+  /** Whether the corners in the north-west and south-east share a side. */
+  const falls = (i, j, n) => {
+    if (n === 1) return false;
+    const x = origin + i * step,
+      z = origin + j * step,
+      far = n * step,
+      y = 2 * ground(x + far / 2, z + far / 2);
+    return (
+      Math.abs(y - ground(x, z) - ground(x + far, z + far)) <
+      Math.abs(y - ground(x + far, z) - ground(x, z + far))
+    );
+  };
   const add = (x, z) => position.push(x, ground(x, z), z) / 3 - 1;
   const node = (i, j) => {
-    const key = i * 65536 + j;
+    const key = 2 * (i * 131072 + j);
     let at = nodes.get(key);
     if (at === undefined)
       nodes.set(key, (at = add(origin + i * step, origin + j * step)));
@@ -79,23 +115,38 @@ export function patch(outline, ground, step, origin) {
       }
     }
   };
+  /** Both halves of a square of `n` cells. */
+  const whole = (i, j, n) => {
+    const [nw, ne, sw, se] = [
+      node(i, j),
+      node(i + n, j),
+      node(i, j + n),
+      node(i + n, j + n),
+    ];
+    if (falls(i, j, n)) index.push(nw, sw, se, nw, se, ne);
+    else index.push(nw, sw, ne, ne, sw, se);
+  };
   /** Halve a square of `n` cells until the area fills it or it is one cell. */
   const split = (ring, i, j, n) => {
     const area = ring.length < 3 ? 0 : size(ring);
     if (area < 1e-3) return;
     if (area > (n * step) ** 2 - 1e-3) {
-      for (let b = j; b < j + n; b++)
-        for (let a = i; a < i + n; a++) {
-          const [p, q] = [node(a + 1, b), node(a, b + 1)];
-          index.push(node(a, b), q, p, p, q, node(a + 1, b + 1));
-        }
+      const size = Math.min(1, n);
+      for (let b = j; b < j + n; b += size)
+        for (let a = i; a < i + n; a += size)
+          if (size === 1 && bent(a, b))
+            for (const [c, d] of HALVES) whole(a + c, b + d, 0.5);
+          else whole(a, b, size);
       return;
     }
     const [x, z] = [origin + i * step, origin + j * step],
       half = n / 2;
-    if (n === 1) {
-      flat(cut(ring, ([u, v]) => step - (u - x) - (v - z)));
-      flat(cut(ring, ([u, v]) => u - x + (v - z) - step));
+    if (n < 1 || (n === 1 && !bent(i, j))) {
+      const side = falls(i, j, n)
+        ? ([u, v]) => u - x - (v - z)
+        : ([u, v]) => n * step - (u - x) - (v - z);
+      flat(cut(ring, side));
+      flat(cut(ring, (p) => -side(p)));
       return;
     }
     const [east, south] = [x + half * step, z + half * step];

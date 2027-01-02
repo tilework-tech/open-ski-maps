@@ -5,30 +5,52 @@ import { EXAGGERATION } from "./pack.js";
 // make the browser allocate each number again.
 
 /**
- * The height of the ground as its triangles draw it, which lie between every
- * second node of the elevation grid. Uses the same diagonal as the tiles, even
- * across steep contours.
+ * The ground as it is drawn, at the nodes of the elevation grid: `level(i, j)` in
+ * display meters, and whether the north-west and south-east corners of the square
+ * that starts there share a side. Before `pack.drawn` says that, the ground counts
+ * as drawn with every height of the grid.
  */
+export function drawnNodes(pack) {
+  const { size, datum, demScale } = pack;
+  return {
+    level(i, j) {
+      const { dem, drawn } = pack,
+        k = j * size + i;
+      return drawn
+        ? (drawn.levels[k] >> 1) * drawn.rise[0] + drawn.rise[1]
+        : (dem[k] * demScale - datum) * EXAGGERATION;
+    },
+    falls: (i, j) =>
+      pack.drawn ? pack.drawn.levels[j * size + i] & 1 : (i + j + 1) & 1,
+  };
+}
+/** The height of the ground as its triangles draw it, at any place. */
 export function drawnGround(pack) {
-  const { spacing, radius, size, datum, demScale } = pack,
-    step = spacing * 2,
+  const { spacing, radius, size } = pack,
+    { level, falls } = drawnNodes(pack),
     // The last place that still lies in a cell.
-    end = (size - 1) / 2 - 1e-9,
-    within = (v) => Math.max(0, Math.min(end, (v + radius) / step));
+    end = size - 1 - 1e-9,
+    within = (v) => Math.max(0, Math.min(end, (v + radius) / spacing));
   return (x, z) => {
-    const { dem } = pack,
-      u = within(x),
+    const u = within(x),
       v = within(z),
-      i = u - Math.floor(u),
-      j = v - Math.floor(v),
-      k = 2 * (Math.floor(v) * size + Math.floor(u)),
-      level =
-        dem[k + 2] * Math.min(i, 1 - j) +
-        dem[k + 2 * size] * Math.min(j, 1 - i) +
-        (i + j < 1
-          ? dem[k] * (1 - i - j)
-          : dem[k + 2 * size + 2] * (i + j - 1));
-    return (level * demScale - datum) * EXAGGERATION;
+      a = Math.floor(u),
+      b = Math.floor(v),
+      i = u - a,
+      j = v - b;
+    if (falls(a, b))
+      return (
+        level(a, b) * (1 - Math.max(i, j)) +
+        level(a + 1, b + 1) * Math.min(i, j) +
+        (i > j ? level(a + 1, b) : level(a, b + 1)) * Math.abs(i - j)
+      );
+    return (
+      level(a + 1, b) * Math.min(i, 1 - j) +
+      level(a, b + 1) * Math.min(j, 1 - i) +
+      (i + j < 1
+        ? level(a, b) * (1 - i - j)
+        : level(a + 1, b + 1) * (i + j - 1))
+    );
   };
 }
 

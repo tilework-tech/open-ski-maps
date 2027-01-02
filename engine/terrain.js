@@ -9,7 +9,7 @@ import { NOISE } from "./noise.js";
 import { survey } from "./survey.js";
 import { water } from "./water.js";
 import { COLORS, groundColors } from "./palette.js";
-import { masks, reliefPixels } from "./prepare.js";
+import { masks, shapeGround } from "./prepare.js";
 import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
 import { bareUniforms, markRuns, runHolds } from "./snowpack.js";
@@ -316,7 +316,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
     : "";
   // The half size is a texture of its own, or the second size of one.
   const halfMask = maskKind === "plain" ? ["coverMap", 1] : ["coverHalf", 0];
-  function material(kind, spacing) {
+  function material(kind, ground) {
     const mat = new T.MeshLambertMaterial(),
       // Streamed ground is near ground with more shape.
       streamed = kind === "fine",
@@ -343,7 +343,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
         );
       if (tree) stand.shade(s);
       else if (streamed) fine.lay(s);
-      else placeGround(s, spacing);
+      else placeGround(s, ground);
       if (fine && kind === "near") fine.sink(s);
       s.vertexShader =
         "varying vec3 loc;\n" +
@@ -487,14 +487,14 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
   const shadow = new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking });
   shadow.customProgramCacheKey = () => "ground-shadow";
   for (const kind of ["far", "near"]) {
-    const { tiles, spacing } = land[kind],
-      mat = material(kind, spacing);
+    const ground = land[kind],
+      mat = material(kind, ground);
     if (kind === "near")
       shadow.onBeforeCompile = (s) => {
-        placeGround(s, spacing);
+        placeGround(s, ground);
         fine?.sink(s);
       };
-    for (const g of groundTiles(tiles)) {
+    for (const g of groundTiles(ground.tiles)) {
       const mesh = new T.Mesh(g, mat);
       mesh.receiveShadow = mesh.castShadow = kind === "near";
       mesh.customDepthMaterial = shadow;
@@ -543,7 +543,7 @@ ${contourGLSL}`,
     restore() {
       stand.restore();
       fine?.restore();
-      relief.image.data = reliefPixels(pack);
+      relief.image.data = shapeGround(pack).relief;
       markRuns(relief.image.data, pack, runs.holds);
       relief.needsUpdate = true;
       // A new context has to be asked for its texture formats again.

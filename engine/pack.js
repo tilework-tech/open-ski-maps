@@ -409,7 +409,8 @@ export function outlinePack(raw) {
   function fill(grids) {
     pack.grids = { ...pack.grids, ...grids };
     const { far, canopy, hazards } = pack.grids;
-    Object.assign(pack, { dem: pack.grids.dem, far, canopy });
+    const { dem: heights, drawn } = pack.grids;
+    Object.assign(pack, { dem: heights, drawn, far, canopy });
     if (grids.hazards) {
       pack.flags = hazards.subarray(0, area);
       pack.slope = hazards.subarray(area);

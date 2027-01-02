@@ -1,0 +1,198 @@
+// How closely the drawn mountains follow the elevation they were made of: crests
+// without notches, a horizon without spires, and no more memory than before.
+import test from "node:test";
+import assert from "node:assert/strict";
+import { drawnGround } from "../engine/lines.js";
+import { EXAGGERATION, createPack, outlinePack } from "../engine/pack.js";
+import { buffersOf, prepareTerrain } from "../engine/prepare.js";
+import { readPack } from "../pipeline/lib/files.mjs";
+import { folder, slugs } from "./packs.mjs";
+import { resort } from "./fixtures/resort.mjs";
+import { corners, surfaceOf } from "./fixtures/ground.mjs";
+
+const prepared = (raw) => prepareTerrain(raw)(new Uint8Array(1));
+const bytes = (part) =>
+  buffersOf(part).reduce((sum, buffer) => sum + buffer.byteLength, 0);
+/** The height in meters at which the ground is drawn. */
+const meters = (y, { datum }) => y / EXAGGERATION + datum;
+
+/** A sharp crest through the middle, which climbs along its own direction. */
+const crest = (angle) => {
+  const [c, s] = [Math.cos(angle), Math.sin(angle)];
+  return {
+    at: (along) => [along * c, along * s],
+    ground: (x, z) =>
+      900 - 0.9 * Math.abs(x * s - z * c) + 0.04 * (x * c + z * s),
+  };
+};
+
+for (const degrees of [0, 20, 45, 70, 90, 135, 160])
+  test(`a crest that runs at ${degrees} degrees has no notches`, () => {
+    const { at, ground } = crest((degrees * Math.PI) / 180),
+      raw = resort({}, { ground }),
+      { land } = prepared(raw),
+      pack = createPack(raw),
+      surface = surfaceOf(land.near);
+    let deepest = 0;
+    for (let s = -1500; s <= 1500; s += 3) {
+      const [x, z] = at(s);
+      // Between its places, the elevation grid itself cuts the crest a little.
+      const real = Math.min(ground(x, z), pack.elevation(x, z));
+      deepest = Math.max(deepest, real - meters(surface(x, z), pack));
+    }
+    assert.ok(deepest < 1.2, deepest + " m below the crest");
+  });
+
+test("distant crests do not turn into rows of teeth", () => {
+  // 45 degrees steep on both sides, and seen from the side.
+  for (const degrees of [45, 135]) {
+    const { at, ground } = crest((degrees * Math.PI) / 180),
+      raw = resort({}, { ground: (x, z) => 4000 + ground(x, z) }),
+      pack = createPack(raw),
+      surface = surfaceOf(prepared(raw).land.far);
+    let deepest = 0;
+    for (let s = 3200; s < 5500; s += 10) {
+      const [x, z] = at(s);
+      deepest = Math.max(
+        deepest,
+        4000 + ground(x, z) - meters(surface(x, z), pack),
+      );
+    }
+    assert.ok(deepest < 8, `${deepest} m below a crest at ${degrees} degrees`);
+  }
+});
+
+test("a bad sample does not stand on the horizon as a spire", () => {
+  const plain = (x, z) => 500 + 0.01 * x + 0.02 * z,
+    // Some elevation data holds heights like these, up to 1,500 m too high.
+    spires = [
+      [-3500, 2875, 700],
+      [-3375, 2875, 400],
+      [3750, -3000, -350],
+    ],
+    raw = resort(
+      {},
+      {
+        ground: (x, z) =>
+          plain(x, z) + (spires.find(([a, b]) => a === x && b === z)?.[2] ?? 0),
+      },
+    ),
+    pack = createPack(raw),
+    surface = surfaceOf(prepared(raw).land.far);
+  for (const [x, z] of spires)
+    assert.ok(
+      Math.abs(meters(surface(x, z), pack) - plain(x, z)) < 15,
+      `${meters(surface(x, z), pack)} m at ${[x, z]}`,
+    );
+});
+test("a real summit on the horizon keeps its height", () => {
+  // As steep as the Matterhorn, which no neighbor matches either.
+  const peak = (x, z) =>
+      600 + Math.max(0, 1100 - 1.5 * Math.hypot(x + 3500, z - 2875)),
+    raw = resort({}, { ground: peak }),
+    pack = createPack(raw),
+    surface = surfaceOf(prepared(raw).land.far);
+  assert.ok(meters(surface(-3500, 2875), pack) > 1690);
+});
+
+test("distant ground never shows through the ground of the map", () => {
+  // Gullies that lie between two distant places run down to the edge.
+  const gullies = (x, z) =>
+      900 - 70 * Math.max(0, 1 - Math.abs(((x + z + 9000) % 250) - 90) / 40),
+    { land } = prepared(resort({}, { ground: gullies })),
+    [near, far] = [land.near, land.far].map((part) => surfaceOf(part));
+  for (let x = -1995; x < 2000; x += 15)
+    for (const z of [-1990, -1940, 1880, 1950, 1995])
+      for (const [u, v] of [
+        [x, z],
+        [z, x],
+      ])
+        assert.ok(far(u, v) < near(u, v), [u, v] + " is covered");
+});
+
+test("the ground has neither gaps nor overlaps", () => {
+  const rough = (x, z) =>
+    900 +
+    40 * Math.sin(x / 31) * Math.cos(z / 47) +
+    90 * Math.exp(-((x - z) ** 2) / 900);
+  const { land } = prepared(resort({}, { ground: rough }));
+  const edges = new Map(),
+    half = 2000;
+  let area = 0;
+  for (const all of corners(land.near)) {
+    const [a, b, c] = all.map((p) => p.slice(0, 3)),
+      twice = (b[0] - a[0]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[0] - a[0]);
+    assert.ok(twice < 0, "every triangle faces up");
+    area -= twice / 2;
+    for (const [p, q] of [
+      [a, b],
+      [b, c],
+      [c, a],
+    ]) {
+      // Both triangles at an edge need the same ends, heights included.
+      const key = [p, q].map(String).sort().join("|");
+      edges.set(key, (edges.get(key) ?? 0) + 1);
+    }
+  }
+  assert.ok(Math.abs(area - (2 * half) ** 2) < 1, area + " square meters");
+  for (const [key, count] of edges)
+    if (count !== 2) {
+      const [p, q] = key.split("|").map((end) => end.split(",").map(Number)),
+        border = [0, 2].some((k) => Math.abs(p[k]) === half && p[k] === q[k]);
+      assert.ok(count === 1 && border, `${count} triangles at ${key}`);
+    }
+});
+
+test("what lies on the ground gets the height at which the ground is drawn", () => {
+  const { land, grids } = prepared(
+      resort(
+        {},
+        { ground: (x, z) => 900 + 60 * Math.sin(x / 37 + z / 90) - z / 9 },
+      ),
+    ),
+    raw = resort(
+      {},
+      { ground: (x, z) => 900 + 60 * Math.sin(x / 37 + z / 90) - z / 9 },
+    ),
+    { pack, fill } = outlinePack(raw),
+    surface = surfaceOf(land.near);
+  fill(grids);
+  const ground = drawnGround(pack);
+  for (let k = 0; k < 4000; k++) {
+    const x = ((k * 997) % 3999) - 1999.3,
+      z = ((k * 613) % 3997) - 1998.1;
+    assert.ok(Math.abs(ground(x, z) - surface(x, z)) < 0.05, [x, z].join());
+  }
+});
+
+const steep = [
+  "alyeska",
+  "snowbird",
+  "whistler-blackcomb",
+  "killington",
+  "stowe",
+];
+for (const slug of steep.filter((name) => slugs.includes(name)))
+  test(`the ridges of ${slug} are sharper, in less memory than a mesh of even cells`, () => {
+    const raw = readPack(folder(slug)),
+      { land, grids } = prepared(raw),
+      { pack, fill } = outlinePack(raw);
+    fill(grids);
+    const surface = drawnGround(pack),
+      { dem, size, spacing, radius, demScale, datum } = pack;
+    const off = [];
+    for (let j = 1; j < size; j += 2)
+      for (let i = 1; i < size; i += 2) {
+        // These heights were left out when the mesh had cells of 20 m.
+        const real = (dem[j * size + i] * demScale - datum) * EXAGGERATION;
+        off.push(
+          Math.abs(surface(i * spacing - radius, j * spacing - radius) - real),
+        );
+      }
+    off.sort((a, b) => a - b);
+    const worst = off[Math.floor(off.length * 0.9999)] / EXAGGERATION;
+    assert.ok(worst < 3, worst + " m off a ridge");
+    // Cells of 20 m, and of 125 m around them, took 4.2 MB on the largest maps.
+    const all = bytes([land.near.tiles, land.far.tiles]);
+    assert.ok(all < 3.8e6, all + " B of ground");
+  });

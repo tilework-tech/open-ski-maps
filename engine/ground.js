@@ -1,38 +1,32 @@
 import * as T from "three";
 import { swap } from "./shader.js";
 
-/** Geometry for the tiles of `tileData`. What tiles share, they share here. */
+/** Geometry for the tiles of `tilesOf`. */
 export function groundTiles(tiles) {
-  const shared = new Map();
-  const share = (array, size) => {
-    if (!shared.has(array))
-      shared.set(array, new T.BufferAttribute(array, size));
-    return shared.get(array);
-  };
-  return tiles.map(({ level, tilt, cell, corner, index, center, radius }) => {
+  return tiles.map(({ spot, tilt, corner, index, center, radius }) => {
     const g = new T.InstancedBufferGeometry();
     // One instance, so that a single value places the whole tile.
     g.instanceCount = 1;
-    g.setAttribute("level", new T.BufferAttribute(level, 1));
+    g.setAttribute("spot", new T.BufferAttribute(spot, 2));
     g.setAttribute("tilt", new T.BufferAttribute(tilt, 2, true));
-    g.setAttribute("cell", share(cell, 2));
     g.setAttribute(
       "corner",
       new T.InstancedBufferAttribute(new Float32Array(corner), 2),
     );
-    g.setIndex(share(index, 1));
+    g.setIndex(new T.BufferAttribute(index, 1));
     g.boundingSphere = new T.Sphere(new T.Vector3(...center), radius);
     return g;
   });
 }
 /**
- * Let a shader read those tiles. It adds up whole cells before it scales them,
- * so the edges of two tiles meet exactly.
+ * Let a shader read the tiles of some `{ spacing, rise }`. It adds up whole cells
+ * before it scales them, so the edges of two tiles meet exactly.
  */
-export function placeGround(shader, spacing) {
+export function placeGround(shader, { spacing, rise }) {
   shader.uniforms.spacing = { value: spacing };
+  shader.uniforms.rise = { value: new T.Vector2(...rise) };
   shader.vertexShader =
-    "uniform float spacing;\nattribute float level;\nattribute vec2 tilt,cell,corner;\n" +
+    "uniform float spacing;\nuniform vec2 rise;\nattribute vec2 spot,tilt,corner;\n" +
     swap(
       swap(
         shader.vertexShader,
@@ -41,7 +35,8 @@ export function placeGround(shader, spacing) {
       ),
       "#include <begin_vertex>",
       `
- vec2 across=(corner+cell)*spacing;
+ vec2 across=(corner+vec2(mod(spot.y,256.),floor(spot.y/256.)))*spacing;
+ float level=spot.x*rise.x+rise.y;
  vec3 transformed=vec3(across.x,level,across.y);
  `,
     );
