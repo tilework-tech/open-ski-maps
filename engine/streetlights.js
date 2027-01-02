@@ -9,6 +9,8 @@ const ASIDE = 4.7,
   CLEAR = 4.4,
   /** And how far from each other, where two roads run side by side. */
   CROWDED = 8,
+  /** Room for a lift station and the ramp in front of it, from the end of the lift. */
+  STATION = 30,
   /** How wide water can be where the map does not say, from bank to bank. */
   RIVER = 24,
   BROOK = 8,
@@ -209,7 +211,7 @@ function findSpots(pack) {
         line(path, (width_m ?? (kind === "river" ? RIVER : BROOK)) / 2 + 2);
     for (const { path } of lifts)
       for (const end of path.length ? [path[0], path.at(-1)] : [])
-        line([end, end], 9);
+        line([end, end], STATION);
   }
   return { rows, spots, within };
 }

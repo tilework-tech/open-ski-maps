@@ -265,6 +265,9 @@ for (const slug of [
         assert.ok(ground(...p) - foot.y > 1.2, "in the ground at " + at);
         for (const { path } of pack.roads)
           assert.ok(away(foot, path) > 4.2, "beside the lanes at " + at);
+        for (const { path } of pack.lifts)
+          for (const [x, z] of [path[0], path.at(-1)])
+            assert.ok(Math.hypot(foot.x - x, foot.z - z) > 26, "station " + at);
         for (const { path } of pack.buildings)
           assert.ok(!contains(p, path), "outside the houses at " + at);
         for (const { lake, path, underground } of pack.water)
