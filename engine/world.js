@@ -1159,6 +1159,12 @@ export async function world(
     // in another site's frame that is scrolled out of view.
     render(performance.now());
     started = true;
+    if (updateProps.load)
+      later(async () => {
+        if (disposed) return;
+        if ((await updateProps.load({ surface, signal, fetch })) && !disposed)
+          dirty = renderer.shadowMap.needsUpdate = true;
+      });
     if (state.stakes.some((s) => s.shows())) setTimeout(plant);
     prepare();
   }

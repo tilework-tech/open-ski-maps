@@ -1,4 +1,4 @@
-// What shading the ground and trees costs on phones, without a phone.
+// What shading the ground, trees and buildings costs on phones, without a phone.
 //
 //   MESA=~/mesa SHADER_DB=~/shader-db node bench/phones.mjs [../base,.] [mountain]
 //
@@ -69,6 +69,10 @@ async function programs(browser, url) {
   await page.waitForTimeout(3000);
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
+  if (await page.evaluate(() => !!window.bench.pack.lodgeUrl))
+    await page.waitForFunction(() =>
+      window.linked.some(([v]) => v.includes("trimColor=color.a")),
+    );
   const found = await page.evaluate(() => window.linked);
   await page.close();
   return found;
@@ -148,14 +152,21 @@ try {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
         if (fragment.includes("vec3 steep=warnings")) subject += " steep";
         trees.add(subject);
+      } else if (fragment.includes("uniform vec3 roofSnow")) {
+        subject = vertex.includes("#define GLAZED")
+          ? "glass"
+          : vertex.includes("#define WOODWORK")
+            ? vertex.includes("trimColor=color.a")
+              ? "lodge"
+              : "trim"
+            : "village";
       } else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
       else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));
         for (const cost of stats)
           if (
-            subject.startsWith("tree") ||
-            subject.startsWith("bough") ||
+            !["near", "streamed"].includes(subject) ||
             cost.stage.startsWith("FRAG")
           )
             rows.push({ engine, subject, gpu: gpu[0], ...cost });

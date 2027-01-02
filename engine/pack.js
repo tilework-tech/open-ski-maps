@@ -393,6 +393,10 @@ export function outlinePack(raw) {
     lodges,
     places,
     buildings: raw.lodges.buildings,
+    lodgeUrl:
+      raw.folder && raw.lodges.buildings.some((b) => b.model)
+        ? raw.folder + "lodges.glb"
+        : null,
     water: raw.streams.features,
     roads: raw.roads.features,
     notes: raw.notes,
