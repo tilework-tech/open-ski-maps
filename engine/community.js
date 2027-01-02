@@ -147,6 +147,7 @@ export function communityPanel({
     days = node("div", "", "days"),
     date = node("input", ""),
     message = node("p", "", "message"),
+    unverified = node("div", "", "unverified"),
     list = node("div", "", "beta"),
     account = button("", () => community.account(), "account");
   const choices = [
@@ -169,6 +170,14 @@ export function communityPanel({
       { targetType: "mountain" },
       community.state().day ?? today(),
     );
+  unverified.append(
+    node("p", "Share, edit and report notes once your email is confirmed."),
+    button("Confirm your email", async () => {
+      await community.verify();
+      // The button is gone once the address is confirmed.
+      if (ui.adrift()) heading.focus({ preventScroll: true });
+    }),
+  );
   const acts = node("div", "", "acts");
   acts.append(
     button("Post shared note", compose, "main"),
@@ -178,6 +187,7 @@ export function communityPanel({
   panel.append(
     heading,
     node("p", "Shared notes are public. Personal notes stay on this device."),
+    unverified,
     acts,
     days,
     message,
@@ -214,6 +224,7 @@ export function communityPanel({
     for (const { b, day: own } of choices)
       b.setAttribute("aria-pressed", String(own() === day));
     if (message.textContent !== news) message.textContent = news;
+    unverified.hidden = !community.state().unverified;
     account.textContent = person ? `@${person} · Account` : "Sign in";
     opener.querySelector("b").textContent = notes.length || "";
     details.sync();

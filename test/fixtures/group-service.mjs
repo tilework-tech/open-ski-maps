@@ -67,15 +67,20 @@ export function memoryTable({ page = 7 } = {}) {
 
 /** The ID token of an invented account, as `groupService` knows them. */
 export const idTokenOf = (uid) => "signed-in-" + uid;
+/** The same for an account whose email address is not confirmed. */
+export const unverifiedTokenOf = (uid) => "unverified-" + uid;
 
 /**
  * Calls the function with the event that a function URL gives it.
- * @param {{ now?: () => Date, table?: ReturnType<typeof memoryTable>, whoIs?: (token?: string) => Promise<string | null> }} [options]
+ * @param {{ now?: () => Date, table?: ReturnType<typeof memoryTable>, whoIs?: (token?: string) => Promise<{ uid: string, verified: boolean } | null> }} [options]
  */
 export function groupService({
   now = () => new Date(),
   table,
-  whoIs = async (token) => token?.match(/^signed-in-(\w+)$/)?.[1] ?? null,
+  whoIs = async (token) => {
+    const [, kind, uid] = token?.match(/^(signed-in|unverified)-(\w+)$/) ?? [];
+    return uid ? { uid, verified: kind === "signed-in" } : null;
+  },
 } = {}) {
   const db = table ?? memoryTable(),
     logged = [];
