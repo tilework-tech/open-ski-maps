@@ -5598,7 +5598,7 @@ for (const size of ["desktop", "phone"]) {
     await report({ groomedTrails: ["t1"] }, { reportedOn: "2026-12-26" });
     assert.match(await card("t1"), /groomed on Dec 26 resort report/i);
     assert.doesNotMatch(await card("t1"), /not listed/i);
-    assert.match(await card("t2"), /not listed as groomed on Dec 26/i);
+    assert.match(await card("t2"), /grooming not reported/i);
     for (const id of ["t1", "t2"])
       assert.doesNotMatch(await card(id), /groomed today/i);
 

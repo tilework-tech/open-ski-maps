@@ -112,6 +112,19 @@ function past(live, now, day) {
     .sort((a, b) => a.at - b.at);
 }
 
+/**
+ * What a report of an earlier day still tells. It can list open lifts all night,
+ * so it says nothing about what is open or closed today. The rest is shown with
+ * the day of the report.
+ */
+const withoutStatus = ({ groomedTrails, resortNotes, snow }) => ({
+  lifts: {},
+  closedTrails: [],
+  groomedTrails,
+  resortNotes,
+  snow,
+});
+
 /** Live status in a safe form, or null when it is malformed or too old. */
 function usable(live, now, day) {
   const fetched = Date.parse(live?.fetchedAt),
@@ -126,9 +139,11 @@ function usable(live, now, day) {
     daysApart(live.reportedOn, day(now)) > OLDEST_REPORT
   )
     return null;
-  const today = report(live.today);
-  if (!today) return null;
+  if (!report(live.today)) return null;
+  const outdated = daysApart(live.reportedOn, day(now)) > 0,
+    today = report(outdated ? withoutStatus(live.today) : live.today);
   return {
+    outdated,
     today: { ...today, snow: today.snow ?? snowOf(live.snow) },
     past: past(live, now, day),
     source: live.source ?? "",
@@ -285,6 +300,10 @@ export function operations(packed) {
     },
     get live() {
       return data !== usual;
+    },
+    /** Whether the live report is of an earlier day, and so without any status. */
+    get outdated() {
+      return !!data.outdated;
     },
     /** Whether there is any report about that day. */
     known: (previous) => !!day(previous),
