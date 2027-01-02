@@ -251,6 +251,7 @@ test('table numeric columns show what is open today, and nothing is cut off', as
         resorts: {
           killington: { trailsOpen: 84, trailsTotal: 144, liftsOpen: 9, liftsTotal: 16, acresOpen: 530, acresTotal: 1000, acresEstimated: true, fetchedAt, validUntil },
           'whistler-blackcomb': { trailsOpen: 1218, trailsTotal: 1301, liftsOpen: 30, liftsTotal: 36, acresOpen: 7340, acresTotal: 8171, acresEstimated: false, fetchedAt, validUntil },
+          stowe: { trailsOpen: 0, trailsTotal: 136, liftsOpen: 0, liftsTotal: 12, acresOpen: 0, acresTotal: 485, acresEstimated: false, overnight: true, fetchedAt, validUntil },
         },
       },
     }),
@@ -260,7 +261,8 @@ test('table numeric columns show what is open today, and nothing is cut off', as
   await page.getByRole('button', { name: 'Acres open', exact: true }).click()
   await expect(page.locator('tbody tr').nth(0)).toContainText(/^Whistler Blackcomb.*Live data.*1,218 \/ 1,301.*30 \/ 36.*7,340/)
   await expect(page.locator('tbody tr').nth(1)).toContainText(/^Killington.*Live data.*84 \/ 144.*9 \/ 16.*≈ 530/)
-  await expect(page.locator('tbody tr').nth(2).locator('td:nth-child(6)')).toHaveText('—')
+  await expect(page.locator('tbody tr').nth(2)).toContainText(/^Stowe.*Closed overnight.*0 \/ 12/)
+  await expect(page.locator('tbody tr').nth(3).locator('td:nth-child(6)')).toHaveText('—')
   const cut = await page.locator('#directory').evaluate((box) => {
     const scroll = box.querySelector('.scroll')!
     scroll.scrollLeft = scroll.scrollWidth
@@ -416,6 +418,8 @@ test('direct links to a mountain without a report take a vote for one, once', as
   })
   await page.addInitScript(() => localStorage.setItem('openskimaps.analytics.debug', 'true'))
   await page.route('**/api/ops/*', (r) => r.fulfill({ json: null }))
+  // At night the panel says that the lifts are closed by typical hours.
+  await winter(page)
   await page.goto('/m/killington')
   await drawn(page, 'killington')
   const panel = page.locator('#conditions'),

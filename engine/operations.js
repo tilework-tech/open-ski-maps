@@ -221,7 +221,7 @@ export function operations(packed, { lifts = [], lit = false } = {}) {
   function recall() {
     const byDay =
         then.at !== null && isDay(then.at)
-          ? data.past.filter((r) => isDay(r.read))
+          ? data.past.filter(({ read }) => read >= DAWN && read < SHUTS * 60)
           : [],
       past = byDay.length ? byDay : data.past;
     before = past.findLast((r) => !(r.at > moment)) ?? past[0] ?? null;

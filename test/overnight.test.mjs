@@ -296,6 +296,23 @@ test("the day before shows its open lifts from Opening to End of Day, and its ni
   }
 });
 
+test("Opening shows the morning report, and only one of the night waits for the next", () => {
+  const { use, scrub, lifts } = open();
+  const morning = { ...all(false), cabin: lift(true) };
+  use(
+    yesterday(
+      snapshot("06:50", all(false)),
+      snapshot("08:00", morning),
+      snapshot("12:00", all(true)),
+    ),
+    "03:10",
+  );
+  scrub(OPENING);
+  assert.deepEqual(lifts(true), ["cabin"]);
+  scrub(MIDDAY);
+  assert.deepEqual(lifts(true), LIFTS);
+});
+
 test("a snapshot from just before the lifts open does not close the trails of that day", () => {
   const { ops, use, scrub, trails } = open();
   const early = {
