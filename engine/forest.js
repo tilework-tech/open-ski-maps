@@ -565,7 +565,7 @@ function feather(shader) {
     "if(needles && pigment.a<.47+edge*spray.w) discard;",
     `
     if(needles){
-      diffuseColor.a=clamp((pigment.a-.47-edge*spray.w)/max(fwidth(pigment.a),.001)+.5,0.,1.);
+      diffuseColor.a=clamp((pigment.a-.47-edge*spray.w)/clamp(fwidth(pigment.a),.001,.5)+.5,0.,1.);
       if(diffuseColor.a==0.)discard;
     }
     `,
