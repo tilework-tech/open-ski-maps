@@ -33,6 +33,8 @@ import {
 } from "../fixtures/resort.mjs";
 
 // SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
+// The picture then gets smoother for 8 frames after a change, so tests that compare
+// exact pictures right away fail with it.
 // ONLY=stowe,burke limits these tests to some mountains, as in engine.test.mjs.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
 /**
@@ -1123,7 +1125,7 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
   assert.ok(cloudy < 55.8, cloudy + " MB under clouds");
   const sunset = await size({ time: "Alpenglow", weather: "Overcast" });
-  assert.ok(sunset - cloudy < 2.3, sunset - cloudy + " MB for bloom");
+  assert.ok(sunset - cloudy < 0.8, sunset - cloudy + " MB for bloom");
   // Glowing lights add bloom, and the stars have their own texture.
   const night = await size({ time: "Night", weather: "Snow" });
   assert.ok(night < 63, night + " MB on a snowy night");
@@ -1174,8 +1176,8 @@ test("a close look at groomed snow stays small and leaves with its map", async (
 });
 
 for (const [screen, size, textures, samples] of [
-  ["computer", { width: 1440, height: 900 }, 63, 63],
-  ["phone", { width: 412, height: 915, dpr: 3 }, 70, 37],
+  ["computer", { width: 1440, height: 900 }, 63, 42],
+  ["phone", { width: 412, height: 915, dpr: 3 }, 70, 25],
 ])
   test(`smooth edges on a ${screen} stay within their share of graphics memory`, async (t) => {
     const ui = await openPage(t, size, { init: claimCard });
@@ -1879,7 +1881,7 @@ const risen = (from, to) => (from.horizon - to.horizon) * to.height;
 
 for (const [time, bright, device, size, tilts] of [
   ["Night", 215, "a laptop", { width: 960, height: 600 }, [3, 10, 17, 18]],
-  ["Midday", 238, "a phone", { width: 390, height: 844 }, [3, 10, 17, 23]],
+  ["Midday", 236, "a phone", { width: 390, height: 844 }, [3, 10, 17, 23]],
 ])
   test(`the sky keeps its size and follows the horizon when the view tilts on ${device} at ${time}`, async (t) => {
     const ui = await skyPage(t, size);

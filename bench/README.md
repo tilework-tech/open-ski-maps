@@ -82,6 +82,87 @@ Tried and dropped:
 - **Parallax on corduroy, by calculation.** It took 0.28 cycles and changed nothing visible.
 - **A finer grid for the light in the shade.** 401 places a side, 20 m apart, took 71 ms and changed the light by less than 1%.
 
+## Smooth edges, steady glow and half the light buffer, 2 January 2027
+
+The ground now takes 4 bytes of light per pixel instead of 8. The glow has a chain of its own, and one pass puts the picture on the canvas. Once the view rests, the ground is drawn 8 more times from an eye that stands a part of a pixel off, and the average of all nine stays.
+
+`duel.mjs` at Killington, median orbit frame in software rendering. `CARD=1` draws with samples, as a graphics card does.
+
+| Orbit frame                 |  Before |   After |
+| --------------------------- | ------: | ------: |
+| Phone, midday, 6 rounds     |  287 ms |  292 ms |
+| Phone, night, 6 rounds      |  359 ms |  321 ms |
+| Phone, night, samples, 4    |  925 ms |  739 ms |
+| Phone, midday, samples, 4   |  796 ms |  649 ms |
+| Desktop, night, samples, 5  | 1241 ms |  943 ms |
+| Desktop, midday, samples, 4 | 1033 ms |  895 ms |
+| Opening on a slow phone, 5  | 2815 ms | 2825 ms |
+
+The midday row without samples is no finding, because its rounds overlap. The last three rows with samples come from an earlier commit of the same change.
+
+| GPU memory at night, Killington | Samples before |   After | Textures before |   After |
+| ------------------------------- | -------------: | ------: | --------------: | ------: |
+| Phone, 390×844 at 3             |        31.6 MB | 21.1 MB |         56.1 MB | 59.7 MB |
+| Phone with less than 4 GB       |              0 |       0 |         48.3 MB | 50.2 MB |
+| Desktop, 1440×900               |        62.2 MB | 41.5 MB |         56.6 MB | 60.0 MB |
+
+Textures grow by the sum of the nine pictures, which takes 8 bytes per pixel.
+
+What a picture of the ground moves between the GPU and memory. This is arithmetic for a phone that compresses nothing, and not a measurement: the samples of color and depth, their way into one pixel, the glow and the way to the canvas.
+
+| Per picture                      | Before |  After |
+| -------------------------------- | -----: | -----: |
+| Phone, 1.32 MP, 2 samples, day   |  95 MB |  63 MB |
+| The same at night                | 217 MB |  71 MB |
+| Desktop, 1.30 MP, 4 samples, day | 156 MB | 104 MB |
+| The same at night                | 369 MB | 111 MB |
+
+Most of the night came from one pass. It blended the glow into the target, which loaded every sample again, stored it again and smoothed it a second time. At 60 pictures per second, the phone goes from 13 to 4.3 GB/s.
+
+| Passes over the picture, Mali-G57 | Before | After |
+| --------------------------------- | -----: | ----: |
+| Cycles per pixel, day             |   0.98 |  1.02 |
+| Cycles per pixel, night           |   2.75 |  1.38 |
+| Pixels filled for glow            |   1.36 |  0.17 |
+| Needles of close trees            |    6.5 |   6.6 |
+| Register fills                    |      0 |     0 |
+
+How close a picture comes to one with 48 samples, in decibels:
+
+| Midday       | One frame | At rest |
+| ------------ | --------: | ------: |
+| Trees, close |      29.1 |    40.6 |
+| Woods, close |      29.0 |    42.3 |
+| Peak         |      24.7 |    37.0 |
+| Ridges       |      33.3 |    44.8 |
+| Overview     |      23.1 |    34.7 |
+
+Tried and dropped, in a simulated orbit against 24 samples per frame. Flicker is how much the error changes from frame to frame.
+
+| Trees in a turn            | Decibels | Flicker | Wrong pixels |
+| -------------------------- | -------: | ------: | -----------: |
+| 4 samples, kept            |     27.7 |      54 |         3.2% |
+| No samples                 |     24.3 |      81 |         5.3% |
+| FXAA                       |     24.3 |      74 |         7.5% |
+| Average over time (TAA)    |     25.1 |      65 |         6.9% |
+| The same with the samples  |     25.9 |      58 |         6.3% |
+| 60% of the width, as today |     22.5 |      90 |        10.2% |
+| The same over time (TAAU)  |     22.6 |      78 |        11.2% |
+
+- **Averages over time in a turn.** They need two more targets of 10 MB and a pass over every pixel with 14 reads, and lose to samples up close. Only the overview gained, 23.3 against 21.8 dB. At 60% of the width they are no sharper than plain scaling. At rest the ground stands still, so an average needs no guess there.
+- **FXAA.** It takes detail off rock: ridges went from 30.5 to 28.1 dB.
+- **AgX tones.** They wash out the colors of dusk. ACES at exposure 1 leaves no snow white: less light clips nothing less at midday, and shows no more relief in the snow.
+- **Sharper edges in the last pass.** Four more reads cost 0.7 cycles per pixel, which is 70% more for that pass, and move the picture away from the one with many samples.
+- **`invalidateFramebuffer` after smoothing.** It may save tile memory from being stored. three.js turned it off after broken pictures on some drivers, and nothing here can measure its gain.
+
+Findings:
+
+- The old glow looked at 30% of the pixels. A light of 2 by 2 pixels glowed at one of five places and not at the others. And a single broken pixel (NaN) blanked the whole night picture. One such pixel came from the wooden trim of a building.
+- Small floats have steps. Against the old format, 0.8% of the color values at golden hour differ by more than 2 of 255 levels and none by more than 9, all in the shafts of light. The sky shows no bands.
+- Per frame of a turn, script leaves 355 kB behind. Almost all of it is from the riders and carriers of lifts, in [passengers.js](../engine/passengers.js) and [lifts.js](../engine/lifts.js).
+
+No real phone or graphics card was available.
+
 ## A faster start and fewer pixels in a turn, 2 January 2027
 
 On a simulated phone, the page spent more than half of the opening waiting for its workers. They now make the same bytes in less time. Meanwhile the page builds lifts and buildings, and the GPU compiles the shaders. In a turn, a slow device draws the ground with at least 60% of the width and height, and sharp again 100 ms after it stops. At rest, a copy of the finished picture replaces the trail lines and the tone mapping.

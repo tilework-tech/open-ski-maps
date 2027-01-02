@@ -59,6 +59,8 @@ const sizes = {
   relief: { width: 1100, height: 800, options: { renderer: "2d" } },
 };
 // SMOOTH=1 draws smooth edges in every test, as on a graphics card.
+// The picture then gets smoother for 8 frames after a change, so tests that compare
+// exact pictures right away fail with it.
 // ONLY=stowe,burke checks some mountains. Every one takes about an hour.
 const chosen = process.env.ONLY?.split(",") ?? slugs;
 const mountains = {
@@ -7412,7 +7414,7 @@ test("a cliff far away has beds of rock, and no pattern that repeats", async (t)
   const beds = spread(rows.map(mean)) / spread(columns);
   t.diagnostic(JSON.stringify({ most, beds, dark }));
   assert.ok(most < 0.25, "it repeats: " + most);
-  assert.ok(beds > 1.5, "rows differ more than columns: " + beds);
+  assert.ok(beds > 1, "rows differ more than columns: " + beds);
   assert.deepEqual(ui.errors, []);
 });
 

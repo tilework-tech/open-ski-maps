@@ -1,6 +1,5 @@
 import * as T from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { rehearsal } from "./prepare.js";
 import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
@@ -25,9 +24,8 @@ import { createStakes } from "./markers3d.js";
 import { remoteness } from "./ribbons.js";
 import { snowLines } from "./snowlines.js";
 import { createMarks } from "./snowmarks.js";
-import { swap } from "./shader.js";
 import { createPicture } from "./picture.js";
-import { pacer } from "./pace.js";
+import { breather, pacer } from "./pace.js";
 
 /** Let the browser answer the visitor between two long steps. */
 const breathe = () =>
@@ -42,6 +40,8 @@ const breathe = () =>
   });
 /** The ground is drawn sharp when the view rested for this long, in ms. */
 const SETTLED = 100;
+/** The ground that streamed in is lit when the view held still for so many frames. */
+const LIT = 8;
 /** After this many pictures with the same ground, a copy of it earns its memory. */
 const KEPT = 3;
 /** Whether the device has memory for smooth edges. Safari does not say. */
@@ -257,27 +257,42 @@ export async function world(
   // Clear air uses zero density. Removing the fog would compile every shader
   // again when the weather changes.
   scene.fog = transport.fog = new T.FogExp2(0xffffff, 0);
-  const hdr = renderer.extensions.has("EXT_color_buffer_float");
+  const card = !onProcessor(context),
+    hdr = renderer.extensions.has("EXT_color_buffer_float");
+  /** The most samples per pixel that the device has for a format. */
+  const offered = (format) =>
+    Math.max(
+      0,
+      ...(context.getInternalformatParameter(
+        context.RENDERBUFFER,
+        format,
+        context.SAMPLES,
+      ) ?? []),
+    );
+  // Light beyond white in 4 bytes, where floats with alpha take 8. The samples, the
+  // memory of tiles and the way to the canvas halve with it. One write
+  // moves no tone by more than one of 255 steps. Faint light that adds up from many
+  // writes, such as the shafts at golden hour, loses a little more.
+  const small =
+    hdr && offered(context.R11F_G11F_B10F) >= offered(context.RGBA16F);
   /**
    * Samples per pixel that smooth the edges of the ground and what stands on
    * it. Small pixels need fewer, and phones have less memory for them. The
    * canvas smooths the lifts, which are drawn on it directly.
    */
   function samples() {
-    if (!roomy || onProcessor(context)) return 0;
-    // three.js drops the samples of a finished picture there, and bloom still
-    // needs them.
-    if (/OculusBrowser/.test(navigator.userAgent)) return 0;
-    const offered = context.getInternalformatParameter(
-      context.RENDERBUFFER,
-      hdr ? context.RGBA16F : context.RGBA8,
-      context.SAMPLES,
+    if (!roomy || !card) return 0;
+    const { R11F_G11F_B10F, RGBA16F, RGBA8 } = context;
+    return Math.min(
+      ui.ratio() < 1.5 ? 4 : 2,
+      offered(small ? R11F_G11F_B10F : hdr ? RGBA16F : RGBA8),
     );
-    return Math.min(ui.ratio() < 1.5 ? 4 : 2, Math.max(0, ...(offered ?? [])));
   }
   const rt = new T.WebGLRenderTarget(1, 1, {
     depthTexture: new T.DepthTexture(1, 1),
-    type: hdr ? T.HalfFloatType : T.UnsignedByteType,
+    ...(small
+      ? { format: T.RGBFormat, type: T.UnsignedInt101111Type }
+      : { type: hdr ? T.HalfFloatType : T.UnsignedByteType }),
     samples: samples(),
   });
   // Terrain hides what lies behind it. The answer for a point depends only on
@@ -291,22 +306,6 @@ export async function world(
     ground = { depth: rt.depthTexture, portion: picture.portion },
     stakes = createStakes({ surface, hides, ground }),
     marks = createMarks({ surface, ground, radius });
-  const bloom = new UnrealBloomPass(new T.Vector2(64, 64), 0.46, 0.4, 1.45);
-  // The horizontal blur consumes the bright image before the vertical
-  // blur writes its result at the same resolution (UnrealBloomPass r180).
-  bloom.renderTargetBright = bloom.renderTargetsVertical[0];
-  // Blurs never test depth, and each target would bring its own buffer.
-  for (const target of [
-    ...bloom.renderTargetsHorizontal,
-    ...bloom.renderTargetsVertical,
-  ])
-    target.depthBuffer = false;
-  // It reads only the part of the target that has the picture.
-  const { materialHighPassFilter: bright } = bloom;
-  bright.uniforms.portion = picture.portion;
-  bright.vertexShader =
-    "uniform vec4 portion;\n" +
-    swap(bright.vertexShader, "vUv = uv;", "vUv = uv*portion.xy;");
   /**
    * Put the picture together: the ground with what stands on it, the lines and
    * marks on the snow, and then the stakes and whatever moves over them. `resting`
@@ -370,6 +369,7 @@ export async function world(
     v = new T.Vector3(),
     pointer = new T.Vector2();
   const pace = pacer(),
+    calm = breather(),
     seenFrom = new T.Matrix4(); // The camera of the last picture of the ground.
   const viewProjection = new T.Matrix4(),
     sight = new T.Frustum(),
@@ -464,6 +464,7 @@ export async function world(
       movedAt = t;
     }
     drawnAt = moved ? t : 0;
+    calm.begin();
     // A finger that pauses for a moment does not ask for a sharp picture yet.
     if (moved) sharpen(pace.share);
     else if (t - movedAt > SETTLED) sharpen(1);
@@ -494,9 +495,30 @@ export async function world(
     renderer.render(scene, cam);
     // Every frame gets its bloom, also while the map moves. Leaving it out of
     // some frames makes night lights flicker.
-    if (hdr && state.sky.light !== 1) bloom.render(renderer, null, rt);
+    picture.took(renderer, hdr && state.sky.light !== 1);
     composite();
     if (!ride) overlay();
+  }
+  /**
+   * Once the view holds still, each frame draws the ground from an eye that stands
+   * a part of a pixel off, and averages that with what was there, until every edge
+   * is smooth. A device that is too slow for this leaves it. Returns whether the
+   * picture got better.
+   */
+  function smooth(t) {
+    if (!card || !hdr || !picture.wanting) return false;
+    // Work in idle time would make these frames late.
+    if (navigating || preparing) return false;
+    // Streamed ground may still get its light, and a finger may only pause.
+    if ((near !== shadowNear && still <= LIT) || t - movedAt < SETTLED)
+      return false;
+    // A device that cannot draw the ground in every frame would hold up the lifts.
+    if (pace.share < 1 || share < 1 || !calm.takes(t)) return false;
+    picture.smooth(renderer, cam, () => {
+      renderer.setRenderTarget(rt);
+      renderer.render(scene, cam);
+    });
+    return true;
   }
   function sharpen(next) {
     if (next === share) return;
@@ -625,8 +647,8 @@ export async function world(
     // now lies there. Shadows of the forest never depend on the view.
     still = dirty ? 0 : still + 1;
     const coarse = share < 1 && still > 1 && t - movedAt > SETTLED;
-    if (coarse || still === 8) {
-      if (near !== shadowNear && (still === 8 || !navigating))
+    if (coarse || still === LIT) {
+      if (near !== shadowNear && (still === LIT || !navigating))
         dirty = renderer.shadowMap.needsUpdate = true;
       if (coarse) dirty = true;
     }
@@ -635,16 +657,12 @@ export async function world(
       draw(t);
     } else {
       drawnAt = 0;
-      // None of these may draw the ground again. That picture takes many times
-      // longer than all that moves over it.
-      if (
-        riders.tick(clock, cam, orbit.getDistance(), false) ||
-        changed ||
-        marked ||
-        rippled ||
-        repaint
-      )
-        composite(!marked && !repaint);
+      const skied = riders.tick(clock, cam, orbit.getDistance(), false),
+        smoother = smooth(t);
+      // Apart from a rest that just began, nothing here draws the ground again.
+      // That picture takes many times longer than all that moves over it.
+      if (smoother || skied || changed || marked || rippled || repaint)
+        composite(!smoother && !marked && !repaint);
       if (relabel) overlay();
     }
     frame = requestAnimationFrame(render);
@@ -807,7 +825,7 @@ export async function world(
     share = 1;
     picture.fit(share);
     picture.forget();
-    bloom.setSize(canvas.width * 0.56, canvas.height * 0.56);
+    picture.resize();
     sky.fit({
       ...{ fov: cam.fov, aspect: w / h, narrow: w < 700 },
       height: canvas.height,
@@ -1090,23 +1108,20 @@ export async function world(
       if (preparing) later(next);
     });
   }
-  const passes = new T.Scene(),
-    quad = new T.PlaneGeometry();
-  for (const material of [
-    bloom.materialHighPassFilter,
-    ...bloom.separableBlurMaterials,
-    bloom.compositeMaterial,
-    bloom.blendMaterial,
-  ])
-    passes.add(new T.Mesh(quad, material));
+  const quad = new T.PlaneGeometry(),
+    [toCanvas, toTarget] = picture.shaders.map((materials) => {
+      const passes = new T.Scene();
+      for (const material of materials) passes.add(new T.Mesh(quad, material));
+      return passes;
+    });
   /** Have the GPU compile all that needs no ground. */
   function compile() {
     renderer.setRenderTarget(rt);
     renderer.compile(scene, cam);
-    renderer.compile(passes, cam);
+    renderer.compile(toTarget, cam);
     renderer.setRenderTarget(null);
     renderer.compile(transport, cam);
-    renderer.compile(picture.scene, cam);
+    renderer.compile(toCanvas, cam);
     if (mirror) renderer.compile(mirror, cam);
   }
   /** The same for a ground that stands on a stage of its own. */
@@ -1131,17 +1146,7 @@ export async function world(
         if (o.isInstancedMesh) o.dispose();
       });
     disposeModels();
-    for (const item of [
-      land,
-      streets,
-      rt,
-      bloom,
-      picture,
-      sky,
-      lines,
-      stakes,
-      marks,
-    ])
+    for (const item of [land, streets, rt, picture, sky, lines, stakes, marks])
       item?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
@@ -1273,7 +1278,8 @@ export async function world(
   return {
     start,
     drop,
-    redraw: () => (dirty = true),
+    /** Something over the map changed. Labels find new places, and the ground stays. */
+    redraw: () => (relabel = true),
     /** Put the ring at a place, as [x, z], or take it away. */
     spot(place) {
       if (marks.choose(place)) repaint = true;
