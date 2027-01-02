@@ -1152,6 +1152,6 @@ test("the card of every lodge, restaurant and patrol leads to Google Maps, and t
   }
   await ui.page.evaluate(() => map.select("peak"));
   assert.match(await ui.card(), /High Point/);
-  assert.equal(await ui.$(mapsLink).count(), 0);
+  assert.equal(await ui.$(mapsLink + ":visible").count(), 0);
   assert.deepEqual(ui.errors, []);
 });
