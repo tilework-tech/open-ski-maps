@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import * as T from "three";
 import { crossings } from "../engine/bridges.js";
-import { shapeWater } from "../engine/channels.js";
+import { BED, PIECE, piecesOf, shapeWater } from "../engine/channels.js";
 import { contains } from "../engine/geometry.js";
 import { drawnGround } from "../engine/lines.js";
 import { roads } from "../engine/roads.js";
+import { placeStreetlights } from "../engine/streetlights.js";
 import { structures } from "../engine/structures.js";
 import { invented, load } from "./packs.mjs";
 
@@ -175,7 +176,57 @@ test("a street that stays dry on one side gets its posts there, and a pair of ro
   for (const { foot } of outside) assert.ok(foot.z < 300 || foot.z > 308);
 });
 
-for (const slug of ["killington", "whistler-blackcomb", "vail", "snowbird"])
+test("a road that is split into ways against each other has the posts of a whole one", () => {
+  const path = [
+      [-400, 300],
+      [0, 300],
+      [400, 300],
+    ],
+    feet = (...paths) =>
+      lamps(street({ ...plain, roads: paths.map((path) => ({ path })) }))
+        .map(({ foot }) => `${foot.x.toFixed()},${foot.z.toFixed()}`)
+        .sort(),
+    whole = feet(path);
+  assert.ok(whole.length >= 13);
+  assert.deepEqual(feet(path.slice(0, 2), path.slice(1).reverse()), whole);
+});
+
+test("posts of two roads never crowd between them", () => {
+  const pair = [300, 309.4].map((z) => ({
+      path: [
+        [-400, z],
+        [400, z],
+      ],
+    })),
+    feet = lamps(street({ ...plain, roads: pair })).map(({ foot }) => foot);
+  assert.ok(feet.length >= 13);
+  for (const [i, a] of feet.entries())
+    for (const b of feet.slice(i + 1))
+      assert.ok(a.distanceTo(b) > 8, `${a.toArray()} and ${b.toArray()}`);
+});
+
+test("roads, water and lifts without a place on the map light nothing and break nothing", () => {
+  const nowhere = { path: [] },
+    point = { path: [[40, 50]] };
+  const found = placeStreetlights(
+    {
+      ...plain,
+      roads: [nowhere, point, { path: long }],
+      water: [nowhere, point, { ...nowhere, lake: true }],
+      lifts: [nowhere, point],
+    },
+    [],
+  );
+  assert.equal(found.posts.length, lamps(street(plain)).length);
+});
+
+for (const slug of [
+  "killington",
+  "whistler-blackcomb",
+  "vail",
+  "snowbird",
+  "breckenridge",
+])
   test(
     "no post stands in a lane, a house, water or on a bridge at " + slug,
     () => {
@@ -195,7 +246,18 @@ for (const slug of ["killington", "whistler-blackcomb", "vail", "snowbird"])
           0,
         );
       assert.ok(found.length > length / 100, found.length + " lights");
-      const ground = drawnGround(pack);
+      const ground = drawnGround(pack),
+        water = shapeWater(pack),
+        // Where the map draws streams, and half the width of each piece.
+        streams = piecesOf(water, water.sets.streams)
+          .filter((p) => p[6] === PIECE.stream && p.length > 8)
+          .map((p) => ({
+            ends: [
+              [p[0] / 2, p[1] / 2],
+              [p[2] / 2, p[3] / 2],
+            ],
+            half: Math.max(p[8], p[9]) / BED.width,
+          }));
       for (const { bulb, foot } of found) {
         assert.ok(foot, "no light floats at " + bulb.toArray());
         const at = `${foot.x.toFixed()},${foot.z.toFixed()}`,
@@ -209,6 +271,8 @@ for (const slug of ["killington", "whistler-blackcomb", "vail", "snowbird"])
           if (lake) assert.ok(!contains(p, path), "on the shore at " + at);
           else if (!underground)
             assert.ok(away(foot, path) > 3, "on the bank at " + at);
+        for (const { ends, half } of streams)
+          assert.ok(away(foot, ends) > half, "beside open water at " + at);
         for (const { x, z, dx, dz, length } of spans) {
           const along = (foot.x - x) * dx + (foot.z - z) * dz,
             side = (foot.z - z) * dx - (foot.x - x) * dz;

@@ -2480,15 +2480,14 @@ test("leaving while fine ground is on its way stops the downloads", async (t) =>
 test("streetlights stand on surveyed ground, each with its light on the road beside it", async (t) => {
   const raw = detailed(),
     z = -100;
-  raw.roads.features = [
-    {
-      ...raw.roads.features[0],
-      path: [
-        [-400, z],
-        [400, z],
-      ],
-    },
-  ];
+  // One street of two roads that run against each other.
+  raw.roads.features = [-400, 400].map((x) => ({
+    ...raw.roads.features[0],
+    path: [
+      [x, z],
+      [10, z],
+    ],
+  }));
   raw.streams.features = [];
   const ui = await streamedPage(t, undefined, { raw });
   await ui.set({

@@ -20,7 +20,9 @@ import {
 function stretch({ from, way, sides }, start, length) {
   const at = from + way * start,
     reach = way * length,
-    [a, b] = [at, at + reach].map(
+    // The shader rounds a little differently halfway between two lamps. Look inside
+    // of the ends, so that it never gives a lamp the side of its neighbor.
+    [a, b] = [at + way * 0.01, at + reach - way * 0.01].map(
       (v) => way * (sides[Math.round(v / APART)] ?? 0) + 1,
     );
   return [at, reach + 512 + 1024 * (a + 3 * b)];
@@ -51,7 +53,7 @@ function panels(roads, spans, rows) {
   const cuts = spans.filter((b) => !b.ski);
   for (const { path } of roads) {
     let at = 0;
-    const row = rows.get(path),
+    const row = rows.get(path) ?? DARK,
       segments = [];
     for (let i = 1; i < path.length; i++) {
       const [x, z] = path[i - 1],

@@ -7,6 +7,11 @@ const ASIDE = 4.7,
   ARM = 1.15,
   /** How far posts keep from the middle of every road. Lanes end at 3.95 m. */
   CLEAR = 4.4,
+  /** And how far from each other, where two roads run side by side. */
+  CROWDED = 8,
+  /** How wide water can be where the map does not say, from bank to bank. */
+  RIVER = 24,
+  BROOK = 8,
   /** A street that is shorter than this has no streetlight. */
   SHORT = 40;
 export const LAMP = ASIDE - ARM;
@@ -28,6 +33,7 @@ const WARM = "vec3(4.,1.87,.55)";
 function streets(roads) {
   const ends = new Map(),
     name = ([x, z]) => x + 65536 * z;
+  roads = roads.filter(({ path }) => path.length > 1);
   for (const { path } of roads)
     for (const end of [path[0], path.at(-1)])
       ends.set(name(end), [...(ends.get(name(end)) ?? []), path]);
@@ -128,6 +134,7 @@ function findSpots(pack) {
   }
   /** The free spots around a path, as far as a box can tell. */
   function around(path, reach) {
+    if (!path.length) return none;
     let [west, north] = path[0],
       [east, south] = path[0];
     // Most of the work is here, for every corner of every house on the map, and a
@@ -196,19 +203,21 @@ function findSpots(pack) {
   if (spots.length) {
     for (const { path } of roads) line(path, CLEAR);
     for (const { path } of buildings) area(path, 1.5);
-    for (const { path, lake, underground, width_m = 6 } of water)
+    for (const { path, lake, kind, underground, width_m } of water)
       if (lake) area(path, 1.5);
-      else if (!underground) line(path, width_m / 2 + 2);
+      else if (!underground)
+        line(path, (width_m ?? (kind === "river" ? RIVER : BROOK)) / 2 + 2);
     for (const { path } of lifts)
-      for (const end of [path[0], path.at(-1)]) line([end, end], 9);
+      for (const end of path.length ? [path[0], path.at(-1)] : [])
+        line([end, end], 9);
   }
   return { rows, spots, within };
 }
 
 const found = new WeakMap();
 /**
- * Look for the places early, while the page waits for the ground. This takes a few
- * milliseconds on a computer, for every house and creek of the map.
+ * Look for the places early, while the page waits for the ground. This goes through
+ * every house and stream of the map, which a phone notices.
  */
 export const expectStreetlights = (pack) => found.set(pack, findSpots(pack));
 
@@ -235,8 +244,15 @@ export function placeStreetlights(pack, spans) {
   }
   const posts = [];
   for (let n = 0; n < spots.length; n += 2) {
-    const spot = [spots[n], spots[n + 1]].find((s) => s.free);
+    const spot = [spots[n], spots[n + 1]].find(
+      ({ x, z, free }) =>
+        free &&
+        !within(x - CROWDED, z - CROWDED, x + CROWDED, z + CROWDED).some(
+          (p) => p.taken && Math.hypot(p.x - x, p.z - z) < CROWDED,
+        ),
+    );
     if (!spot) continue;
+    spot.taken = true;
     spot.sides[spot.k] = spot.side;
     posts.push(spot);
   }
@@ -429,7 +445,8 @@ const haloGLSL = {
  * the height that is drawn, and `uniforms` are those of the roads.
  */
 export function streetlights(scene, posts, ground, uniforms, fine) {
-  const squares = new Map();
+  // Without any post, an empty square still has the shaders ready for the rest.
+  const squares = new Map(posts.length ? [] : [["", []]]);
   for (const spot of posts) {
     const at = [spot.x, spot.z].map((v) => Math.floor(v / SQUARE)).join();
     if (!squares.has(at)) squares.set(at, []);
@@ -455,7 +472,9 @@ export function streetlights(scene, posts, ground, uniforms, fine) {
       halo = new T.InstancedMesh(square, glow, 0),
       levels = list.map(({ x, z }) => ground(x, z)),
       mean = (values) =>
-        Math.round(values.reduce((sum, v) => sum + v, 0) / values.length),
+        Math.round(
+          values.reduce((sum, v) => sum + v, 0) / (values.length || 1),
+        ),
       middle = new T.Vector3(
         mean(list.map((spot) => spot.x)),
         mean(levels),
