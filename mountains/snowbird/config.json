@@ -31,6 +31,7 @@
       "name": "Baby Thunder Conveyor"
     }
   },
+  "lodgeModels": ["256023700", "564872333", "661616336", "971866236", "lodge-ornl-50871162"],
   "lodges": {
     "256023700": {
       "name": "Snowbird Center",

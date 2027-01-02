@@ -326,6 +326,72 @@ test("close-up riders move independently of lifts, pause and release their buffe
   assert.deepEqual(ui.errors, []);
 });
 
+test("machines at night cost a picture only where one can see them, and never one of the ground", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("testberg");
+  await ui.page.evaluate(() => {
+    const { lifts, trails } = bench.pack;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: Object.fromEntries(lifts.map((l) => [l.id, { open: false }])),
+        closedTrails: trails.map((t) => t.id),
+        groomedTrails: ["t1"],
+      },
+    });
+    map.set({
+      time: "Night",
+      weather: "Clear",
+      layers: { lifts: false, water: false },
+    });
+  });
+  const settle = async () => {
+      await ui.quiet();
+      await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+      await ui.frames(6);
+    },
+    look = async (target, eye) => {
+      await ui.page.emulateMedia({ reducedMotion: "reduce" });
+      await ui.page.evaluate(
+        ([target, eye]) => {
+          Object.assign(bench.pack.mountain.cameras[0], {
+            target,
+            eye,
+            elevation_m: undefined,
+            narrow: { scale: 1 },
+          });
+          map.camera(0);
+        },
+        [target, eye],
+      );
+      await settle();
+    },
+    /** What two seconds at rest draw. */
+    rest = async () => {
+      const count = () =>
+          ui.page.evaluate(() => {
+            const { draws, cached } = window.__probe;
+            return [draws, cached];
+          }),
+        before = await count();
+      await ui.page.waitForTimeout(2000);
+      const after = await count();
+      return after.map((n, i) => n - before[i]);
+    };
+  await look([-1200, -900], [-300, 350, -400]);
+  assert.deepEqual(await rest(), [0, 0]);
+  await look([500, 560], [300, 300, 400]);
+  const [draws, cached] = await rest();
+  assert.ok(draws > 0, "a machine works");
+  assert.equal(cached, 0, "the ground rests");
+  await ui.page.emulateMedia({ reducedMotion: "reduce" });
+  await ui.set({ time: "Midday" });
+  await settle();
+  assert.deepEqual(await rest(), [0, 0]);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("water ripples over a picture of the ground that is never drawn again", async (t) => {
   const ui = await openPage(t);
   await ui.open("creek");
@@ -2530,3 +2596,89 @@ for (const slug of ["breckenridge", "whistler-blackcomb", "vail", "killington"])
       assert.deepEqual(ui.errors, []);
     },
   );
+
+test("lodge models arrive after first paint, settle and leave other mountains alone", async (t) => {
+  const ui = await openPage(t, { width: 720, height: 480 });
+  const { page } = ui;
+  const pending = Promise.withResolvers();
+  let requests = 0;
+  await page.route("**/lodges.glb", (route) => {
+    requests++;
+    pending.resolve(route);
+  });
+  await ui.open("whistler-blackcomb");
+  await ui.quiet();
+  assert.equal(requests, 0);
+  const whistler = (await ui.memory()).bufferBytes;
+  t.diagnostic("Whistler geometry bytes " + whistler);
+  assert.ok(whistler < 16e6);
+  await ui.close();
+  await ui.open("killington");
+  await page.evaluate(() => {
+    const { mountain, lodges } = bench.pack;
+    Object.assign(mountain.cameras[0], {
+      target: lodges[0].point,
+      eye: [-80, 50, 65],
+      elevation_m: undefined,
+    });
+    map.camera(0);
+    map.set({ time: "Midday", weather: "Clear", layers: { lifts: false } });
+  });
+  await ui.quiet();
+  assert.equal(requests, 1);
+  const shot = () =>
+    page.screenshot({ clip: { x: 240, y: 180, width: 240, height: 130 } });
+  const before = await shot();
+  const buffers = await page.evaluate(() => Array.from(__probe.buffers.keys()));
+  const bytes = (await ui.memory()).bufferBytes;
+  await (await pending.promise).continue();
+  await page.waitForFunction((n) => __probe.memory().bufferBytes !== n, bytes);
+  await ui.quiet();
+  const added = await page.evaluate(
+    (ids) =>
+      Array.from(__probe.buffers).reduce(
+        (n, [id, size]) => n + (ids.includes(id) ? 0 : size),
+        0,
+      ),
+    buffers,
+  );
+  t.diagnostic("Lodge geometry bytes " + added);
+  assert.ok(added > 0 && added < 1e6);
+  assert.ok(!before.equals(await shot()));
+  const draws = await page.evaluate(() => __probe.draws);
+  await ui.frames(12);
+  assert.equal(await page.evaluate(() => __probe.draws), draws);
+  await ui.close();
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("unreadable lodge models leave the first picture intact", async (t) => {
+  const ui = await openPage(t, { width: 640, height: 420 });
+  const pending = Promise.withResolvers();
+  await ui.page.route("**/lodges.glb", (route) => pending.resolve(route));
+  await ui.open("snowbird");
+  await ui.page.evaluate(() => {
+    const { mountain, lodges } = bench.pack;
+    Object.assign(mountain.cameras[0], {
+      target: lodges[0].point,
+      eye: [80, 60, 95],
+      elevation_m: undefined,
+    });
+    map.camera(0);
+    map.set({ time: "Midday", weather: "Clear", layers: { lifts: false } });
+  });
+  await ui.quiet();
+  const before = await ui.memory();
+  const shot = () =>
+    ui.page.screenshot({ clip: { x: 200, y: 108, width: 220, height: 158 } });
+  const image = await shot();
+  const done = ui.page.waitForResponse("**/lodges.glb");
+  await (await pending.promise).fulfill({ body: "damaged", status: 200 });
+  await (await done).finished();
+  await ui.frames(8);
+  assert.equal((await ui.memory()).bufferBytes, before.bufferBytes);
+  assert.ok(image.equals(await shot()));
+  assert.deepEqual(ui.errors, []);
+  await ui.close();
+});

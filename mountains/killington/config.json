@@ -100,6 +100,7 @@
       "accessLabel": "Closed year-round"
     }
   ],
+  "lodgeModels": ["255677020", "255677023", "255677031", "255677466", "255677467", "621294934"],
   "lodges": {
     "K-1 Lodge": {
       "title": "K-1 Base Lodge",
