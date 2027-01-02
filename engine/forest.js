@@ -27,16 +27,10 @@ const SIDE = CLUSTER * 3,
     middle: [5 * SIDE, 10 * SIDE],
     far: [5 * SIDE, 7 * SIDE],
   };
-// Boughs cover the trees this close to the eye, and those this close to the
-// focus. They grow out of the cones as a tree comes within reach and while the
-// eye comes down between the two heights, as much with each step of a zoom.
-const FRONT = { reach: 320, from: 2000, to: 800 },
-  MIDDLE = { reach: 310, from: 1800, to: 650 };
-// The most trees with boughs at once, far from and close to the focus.
-const SLOTS = [400, 4000];
-const ELEVENTH = 11; // So often a tree is a birch.
-const growth = ({ from, to }, range) =>
-  T.MathUtils.clamp(Math.log(from / range) / Math.log(from / to), 0, 1);
+// At 36 degrees a tree 30 m high spans about 3% of the screen at 1,500 m.
+// The wider vertical field on upright phones brings the cutoff closer.
+const SLOTS = 4000,
+  ELEVENTH = 11; // So often a tree is a birch.
 
 // Each side needs its own flat normal, so the base vertex that starts a side
 // carries that side's normal and the shader reads it with `flat` interpolation.
@@ -89,7 +83,7 @@ function cones(firstVertex) {
 }
 
 /** Draw the forest that `prepare` planted. `fine` is the streamed ground, if any. */
-export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
+export function forest({ places, rows, blocks, sprays }, gl, fine) {
   // Drivers built on Direct3D shade flat inputs faster from the first vertex.
   function convention() {
     const provoking = gl.getExtension("WEBGL_provoking_vertex");
@@ -116,7 +110,7 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
         LEAST,
       );
   const atlas = new T.Texture(sprays);
-  atlas.minFilter = T.LinearMipmapNearestFilter;
+  atlas.minFilter = T.LinearMipmapLinearFilter;
   atlas.needsUpdate = !!sprays;
   const materials = new Map();
   // Terrain selects the normal or hazard material before each view. Only the
@@ -135,15 +129,13 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
     }
     return materials.get(base);
   }
-  // Bound each batch by the blocks that the two search circles can touch.
-  // Every ELEVENTH tree in a block is a birch, even when the block is padded.
+  // Size sparse maps by the densest block. On a full map the two species
+  // share a draw budget, with room for local variation in the birch count.
   const largest = blocks.reduce((n, b) => Math.max(n, b.trees), 0),
-    span = ({ reach }) => Math.ceil((2 * reach) / blockSize) + 1,
-    touched = Math.min(blocks.length, span(FRONT) ** 2 + span(MIDDLE) ** 2),
+    capacity = Math.min(SLOTS, Math.min(blocks.length, 8) * largest),
     hero = new T.Group(),
     species = [false, true].map((birch) => {
-      const perBlock = birch ? Math.ceil(largest / ELEVENTH) : largest,
-        slots = Math.min(SLOTS[1], touched * perBlock),
+      const slots = birch ? Math.ceil((capacity * 2) / ELEVENTH) : capacity,
         mesh = new T.Mesh(boughs(slots, birch));
       mesh.name = "Snow boughs";
       mesh.visible = false;
@@ -159,15 +151,19 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
   const masked = new Set(),
     picks = [], // Block and number of each tree that could have boughs.
     levels = new Uint32Array(512);
-  /**
-   * Choose the trees with boughs, for an eye at some distance from `focus`, and
-   * grow them.
-   */
-  function select(eye, focus, range, camera) {
-    const front = growth(FRONT, range),
-      middle = growth(MIDDLE, range);
+  // Perspective divides by forward depth. Using the length of the sight
+  // line instead would shrink the boughs on both sides of a wide view.
+  function select(eye, range, camera) {
     if (sprays === null) return;
-    if (!front && !masked.size) return;
+    // Fade the entire view before the distant stands start losing skirts.
+    // A shallow overview can still see trees close to the eye.
+    const detail = T.MathUtils.clamp((1800 - range) / 640, 0, 1);
+    if (!detail && !masked.size) return;
+    const perspective = camera?.isPerspectiveCamera,
+      reach = perspective ? 490 * camera.projectionMatrix.elements[5] : 1200,
+      slots = perspective
+        ? Math.min(capacity, Math.ceil(2400 * camera.aspect))
+        : capacity;
     if (camera)
       frustum.setFromProjectionMatrix(
         projection.multiplyMatrices(
@@ -175,39 +171,33 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
           camera.matrixWorldInverse,
         ),
       );
-    /** How far the boughs of the tree at `crown` have grown, from 0 to 1. */
-    const grown = (from, { reach }, vary, most) =>
-      most &&
-      most *
-        (1 -
-          T.MathUtils.smoothstep(
-            crown.center.distanceToSquared(from) / (reach * reach * vary),
-            0.1,
-            1,
-          ));
+    // The clip-space w row of a perspective camera is positive into the view.
+    const m = projection.elements;
+    const depth = (p) =>
+      perspective
+        ? m[3] * p.x + m[7] * p.y + m[11] * p.z + m[15]
+        : p.distanceTo(eye);
     let n = 0;
     levels.fill(0);
     for (const { geometry, userData } of group.children) {
+      if (!detail) break;
       const bounds = geometry.boundingSphere;
       if (
-        (!front || bounds.distanceToPoint(eye) > FRONT.reach) &&
-        (!middle || bounds.distanceToPoint(focus) > MIDDLE.reach)
+        depth(bounds.center) - bounds.radius >= reach ||
+        (camera && !frustum.intersectsSphere(bounds))
       )
         continue;
       const { hidden } = geometry.attributes,
         start = userData.start;
       for (let j = 0; j < userData.trees; j++) {
         const id = start + j,
-          // Vary the reach by tree to avoid a visible ring.
-          vary = 1 - ((id * 73) % 256) / 1024;
+          size = places[id * 4 + 3];
         crown.center.fromArray(places, id * 4);
-        const amount = Math.max(
-          grown(eye, FRONT, vary, front),
-          grown(focus, MIDDLE, vary, middle),
-        );
-        if (amount <= 0) continue;
-        const size = places[id * 4 + 3];
         crown.center.y += size * 0.5;
+        // Spread the tail of the transition across neighboring trees.
+        const vary = 1 - ((id * 73) % 256) / 2048;
+        const amount = 1 - Math.max(0, depth(crown.center)) / (reach * vary);
+        if (amount <= 0) continue;
         crown.radius = size * 0.65 + 5;
         if (camera && !frustum.intersectsSphere(crown)) continue;
         const pick = (picks[n++] ??= {});
@@ -220,28 +210,31 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
     }
     // With more trees than slots, hold all boughs back by as much as the first
     // tree without a slot has grown. None then shows a boundary.
-    const slots = T.MathUtils.lerp(...SLOTS, middle ** 1.2);
     let held = 0;
     if (n > slots) {
       let level = 511,
         kept = 0;
       while (kept + levels[level] <= slots) kept += levels[level--];
-      held = Math.min(0.99, (level + 1 - (slots - kept) / levels[level]) / 512);
+      held = (level + 1) / 512;
     }
     const counts = [0, 0];
     let count = 0,
       moved = false,
       swapped = false;
-    for (let k = 0; k < n && count < SLOTS[1]; k++) {
+    for (let k = 0; k < n; k++) {
       const pick = picks[k],
         { id, j, amount } = pick;
       if (amount <= held) continue;
+      const kind = +(id % ELEVENTH === 0),
+        ids = species[kind].geometry.attributes.packedTree;
+      if (counts[kind] === ids.count) continue;
       // Keep the list in order, with the chosen trees in front.
       picks[k] = picks[count];
       picks[count++] = pick;
-      const kind = +(id % ELEVENTH === 0),
-        now = (amount - held) / (1 - held),
-        ids = species[kind].geometry.attributes.packedTree,
+      // A zoom moves distant crowns farther in one step. Avoid concentrating
+      // most of the growth halfway through the transition.
+      const depthRatio = (1 - amount) / (1 - held),
+        now = detail * (1 - depthRatio * depthRatio * (2 - depthRatio)),
         at = counts[kind]++;
       // Two words address the placement texture, one measures growth and
       // one stores the heading in turns. A full revolution wraps to zero.
@@ -536,7 +529,7 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
         );
       }
     }
-    select(eye, focus, range, camera);
+    select(eye, range, camera);
   }
   return {
     group,
@@ -588,15 +581,15 @@ function paint(shader) {
     "tone+=smoothstep(.7,1.02,level)*.06;",
     `
     float load=foliage.z;
-    vec3 closeColor=woodsDark*.68;
+    vec3 closeColor=mix(woodsDark,woodsLight,.12+.34*sun);
     if(needles){
       float rim=1.-abs(dot(normal,normalize(vViewPosition)));
       vec3 green=mix(woodsDark,woodsLight,.16+sun*.68);
-      green*=.73+.65*pigment.g+.14*load;
+      green*=.82+.58*pigment.g+.12*load;
       green+=woodsLight*(.15*rim+sun*.09);
-      vec3 snowLight=mix(shade,snow,.035+.965*sun);
-      float cover=smoothstep(.46,.98,pigment.r+.16*load-.06);
-      closeColor=mix(green,snowLight,cover)*(.28+.76*pigment.b)*mix(.68,1.,smoothstep(0.,.24,foliage.x));
+      vec3 snowLight=mix(shade,snow,.04+.89*sun);
+      float cover=smoothstep(.52,.94,pigment.r+.22*load-.14);
+      closeColor=mix(green,snowLight,cover)*(.18+.81*pigment.b)*mix(.62,1.,smoothstep(.04,.39,foliage.x));
     } else if(spray.z<2.5 && foliage.y>.5) {
       closeColor=mix(shade,snow,sun)*.76;
     }
