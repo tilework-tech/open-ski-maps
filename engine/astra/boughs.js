@@ -1,5 +1,5 @@
 import * as T from "three";
-import { TIERS, depth, side } from "../cones.js";
+import { TIERS, TRUNK, depth, side } from "../cones.js";
 
 /** Load alongside the survey so even a paused close view has its first frame. */
 export function loadSprays() {
@@ -32,10 +32,19 @@ export function boughs(slots, birch) {
     y,
     r * Math.sin(a) + across * Math.cos(a),
   ];
-  // The folded position stays inside the inscribed circle of the plain skirt.
+  // Where a corner of a spray lies in the atlas.
+  const at = (tile, x, v) => [
+    ((tile % 2) + 0.5 + 0.49 * x) / 2,
+    (Math.floor(tile / 2) + 0.01 + 0.98 * v) / 2,
+  ];
+  // The folded position stays inside the inscribed circle of the plain skirt. The
+  // trunk has as many sides as the plain one, and folds onto it.
   function vertex(p, kind, n, u = 0, v = 0) {
     const [x, y, z] = p;
-    const fit = Math.min(1, (0.9 * depth(y, birch)) / (Math.hypot(x, z) || 1));
+    const r = Math.hypot(x, z) || 1;
+    const fit = kind
+      ? Math.min(1, (0.9 * depth(y, birch)) / r)
+      : TRUNK.radius / r;
     vertices.push(...p);
     bends.push(x * fit, Math.min(y, 1), z * fit, 0);
     members.push(0, kind, 0);
@@ -58,13 +67,7 @@ export function boughs(slots, birch) {
     const start = vertices.length / 3;
     function pin(x, v, radius, width, drop = 0) {
       const p = rim(a, radius, y + h * v - drop, x * width);
-      vertex(
-        p,
-        1,
-        crown(p),
-        ((tile % 2) + 0.5 + 0.49 * x) / 2,
-        (Math.floor(tile / 2) + 0.01 + 0.98 * v) / 2,
-      );
+      vertex(p, 1, crown(p), ...at(tile, x, v));
     }
     pin(-1, 0, r, w);
     pin(1, 0, r, w, 0.018);
@@ -96,18 +99,33 @@ export function boughs(slots, birch) {
     }
   }
   // The same skirts, normals and winding as the block they replace. Once
-  // branches are out, keep a dark heart behind the gaps between sprays.
+  // branches are out, each side of a conifer's skirts is one more spray near
+  // the trunk, behind the gaps between the others. Left as a skirt, it would show
+  // there as a bare wedge. A birch has no heart, so its skirts end in the trunk.
   TIERS.forEach((tier, t) => {
-    for (let i = 0; i < tier.sides; i++) {
-      const { a, b, top, normal } = side(tier, i);
-      for (const p of [top, b, a]) {
-        indices.push(vertices.length / 3);
-        vertices.push(p.x * 0.43, p.y, p.z * 0.43);
+    if (tier === TRUNK) return;
+    const { base, sides } = tier,
+      r = birch ? 0 : 0.5 * tier.radius,
+      w = 1.35 * r * Math.sin(Math.PI / sides);
+    for (let i = 0; i < sides; i++) {
+      const { a, b, top, normal } = side(tier, i),
+        out = ((i + 0.5) * 2 * Math.PI) / sides + base * 7.4,
+        tile = 2 + ((i + t) % 2),
+        start = vertices.length / 3;
+      for (const [p, x, v] of [
+        [top, 1, 1],
+        [b, 1, 0],
+        [a, -1, 0],
+        [top, -1, 1],
+      ]) {
+        const y = v ? Math.min(1.02, base + 0.36) : base - 0.03;
+        vertices.push(...rim(out, v ? 0.35 * r : r, y, x * w * (v ? 0.4 : 1)));
         bends.push(...p, +!t);
         normals.push(...normal);
         members.push(0, 3, 0);
-        uv.push(0, 0);
+        uv.push(...at(tile, x, v));
       }
+      indices.push(start, start + 1, start + 2, start, start + 2, start + 3);
     }
   });
   g.setIndex(indices);
