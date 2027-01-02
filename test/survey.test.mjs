@@ -9,10 +9,13 @@ import {
   DETAIL,
   EXAGGERATION,
   createPack,
+  outlinePack,
   encodeGrid,
   packFiles,
 } from "../engine/pack.js";
+import { drawnGround } from "../engine/lines.js";
 import { CENTI, surveyJob, shapeTile } from "../engine/survey-tile.js";
+import { prepareTerrain } from "../engine/prepare.js";
 import { tileStream } from "../engine/stream.js";
 import { detailTiles, keepDetail } from "../pipeline/lib/detail.mjs";
 import { readPack, writePack } from "../pipeline/lib/files.mjs";
@@ -20,7 +23,10 @@ import { validatePack } from "../pipeline/lib/validate.mjs";
 import { bumps, detailed, resort } from "./fixtures/resort.mjs";
 
 const raw = detailed(),
-  pack = createPack({ ...raw, folder: "https://maps.test/testberg/" }),
+  { pack, fill } = outlinePack({
+    ...raw,
+    folder: "https://maps.test/testberg/",
+  }),
   { tile } = DETAIL;
 
 test("a pack with streamed ground is valid, and stays so when it is written again", (t) => {
@@ -134,20 +140,9 @@ const shape = (i, j, flats = []) =>
     surveyJob(pack, i, j, flats),
     pack.detail.has(i, j) ? raw.tiles[i + "-" + j] : null,
   );
-/** Height of the drawn 20 m triangles, in display meters. */
-function mesh(x, z) {
-  const step = 2 * pack.spacing,
-    u = (x + pack.radius) / step,
-    v = (z + pack.radius) / step,
-    [a, b] = [Math.floor(u), Math.floor(v)],
-    [f, g] = [u - a, v - b],
-    at = (i, j) => pack.height(i * step - pack.radius, j * step - pack.radius);
-  return f + g < 1
-    ? at(a, b) * (1 - f - g) + at(a + 1, b) * f + at(a, b + 1) * g
-    : at(a + 1, b + 1) * (f + g - 1) +
-        at(a + 1, b) * (1 - g) +
-        at(a, b + 1) * (1 - f);
-}
+/** Height of the drawn triangles, in display meters. */
+fill(prepareTerrain(raw)(new Uint8Array(1)).grids);
+const mesh = drawnGround(pack);
 const lifted = ({ lift }, a, b) => lift[b * tile + a] * CENTI;
 
 test("the drawn ground follows the survey closely", () => {

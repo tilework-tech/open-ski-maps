@@ -190,3 +190,26 @@ test("the shade of an area covers its inside exactly once, and lies on the groun
     assert.ok(Math.abs(y - ground(x, z)) < 1e-6);
   }
 });
+
+test("the shade of an area bends where the ground does", () => {
+  // A ridge that runs aslant, 40 m high and no wider than a square.
+  const ground = (x, z) => Math.max(0, 40 - 4 * Math.abs(x - z - 10)),
+    ring = [
+      [-100, -100],
+      [100, -100],
+      [100, 100],
+      [-100, 100],
+      [-100, -100],
+    ],
+    { position, index } = patch(ring, ground, 20, -200);
+  let area = 0;
+  for (let i = 0; i < index.length; i += 3) {
+    const [a, b, c] = index
+      .slice(i, i + 3)
+      .map((k) => position.slice(3 * k, 3 * k + 3));
+    area += ((b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])) / 2;
+    const [x, y, z] = [0, 1, 2].map((k) => (a[k] + b[k] + c[k]) / 3);
+    assert.ok(Math.abs(y - ground(x, z)) < 14, `${y} m at ${[x, z]}`);
+  }
+  assert.ok(Math.abs(area - 200 ** 2) < 1, area + " square meters");
+});
