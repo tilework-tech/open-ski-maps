@@ -175,6 +175,27 @@ const finishGLSL = `
  #include <opaque_fragment>
 `;
 
+// On a silhouette the pixel center can lie outside a multisampled beam,
+// even where the interpolated reciprocal depth is zero. Sample the covered
+// part instead. Neighboring helper pixels need not cover the face at all.
+const viewPosition = "varying vec3 vViewPosition;";
+const lambert = swap(
+  T.ShaderChunk.lights_lambert_pars_fragment,
+  viewPosition,
+  "centroid " + viewPosition,
+);
+
+// Reciprocal depth w is affine across a perspective triangle. Its screen
+// gradient gives the plane normal directly, even if a subpixel triangle at
+// the clip plane has identical interpolated positions in all four lanes.
+// For view coordinates X,Y,Z, pixel = center - focal * (X,Y) / Z and w=-1/Z.
+const trimNormal = `
+ float depth = isOrthographic ? gl_FragCoord.z : gl_FragCoord.w;
+ vec2 gradient = vec2(dFdx(depth),dFdy(depth));
+ vec3 normal = normalize(vec3(-gradient*film.xy,
+     isOrthographic ? 1. : depth-dot(gradient,gl_FragCoord.xy-film.zw)));
+`;
+
 function finishes(scene) {
   const glass = material(false, "GLAZED");
   const sun = scene.children.find((o) => o.isDirectionalLight);
@@ -193,6 +214,22 @@ function finishes(scene) {
   function material(vertexColors, kind, finish = finishGLSL) {
     const m = new T.MeshLambertMaterial({ vertexColors, flatShading: true });
     if (kind) m.defines = { [kind]: 1 };
+    const film = kind === "WOODWORK" ? new T.Vector4() : null;
+    if (film)
+      m.onBeforeRender = (renderer, scene, camera) => {
+        const p = camera.projectionMatrix.elements;
+        renderer.getCurrentViewport(film);
+        const { x, y, z: w, w: h } = film;
+        // In an orthographic view, window depth is affine in view Z
+        // with slope p[10]/2. The normal needs no optical center.
+        const scale = camera.isOrthographicCamera ? 1 / p[10] : 0.5;
+        film.set(
+          w * scale * p[0],
+          h * scale * p[5],
+          x + w * 0.5 * (1 - p[8]),
+          y + h * 0.5 * (1 - p[9]),
+        );
+      };
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uniforms);
       // Corners are shared between faces. Fragment derivatives give the
@@ -229,8 +266,12 @@ function finishes(scene) {
         "diffuseColor.rgb=vec3(1.);",
       );
       if (vertexColors) {
+        const clearance =
+          (kind === "WOODWORK" ? "centroid " : "") +
+          "varying float clearance;\n";
         s.vertexShader =
-          "attribute vec2 gradePair; varying float clearance;\n" +
+          "attribute vec2 gradePair; " +
+          clearance +
           swap(
             s.vertexShader,
             "#include <begin_vertex>",
@@ -238,17 +279,26 @@ function finishes(scene) {
               ? "#include <begin_vertex>\n clearance=floor(gradePair.y*.25)/32.;"
               : "#include <begin_vertex>\n clearance=gradePair.y/128.-256.;",
           );
-        frag = "varying float clearance;\n" + frag;
+        frag = clearance + frag;
       }
       // Negative values light upward-facing sills. Positive values occlude
       // sheltered corners. Both interpolate to zero at exposed edges.
       if (kind === "WOODWORK") {
+        s.uniforms.film = { value: film };
+        s.vertexShader = swap(
+          s.vertexShader,
+          viewPosition,
+          "centroid " + viewPosition,
+        );
+        frag = swap(frag, "#include <lights_lambert_pars_fragment>", lambert);
+        frag = swap(frag, "#include <normal_fragment_begin>", trimNormal);
+        frag = "uniform vec4 film;\n" + frag;
         s.uniforms.paints = { value: finishesById.map((c) => new T.Color(c)) };
         s.vertexShader =
           `
           uniform vec3 paints[${finishesById.length}];
           attribute vec2 shadePair;
-          varying vec4 trimColor;
+          centroid varying vec4 trimColor;
         ` +
           swap(
             s.vertexShader,
@@ -261,7 +311,7 @@ function finishes(scene) {
                  int shade=int(shadePair.y);
                  trimColor=vec4(paints[shade&7],float(shade>>3)/16.-1.);`,
           );
-        frag = "varying vec4 trimColor;\n" + frag;
+        frag = "centroid varying vec4 trimColor;\n" + frag;
       }
       if (kind === "GLAZED") frag = "varying vec3 pane;\n" + frag;
       s.fragmentShader =

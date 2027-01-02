@@ -4,7 +4,7 @@ import { SWAY, corral } from "./corral.js";
 import * as T from "three";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { constant, details, geometry, numberPlates } from "./astra/models.js";
-import { show } from "./instances.js";
+import { show, paintAt } from "./instances.js";
 import { distance } from "./navigation.js";
 import { liftLines } from "./liftlines.js";
 import { OPEN, picker } from "./lift-pick.js";
@@ -41,20 +41,27 @@ const MARGIN = 120;
 // Passengers can show while their carrier or pad is within this distance.
 const BESIDE = PEOPLE[1] + 80;
 /** From 1 when `squared` is a distance within `near` to 0 beyond `far`. */
-const closeness = (squared, [near, far]) =>
-  squared >= far * far
-    ? 0
-    : 1 - T.MathUtils.smoothstep(Math.sqrt(squared), near, far);
-/**
- * Calls `draw(tier, gone)` for each model of a part at this distance, closest
- * first. There are two while one dissolves. `gone` is for `dissolve` in models.js.
- */
-function tiers(squared, bands, draw) {
+function closeness(squared, band) {
+  const near = band[0],
+    far = band[1];
+  if (squared >= far * far) return 0;
+  if (squared <= near * near) return 1;
+  return 1 - T.MathUtils.smoothstep(Math.sqrt(squared), near, far);
+}
+/** How much of each tier is gone, nearest first. A value of 1 hides it.
+ * The two tiers in a transition share a complementary dissolve in models.js. */
+function tiers(p, viewer, bands, gone) {
+  const squared = p.distanceToSquared(viewer);
+  if (squared >= bands[1][1] ** 2) {
+    gone[0] = gone[1] = 1;
+    gone[2] = -0;
+    return;
+  }
   const near = closeness(squared, bands[0]),
     middle = near > 0 ? 1 : closeness(squared, bands[1]);
-  if (near > 0) draw(0, 1 - near);
-  if (near < 1 && middle > 0) draw(1, near > 0 ? -near : 1 - middle);
-  if (middle < 1) draw(2, -middle);
+  gone[0] = 1 - near;
+  gone[1] = near === 1 ? 1 : near > 0 ? -near : 1 - middle;
+  gone[2] = middle === 1 ? 1 : -middle;
 }
 // The shade of a carrier shrinks away between these distances.
 const SHADE = [620, 900];
@@ -183,7 +190,7 @@ function layout(lift, height, shared, shifts) {
 
 // Each leg follows its own side of the cable. Slow the carriers as they
 // round the bullwheels, as on a real circulating line.
-function loop(points, detachable) {
+function loop(points, detachable, wide) {
   const route = [];
   for (const side of [1, -1]) {
     const line = side === 1 ? points : [...points].reverse();
@@ -221,7 +228,20 @@ function loop(points, detachable) {
     const start = length;
     length += distance;
     const yaw = heading(a, b);
-    return { a, b, start, distance, cos: Math.cos(yaw), sin: Math.sin(yaw) };
+    const cos = Math.cos(yaw),
+      sin = Math.sin(yaw);
+    return {
+      a,
+      b,
+      start,
+      distance,
+      cos,
+      sin,
+      wide,
+      sy: wide,
+      rotation: Math.atan2(sin, cos),
+      slope: Math.asin(T.MathUtils.clamp((b.y - a.y) / distance, -1, 1)),
+    };
   });
   return { segments, length };
 }
@@ -349,7 +369,9 @@ export function createLifts(
       detachable = fast(lift),
       { color } = lift,
       sign = lift.sign ?? lift.name;
-    const { segments, length } = loop(points, detachable);
+    const tram = kind === "tram",
+      size = tram ? 1.8 : 1;
+    const { segments, length } = loop(points, detachable, scale * size);
     for (const { a, b } of segments) cables.push({ a, b, path });
     stations.forEach((p, i) => {
       const end = i === 0 || i === stations.length - 1,
@@ -384,11 +406,11 @@ export function createLifts(
         number,
         asset: count(asset, own),
         sy,
+        wide: scale,
         path,
       });
     });
-    const tram = kind === "tram",
-      cabin = tram || lift.archetype === "gondola";
+    const cabin = tram || lift.archetype === "gondola";
     const speed = cabin ? 21 : detachable ? 17 : 11;
     const n = tram
       ? 2
@@ -403,7 +425,7 @@ export function createLifts(
       cabinModel = cabins ? count("gondola", { color }, cabins) : null;
     moving.push({
       model: (i) => (isCabin(i) ? cabinModel : model),
-      size: tram ? 1.8 : 1,
+      size,
       n,
       segments,
       speed,
@@ -425,12 +447,15 @@ export function createLifts(
   // a while, so that waits for idle time or for an eye this close.
   const NEAR = 1400;
   let ways = null;
-  const close = (eye, within = NEAR) =>
-    paths.some(({ points }) =>
-      [points[0], points.at(-1)].some(
-        (p) => p.distanceToSquared(eye) < within ** 2,
-      ),
-    );
+  function close(eye, within = NEAR) {
+    for (const { points } of paths)
+      if (
+        points[0].distanceToSquared(eye) < within ** 2 ||
+        points.at(-1).distanceToSquared(eye) < within ** 2
+      )
+        return true;
+    return false;
+  }
   /** Find a way for each ramp and each line of people, and connect them. */
   function grade() {
     if (ways) return ways;
@@ -615,6 +640,8 @@ export function createLifts(
         parts.unshift(distant.middle);
       }
     }
+    made.bands = distant.kind.startsWith("terminal") ? STATION : HARDWARE;
+    made.tiers = [made.near, [distant.middle], [distant]];
   }
   /** Build an instance pool. A sign with no lettering has no mesh. */
   function detail(part, tier = part.tier ?? "near") {
@@ -643,7 +670,7 @@ export function createLifts(
         mesh.setColorAt(0, white);
         carriers.push(mesh);
         fresh.add(mesh);
-        return { name, origin, mesh };
+        return { name, origin, mesh, opening: OPEN[name] ?? 0 };
       });
       if (tier === "near" && ["tower", "gondola", "tram"].includes(part.kind)) {
         const panel = numberPlates(part.kind);
@@ -734,54 +761,66 @@ export function createLifts(
     }
   }
 
-  // Write a heading, a scale and a position straight into the instance matrix.
-  // `gone` is for `dissolve` in models.js.
-  function put(mesh, p, cos, sin, wide, tall, tint, gone = 0, running = false) {
-    const m = mesh.instanceMatrix.array,
-      at = mesh.count * 16;
-    m[at] = m[at + 10] = cos * wide;
-    m[at + 2] = -sin * wide;
-    m[at + 8] = sin * wide;
-    m[at + 1] = m[at + 4] = m[at + 6] = 0;
-    m[at + 3] = gone;
-    m[at + 7] = +running;
-    m[at + 9] = m[at + 11] = 0;
-    m[at + 5] = tall;
-    m[at + 12] = p.x;
-    m[at + 13] = p.y;
-    m[at + 14] = p.z;
-    m[at + 15] = 1;
-    mesh.setColorAt(mesh.count++, tint);
+  // Compare at GPU precision. A turn can leave whole batches of stopped
+  // carriers or towers unchanged, even when the frustum shifts.
+  const matrix = new Float32Array(16);
+  function instance(mesh, tint) {
+    const index = mesh.count++,
+      offset = index * 16,
+      data = mesh.instanceMatrix.array;
+    paintAt(mesh, index, tint);
+    if (!mesh.userData.moved) {
+      let k = 15;
+      while (k >= 0 && Object.is(matrix[k], data[offset + k])) k--;
+      if (k < 0) return;
+      mesh.userData.moved = true;
+    }
+    data.set(matrix, offset);
+  }
+
+  // Write a heading, a scale and a position. `gone` is for dissolve in models.js.
+  function put(mesh, p, heading, tint, tier, running = false) {
+    const { cos, sin, wide, sy } = heading;
+    matrix[0] = matrix[10] = cos * wide;
+    matrix[2] = -sin * wide;
+    matrix[8] = sin * wide;
+    matrix[1] = matrix[4] = matrix[6] = matrix[9] = matrix[11] = 0;
+    matrix[3] = gone[tier];
+    matrix[7] = +running;
+    matrix[5] = sy;
+    matrix[12] = p.x;
+    matrix[13] = p.y;
+    matrix[14] = p.z;
+    matrix[15] = 1;
+    instance(mesh, tint);
   }
   const digits = new T.Color();
   const jointFrame = new T.Matrix4(),
     localFrame = new T.Matrix4(),
     scaleVector = new T.Vector3();
   function joint(
-    { name, origin, mesh },
+    { name, origin, mesh, opening },
     base,
-    gone,
+    tier,
     tint,
-    bar,
-    door,
-    slope,
     spin,
     running = false,
   ) {
+    const { bar, door, slope } = pose;
     localFrame.identity();
     if (name === "Bullwheel") localFrame.makeRotationY(spin);
     if (name === "Grip assembly") localFrame.makeRotationZ(slope);
-    if (name in OPEN) localFrame.makeRotationZ(bar * OPEN[name]);
+    if (opening) localFrame.makeRotationZ(bar * opening);
     localFrame.setPosition(origin);
     if (name.endsWith("door")) {
       localFrame.elements[12] = (name === "Left door" ? -1 : 1) * door * 0.55;
       localFrame.elements[14] = door * 0.09;
     }
     jointFrame.multiplyMatrices(base, localFrame);
-    jointFrame.elements[3] = gone;
+    jointFrame.elements[3] = gone[tier];
     jointFrame.elements[7] = +running;
-    mesh.setMatrixAt(mesh.count, jointFrame);
-    mesh.setColorAt(mesh.count++, tint);
+    jointFrame.toArray(matrix);
+    instance(mesh, tint);
   }
   const base = new T.Matrix4(),
     bounds = new T.Sphere(new T.Vector3(), MARGIN);
@@ -792,22 +831,19 @@ export function createLifts(
     return !!view && !view.intersectsSphere(bounds);
   };
   for (const { pads: ends } of served)
-    for (const pad of ends) pad.floor = pad.p.clone().setY(pad.level);
+    for (const pad of ends) {
+      pad.wide = pad.sy = scale;
+      pad.floor = pad.p.clone().setY(pad.level);
+    }
+  const gone = new Float64Array(3);
   function station({ path, pads: ends }) {
-    for (const { top, floor, cos, sin } of ends) {
+    for (const pad of ends) {
+      const { top, floor } = pad;
       if (hidden(floor)) continue;
-      tiers(floor.distanceToSquared(viewer), LANDING, (tier, gone) =>
-        put(
-          pads[+top + 2 * tier],
-          floor,
-          cos,
-          sin,
-          scale,
-          scale,
-          path.tint,
-          gone,
-        ),
-      );
+      tiers(floor, viewer, LANDING, gone);
+      for (let tier = 0; tier < 3; tier++)
+        if (gone[tier] !== 1)
+          put(pads[+top + 2 * tier], floor, pad, path.tint, tier);
     }
   }
 
@@ -837,7 +873,9 @@ export function createLifts(
     frame[at + 15] = 1;
   }
   /** The shade of a carrier at `pos`, where the light carries it on the snow. */
-  function cast(line, s, cos, sin, cabin, range) {
+  function cast(line, segment, cabin) {
+    const { cos, sin } = segment,
+      { s, range } = pose;
     const { at, summit, path } = line,
       // Roofs cover the snow at both ends.
       free = T.MathUtils.smoothstep(
@@ -930,9 +968,14 @@ export function createLifts(
     return out;
   }
 
-  /** Move the joints of each part that `place` drew. */
-  function articulate(drawn, line, s, cos, sin, segment) {
-    const { path, summit = 0, at } = line;
+  // Only the current carrier needs its hinges. Keep their draw order across a fade.
+  const hinges = [],
+    levels = [],
+    pose = { s: 0, range: 0, bar: 0, door: 0, slope: 0 };
+  let hingeCount = 0;
+  function articulate(line, segment) {
+    const { s } = pose,
+      { path, summit = 0, at } = line;
     const distance = Math.min(s, at.cycle - s, Math.abs(s - summit));
     const raised =
       !path.open || s > summit
@@ -943,68 +986,61 @@ export function createLifts(
         ? T.MathUtils.smoothstep(distance, 0, 4) *
           (1 - T.MathUtils.smoothstep(distance, 15, 22))
         : 0;
-    const slope = Math.asin(
-      T.MathUtils.clamp((segment.b.y - segment.a.y) / segment.distance, -1, 1),
-    );
+    pose.slope = segment.slope;
+    pose.door = door;
+    pose.bar = raised;
     base
-      .makeRotationY(Math.atan2(sin, cos))
+      .makeRotationY(segment.rotation)
       .scale(scaleVector.setScalar(scale * line.size))
       .setPosition(pos);
-    for (const [part, gone] of drawn)
-      for (const j of part.joints ?? [])
-        joint(j, base, gone, path.tint, raised, door, slope, 0, path.running);
+    for (let i = 0; i < hingeCount; i++)
+      joint(hinges[i], base, levels[i], path.tint, 0, path.running);
   }
-  /** Draw a model. Returns its parts, each with what is gone of it. */
-  function place(model, p, cos, sin, sy, path, number, size = 1) {
-    const { near, distant } = model,
-      terminal = distant.kind.startsWith("terminal"),
-      wide = scale * size,
-      tall = sy * size,
-      drawn = [];
-    function show(part, gone) {
-      const mesh = part.mesh === undefined ? detail(part) : part.mesh;
-      if (mesh)
+  function place(model, p, heading, path, number) {
+    const { near } = model;
+    hingeCount = 0;
+    if (near.length) tiers(p, viewer, model.bands, gone);
+    else gone[2] = 0;
+    for (let tier = near.length ? 0 : 2; tier < 3; tier++) {
+      if (gone[tier] === 1) continue;
+      const parts = model.tiers[tier];
+      for (let k = 0; k < parts.length; k++) {
+        const part = parts[k];
+        const mesh = part.mesh === undefined ? detail(part) : part.mesh;
+        if (!mesh) continue;
         put(
           mesh,
           p,
-          cos,
-          sin,
-          wide,
-          tall,
+          heading,
           path.tint,
-          gone,
+          tier,
           path.running && part.meshes === carriers,
         );
-      if (part.plates)
-        put(
-          part.plates,
-          p,
-          cos,
-          sin,
-          wide,
-          tall,
-          digits.setRGB(Math.floor(number / 10) % 10, number % 10, 0),
-          gone,
-        );
-      drawn.push([part, gone]);
+        if (part.plates)
+          put(
+            part.plates,
+            p,
+            heading,
+            digits.setRGB(Math.floor(number / 10) % 10, number % 10, 0),
+            tier,
+          );
+        for (let j = 0; j < part.joints.length; j++) {
+          const hinge = part.joints[j];
+          hinges[hingeCount] = hinge;
+          levels[hingeCount++] = tier;
+        }
+      }
     }
-    if (near.length)
-      tiers(
-        p.distanceToSquared(viewer),
-        terminal ? STATION : HARDWARE,
-        (tier, gone) => {
-          if (tier) show(tier === 1 ? distant.middle : distant, gone);
-          else for (const part of near) show(part, gone);
-        },
-      );
-    else show(distant, 0);
-    return drawn;
   }
   function begin(meshes) {
-    for (const mesh of meshes) mesh.count = 0;
+    for (let i = 0; i < meshes.length; i++) meshes[i].count = 0;
   }
   function finish(meshes) {
-    for (const mesh of meshes) show(mesh, fresh);
+    for (let i = 0; i < meshes.length; i++) {
+      const mesh = meshes[i];
+      show(mesh, fresh, mesh === shade || mesh.userData.moved === true);
+      mesh.userData.moved = false;
+    }
   }
 
   // Pass the focal length in pixels to skip frames in a still view until the
@@ -1038,9 +1074,8 @@ export function createLifts(
       for (const line of served)
         if (
           line.path.open &&
-          line.pads.some(
-            ({ foot }) => foot.distanceToSquared(viewer) < 1400 ** 2,
-          )
+          (line.pads[0].foot.distanceToSquared(viewer) < NEAR ** 2 ||
+            line.pads[1].foot.distanceToSquared(viewer) < NEAR ** 2)
         )
           empty(line);
     let closest = queue.update(viewer, dt);
@@ -1049,38 +1084,48 @@ export function createLifts(
     begin(carriers);
     if (!still) {
       begin(fixed);
-      for (const { pool, p, cos, sin, sy, path, number } of support)
-        if (!hidden(p)) place(pool, p, cos, sin, sy, path, number);
+      for (let i = 0; i < support.length; i++) {
+        const item = support[i];
+        if (!hidden(item.p))
+          place(item.pool, item.p, item, item.path, item.number);
+      }
       for (const line of served) station(line);
       finish(fixed);
     }
-    for (const line of moving) {
-      const { path, models, size, speed, segments, at } = line;
+    for (let index = 0; index < moving.length; index++) {
+      const line = moving[index];
+      const { path, models, speed, segments, at } = line;
       if (!path.stopped) {
         line.offset = (line.offset + speed * dt) % line.at.cycle;
         path.spin = ((path.spin ?? 0) + (dt * speed) / lane) % (Math.PI * 2);
       }
       let k = 0;
+      const offset = line.offset;
       for (let i = 0; i < models.length; i++) {
-        const s = at(line.offset, i);
+        const s = at(offset, i);
         if (s < segments[k].start) k = 0;
         while (k < segments.length - 1 && segments[k + 1].start <= s) k++;
-        const { a, b, cos, sin, start, distance } = segments[k];
+        const segment = segments[k];
+        const { a, b, start, distance } = segment;
         pos.lerpVectors(a, b, (s - start) / distance);
         const range = pos.distanceToSquared(viewer);
+        pose.s = s;
         if (range < closest && !path.stopped) closest = range;
         // Its shade can be in the picture without it.
-        if (path.lift.archetype !== "surface" && range < SHADE[1] ** 2)
-          cast(line, s, cos, sin, line.cabin(i), range);
+        if (path.lift.archetype !== "surface" && range < SHADE[1] ** 2) {
+          pose.range = range;
+          cast(line, segment, line.cabin(i));
+        }
         if (hidden(pos)) continue;
-        const drawn = place(models[i], pos, cos, sin, scale, path, i + 1, size);
+        place(models[i], pos, segment, path, i + 1);
         if (!line.pads && line.size === 1) continue;
-        articulate(drawn, line, s, cos, sin, segments[k]);
+        if (hingeCount) articulate(line, segment);
         if (line.pads && path.open && !path.empty && range < BESIDE ** 2)
-          people.ride(line, i, s, pos, cos, sin);
+          people.ride(line, i, s, pos, segment.cos, segment.sin);
       }
       if (!ways || !line.pads || !path.open || path.empty) continue;
-      for (const { top, foot } of line.pads) {
+      for (let end = 0; end < 2; end++) {
+        const { top, foot } = line.pads[end];
         const range = foot.distanceToSquared(viewer);
         if (range > BESIDE ** 2) continue;
         closest = Math.min(closest, range);
@@ -1096,9 +1141,12 @@ export function createLifts(
         .makeRotationY(Math.atan2(sin, cos))
         .scale(scaleVector.setScalar(scale))
         .setPosition(p);
+      gone[0] = 1 - shown;
+      pose.bar = pose.door = pose.slope = 0;
       for (const part of pool.near)
-        for (const j of part.joints ?? [])
-          joint(j, base, 1 - shown, path.tint, 0, 0, 0, path.spin ?? 0);
+        if (part.joints)
+          for (const j of part.joints)
+            joint(j, base, 0, path.tint, path.spin ?? 0);
     }
     people?.finish();
     if (people)

@@ -94,9 +94,9 @@ ${
     ? `
 // A place between two points, on the streamed ground if that is close enough to
 // see. Farther away it lies straight between them.
-vec3 between(vec4 a,vec4 b,float t){
+vec3 between(vec4 a,vec4 b,float t,vec2 heights){
  vec3 p=mix(a.xyz,b.xyz,t);
- float straight=mix(rise(a.xz),rise(b.xz),t);
+ float straight=mix(heights.x,heights.y,t);
  if(t>0.&&t<1.)straight=mix(straight,rise(p.xz),smoothstep(${SHAPE[0]}.,${SHAPE[1]}.,distance(p,cameraPosition)));
  p.y+=straight;
  return (viewMatrix*vec4(p,1.)).xyz;
@@ -122,7 +122,8 @@ void main(){
  // Which piece of how many this is.
  int piece=int(entry.y&65535u),pieces=int(entry.y>>16u);
  vec2 cut2=vec2(piece,piece+1)/float(pieces);
- vec3 from=between(A,B,cut2.x),to=between(A,B,cut2.y);
+ vec2 heights=vec2(rise(A.xz),rise(B.xz));
+ vec3 from=between(A,B,cut2.x,heights),to=between(A,B,cut2.y,heights);
  vec2 along2=mix(vec2(A.w),vec2(B.w),cut2);`
      : `
  vec3 from=stand(A.xyz),to=stand(B.xyz);
@@ -145,8 +146,6 @@ void main(){
  if(any(lessThan(max(p,q),-edge))||any(greaterThan(min(p,q),edge)))return;
  float size=distance(p,q);
  if(size<.01)return;
- paint=texelFetch(looks,ivec2(1,row),0);
- under=texelFetch(looks,ivec2(3,row),0);
  vec2 dir=(q-p)/size,normal=vec2(-dir.y,dir.x);
  bool start=position.x<.5;
  vec3 here=start?first:last,along=(to-from)/max(along2.y-along2.x,.01);
@@ -164,12 +163,12 @@ void main(){
     fine
       ? `
   if(start?piece>0:piece<pieces-1){
-   other=between(A,B,(float(piece)+(start?-1.:2.))/float(pieces));
+   other=between(A,B,(float(piece)+(start?-1.:2.))/float(pieces),heights);
    step_=(B.w-A.w)/float(pieces);
   }else{
    vec4 O=point(start?a-1:b+1,0),N=start?A:B;
    float far=abs(O.w-N.w),count=pieces>1?max(1.,ceil(far/${PIECE}.)):1.;
-   other=between(N,O,1./count);
+   other=between(N,O,1./count,vec2(start?heights.x:heights.y,rise(O.xz)));
    step_=far/count;
   }`
       : `
@@ -205,6 +204,9 @@ void main(){
  scale=look.w>.5?log2(max(distance(seen(here+along*ahead),place)/ahead,1e-6)):0.;
  vec3 up=mat3(viewMatrix)*vec3(facts.x,sqrt(max(0.,1.-dot(facts.xy,facts.xy))),facts.y);
  float away0=-here.z,pixel=away0/(.5*view.y*projectionMatrix[1][1]);
+ // Fetch colors after the join so they occupy no registers during terrain sampling.
+ paint=texelFetch(looks,ivec2(1,row),0);
+ under=texelFetch(looks,ivec2(3,row),0);
  gl_Position=at(corner,away(here,up,corner,lift(away0,facts.w)+more.x*facts.w,wide*pixel));
 }`;
 
@@ -525,6 +527,11 @@ export function snowLines(
       moved = false;
     return {
       spare,
+      reset() {
+        n = 0;
+        moved = false;
+        this.spare = spare;
+      },
       add(value) {
         if (array[n] !== value) {
           array[n] = value;
@@ -600,26 +607,25 @@ export function snowLines(
   function piecesOf(i) {
     const k = i * 8,
       size = data[k + 11] - data[k + 3],
-      away = Math.hypot(
-        (data[k] + data[k + 8]) / 2 - cutFrom.x,
-        (data[k + 1] + data[k + 9]) / 2 - cutFrom.y,
-        (data[k + 2] + data[k + 10]) / 2 - cutFrom.z,
-      );
-    return away - size < SHAPE[0] + SPAN ? Math.ceil(size / PIECE) || 1 : 1;
+      x = (data[k] + data[k + 8]) / 2 - cutFrom.x,
+      y = (data[k + 1] + data[k + 9]) / 2 - cutFrom.y,
+      z = (data[k + 2] + data[k + 10]) / 2 - cutFrom.z,
+      limit = SHAPE[0] + SPAN + size;
+    return x * x + y * y + z * z < limit * limit
+      ? Math.ceil(size / PIECE) || 1
+      : 1;
   }
-  let state;
-  /** Paint the lines for what the map shows now. */
-  function update(next) {
-    state = next;
-    known.clear();
-    for (const f of areas) style(lines.get(f).row, Array(8).fill(0));
-    const line = writer(strokes, null, PIECES),
-      rings = lamps.map((mesh) => writer(mesh, null, LAMP_PIECES)),
-      tree = trees && ["foot", "way"].map((name) => writer(trees, name)),
-      close = fine?.uniforms.disc.value.z > 0;
-    const trace = (to, { first, count }, row) => {
-      const look = (row << SEGMENTS) >>> 0;
-      for (let i = first; i < first + count - 1; i++) {
+  // Moving the eye changes subdivision alone. Keep the ordered spans and their
+  // paint until the routes, lighting or selection change.
+  const line = writer(strokes, null, PIECES),
+    rings = lamps.map((mesh) => writer(mesh, null, LAMP_PIECES)),
+    pens = [line, ...rings],
+    spans = [];
+  function cut() {
+    const close = fine?.uniforms.disc.value.z > 0;
+    for (const pen of pens) pen.reset();
+    for (const { to, first, end, look } of spans) {
+      for (let i = first; i < end; i++) {
         if (!fine) {
           to.add(look + i);
           continue;
@@ -632,7 +638,25 @@ export function snowLines(
           to.add(piece + n * 65536);
         }
       }
-    };
+    }
+    for (const pen of pens) pen.end();
+  }
+  function trace(to, { first, count }, row) {
+    spans.push({
+      to,
+      first,
+      end: first + count - 1,
+      look: (row << SEGMENTS) >>> 0,
+    });
+  }
+  let state;
+  /** Paint the lines for what the map shows now. */
+  function update(next) {
+    state = next;
+    known.clear();
+    spans.length = 0;
+    for (const f of areas) style(lines.get(f).row, Array(8).fill(0));
+    const tree = trees && ["foot", "way"].map((name) => writer(trees, name));
     const stroke = (on, looks) => {
       // Woods hide most of a line that leads through them, so a fainter copy of
       // it shows through the trees. Anything taller still covers both.
@@ -689,7 +713,8 @@ export function snowLines(
       state,
       uniforms.glow.value,
     );
-    for (const one of [line, ...rings, ...(tree || [])]) one.end();
+    if (tree) for (const one of tree) one.end();
+    cut();
   }
   return {
     scene,
@@ -700,12 +725,13 @@ export function snowLines(
         dark = !shown.value;
       uniforms.view.value.set(width, height, ratio);
       shown.value = glow;
-      if (dark !== !glow) update(state);
+      const repaint = dark !== !glow;
       if (!(fine?.uniforms.disc.value.z > 0)) cutFrom.x = Infinity;
       else if (cutFrom.distanceTo(eye) > SPAN) {
         cutFrom.copy(eye);
-        update(state);
+        if (!repaint) cut();
       }
+      if (repaint) update(state);
     },
     dispose() {
       points.dispose();

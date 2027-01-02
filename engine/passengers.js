@@ -177,6 +177,10 @@ export function passengers(group, near, shade) {
       draw(i, j, yaw, 0, lerp(PERSON, 3.05, seated), seated, 0);
     }
   }
+  function elevation(way, out, side) {
+    const { x, z } = way.place(out, side, spot);
+    return way.rise(out, x, z);
+  }
   /**
    * Someone on a pad or its ramp, `out` meters from the end of the cable along the
    * way to the snow, and facing the way they go.
@@ -194,11 +198,11 @@ export function passengers(group, near, shade) {
       smooth(out, edge - 6, edge) * (1 - smooth(out, foot - 7, foot)),
     );
     // How the snow falls or climbs over the length of the skis.
-    const over = (d) => {
-      const { x, z } = way.place(out + d, side, spot);
-      return rise(out + d, x, z);
-    };
-    const climb = out > edge ? (over(1.6) - over(-1.6)) / 3.2 : 0;
+    const climb =
+      out > edge
+        ? (elevation(way, out + 1.6, side) - elevation(way, out - 1.6, side)) /
+          3.2
+        : 0;
     const { x, z, dx, dz } = way.place(out, side, spot);
     point.set(x, rise ? rise(out, x, z) : pad.level, z);
     let yaw = Math.atan2(-heading * dz, heading * dx);
