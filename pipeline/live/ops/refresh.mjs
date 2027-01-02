@@ -65,21 +65,25 @@ function unknownWords(rows) {
  */
 export function convert({ text, extra }, source, pack, now) {
   if (source.selectReport) text = source.selectReport(text);
-  let report;
-  if (source.updated) {
+  /** The date that a pattern or a function finds, with its age, or null. */
+  const dated = (updated) => {
     const stamp =
-      typeof source.updated === "function"
-        ? source.updated(text, extra)
+      typeof updated === "function"
+        ? updated(text, extra)
         : onPage(
             text,
-            (page) => tidy(page.body.textContent).match(source.updated)?.[1],
+            (page) => tidy(page.body.textContent).match(updated)?.[1],
           );
-    report = stamp
+    return stamp
       ? reportDate(stamp, now, {
           dayFirst: source.dayFirst,
           timeZone: pack.timeZone,
         })
       : null;
+  };
+  let report;
+  if (source.updated) {
+    report = dated(source.updated);
     if (!report) throw new Error("The report has no date");
     if (report.age > (source.oldest ?? OLDEST_REPORT_DAYS))
       throw new Error(`The report is ${report.age} days old`);
@@ -107,20 +111,28 @@ export function convert({ text, extra }, source, pack, now) {
     unmatched,
     conflicts,
   } = matchFeatures(rows, pack, source.aliases);
-  const found = rows.length - unmatched.length,
+  // A row that only says "groomed" is an extra, so a strange name there proves nothing.
+  const extras = new Set(
+      rows
+        .filter((row) => row.groomed && statusIn(row) === "unknown")
+        .map((row) => row.name),
+    ),
+    total = rows.length - unmatched.filter((name) => extras.has(name)).length,
+    found = rows.length - unmatched.length,
     named = [...pack.lifts, ...pack.trails].filter((f) => f.name && !f.retired);
   if (
     !(status.size || states.size) ||
-    (found < rows.length * LEAST_MATCHED &&
-      matched < named.length * LEAST_MATCHED)
+    (found < total * LEAST_MATCHED && matched < named.length * LEAST_MATCHED)
   )
-    throw new Error(`Only ${found} of ${rows.length} names match the map`);
+    throw new Error(`Only ${found} of ${total} names match the map`);
   const lifts = pack.lifts.filter((f) => !f.retired),
     { trails } = pack;
   const notes = readNotes(text, source, extra),
     acres = readAcres(text, source, extra),
     // Zero beside an open run is a field that nobody filled in.
     blank = !acres?.openAcres && trails.some((f) => status.get(f.id));
+  const isSnowOld =
+    source.snow?.updated && !(dated(source.snow.updated)?.age <= 0);
   const parks = trails.filter((f) => f.park);
   const counts = parks
     .filter((f) => parkCounts.has(f.id))
@@ -172,7 +184,7 @@ export function convert({ text, extra }, source, pack, now) {
       resortNotes: notes.length ? notes : undefined,
       ...(blank ? null : acres),
     },
-    snow: readSnow(text, source, extra) ?? undefined,
+    snow: (!isSnowOld && readSnow(text, source, extra)) || undefined,
   };
   const isKnown = (f) => status.has(f.id) || states.has(f.id);
   const count = (features) => ({

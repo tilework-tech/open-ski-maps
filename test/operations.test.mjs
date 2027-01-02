@@ -284,6 +284,45 @@ test("a report from days ago is not today's, however lately it was read", () => 
   assert.equal(use(live({ reportedOn: "2026-12-26" })), true);
   assert.equal(use(live({ reportedOn: "2026-02-10" })), false);
 });
+test("a report of an earlier day opens and closes nothing today", () => {
+  const { ops, find, use } = open({ operations: undefined });
+  const today = {
+    lifts: {
+      tram: { open: false },
+      cabin: { open: true, wait_min: 5, closes: "16:00" },
+    },
+    states: { bubble: "scheduled" },
+    closedTrails: ["t1"],
+    unreportedTrails: [],
+    groomedTrails: ["t2"],
+    openAcres: 200,
+    resortNotes: ["Bring wax."],
+  };
+  const told = () =>
+    IDS.filter((id) => ops.reported(find(id)) || ops.state(find(id)));
+  const snow = { baseDepth_cm: 50.8 };
+  for (const reportedOn of ["2026-12-26", "2026-12-25"]) {
+    assert.equal(use(live({ reportedOn, today, snow })), true);
+    assert.deepEqual(told(), []);
+    assert.equal(ops.running(find("cabin")), false);
+    assert.equal(ops.wait(find("cabin")), null);
+    assert.equal(ops.closes(find("cabin")), null);
+    assert.equal(ops.acres(), null);
+    // Everything else is shown with the day of the report.
+    assert.equal(ops.reportedOn, reportedOn);
+    assert.equal(ops.source, "Testberg");
+    assert.deepEqual(ops.notes(), ["Bring wax."]);
+    assert.equal(ops.snow().base_in, 20);
+    assert.equal(ops.grooming(find("t2")), "reported");
+  }
+  // A report of today, of tomorrow or without a date still counts.
+  for (const reportedOn of ["2026-12-27", "2026-12-28", undefined]) {
+    use(live({ reportedOn, today, snow }));
+    assert.equal(ops.running(find("cabin")), true, reportedOn);
+    assert.equal(ops.closed(find("tram")), true);
+    assert.ok(told().includes("t1"));
+  }
+});
 test("a map knows when the day of its status is over", () => {
   const { ops, use } = open({ operations: undefined }),
     { day } = conditions(createPack(resort()).mountain);

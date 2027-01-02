@@ -6,7 +6,7 @@ import { localDate } from '../../pipeline/live/ops/dates.mjs'
 import { OPTED_OUT } from '../../pipeline/live/ops/opt-out.mjs'
 import { politeFetcher } from '../../pipeline/live/ops/polite.mjs'
 import { convert, gather } from '../../pipeline/live/ops/refresh.mjs'
-import { isCurrent, summarize } from './summary.mjs'
+import { current, summarize } from './summary.mjs'
 
 const FRESH_MS = 10 * 60 * 1000
 /** CloudFront waits 30 seconds, and the page must still be read and saved after this. */
@@ -44,10 +44,14 @@ function minutesOf(time, timeZone) {
   return hours * 60 + minutes
 }
 
-/** Yesterday's snapshots, where the one nearest to each moment of the day carries its name. */
+/**
+ * Yesterday's snapshots, where the one nearest to each moment of the day carries its name. A report
+ * that was already a day old when it was read says nothing about that day.
+ */
 function previousDay(day, date, timeZone) {
-  if (!day?.snapshots.length) return null
-  const minutes = day.snapshots.map((snapshot) => minutesOf(snapshot.at, timeZone))
+  const snapshots = (day?.snapshots ?? []).filter(({ reportedOn }) => !reportedOn || reportedOn >= date)
+  if (!snapshots.length) return null
+  const minutes = snapshots.map((snapshot) => minutesOf(snapshot.at, timeZone))
   const names = new Map()
   for (const [moment, target] of Object.entries(MOMENTS)) {
     const [nearest] = minutes
@@ -58,7 +62,7 @@ function previousDay(day, date, timeZone) {
   }
   return {
     date,
-    snapshots: day.snapshots.map(({ reportedOn, ...snapshot }, i) => ({ ...snapshot, moment: names.get(i) })),
+    snapshots: snapshots.map(({ reportedOn, ...snapshot }, i) => ({ ...snapshot, moment: names.get(i) })),
   }
 }
 
@@ -206,7 +210,10 @@ export function createHandler({
       log(`The summary could not be read: ${error.message}`)
       return reply(503, { error: 'The summary could not be read' }, UNREACHABLE)
     }
-    const resorts = Object.entries(found.resorts).filter(([slug, row]) => feeds.has(slug) && isCurrent(row, maps[slug], time))
+    const resorts = Object.entries(found.resorts)
+      .filter(([slug]) => feeds.has(slug))
+      .map(([slug, row]) => [slug, current(row, maps[slug], time)])
+      .filter(([, row]) => row)
     return reply(200, { updatedAt: found.updatedAt, resorts: Object.fromEntries(resorts) }, LIVE)
   }
 
