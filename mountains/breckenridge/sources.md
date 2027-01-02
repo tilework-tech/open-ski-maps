@@ -1,6 +1,6 @@
 # Breckenridge · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, Overpass extract of 2026-12-28. Terrain flags have no field verification.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, Overpass extract of 2026-12-28. Lodges and places use an extract of 2027-01-02. Terrain flags have no field verification.
 
 ## References
 
@@ -17,6 +17,7 @@ Read on 2026-12-29, for facts only:
 - OpenStreetMap maps no backcountry gate here. The map shows none and says so in a note.
 - Willow and Engleman are snowshoe trails, so they show as hikes and not as ski tours.
 - Restaurants on the streets of the town are left out, even where a lift is near. Those in the ski base buildings stay.
+- Cabin Juice and Sauce On The Maggie are in hotels at the Peak 9 base, more than 75 m from a run or the end of a lift. The config keeps them.
 - OpenStreetMap calls two buildings Vista House and Skill Hill Grill. The resort calls them Vista Haus and Ski Hill Grill.
 
 ## Terrain

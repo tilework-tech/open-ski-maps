@@ -5,12 +5,16 @@ import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
 import { crossings, deckSurface } from "./bridges.js";
 import { roads } from "./roads.js";
+import { reflections } from "./water.js";
+import { volumetrics } from "./volumetrics.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
 import { snowcats } from "./snowcats.js";
 import { parks } from "./parks.js";
 import { createLifts } from "./lifts.js";
+import { createRamps, rampGeometry } from "./ramps.js";
+import { createCasters } from "./shades.js";
 import { frameFeature } from "./navigation.js";
 import { disposeModels } from "./astra/models.js";
 import { EXAGGERATION, clamp } from "./pack.js";
@@ -194,13 +198,17 @@ export async function world(
       renderer.setRenderTarget(null);
     },
   };
-  let land, lines, streets; // They wait for the workers.
+  let land, lines, streets, ramps; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
+    lightAir = volumetrics(scene, pack, light),
     updateProps = structures(scene, pack);
   await carryOn();
   // Skiers cross streams on bridges, so these belong to the snow.
   const spans = crossings(pack, water),
-    snow = deckSurface(spans, drawnGround(pack), []),
+    snow = deckSurface(spans, drawnGround(pack), []);
+  let fine; // Streamed ground, if the pack has any.
+  /** The surface under what moves, which follows streamed ground close up. */
+  const surface = (x, z) => (fine ? snow(x, z) + fine.rise(x, z) : snow(x, z)),
     transport = new T.Scene(),
     slopes = descents(pack, snow, state),
     lifts = createLifts(
@@ -211,18 +219,27 @@ export async function world(
         brand: name,
         accent: brand?.accent,
       },
-      { snow, exits: slopes.exits },
+      {
+        snow,
+        surface,
+        exits: slopes.exits,
+        around: pack,
+      },
     );
+  // Lifts are drawn after the ground, apart from their ramps and shadows.
+  const casters = createCasters(scene, renderer),
+    liftShadows = new T.Group();
+  casters.group.add(liftShadows);
   await carryOn();
   const keyLight = new T.DirectionalLight(0xffffff, 2.1),
     ambient = new T.AmbientLight(0xffeed9, 1.9);
   transport.add(keyLight, ambient);
-  let fine; // Streamed ground, if the pack has any.
-  /** The surface under what moves, which follows streamed ground close up. */
-  const surface = (x, z) => (fine ? snow(x, z) + fine.rise(x, z) : snow(x, z));
   const cats = snowcats(transport, surface),
     riders = skiers(transport, pack, surface, state, { slopes, lifts }),
-    updateParks = parks(scene, pack, snow);
+    updateParks = parks(scene, pack, snow, {
+      casters: casters.group,
+      relight: () => (renderer.shadowMap.needsUpdate = true),
+    });
   /** Show the status and the chosen feature on lines, lifts and stakes. */
   function highlight() {
     lines.update(state);
@@ -283,6 +300,10 @@ export async function world(
   // where the eye is, so it lasts until the eye moves.
   const hides = occluder(pack),
     picture = createPicture(rt),
+    mirror =
+      roomy && !navigator.maxTouchPoints
+        ? reflections(water, rt, picture.portion)
+        : null,
     ground = { depth: rt.depthTexture, portion: picture.portion },
     stakes = createStakes({ surface, hides, ground }),
     marks = createMarks({ surface, ground, radius });
@@ -295,6 +316,7 @@ export async function world(
     const ratio = canvas.width / w;
     rested = resting && !ui.still() ? rested + 1 : 0;
     lifts.lines.look(canvas, ratio, ground);
+    cats.look(canvas, ratio, ground);
     if (resting && picture.kept) picture.recall(renderer);
     else {
       picture.forget();
@@ -303,8 +325,12 @@ export async function world(
     }
     renderer.autoClear = false;
     if (!picture.kept) {
-      renderer.render(lines.scene, cam);
-      if (marks.visible) renderer.render(marks.scene, cam);
+      if (mirror && state.layers.water && !state.layers.steepness)
+        renderer.render(mirror, cam);
+      if (!ride) {
+        renderer.render(lines.scene, cam);
+        if (marks.visible) renderer.render(marks.scene, cam);
+      }
       // The copy takes memory, which only pays while something moves on.
       if (rested > KEPT && roomy && share === 1) picture.keep(renderer);
     }
@@ -330,6 +356,7 @@ export async function world(
     flight = null,
     style = -1,
     shadowKey = "",
+    graded = false, // Whether the ramps have their shape.
     near, // The streamed ground in view, and that in the shadow map.
     shadowNear,
     still = 0,
@@ -398,7 +425,7 @@ export async function world(
   function settle() {
     const { x, z } = cam.position,
       floor = height(x, z) + (fine?.rise(x, z) ?? 0) + 20;
-    if (cam.position.y < floor) {
+    if (!ride && cam.position.y < floor) {
       const range = orbit.getDistance();
       cam.position.y = floor;
       pushed += orbit.getDistance() - range;
@@ -444,13 +471,15 @@ export async function world(
     if (moved) sharpen(pace.share);
     else if (t - movedAt > SETTLED) sharpen(1);
     riders.tick(clock, cam, orbit.getDistance(), true);
-    const pitch = Math.PI / 2 - orbit.getPolarAngle();
+    if (ride) cam.getWorldDirection(v);
+    const pitch = ride ? -Math.asin(v.y) : Math.PI / 2 - orbit.getPolarAngle();
     const horizon =
       0.5 - (Math.tan(pitch) * 0.5) / Math.tan((cam.fov * Math.PI) / 360);
     const f = Math.max(0.28, horizon + 0.2);
     const span = Math.min(1, ((w / h / f) * 750) / 4350);
     const delta = Math.sin(
-      orbit.getAzimuthalAngle() - Math.atan2(heroX, heroZ),
+      (ride ? Math.atan2(-v.x, -v.z) : orbit.getAzimuthalAngle()) -
+        Math.atan2(heroX, heroZ),
     );
     sky.aim(
       0.663 * (1 - span) +
@@ -467,6 +496,7 @@ export async function world(
       state.parkPins,
     );
     near = land.detail(cam, orbit.target, pushed);
+    ride?.draw();
     mark();
     if (fine?.relight()) renderer.shadowMap.needsUpdate = true;
     if (renderer.shadowMap.needsUpdate) shadowNear = near;
@@ -476,7 +506,7 @@ export async function world(
     // some frames makes night lights flicker.
     picture.took(renderer, hdr && state.sky.light !== 1);
     composite();
-    overlay();
+    if (!ride) overlay();
   }
   /**
    * Once the view holds still, each frame draws the ground from an eye that stands
@@ -520,7 +550,52 @@ export async function world(
       cam.position.distanceTo(orbit.target),
     );
   }
+  let ride, pending;
+  async function drop(point, board = false, button) {
+    if (!started || pending || ride || disposed || ui.$("#editor").open) return;
+    const token = (pending = {});
+    if (button) button.disabled = true;
+    try {
+      const { start } = await import("./minigame/index.js");
+      if (disposed || token !== pending) return;
+      flight = null;
+      keys.clear();
+      const offset = pushed;
+      pushed = 0;
+      ride = start({
+        scene,
+        cam,
+        orbit,
+        pack,
+        land,
+        state,
+        ui,
+        snow,
+        light,
+        point,
+        board,
+        exit() {
+          ride.dispose();
+          ride = null;
+          pushed = offset;
+          dirty = true;
+        },
+      });
+    } catch (error) {
+      if (!disposed && token === pending) {
+        if (button) button.textContent = "Retry drop";
+        else console.warn("Could not load the downhill game", error);
+      }
+    } finally {
+      if (token === pending) pending = null;
+      if (button) button.disabled = false;
+    }
+  }
   function render(t) {
+    if (ride) {
+      ride.frame((t - lastFrame) * 0.001);
+      dirty = true;
+    }
     if (keys.size) {
       const dt = Math.min(0.05, (t - lastFrame) * 0.001);
       const direction = cam.getWorldDirection(new T.Vector3());
@@ -547,6 +622,7 @@ export async function world(
       clock,
       orbit.target,
       rest || !state.layers.water ? Infinity : orbit.getDistance(),
+      cam,
     );
     if (fine?.tick(t - lastFrame)) dirty = true;
     const pause = rest ? Infinity : t - lastFrame,
@@ -572,7 +648,7 @@ export async function world(
     // At rest, small steps of what moves wait until they add up to a quarter of a
     // CSS pixel. Nobody sees less, also where that is more than one real pixel.
     const patience = dirty ? undefined : (focal * w) / canvas.width;
-    const moved = cats.tick(clock, cam.position, patience);
+    const moved = cats.tick(clock, cam.position, patience, sight);
     const changed = lifts.tick(clock, cam, patience, sight) || moved;
     // Once the view holds still for a few frames, light the streamed ground that
     // now lies there. Shadows of the forest never depend on the view.
@@ -619,7 +695,8 @@ export async function world(
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     if (started) plant();
-    cats.update(land.groom(state.previous), land.grooming(state));
+    land.groom(state.previous);
+    cats.update(land.grooming(state), a.light === 3);
     // What only stands there takes the light that it is drawn in.
     const shown = { ...state, style: a.light };
     updateProps(shown);
@@ -666,6 +743,15 @@ export async function world(
     const skyLight = scene.children.find((o) => o.isAmbientLight);
     skyLight.color.setHex(night ? 0x5371b0 : 0xffdfec);
     skyLight.intensity = a.diffuse ? 2.1 : 1.45;
+    // The color of snow in the shade, in each light.
+    const shade = {
+      color: [0x6a5aa8, 0x1c6fce, 0x6a3f9c, 0x0c1a48][a.light],
+      dark: (a.diffuse ? 0.3 : 0.52) * (1 - a.cloudiness * 0.65),
+    };
+    lifts.sun(light.position, shade);
+    riders.tint(shade);
+    ramps.visible = graded && state.layers.lifts;
+    liftShadows.visible = state.layers.lifts;
     light.color.setHex(
       night
         ? 0xf0f6ff
@@ -674,6 +760,7 @@ export async function world(
           : 0xffffff,
     );
     land.light();
+    lightAir(state);
     streets.update(shown);
     const key = [
       state.auto,
@@ -681,6 +768,7 @@ export async function world(
       a.light,
       state.layers.trees,
       state.layers.places,
+      state.layers.lifts,
     ].join();
     if (shadowKey !== key) {
       renderer.shadowMap.needsUpdate = true;
@@ -697,6 +785,7 @@ export async function world(
     prepare();
   }
   function move(target, pos, instant = false) {
+    if (ride) return;
     if (instant || ui.still()) {
       flight = null;
       orbit.target.copy(target);
@@ -760,6 +849,13 @@ export async function world(
     clock = 0,
     panAnchor;
   const keys = new Set();
+  window.addEventListener(
+    "keydown",
+    (e) => {
+      if (e.key === "Escape") pending = null;
+    },
+    { signal },
+  );
   const key = (e) =>
     ({ arrowup: "w", arrowdown: "s", arrowleft: "a", arrowright: "d" })[
       e.key.toLowerCase()
@@ -768,6 +864,8 @@ export async function world(
     "keydown",
     (e) => {
       if (
+        !started ||
+        ride ||
         ui.typing(e) ||
         !ui.listening() ||
         e.ctrlKey ||
@@ -778,6 +876,10 @@ export async function world(
         return;
       e.preventDefault();
       flight = null;
+      if (e.shiftKey && e.key.toLowerCase() === "s") {
+        if (!e.repeat) drop();
+        return;
+      }
       keys.add(key(e));
     },
     { signal },
@@ -990,6 +1092,18 @@ export async function world(
     transport.add(stakes.group);
     repaint = true;
   }
+  /**
+   * Shape the ramps of the lifts and add their shadows. From the opening view they
+   * are a few pixels, so the start of a map does not wait for them.
+   */
+  function grade() {
+    graded = true;
+    ramps.geometry.dispose();
+    ramps.geometry = rampGeometry(lifts.ways, snow);
+    ramps.visible = state.layers.lifts;
+    liftShadows.add(lifts.casters());
+    dirty = renderer.shadowMap.needsUpdate = true;
+  }
   /** Get close-up lifts and the ways down from them ready in idle time. */
   function prepare() {
     if (!started || preparing) return;
@@ -999,6 +1113,7 @@ export async function world(
       readyMarks();
       plant();
       const busy = flight || navigating || keys.size;
+      if (!graded && !busy) grade();
       preparing = busy || lifts.prepare();
       if (preparing) later(next);
     });
@@ -1017,6 +1132,7 @@ export async function world(
     renderer.setRenderTarget(null);
     renderer.compile(transport, cam);
     renderer.compile(toCanvas, cam);
+    if (mirror) renderer.compile(mirror, cam);
   }
   /** The same for a ground that stands on a stage of its own. */
   function compileGround(stage, { spare, ripples }) {
@@ -1029,9 +1145,10 @@ export async function world(
   /** What the renderer and the page hold for this map. */
   function dispose() {
     disposed = true;
+    ride?.dispose();
     cancelAnimationFrame(frame);
     orbit.dispose();
-    for (const root of [scene, lines?.scene, transport])
+    for (const root of [scene, casters.group, lines?.scene, transport, mirror])
       root?.traverse((o) => {
         o.geometry?.dispose();
         o.material?.dispose();
@@ -1068,6 +1185,8 @@ export async function world(
       stand.fine,
       orbit,
     );
+    // Ramps get their shape later, and their shader now.
+    stage.add(createRamps(stand.air));
     compileGround(stage, stand);
     return () => {
       for (const root of [stage, stand.ripples])
@@ -1090,13 +1209,20 @@ export async function world(
     const stage = new T.Scene();
     land = landscape(stage, pack, prepared, context, light, means);
     ({ fine } = land);
+    // Ramps stand on the drawn ground, also where stations moved a little.
+    fine?.keep(lifts.footings);
     const { points } = prepared.lines;
     streets = roads(stage, pack, { spans, points }, light, fine, orbit);
     lines = snowLines(pack, prepared.lines, fine);
+    ramps = createRamps(land.air);
+    stage.add(ramps);
     compileGround(stage, land);
     renderer.compile(lines.scene, cam);
     // A context that came back has none of the shaders from before.
-    if (forgot) compile();
+    if (forgot) {
+      compile();
+      casters.attach();
+    }
     scene.add(...stage.children);
     transport.add(land.ripples);
     // The GPU must not be asked to delete what it already forgot.
@@ -1123,6 +1249,12 @@ export async function world(
     // in another site's frame that is scrolled out of view.
     render(performance.now());
     started = true;
+    if (updateProps.load)
+      later(async () => {
+        if (disposed) return;
+        if ((await updateProps.load({ surface, signal, fetch })) && !disposed)
+          dirty = renderer.shadowMap.needsUpdate = true;
+      });
     if (state.stakes.some((s) => s.shows())) setTimeout(plant);
     prepare();
   }
@@ -1133,6 +1265,7 @@ export async function world(
       land.restore();
       sky.restore();
       depthOnly();
+      casters.attach();
       picture.forget();
       renderer.shadowMap.needsUpdate = true;
       update();
@@ -1154,6 +1287,7 @@ export async function world(
   }
   return {
     start,
+    drop,
     redraw: () => (dirty = true),
     /** Put the ring at a place, as [x, z], or take it away. */
     spot(place) {

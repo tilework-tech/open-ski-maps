@@ -51,6 +51,13 @@ const sunLoop = swap(
  }
 `;
 
+const sunlit = (fragment) =>
+  swap(
+    swap(fragment, "#include <shadowmap_pars_fragment>", sunDepthPars),
+    "#include <lights_fragment_begin>",
+    sunLoop,
+  );
+
 // How each device's texture format holds forest, lit roads and water.
 const formats = {
   bc7: {
@@ -333,16 +340,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
       kind + (near && nightRuns ? "-lit" : "") + (tinted ? "-ways" : "");
     mat.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uniforms);
-      if (near || tree)
-        s.fragmentShader = swap(
-          swap(
-            s.fragmentShader,
-            "#include <shadowmap_pars_fragment>",
-            sunDepthPars,
-          ),
-          "#include <lights_fragment_begin>",
-          sunLoop,
-        );
+      if (near || tree) s.fragmentShader = sunlit(s.fragmentShader);
       if (tree) stand.shade(s);
       else if (streamed) fine.lay(s);
       else placeGround(s, ground);
@@ -525,10 +523,11 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
   for (const mesh of [...trees.children, ...stand.hero.children])
     mesh.material = plain;
   scene.add(canopy);
-  const rivers = water(pack, land.water, {
+  /** The light and air of the ground, for shaders of what lies on it. */
+  const air = {
     uniforms,
-    fine,
-    sun,
+    /** Reads where the sun does not reach. */
+    lit: sunlit,
     pars: `${lookGLSL} uniform sampler2D lights; uniform float trailsOn; uniform vec2 contour;
  ${navigation ? "uniform sampler2D wayMap; uniform float zonesOn;" : ""}`,
     air: `${placeGLSL}
@@ -537,9 +536,13 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
 ${airGLSL}${navigation ? zonesGLSL : ""}
 ${lampsGLSL}
 ${contourGLSL}`,
-  });
+  };
+  const rivers = water(pack, land.water, { ...air, fine, sun });
   scene.add(rivers.group);
   return {
+    forest: land.forest,
+    snow,
+    air,
     /** Streamed ground, or null. */
     fine,
     // Shaders to compile ahead of their first use.

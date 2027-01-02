@@ -139,7 +139,8 @@ export function survey(
     side = count * tile,
     shape = helper(signal),
     files = new Map();
-  let flats = null;
+  let flats = null,
+    kept = [];
   async function load(i, j, stop) {
     const key = detail.url(i, j);
     let bytes = null;
@@ -154,7 +155,7 @@ export function survey(
         bytes = new Uint8Array(await response.arrayBuffer());
       }
     }
-    flats ??= footings(pack);
+    flats ??= [...footings(pack), ...kept.flatMap((list) => list())];
     const made = await shape(surveyJob(pack, i, j, flats), bytes);
     // Only now is it known to be a tile, and not the page of a captive network.
     if (bytes) {
@@ -251,7 +252,8 @@ export function survey(
     }
     coarse = new Int16Array(half * half);
   }
-  let blurred = false;
+  let blurred = false,
+    observe;
   function put([a, b], { lift, tilt, known }) {
     if (gl.isContextLost()) return;
     const { state, properties } = renderer;
@@ -280,6 +282,7 @@ export function survey(
     send(textures.lift, gl.RED_INTEGER, gl.SHORT, lift);
     send(textures.tilt, gl.RG, gl.UNSIGNED_BYTE, tilt);
     send(textures.known, gl.RED, gl.UNSIGNED_BYTE, known, KNOWN);
+    observe?.(a, b, lift);
     blurred = true;
     for (let z = 0; z < tile; z += 2)
       for (let x = 0; x < tile; x += 2)
@@ -386,6 +389,13 @@ export function survey(
   return {
     group,
     uniforms,
+    // A close observer needs the same one-metre heights that go to the GPU.
+    // Refill an existing window from the tile cache when it starts listening.
+    observe(fn) {
+      observe = fn;
+      if (fn && opened) stream.forget();
+      return { count, disc, share };
+    },
     /** Sink the drawn ground where fine ground lies. Goes after `placeGround`. */
     sink(shader) {
       shader.uniforms.disc = uniforms.disc;
@@ -526,7 +536,10 @@ export function survey(
       const dx = focus.x - eye.x,
         dz = focus.z - eye.z,
         flat = Math.hypot(dx, dz),
-        ahead = ((400 - flat) * (flat < 400 ? 0.6 : 0.35)) / (flat || 1);
+        // Keep the ground under a rider steady through sharp turns.
+        ahead = observe
+          ? 0
+          : ((400 - flat) * (flat < 400 ? 0.6 : 0.35)) / (flat || 1);
       disc.x = focus.x + dx * ahead;
       disc.y = focus.z + dz * ahead;
       stream.aim(disc.x + radius, disc.y + radius, wanted);
@@ -571,6 +584,11 @@ export function survey(
       lit = now;
       return true;
     },
+    /**
+     * `list` gives more places that keep the drawn ground, each [x, z, radius,
+     * fade]. It is asked once, when the first tile arrives.
+     */
+    keep: (list) => kept.push(list),
     /** A graphics context that comes back has lost the tiles. */
     restore() {
       for (const texture of Object.values(textures))

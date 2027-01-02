@@ -1,6 +1,8 @@
-import { PEOPLE, passengers, platforms, rampPose } from "./passengers.js";
+import { LANE, approaches, housed, spread } from "./approach.js";
+import { PEOPLE, connect, passengers, platforms } from "./passengers.js";
 import { SWAY, corral } from "./corral.js";
 import * as T from "three";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import {
   constant,
   details,
@@ -12,12 +14,14 @@ import { show } from "./instances.js";
 import { distance } from "./navigation.js";
 import { liftLines } from "./liftlines.js";
 import { OPEN, picker } from "./lift-pick.js";
+import { rampGeometry } from "./ramps.js";
 import { ropes } from "./ropes.js";
+import { caster, disc, patches, tint } from "./shades.js";
 
 // The map exaggerates lift dimensions and speed to read at resort scale.
 // Astra models face +X. The 3 m lane offset is measured from the tower center.
 const scale = 3.6;
-const lane = 3 * scale;
+const lane = LANE;
 const blue = 0x102449;
 const white = new T.Color(0xffffff);
 // Between these distances, in meters, the close model of a part dissolves into
@@ -55,21 +59,42 @@ function tiers(squared, bands, draw) {
   if (near < 1 && middle > 0) draw(1, near > 0 ? -near : 1 - middle);
   if (middle < 1) draw(2, -middle);
 }
+// The shade of a carrier shrinks away between these distances.
+const SHADE = [620, 900];
+/** How wide a mast is for its shadow, in meters. */
+const MAST = 4.6;
+/**
+ * A tower for its shadow, one meter high. Masts are thinner than a texel of the
+ * shadow map, which would leave dots.
+ */
+const mast = () =>
+  mergeGeometries([
+    new T.BoxGeometry(MAST, 1, MAST).translate(0, -0.5, 0),
+    new T.BoxGeometry(MAST, 0.09, 2 * lane + 5).translate(0, -0.03, 0),
+  ]);
+/** The most patches of shade below carriers and passengers at once. */
+const SHADED = 320;
 const pos = new T.Vector3();
 
 function heading(a, b) {
   return -Math.atan2(b.z - a.z, b.x - a.x);
 }
 
-function layout(lift, height, shared) {
+/** A station that moved this close to a tower stands in its place. */
+const ROOM = 42;
+/** `shifts` is how far to move the stations at both ends along the line. */
+function layout(lift, height, shared, shifts) {
   const carpet = lift.archetype === "carpet" || lift.surface === "rope";
-  const stations = [];
+  let stations = [];
   lift.path.forEach(([x, z], i) => {
     if (i && x === lift.path[i - 1][0] && z === lift.path[i - 1][1]) return;
     const top =
       i === 0 || i === lift.path.length - 1 || lift.skipTowers?.includes(i);
     stations.push(
-      new T.Vector3(x, height(x, z) + (carpet ? 2 : top ? 21 : 32), z),
+      Object.assign(
+        new T.Vector3(x, height(x, z) + (carpet ? 2 : top ? 21 : 32), z),
+        { index: i },
+      ),
     );
   });
   if (stations.length < 2) return { lift, stations };
@@ -83,6 +108,29 @@ function layout(lift, height, shared) {
     const shift = Math.min(0.4, 29 / center.distanceTo(toward));
     center.lerp(toward, shift);
     center.y = height(center.x, center.z) + 22;
+  }
+  // Move apart what would stand in each other.
+  for (const end of [0, 1]) {
+    let left = shifts?.[end] ?? 0;
+    if (carpet || !left || shared[end]) continue;
+    if (end) stations.reverse();
+    const [center] = stations,
+      over = center.y - height(center.x, center.z);
+    while (left > 0) {
+      const next = stations[1],
+        d = Math.hypot(next.x - center.x, next.z - center.z);
+      if (d > left || stations.length === 2) {
+        center.lerp(next, Math.min(0.9, left / d));
+        break;
+      }
+      stations.splice(1, 1);
+      left -= d;
+      center.copy(next);
+    }
+    center.y = height(center.x, center.z) + over;
+    for (const p of stations.slice(1, -1))
+      if (Math.hypot(p.x - center.x, p.z - center.z) < ROOM) p.bare = true;
+    if (end) stations.reverse();
   }
   const points = [stations[0]];
   for (let i = 1; i < stations.length; i++) {
@@ -242,7 +290,7 @@ export function createLifts(
   features,
   height,
   look = {},
-  { snow = height, exits } = {},
+  { snow = height, surface = snow, exits, around = {} } = {},
 ) {
   const group = new T.Group();
   group.name = "Lifts";
@@ -253,11 +301,21 @@ export function createLifts(
         other !== lift &&
         [other.path[0], other.path.at(-1)].some((p) => distance(p, point) < 12),
     );
+  // Where two lifts share a station, `layout` leaves room for both bullwheels.
+  const joined = new Map(
+      features.map((f) => [
+        f,
+        f.path.length ? [meets(f, f.path[0]), meets(f, f.path.at(-1))] : [],
+      ]),
+    ),
+    shifts = spread(features, (f, top) => {
+      if (!joined.get(f)[+top]) return null;
+      const [a, b] = top ? [f.path.at(-1), f.path.at(-2)] : f.path;
+      return Math.min(29, 0.4 * distance(a, b));
+    });
   const paths = features
     .filter((f) => f.path.length > 1)
-    .map((f) =>
-      layout(f, height, [meets(f, f.path[0]), meets(f, f.path.at(-1))]),
-    )
+    .map((f) => layout(f, height, joined.get(f), shifts.get(f)))
     .filter((f) => f.stations.length >= 2);
   // Two-way links board at both ends of the same circulating line.
   const boarding = paths.flatMap((path) => {
@@ -266,8 +324,7 @@ export function createLifts(
     reverse.points = [...path.points].reverse();
     return [path, reverse];
   });
-  const fresh = new Set(),
-    queue = corral(group, boarding, snow, fresh);
+  const fresh = new Set();
   const support = [],
     cables = [],
     looks = new Map(),
@@ -298,9 +355,10 @@ export function createLifts(
     const { segments, length } = loop(points, detachable);
     for (const { a, b } of segments) cables.push({ a, b, path });
     stations.forEach((p, i) => {
-      const end = i === 0 || i === stations.length - 1;
-      if (lift.skipTowers?.includes(i)) return;
-      const unload = i === lift.midUnload && !end;
+      const end = i === 0 || i === stations.length - 1,
+        number = p.index ?? (i ? lift.path.length - 1 : 0);
+      if (p.bare || lift.skipTowers?.includes(number)) return;
+      const unload = number === lift.midUnload && !end;
       const asset = unload
         ? "unload"
         : end
@@ -326,7 +384,7 @@ export function createLifts(
         p,
         cos: Math.cos(yaw),
         sin: Math.sin(yaw),
-        number: i,
+        number,
         asset: count(asset, own),
         sy,
         path,
@@ -364,16 +422,119 @@ export function createLifts(
     ({ path: { lift } }) =>
       lift.archetype !== "surface" && lift.archetype !== "tram",
   );
-  for (const line of served) {
-    platforms(line, snow);
-    for (const pad of line.pads) {
-      pad.floor = pad.p.clone().setY(pad.level);
-      rampPose(pad, (pad.ramp = new T.Matrix4()));
+  for (const line of served) platforms(line);
+  const cleared = features.flatMap(({ path }) => [path[0], path.at(-1)]);
+  // Ways off the decks. Nobody sees them from an overview, and finding them takes
+  // a while, so that waits for idle time or for an eye this close.
+  const NEAR = 1400;
+  let ways = null;
+  const close = (eye, within = NEAR) =>
+    paths.some(({ points }) =>
+      [points[0], points.at(-1)].some(
+        (p) => p.distanceToSquared(eye) < within ** 2,
+      ),
+    );
+  /** Find a way for each ramp and each line of people, and connect them. */
+  function grade() {
+    if (ways) return ways;
+    const stations = [],
+      ends = [];
+    const end = ({ lift, points }, top, rest) => {
+      const [a, b] = top ? [points.at(-1), points.at(-2)] : points,
+        d = Math.hypot(a.x - b.x, a.z - b.z),
+        [ux, uz] = [(a.x - b.x) / d, (a.z - b.z) / d];
+      return { lift, top, middle: a, ux, uz, ...rest };
+    };
+    for (const path of paths)
+      if (housed(path.lift))
+        for (const top of [false, true]) stations.push(end(path, top));
+    for (const { path, pads } of served)
+      for (const { p, cos, sin, top, level } of pads)
+        ends.push(
+          end(path, top, {
+            x: p.x,
+            z: p.z,
+            wx: sin,
+            wz: cos,
+            level,
+            ramp: true,
+            queue: !top,
+          }),
+        );
+    // People also wait at lifts without a deck, and at the far end of a link.
+    for (const path of boarding) {
+      const reverse = !paths.includes(path);
+      if (!reverse && served.some((line) => line.path === path)) continue;
+      const own = end(path, false),
+        { middle, ux, uz } = own,
+        side = path.lift.queue === "left" ? -LANE : LANE;
+      ends.push({
+        ...own,
+        top: reverse,
+        x: middle.x + uz * side,
+        z: middle.z - ux * side,
+        wx: uz,
+        wz: -ux,
+        ahead: /^(surface|carpet)$/.test(path.lift.archetype) ? 10 : 46,
+        queue: true,
+        path,
+      });
     }
+    // Towers in the middle of a line can stand before another station.
+    const towers = support
+      .filter(
+        ({ asset }) => !/^(terminal|truss|vault)/.test(looks.get(asset).kind),
+      )
+      .map(({ p }) => p);
+    for (const end of ends) end.left = end.lift.queue === "left";
+    const found = approaches(
+      ends,
+      { ...around, stations, towers, woods },
+      snow,
+    );
+    served.forEach((line, i) => {
+      connect(line, found.slice(2 * i, 2 * i + 2), snow);
+      line.path.way = found[2 * i];
+    });
+    for (const way of found) if (way.path) way.path.way = way;
+    ways = found.filter((way) => way.ramp);
+    queue.net(ways);
+    return ways;
   }
+  /** Whether trees stand at a place, which `cover.js` clears beside stations. */
+  function woods(x, z) {
+    const { canopy, mountain, radius } = around,
+      size = canopy?.length && mountain.terrain.canopy.size;
+    if (!size) return false;
+    const cell = (v) =>
+      T.MathUtils.clamp(
+        Math.floor(((v + radius) / (2 * radius)) * size),
+        0,
+        size - 1,
+      );
+    return (
+      canopy[cell(z) * size + cell(x)] > 0 &&
+      !cleared.some(([a, b]) => (a - x) ** 2 + (b - z) ** 2 < 43 ** 2)
+    );
+  }
+  const queue = corral(group, boarding, surface, fresh, 2 * served.length);
+  // What moves has no part in the shadow map, which would need a new one in each
+  // frame. Soft patches on the snow stand in for it.
+  const shade = patches(
+    disc().translate(0, 0.16, 0),
+    Math.min(
+      SHADED,
+      moving.reduce((n, line) => n + line.n, served.length && 112),
+    ),
+  );
+  shade.name = "Carrier shade";
+  group.add(shade);
   const people = served.length
-    ? passengers(group, snow, (p) =>
-        closeness(p.distanceToSquared(viewer), PEOPLE),
+    ? passengers(
+        group,
+        (p) => closeness(p.distanceToSquared(viewer), PEOPLE),
+        (p, dx, dz, climb, size) =>
+          shadow(p.x, p.y, p.z, dx, dz, 2.6 * size, 1.25 * size, climb, 0),
       )
     : null;
   const { mesh: lines, style } = ropes(cables);
@@ -383,7 +544,7 @@ export function createLifts(
   const material = liftMaterial();
   // Towers and stations only change with the camera or a status. Carriers move.
   const fixed = [],
-    carriers = [],
+    carriers = [shade],
     parts = [],
     pools = new Map(),
     shared = new Map();
@@ -400,17 +561,8 @@ export function createLifts(
         ),
       )
     : [];
-  const ramp =
-    served.length &&
-    instanced(
-      group,
-      new T.BoxGeometry(1, 0.42, 1).translate(0, -0.21, 0),
-      new T.MeshLambertMaterial({ color: 0xe9f5fe }),
-      served.length * 2,
-      "terminal ramp",
-    );
-  if (ramp) {
-    fixed.push(...pads, ramp);
+  if (pads.length) {
+    fixed.push(...pads);
     for (const pad of pads) pad.setColorAt(0, white);
   }
   function pool(key, meshes) {
@@ -621,14 +773,17 @@ export function createLifts(
     mesh.setColorAt(mesh.count++, tint);
   }
   const base = new T.Matrix4(),
-    around = new T.Sphere(new T.Vector3(), MARGIN);
+    bounds = new T.Sphere(new T.Vector3(), MARGIN);
   let view; // What the camera sees, if the caller says so.
-  const hidden = (p) => {
-    around.center.copy(p);
-    return !!view && !view.intersectsSphere(around);
+  const hidden = (p, radius = MARGIN) => {
+    bounds.center.copy(p);
+    bounds.radius = radius;
+    return !!view && !view.intersectsSphere(bounds);
   };
+  for (const { pads: ends } of served)
+    for (const pad of ends) pad.floor = pad.p.clone().setY(pad.level);
   function station({ path, pads: ends }) {
-    for (const { top, floor, cos, sin, ramp: slope } of ends) {
+    for (const { top, floor, cos, sin } of ends) {
       if (hidden(floor)) continue;
       tiers(floor.distanceToSquared(viewer), LANDING, (tier, gone) =>
         put(
@@ -642,8 +797,120 @@ export function createLifts(
           gone,
         ),
       );
-      ramp.setMatrixAt(ramp.count++, slope);
     }
+  }
+
+  // Meters to the side per meter down along the light, and where that leads.
+  const ray = { x: 0, z: 0, toX: 1, toZ: 0, stretch: 1, slant: 0 };
+  const frame = shade.instanceMatrix.array,
+    under = new T.Vector3();
+  /**
+   * A patch of shade on the snow, `long` along a heading and `wide` across it.
+   * `climb` and `tilt` are the slopes of the snow in both directions.
+   */
+  function shadow(x, y, z, dx, dz, long, wide, climb, tilt) {
+    if (shade.count >= shade.instanceMatrix.count) return;
+    const at = shade.count++ * 16;
+    frame[at] = dx * long;
+    frame[at + 1] = climb * long;
+    frame[at + 2] = dz * long;
+    frame[at + 4] = frame[at + 6] = 0;
+    frame[at + 5] = 1;
+    frame[at + 8] = -dz * wide;
+    frame[at + 9] = tilt * wide;
+    frame[at + 10] = dx * wide;
+    frame[at + 3] = frame[at + 7] = frame[at + 11] = 0;
+    frame[at + 12] = x;
+    frame[at + 13] = y;
+    frame[at + 14] = z;
+    frame[at + 15] = 1;
+  }
+  /** The shade of a carrier at `pos`, where the light carries it on the snow. */
+  function cast(line, s, cos, sin, cabin, range) {
+    const { at, summit, path } = line,
+      // Roofs cover the snow at both ends.
+      free = T.MathUtils.smoothstep(
+        Math.min(s, at.cycle - s, Math.abs(s - (summit ?? 0))),
+        40,
+        66,
+      ),
+      size = closeness(range, SHADE) * free;
+    // The light carries it no farther than this from the carrier.
+    if (size <= 0 || hidden(pos, 30 + 45 * ray.slant)) return;
+    let x = pos.x,
+      z = pos.z;
+    for (let i = 0; i < 3; i++) {
+      const drop = T.MathUtils.clamp(pos.y - 8 - surface(x, z), 0, 60);
+      x = pos.x - ray.x * drop;
+      z = pos.z - ray.z * drop;
+    }
+    const y = surface(x, z);
+    if (hidden(under.set(x, y, z), 20)) return;
+    const east = (surface(x + 3, z) - surface(x - 3, z)) / 6,
+      south = (surface(x, z + 3) - surface(x, z - 3)) / 6,
+      long = size * line.size * (cabin ? 4.6 : 2.3),
+      wide =
+        size * line.size * (cabin ? 4.4 : 1.6 + 0.95 * (path.lift.seats ?? 2));
+    // A low light stretches the shade away from itself.
+    const { toX, toZ, stretch } = ray,
+      lean = cos * toX - sin * toZ,
+      long2 = long * (1 + stretch * lean * lean),
+      wide2 = wide * (1 + stretch * (1 - lean * lean));
+    shadow(
+      x,
+      y,
+      z,
+      cos,
+      -sin,
+      long2,
+      wide2,
+      east * cos - south * sin,
+      east * sin + south * cos,
+    );
+  }
+  /** Where the light comes from, and the color and depth of shade in it. */
+  function sun({ x, y, z }, look) {
+    const flat = Math.hypot(x, z) || 1,
+      slant = flat / Math.max(y, 0.2 * flat);
+    ray.x = x / Math.max(y, 0.2 * flat);
+    ray.z = z / Math.max(y, 0.2 * flat);
+    ray.slant = slant;
+    ray.toX = x / flat;
+    ray.toZ = z / flat;
+    ray.stretch = Math.min(1.4, 0.5 * slant);
+    for (const mesh of [shade, queue.shade]) tint(mesh, look);
+    dirty = true;
+  }
+  /** Plain models of all that stands still, to cast shadows. */
+  function casters() {
+    const out = new T.Group(),
+      towers = [],
+      models = new Map(),
+      pose = ({ x, y, z }, cos, sin, wide, tall) =>
+        new T.Matrix4()
+          .makeRotationY(Math.atan2(sin, cos))
+          .scale(new T.Vector3(wide, tall, wide))
+          .setPosition(x, y, z);
+    const add = (kind, matrix) =>
+      models.set(kind, [...(models.get(kind) ?? []), matrix]);
+    for (const { p, cos, sin, sy, asset } of support) {
+      const { kind } = looks.get(asset);
+      if (!/^(tower|lattice)$/.test(kind)) {
+        add(kind, pose(p, cos, sin, scale, sy));
+        continue;
+      }
+      towers.push(pose(p, cos, sin, 1, 8 * sy));
+    }
+    for (const { pads: ends } of served)
+      for (const { floor, cos, sin, top } of ends)
+        add(
+          "landing-" + (top ? "top" : "base"),
+          pose(floor, cos, sin, scale, scale),
+        );
+    if (towers.length) out.add(caster(mast(), towers, "Tower shadows"));
+    for (const [kind, poses] of models)
+      out.add(caster(geometry(kind, "far"), poses, kind + " shadows"));
+    return out;
   }
 
   /** Move the joints of each part that `place` drew. */
@@ -737,8 +1004,9 @@ export function createLifts(
     last = t;
     dirty = false;
     viewer.copy(camera.position);
+    if (!ways && close(viewer)) grade();
     // Only a lift whose line or passengers can show has to know about its runs.
-    if (dark)
+    if (dark && ways)
       for (const line of served)
         if (
           line.path.open &&
@@ -773,6 +1041,9 @@ export function createLifts(
         pos.lerpVectors(a, b, (s - start) / distance);
         const range = pos.distanceToSquared(viewer);
         if (range < closest && !path.stopped) closest = range;
+        // Its shade can be in the picture without it.
+        if (path.lift.archetype !== "surface" && range < SHADE[1] ** 2)
+          cast(line, s, cos, sin, line.cabin(i), range);
         if (hidden(pos)) continue;
         const drawn = place(models[i], pos, cos, sin, scale, path, i + 1, size);
         if (!line.pads && line.size === 1) continue;
@@ -780,7 +1051,7 @@ export function createLifts(
         if (line.pads && path.open && !path.empty && range < BESIDE ** 2)
           people.ride(line, i, s, pos, cos, sin);
       }
-      if (!line.pads || !path.open || path.empty) continue;
+      if (!ways || !line.pads || !path.open || path.empty) continue;
       for (const { top, foot } of line.pads) {
         const range = foot.distanceToSquared(viewer);
         if (range > BESIDE ** 2) continue;
@@ -822,6 +1093,11 @@ export function createLifts(
   function prepare() {
     // The skiers are built already and only have to reach the GPU.
     for (const mesh of waiting.splice(0)) fresh.add(mesh);
+    if (!ways) {
+      grade();
+      dirty = true;
+      return true;
+    }
     const part = parts.find((p) => p.mesh === undefined);
     if (part) {
       detail(part);
@@ -829,7 +1105,11 @@ export function createLifts(
       return true;
     }
     // Find the ways down one lift at a time, before the first close view.
-    const line = exits && served.find(({ path, found }) => path.open && !found);
+    const line =
+      exits &&
+      served.find(
+        ({ path, found, pads }) => path.open && !found && pads[1].way.rise,
+      );
     if (line) {
       line.found = true;
       exits(line.start);
@@ -848,10 +1128,11 @@ export function createLifts(
       !/^(gondola|chondola)$/.test(path.lift.archetype) &&
       exits(start).ways[0].resting === true);
   for (const line of served) {
-    const { foot } = line.pads[1];
+    const { pads } = line;
     line.feed = {
       near: (eye, within) =>
-        within === Infinity || foot.distanceToSquared(eye) < within ** 2,
+        within === Infinity ||
+        pads[1].foot.distanceToSquared(eye) < within ** 2,
       exits: () => exits(line.start),
       each: (time, since, until, visit) =>
         people.departed(
@@ -871,11 +1152,29 @@ export function createLifts(
    */
   function departures(eye = viewer, within = Infinity) {
     const out = [];
-    if (group.visible && exits)
+    if (!ways && (within === Infinity || close(eye, within + 100))) grade();
+    if (ways && group.visible && exits)
       for (const line of served)
-        if (line.path.open && line.feed.near(eye, within) && !empty(line))
+        if (
+          line.pads[1].way.rise &&
+          line.path.open &&
+          line.feed.near(eye, within) &&
+          !empty(line)
+        )
           out.push(line.feed);
     return out;
+  }
+  /** The part of a ramp that stands out. Below, a pointer means the snow. */
+  function raised(geometry) {
+    const { position } = geometry.attributes,
+      high = (i) =>
+        position.getY(i) - snow(position.getX(i), position.getZ(i)) > 1.5,
+      index = [];
+    for (let i = 0; i < geometry.index.count; i += 3) {
+      const corners = [0, 1, 2].map((k) => geometry.index.array[i + k]);
+      if (corners.every(high)) index.push(...corners);
+    }
+    return geometry.setIndex(index);
   }
   const pick = picker({
     group,
@@ -885,7 +1184,11 @@ export function createLifts(
     moving,
     cables,
     decks: pads.slice(0, 2).map((mesh) => ({ mesh })),
-    slope: { mesh: ramp },
+    ramps: () =>
+      grade().map((way) => ({
+        path: paths.find(({ lift }) => lift === way.lift),
+        geometry: raised(rampGeometry([way], snow)),
+      })),
     scale,
   });
   update();
@@ -894,11 +1197,23 @@ export function createLifts(
   return {
     group,
     paths,
+    /** The ways over ramps, found now if nobody needed them yet. */
+    get ways() {
+      return grade();
+    },
+    /** Places that ramps need flat, as [x, z, radius, fade]. */
+    footings: () =>
+      grade().map((way) => {
+        const { x, z } = way.place((way.edge + way.foot) / 2, 0, {});
+        return [x, z, 30, 18];
+      }),
     lines: status,
     update,
     tick,
     prepare,
     departures,
+    sun,
+    casters,
     pick,
   };
 }

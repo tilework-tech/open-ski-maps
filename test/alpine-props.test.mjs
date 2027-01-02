@@ -4,6 +4,7 @@ import * as T from "three";
 import { structures } from "../engine/structures.js";
 import { parks } from "../engine/parks.js";
 import { snowcats } from "../engine/snowcats.js";
+import { approaches } from "../engine/approach.js";
 import { corral } from "../engine/corral.js";
 import { createPack } from "../engine/pack.js";
 import { resort } from "./fixtures/resort.mjs";
@@ -129,44 +130,59 @@ for (const kind of ["jump", "rail", "box", "pipe"])
 test("a groomer banks across a side slope so both tracks meet the snow", () => {
   const scene = new T.Scene(),
     fleet = snowcats(scene, (_, z) => 0.3 * z);
-  fleet.update(
-    [
-      {
-        path: [
-          [0, 0],
-          [200, 0],
-        ],
-      },
-    ],
-    true,
-  );
+  fleet.update([
+    {
+      path: [
+        [0, 0],
+        [200, 0],
+      ],
+    },
+  ]);
   fleet.tick(0);
   const clearance = [Infinity, Infinity],
     p = new T.Vector3(),
-    m = new T.Matrix4();
-  scene.traverseVisible((o) => {
-    if (!o.isMesh) return;
-    o.getMatrixAt(0, m);
-    const a = o.geometry.attributes.position;
-    for (let i = 0; i < a.count; i++) {
-      p.fromBufferAttribute(a, i);
-      if (Math.abs(p.x) > 2 || Math.abs(p.z) < 1.2 || Math.abs(p.z) > 2.4)
-        continue;
-      const side = +(p.z > 0);
-      p.applyMatrix4(m);
-      p.y -= 0.3 * p.z;
-      clearance[side] = Math.min(clearance[side], p.y);
-    }
-  });
+    m = new T.Matrix4(),
+    bodies = scene.getObjectByName("Snowcat bodies"),
+    a = bodies.geometry.attributes.position;
+  bodies.getMatrixAt(0, m);
+  for (let i = 0; i < a.count; i++) {
+    p.fromBufferAttribute(a, i);
+    if (Math.abs(p.x) > 2 || Math.abs(p.z) < 1.2 || Math.abs(p.z) > 2.4)
+      continue;
+    const side = +(p.z > 0);
+    p.applyMatrix4(m);
+    p.y -= 0.3 * p.z;
+    clearance[side] = Math.min(clearance[side], p.y);
+  }
   for (const y of clearance) assert.ok(y > -0.25 && y < 0.4, y);
   assert.ok(bytes(scene) < 100000);
 });
 
 test("the lift maze flanks a reported queue and fades with the skiers", () => {
   const group = new T.Group(),
+    lift = { seats: 4 },
+    // The line waits to the west, away from the lift.
+    [way] = approaches(
+      [
+        {
+          lift,
+          x: 0,
+          z: 0,
+          ux: -1,
+          uz: 0,
+          wx: 0,
+          wz: 1,
+          ahead: 46,
+          queue: true,
+        },
+      ],
+      {},
+      () => 0,
+    ),
     path = {
       points: [new T.Vector3(), new T.Vector3(100, 10, 0)],
-      lift: { seats: 4 },
+      lift,
+      way,
       minutes: 8,
       open: true,
       hour: 10,

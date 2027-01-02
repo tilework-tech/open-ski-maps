@@ -1,5 +1,7 @@
 import * as T from "three";
 import { contains } from "./geometry.js";
+import { CLOSES, LATE, OPENS, SHUTS, isLit } from "./hours.js";
+import { SHORTEST } from "./snowcats.js";
 
 // Signed distance across the nearest groomed run. A moving window keeps the
 // cost independent of resort size. Cells stand still on the ground and the
@@ -17,6 +19,9 @@ const MARGIN = 6;
 // A machine crosses whatever meets its run. This far to each side of the line,
 // corduroy stays whole.
 const LANE = 12;
+// Machines stay at least this far from lift stations and from people who ski at
+// night, in meters.
+const APART = 45;
 // Each cell holds whole 1/32 m of distance, and in its five low bits how much
 // corduroy there is.
 const METER = 32,
@@ -49,6 +54,52 @@ function simplify(path, slack) {
     }
   }
   return path.filter((_, k) => keep.has(k));
+}
+/** Visits places along a line, at most `step` meters apart. */
+function stroll(path, step, visit) {
+  path.forEach(([x, z], k) => {
+    const [a, b] = path[k - 1] ?? [x, z],
+      steps = Math.ceil(Math.hypot(x - a, z - b) / step) || 1;
+    for (let s = k ? 1 : steps; s <= steps; s++)
+      visit(a + ((x - a) * s) / steps, b + ((z - b) * s) / steps);
+  });
+}
+/**
+ * The longest part of each run that is at least `APART` meters away from all
+ * `places`, which are lines or single points. Runs without room for a machine are
+ * left out.
+ */
+function clearOf(places, runs) {
+  const near = new Map(),
+    cell = (v) => Math.floor(v / APART),
+    // One number for each square of ground.
+    at = (i, j) => i * 65536 + j;
+  for (const path of places)
+    stroll(path, APART / 3, (x, z) => {
+      const key = at(cell(x), cell(z));
+      if (!near.has(key)) near.set(key, []);
+      near.get(key).push([x, z]);
+    });
+  const taken = (x, z) => {
+    for (let i = cell(x) - 1; i <= cell(x) + 1; i++)
+      for (let j = cell(z) - 1; j <= cell(z) + 1; j++)
+        for (const [a, b] of near.get(at(i, j)) ?? [])
+          if ((x - a) ** 2 + (z - b) ** 2 < APART ** 2) return true;
+    return false;
+  };
+  return runs.flatMap((run) => {
+    let best = { path: [], length: SHORTEST },
+      part;
+    stroll(run.path, APART / 3, (x, z) => {
+      if (taken(x, z)) return (part = undefined);
+      const [a, b] = part?.path.at(-1) ?? [x, z];
+      part ??= { path: [], length: 0 };
+      part.length += Math.hypot(x - a, z - b);
+      part.path.push([x, z]);
+      if (part.length > best.length) best = part;
+    });
+    return best.path.length ? [{ path: simplify(best.path, 0.5) }] : [];
+  });
 }
 /** Rounds the bends of a mapped line, like a machine that turns on snow. */
 function rounded(path) {
@@ -336,14 +387,8 @@ export function groomingField(runs, exclusions, cx, cz) {
   };
 }
 
-// When the lifts open and when the last skiers are down, in local hours, and the
-// same where runs are lit at night.
-const OPENS = 8.5,
-  SHUTS = 16,
-  CLOSES = 17,
-  LATE = 21,
-  // Machines need this long for a mountain, in hours.
-  SHIFT = 3;
+// Machines need this long for a mountain, in hours.
+const SHIFT = 3;
 /**
  * How far skiers have worn corduroy down, from 0 for fresh to 1. It is a look for
  * the time of day and not a measurement, so no panel and no card may repeat it.
@@ -388,13 +433,16 @@ export function corduroy(pack) {
     outside = pack.offmap.filter((f) => f.kind !== "track"),
     skied = { value: 0 },
     tint = { value: new T.Vector3() },
-    lit =
-      pack.mountain.nightSkiing?.available === true ||
-      pack.trails.some((t) => t.lit);
+    lights = pack.trails.filter((t) => t.lit).map(({ path }) => path),
+    lit = isLit(pack.mountain, pack.trails),
+    stations = pack.lifts.flatMap(({ path }) => [[path[0]], [path.at(-1)]]),
+    nobody = [];
   ribs.value.needsUpdate = true;
   let day,
     report,
     runs = [],
+    open, // Those with room for machines, and of these
+    early, // the parts away from people who ski at night.
     excluded = [],
     ready = false;
   const enabled = { value: false };
@@ -405,6 +453,14 @@ export function corduroy(pack) {
       ribbed: enabled,
       skied,
       ribTint: tint,
+    },
+    covers(x, z) {
+      if (!enabled.value) return false;
+      const v =
+        ribs.value.image.data[
+          wrap(Math.round(z / step)) * side + wrap(Math.round(x / step))
+        ];
+      return (v & FULL) > FULL / 2 && Math.abs(metersAt(v)) < REACH;
     },
     /** Wears corduroy down for the time that the map shows. */
     wear({ auto, sky }) {
@@ -417,16 +473,31 @@ export function corduroy(pack) {
         snow.map((v, i) => much * (1.38 - (1.1 * shade[i]) / v)),
       );
     },
-    /** Whether machines work then. They wait until nobody skis under lights. */
-    working: ({ auto, sky }) =>
-      sky.grooming &&
-      !(lit && auto && sky.localHour > 12 && sky.localHour < LATE),
+    /**
+     * The runs that machines may be on then. While people ski under lights, they
+     * keep to the dark ones. Where nobody knows which runs have lights, they wait.
+     */
+    working({ auto, sky }) {
+      if (!sky.grooming) return nobody;
+      if (!open) {
+        open = clearOf(stations, runs);
+        // A hill may be too small to keep away from its lifts.
+        if (!open.length) open = runs;
+      }
+      if (!(lit && auto && sky.localHour > 12 && sky.localHour < LATE))
+        return open;
+      if (!lights.length) return nobody;
+      // Whatever a report says by day, lights may be on at any of them.
+      early ??= clearOf(lights, open);
+      return early;
+    },
     update(previous) {
       const list = pack.ops.groomingList(previous);
       if (day === previous && report === list) return runs;
       day = previous;
       report = list;
       runs = [];
+      open = early = undefined;
       excluded = [...outside];
       for (const t of pack.trails) {
         const path = pack.ops.groomedPath(t, previous);

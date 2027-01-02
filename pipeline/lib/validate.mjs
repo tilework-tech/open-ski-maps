@@ -33,7 +33,7 @@ export function compile(file) {
 const schema = compile(new URL("../../pack.schema.json", import.meta.url));
 
 /** Returns a list of problems. An empty list means the pack is valid. */
-export function validatePack({ grids, tiles, ...raw }) {
+export function validatePack({ grids, tiles, lodgeModels, ...raw }) {
   const problems = schema(raw);
   // Cross-references are only meaningful once the shapes are right.
   if (problems.length) return problems;
@@ -139,6 +139,14 @@ export function validatePack({ grids, tiles, ...raw }) {
         problems.push(
           "camera " + camera.name + " labels unknown feature " + id,
         );
+  const models = new Set();
+  for (const { model } of lodges.buildings) {
+    if (!model) continue;
+    if (ids.get(model) !== "lodge")
+      problems.push("Unknown lodge model " + model);
+    if (models.has(model)) problems.push("Duplicate lodge model " + model);
+    models.add(model);
+  }
   for (const p of lodges.places)
     if (p.lodge && ids.get(p.lodge) !== "lodge")
       problems.push("place " + p.id + " belongs to unknown lodge " + p.lodge);

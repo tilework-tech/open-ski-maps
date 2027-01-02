@@ -294,3 +294,41 @@ test("a shallow overview clears foreground boughs before the underlying stands t
   }
   grove.dispose();
 });
+
+test("overlapping needles keep a small raster footprint even before alpha testing", () => {
+  // Summed area over all triangles bounds projected coverage at any heading,
+  // including the transparent margins and every hidden layer of the crown.
+  for (const [kind, limit] of [3.2, 1.1].entries()) {
+    const { position, member } =
+      wood.hero.children[kind].geometry.toNonIndexed().attributes;
+    let area = 0;
+    for (let i = 0; i < position.count; i += 3) {
+      if (member.getY(i) !== 1) continue;
+      area += new T.Triangle(
+        ...[0, 1, 2].map((j) =>
+          new T.Vector3().fromBufferAttribute(position, i + j),
+        ),
+      ).getArea();
+    }
+    assert.ok(
+      area > limit * 0.7 && area < limit,
+      area + " square meters of outer boughs per meter-high tree",
+    );
+  }
+});
+
+test("a spruce tapers to one leader viewed from any side", () => {
+  const { position } = wood.hero.children[0].geometry.toNonIndexed().attributes;
+  const top = [];
+  // Intersect the crown with a horizontal plane just below the highest bud.
+  for (let i = 0; i < position.count; i++) {
+    const a = new T.Vector3().fromBufferAttribute(position, i);
+    const b = new T.Vector3().fromBufferAttribute(
+      position,
+      i % 3 === 2 ? i - 2 : i + 1,
+    );
+    if (a.y < 1 && b.y >= 1) top.push(a.lerp(b, (1 - a.y) / (b.y - a.y)));
+  }
+  const span = Math.max(...top.flatMap((a) => top.map((b) => a.distanceTo(b))));
+  assert.ok(span > 0 && span < 0.025, "tip width " + span);
+});

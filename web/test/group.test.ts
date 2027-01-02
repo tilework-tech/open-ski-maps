@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { distribution, groupService, idTokenOf } from '../../test/fixtures/group-service.mjs'
+import { distribution, groupService, idTokenOf, unverifiedTokenOf } from '../../test/fixtures/group-service.mjs'
 import { createGroup } from '../src/group'
 
 // The real service answers, behind the rules of the real distribution. Only the network, the
@@ -135,6 +135,13 @@ async function started(name = 'Ada') {
   return { ...visitor, code }
 }
 
+test('a start that the service refuses for want of a confirmed email address says so', async () => {
+  tokens = async () => unverifiedTokenOf('ada')
+  const { group, now } = visit()
+  await group.start('Ada')
+  expect(now()).toMatchObject({ phase: 'idle', link: null })
+  expect(now().message).toMatch(/confirm your email/i)
+})
 test('starting a group gives a link that others can open, and shares the position', async () => {
   const { now, code } = await started()
   expect(now().phase).toBe('sharing')

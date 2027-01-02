@@ -10,6 +10,10 @@ service cloud.firestore {
     function isMe(uid) {
       return signedIn() && request.auth.uid == uid;
     }
+    // Google confirms the address of its accounts. Everybody else opens the link in an email first.
+    function hasConfirmedEmail() {
+      return request.auth.token.email_verified == true;
+    }
     function user(uid) {
       return /databases/$(database)/documents/users/$(uid);
     }
@@ -49,6 +53,26 @@ service cloud.firestore {
           || !existsAfter(username(resource.data.handle)));
     }
 
+    // When a person posted last, and how often on this day in UTC. It changes together with each new
+    // post, which names the day and the count in its ID.
+    match /postLimits/{uid} {
+      function isCount(data) {
+        return data.keys().hasAll(['lastPostAt', 'day', 'dayCount'])
+          && data.keys().hasOnly(['lastPostAt', 'day', 'dayCount'])
+          && data.lastPostAt == request.time
+          && data.day is string && data.day.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
+          && timestamp.date(int(data.day[0:4]), int(data.day[5:7]), int(data.day[8:10])) == request.time.date()
+          && data.dayCount is int;
+      }
+      allow get: if isMe(uid);
+      allow create: if isMe(uid) && isCount(request.resource.data) && request.resource.data.dayCount == 1;
+      allow update: if isMe(uid) && isCount(request.resource.data)
+        && request.time >= resource.data.lastPostAt + duration.value(30, 's')
+        && (request.resource.data.day == resource.data.day
+          ? request.resource.data.dayCount == resource.data.dayCount + 1 && request.resource.data.dayCount <= 30
+          : request.resource.data.dayCount == 1);
+    }
+
     match /posts/{postId} {
       function isDay(day) {
         // A day that does not exist is an error here, which refuses the post.
@@ -75,10 +99,17 @@ service cloud.firestore {
       function hasMyHandle() {
         return request.resource.data.handle == getAfter(user(request.auth.uid)).data.handle;
       }
+      // The ID ties a post to one count. Otherwise a single count could carry many posts.
+      function isCounted() {
+        let limits = getAfter(/databases/$(database)/documents/postLimits/$(request.auth.uid)).data;
+        return limits.lastPostAt == request.time
+          && postId == request.auth.uid + '_' + limits.day + '_' + string(limits.dayCount);
+      }
 
       allow get: if true;
       allow list: if request.query.limit <= 50;
       allow create: if isMe(request.resource.data.authorId)
+        && hasConfirmedEmail()
         && request.resource.data.keys().hasAll(['authorId', 'handle', 'mountainSlug', 'mountainName', 'skiDate', 'body', 'category', 'targetType', 'createdAt', 'updatedAt'])
         && request.resource.data.keys().hasOnly(['authorId', 'handle', 'mountainSlug', 'mountainName', 'skiDate', 'body', 'category', 'targetType', 'targetId', 'targetName', 'coordinates', 'createdAt', 'updatedAt'])
         && request.resource.data.mountainSlug is string
@@ -88,8 +119,9 @@ service cloud.firestore {
         && isTarget(request.resource.data)
         && request.resource.data.createdAt == request.time
         && request.resource.data.updatedAt == request.time
-        && hasMyHandle();
-      allow update: if isMe(resource.data.authorId) && hasMyHandle() && (
+        && hasMyHandle()
+        && isCounted();
+      allow update: if isMe(resource.data.authorId) && hasConfirmedEmail() && hasMyHandle() && (
         // After a rename, only the handle changes, and the post does not count as edited.
         request.resource.data.diff(resource.data).affectedKeys().hasOnly(['handle'])
         || (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['handle', 'body', 'category', 'skiDate', 'updatedAt'])
@@ -101,6 +133,7 @@ service cloud.firestore {
     // One report for each person and post. Only the project's owners read them, in the console.
     match /reports/{reportId} {
       allow create: if isMe(request.resource.data.reporterId)
+        && hasConfirmedEmail()
         && request.resource.data.keys().hasAll(['postId', 'reporterId', 'reason', 'createdAt'])
         && request.resource.data.keys().hasOnly(['postId', 'reporterId', 'reason', 'createdAt'])
         && request.resource.data.postId is string

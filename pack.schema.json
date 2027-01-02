@@ -1394,7 +1394,7 @@
               },
               "lodge": {
                 "$ref": "#/$defs/id",
-                "description": "Attach a patrol marker to this lodge"
+                "description": "The lodge that this place is in. The label of a patrol post joins that of its lodge"
               }
             }
           }
@@ -1415,6 +1415,10 @@
               },
               "path": {
                 "$ref": "#/$defs/path"
+              },
+              "model": {
+                "$ref": "#/$defs/id",
+                "description": "Lodge ID of the optional replacement mesh in lodges.glb"
               },
               "height_m": {
                 "type": "number"

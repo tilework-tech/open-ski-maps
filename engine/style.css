@@ -1977,6 +1977,7 @@ a[role="button"] {
   #notes button,
   #placeNote,
   #feature .actions button,
+  #feature .launch :is(button, select),
   #feature .beta button,
   #lodge .beta button {
     min-height: 44px;
@@ -3160,6 +3161,24 @@ a[role="button"] {
   /* iOS zooms the page into smaller text. */
   font: 600 16px "Manrope Variable";
 }
+#shared .unverified {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+}
+#shared .unverified[hidden] {
+  display: none;
+}
+#shared .unverified button {
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  border: var(--edge);
+  font-size: 12.5px;
+  font-weight: 700;
+}
 #shared .message {
   color: var(--gold);
   font-weight: 650;
@@ -3673,7 +3692,8 @@ a[role="button"] {
   color: #d1d9ee;
   font-size: 11px;
 }
-#status .wait b {
+#status .wait b,
+#status .rest b {
   color: #ffd28b;
 }
 .stamp {
@@ -3760,4 +3780,24 @@ a[role="button"] {
   font: 500 11px "Manrope Variable";
   letter-spacing: 0;
   text-transform: none;
+}
+
+#feature .launch {
+  display: flex;
+  clear: both;
+  gap: 6px;
+  padding: 8px 0;
+}
+#feature .launch button {
+  flex: 1;
+  margin: 0;
+  background: var(--gold);
+  color: #201c30;
+}
+#feature .launch select {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: white;
+  background: #302d42;
+  padding: 6px;
 }

@@ -95,6 +95,8 @@ export interface CommunityState {
   message: string;
   /** The username of the visitor, if they are signed in. */
   person: string | null;
+  /** Whether the visitor must confirm an email address before they can share, edit or report notes. */
+  unverified?: boolean;
 }
 /** Notes that everybody can read. The host stores them and opens the forms, and the map shows them. */
 export interface Community {
@@ -111,6 +113,8 @@ export interface Community {
   report(id: string): void | Promise<void>;
   /** Opens the visitor's account, or asks them to sign in. */
   account(): void;
+  /** Helps the visitor to confirm their email address. */
+  verify(): void | Promise<void>;
   /** Opens the page of an author. */
   author(name: string): void;
 }

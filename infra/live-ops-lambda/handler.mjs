@@ -2,7 +2,7 @@
 // public report when somebody asks, at most once in ten minutes, and keeps a snapshot for each hour.
 // GET /api/ops/summary counts what is open at every resort, from those snapshots alone. Once a day a
 // schedule reads all resorts. The responses are described in docs/live-feeds.md.
-import { localDate } from '../../pipeline/live/ops/dates.mjs'
+import { localDate, localMinutes } from '../../pipeline/live/ops/dates.mjs'
 import { OPTED_OUT } from '../../pipeline/live/ops/opt-out.mjs'
 import { politeFetcher } from '../../pipeline/live/ops/polite.mjs'
 import { convert, gather } from '../../pipeline/live/ops/refresh.mjs'
@@ -37,13 +37,6 @@ const reply = (statusCode, body, cache) => ({
   body: JSON.stringify(body),
 })
 
-/** Minutes after midnight at the resort. */
-function minutesOf(time, timeZone) {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone, hour: '2-digit', minute: '2-digit' }).format(new Date(time))
-  const [hours, minutes] = parts.split(':').map(Number)
-  return hours * 60 + minutes
-}
-
 /**
  * Yesterday's snapshots, where the one nearest to each moment of the day carries its name. A report
  * that was already a day old when it was read says nothing about that day.
@@ -51,7 +44,7 @@ function minutesOf(time, timeZone) {
 function previousDay(day, date, timeZone) {
   const snapshots = (day?.snapshots ?? []).filter(({ reportedOn }) => !reportedOn || reportedOn >= date)
   if (!snapshots.length) return null
-  const minutes = snapshots.map((snapshot) => minutesOf(snapshot.at, timeZone))
+  const minutes = snapshots.map((snapshot) => localMinutes(new Date(snapshot.at), timeZone))
   const names = new Map()
   for (const [moment, target] of Object.entries(MOMENTS)) {
     const [nearest] = minutes

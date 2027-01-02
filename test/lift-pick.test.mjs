@@ -112,7 +112,7 @@ for (const [archetype, station] of [
       parts = {
         station,
         tower: "^tower|^lattice",
-        landing: "^terminal (base|top|ramp)",
+        landing: "^terminal (base|top)",
         carrier: "^(chair|bubble|gondola|tram)",
       },
       seen = {};
@@ -148,6 +148,19 @@ for (const [archetype, station] of [
       if (archetype !== "tram" || part !== "landing")
         assert.ok(seen[part] > 20, `${seen[part]} places on a ${part}`);
   });
+
+test("the snow ramp up to a deck is that lift, and the snow beside it is not", () => {
+  const f = lift("quad"),
+    s = scene([f], { eye: [-120, 90, 90], at: [-30, 5, 10] }),
+    way = s.lifts.ways.find((w) => !w.top),
+    { x, z } = way.place((way.edge + way.foot) / 2, 0, {}),
+    y = way.rise((way.edge + way.foot) / 2, x, z);
+  assert.ok(y > 3, "on the slope of the ramp");
+  const found = s.to(x, y, z);
+  assert.equal(found?.lift, f);
+  assert.ok(found.direct);
+  assert.equal(s.to(x, 0, z + 60), null);
+});
 
 test("the air beside a mast, below its crossarm, is not the tower", () => {
   const f = lift("quad"),
