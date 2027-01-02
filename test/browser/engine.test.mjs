@@ -411,10 +411,16 @@ for (const [name, { open: decode, source }] of Object.entries(mountains))
         await click("Save note");
         assert.ok((await panel.innerText()).includes("Test <b>note</b>"));
         assert.match(await panel.innerText(), /private · this device only/i);
-        await click("Copy JSON for PR");
-        const json = JSON.parse(await panel.locator("textarea").inputValue());
-        assert.equal(json.targetId, lodge.id);
-        assert.deepEqual(validNote([json]), []);
+        const stored = await page.evaluate(
+          (id) => JSON.parse(localStorage[`open-ski-maps:${id}:notes`]),
+          pack.mountain.id,
+        );
+        assert.equal(stored[0].targetId, lodge.id);
+        assert.deepEqual(validNote(stored), []);
+        await click("Delete");
+        await click("Confirm delete");
+        assert.ok(await panel.isVisible());
+        assert.ok(!(await panel.innerText()).includes("Test <b>note</b>"));
         await page.keyboard.press("Escape");
         assert.ok(await panel.isHidden());
       }
@@ -3353,6 +3359,10 @@ for (const size of ["desktop", "phone"])
     await expandReport(ui);
     const day = $("#dayNotes li").filter({ hasText: "Sit on the left" });
     assert.match(await day.innerText(), badge);
+    await page.evaluate(() => map.select("bubble"));
+    await click("Delete");
+    await click("Confirm delete");
+    assert.equal(await day.count(), 0);
 
     // A note that comes with the map is for everyone.
     await page.evaluate(() => map.select("b2"));
