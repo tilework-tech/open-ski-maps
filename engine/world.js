@@ -270,8 +270,9 @@ export async function world(
       ) ?? []),
     );
   // Light beyond white in 4 bytes, where floats with alpha take 8. The samples, the
-  // memory of tiles and the way to the canvas halve with it. The ground is opaque,
-  // and no tone moves by more than one of 255 steps.
+  // memory of tiles and the way to the canvas halve with it. One write
+  // moves no tone by more than one of 255 steps. Faint light that adds up from many
+  // writes, such as the shafts at golden hour, loses a little more.
   const small =
     hdr && offered(context.R11F_G11F_B10F) >= offered(context.RGBA16F);
   /**
