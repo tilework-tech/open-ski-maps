@@ -40,7 +40,7 @@ esac
   // GitHub runs each step with `bash -e`.
   const { status, stdout, stderr } = spawnSync('bash', ['-e', '-c', script], {
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${folder}:${process.env.PATH}`, RUNNER_TEMP: folder },
+    env: { ...process.env, PATH: `${folder}:${process.env.PATH}`, RUNNER_TEMP: folder, BUCKET: 'example-bucket', DISTRIBUTION_ID: 'EXAMPLE' },
   })
   const calls = readFileSync(log, 'utf8').split('\n').filter(Boolean)
   return { status, output: stdout + stderr, calls, of: (command) => calls.find((call) => call.includes(command)) }
@@ -66,7 +66,7 @@ test('dependencies run without access to AWS', () => {
   expect(deploy.permissions['id-token']).toBe('write')
 })
 
-test('both functions reach the job that packages them', () => {
+test('all functions reach the job that packages them', () => {
   const build = jobs.find((job) => job !== deploy)
   const upload = build.steps.find((step) => step.uses?.startsWith('actions/upload-artifact@'))
   const folders = Object.values(parse(read('./site.cfn.yaml'), { logLevel: 'silent' }).Resources)
@@ -106,4 +106,11 @@ test('nothing is deployed when the account is unknown or the upload fails', () =
 test('the workflow does not contain the account ID, and its commands do not print it', () => {
   expect(text).not.toMatch(/\b\d{12}\b/)
   expect(run().output).not.toContain(ACCOUNT)
+})
+
+test('after an update, and only then, the site learns that the village service is there', () => {
+  const announces = ({ calls }) => calls.findIndex((call) => call.includes('s3://example-bucket/live/village.json'))
+  const done = run()
+  expect(announces(done)).toBeGreaterThan(done.calls.findIndex((call) => call.includes('cloudformation deploy')))
+  expect(announces(run({ failOn: 'cloudformation deploy' }))).toBe(-1)
 })
