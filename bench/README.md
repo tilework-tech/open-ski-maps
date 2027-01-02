@@ -27,6 +27,20 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
 
+## Lift lines on the lifts, 1 January 2027
+
+The status of each lift moved from a 2D canvas over the picture onto its cable in the 3D scene, where the mountain can hide it. Nothing is drawn on that canvas over the 3D map any more.
+
+| Killington in software rendering                |  Before |   After |
+| ----------------------------------------------- | ------: | ------: |
+| Median orbit frame, phone, duel.mjs, 6 rounds   |  390 ms |  344 ms |
+| Median orbit frame, desktop, duel.mjs, 6 rounds |  530 ms |  488 ms |
+| At rest with moving lifts, phone, 3 visits      |  100 ms |   84 ms |
+| Load to interactive, phone slowed 4×, 3 visits  | 9426 ms | 9393 ms |
+| Draw calls at rest, desktop                     |      22 |      24 |
+
+The last three rows come from an earlier commit of the same change. Its lines added 0.07 MB of buffers on the largest map. No real phone was available.
+
 ## Marks on the mountain, 1 January 2027
 
 Notes, park pins, exits, hazards, the visitor and the chosen place moved from page elements over the map into the 3D scene. The busy map has 12 notes, the 2 markers of Backcountry and a visitor with a 60 m circle.
@@ -88,7 +102,7 @@ Still to do: measure on real phones.
 
 ## Trail lines on the snow, 1 January 2027
 
-Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines are still on that canvas.
+Trails and routes are now painted on the snow in WebGL. Before, they were drawn on a 2D canvas over the picture. Lift lines left that canvas later the same day, in a change of their own.
 
 | Killington in software rendering, medians                   |  Before |   After |
 | ----------------------------------------------------------- | ------: | ------: |
@@ -103,7 +117,7 @@ Trails and routes are now painted on the snow in WebGL. Before, they were drawn 
 The worker needs 20 to 80 ms for the lines of a map, and the page under 8 ms. They arrive about 0.8 s before the page can use them. The shader of the lines is ready in 1 ms, and that of the terrain in about 290 ms. Lines take at most 1.3 MB of buffers and 1.1 MB of textures on the maps measured. No real phone was available.
 
 - Pixel comparisons with older engines now differ on purpose along these lines.
-- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map.
+- `watchLines` in [probe.js](probe.js) reads the trail lines alone, because they are now part of the picture of the map. It reads the lift lines alone through `window.liftLines()`.
 
 ## Pass 6, 30 December 2026
 
@@ -185,7 +199,7 @@ Findings:
 
 Still to do:
 
-1. **Trail and lift lines in WebGL.** Done for trails and routes on 1 January 2027. Lift lines are still on the canvas. In this pass, all lines together took about 40% of an orbit frame.
+1. **Trail and lift lines in WebGL.** Done on 1 January 2027, for trails and routes first and then for lifts. In this pass, all lines together took about 40% of an orbit frame.
 2. **Measure on real devices.** Use an iPhone, a mid-range Android phone and a laptop with a graphics card. Check BC7, EAC, the 16-bit shadow depth, the depth-only framebuffer and both shadow ideas above on each.
 3. **Slope readout precision.** Still a product decision.
 

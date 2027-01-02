@@ -56,9 +56,7 @@
     "a phone shows elevation and slope for the place that was tapped, until the map moves": 14,
     "a phone needs no zoom buttons on the 3D map, and keeps them on the flat one": 14,
     "a phone turned on its side shows the numbers, and one line when upright": 7,
-    "a sharp phone screen gets lift lines, snow and ground in its own pixels": 6,
     "the flat map is sharp on a phone, and a tap finds the place under it": 4,
-    "a phone with little memory draws the ground with fewer pixels, and lift lines as sharp": 2,
     "trail lines keep their place and width on every screen, and only get sharper": 16,
     "the outline of the terrain is smooth against the sky": 5,
     "the panel starts with what is open, and never names the light": 7,
@@ -157,7 +155,17 @@
     "trees make way for the line of a run that is far away": 6,
     "the 3D map marks glades with trees, shades areas and dots the way up": 6,
     "riders ski on top of the line of their run": 6,
-    "a ridge hides the part of a line behind it": 14
+    "a ridge hides the part of a line behind it": 14,
+    "a sharp phone screen gets snow and ground in its own pixels": 6,
+    "a phone with little memory draws the ground with fewer pixels": 2,
+    "Skye Peak hides the lifts on its far side on desktop": 30,
+    "Skye Peak hides the lifts on its far side on phone": 24,
+    "the line of a lift lies on its cables, open, closed or chosen, on desktop": 10,
+    "the line of a lift lies on its cables, open, closed or chosen, on phone": 12,
+    "the line of a lift fades on the way in and leaves the models alone": 10,
+    "pointing at a mountain does not find the lift behind it": 20,
+    "the 3D map has nothing on the canvas over it, and the flat map still draws there": 10,
+    "a crest right before a lift hides its stations too, with their light": 6
   },
   "group.test.mjs": {
     "two friends find each other through a link, on a computer and a phone": 47,

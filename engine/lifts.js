@@ -10,6 +10,7 @@ import {
 } from "./astra/models.js";
 import { show } from "./instances.js";
 import { distance } from "./navigation.js";
+import { liftLines } from "./liftlines.js";
 import { ropes } from "./ropes.js";
 
 // The map exaggerates lift dimensions and speed to read at resort scale.
@@ -376,6 +377,8 @@ export function createLifts(
     : null;
   const { mesh: lines, style } = ropes(cables);
   if (cables.length) group.add(lines);
+  const status = liftLines(paths);
+  if (paths.length) group.add(status.group);
   const material = liftMaterial();
   // Towers and stations only change with the camera or a status. Carriers move.
   const fixed = [],
@@ -522,6 +525,7 @@ export function createLifts(
     visible = true,
     night = false,
     closed,
+    shut = closed,
     reported,
     hour = night ? 21 : 12,
     wait,
@@ -560,8 +564,13 @@ export function createLifts(
       line.path.empty = undefined;
       line.found = false;
     }
-    for (const path of paths)
+    for (const path of paths) {
       style(path, path.cable, path.selected ? 5.5 : path.closed ? 1.1 : 1.55);
+      status.style(path, {
+        shut: shut?.(path.lift),
+        chosen: path.selected,
+      });
+    }
   }
 
   // Write a heading, a scale and a position straight into the instance matrix.
@@ -871,5 +880,5 @@ export function createLifts(
   update();
   tick(0, { position: viewer });
   last = undefined;
-  return { group, paths, update, tick, prepare, departures };
+  return { group, paths, lines: status, update, tick, prepare, departures };
 }
