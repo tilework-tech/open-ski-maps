@@ -149,6 +149,12 @@ export interface SkiMapOptions {
   onWeather?(report: object): void;
   /** Adds a button that shares the visitor's position with friends. */
   group?: Group;
+  /**
+   * Adds a layer with places in town, off at first. The map calls this once somebody wants to see them. It
+   * resolves to { places }, as docs/village-places.md describes them, or to null when the host has none to
+   * offer, and rejects when they are out of reach.
+   */
+  village?(signal: AbortSignal): Promise<object | null>;
   /** Adds the notes that people share about this mountain. */
   community?: Community;
   mountains?: { slug: string; name: string; state: string }[];

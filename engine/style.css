@@ -1868,6 +1868,41 @@ a[role="button"] {
 #results:not(:has(button)) {
   padding: 10px 12px;
 }
+#feature .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  margin-top: 6px;
+}
+#feature .links a {
+  padding: 5px 0;
+}
+#feature .links .credit {
+  flex-basis: 100%;
+  color: #b9c2da;
+  font-size: 10px;
+}
+#markers button.townPin svg {
+  float: left;
+  width: 15px;
+  height: 15px;
+  margin: 1px 6px 0 0;
+}
+#markers button.townPin[data-category="parking"] {
+  background: #143a80;
+}
+#markers button.townPin[data-category="transit"] {
+  background: #3c2374;
+}
+#markers button.townPin[data-category="ski"] {
+  background: #75123c;
+}
+#markers button.townPin[data-category="dining"] {
+  background: #5c2413;
+}
+#markers button.townPin[data-category="essentials"] {
+  background: #1c6b48;
+}
 /* The field shows the focus. A second ring around its label adds nothing. */
 #editor label:has(:focus-visible) {
   outline: none;

@@ -142,7 +142,9 @@ export function decodeGrid(bytes, { size, type, planes = 1 }) {
 
 // Packs come from many contributors, so nothing in them is trusted to be a
 // safe link or a number until it has been checked here.
-const link = (url) => (/^https?:\/\//i.test(url ?? "") ? url : undefined);
+/** The address if it leads to a page, and nothing if it could run code. */
+export const link = (url) =>
+  /^https?:\/\//i.test(url ?? "") ? url : undefined;
 function positive(grid, name) {
   for (const key of ["spacing_m", "scale"])
     if (!(Number.isFinite(grid[key]) && grid[key] > 0))

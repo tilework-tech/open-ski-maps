@@ -1,5 +1,6 @@
 import { icon } from "./icons.js";
 import { lodgePanel } from "./lodge.js";
+import { googleMaps } from "./directions.js";
 import { contains, feet } from "./geometry.js";
 import { liftType, running } from "./lift-card.js";
 import { drape, drawnGround, mapLine, traceLine } from "./lines.js";
@@ -60,6 +61,7 @@ const kind = (f) =>
             ? "Glade area"
             : "Ski area",
     place: f.measured ? "Resort summit" : placeType[f.kind],
+    village: f.kind,
   })[f.type] ?? routeStyles[routeGroup(f)].label;
 const miles = (path) =>
   (
@@ -93,6 +95,7 @@ export function inspection({
   enable,
   reveal,
   community,
+  village,
 }) {
   const { $, signal } = ui,
     { ops, trails, lifts, places, lodges, navigation } = pack,
@@ -110,7 +113,7 @@ export function inspection({
   card.role = "tooltip";
   ui.root.append(card);
   const panel = $("#lodge"),
-    lodge = lodgePanel({ panel, link, onClose: () => clear() });
+    lodge = lodgePanel({ panel, link, directions, onClose: () => clear() });
   signal.addEventListener("abort", () => cancelAnimationFrame(raf));
   let distance = 5000,
     extent = { width: 0, height: 0 };
@@ -121,7 +124,10 @@ export function inspection({
     start,
     raf;
   const projections = new Map();
-  const visible = (f) => state.shows(f.kind === "track" ? "tracks" : "routes");
+  const visible = (f) =>
+    f.type === "village"
+      ? state.layers.village
+      : state.shows(f.kind === "track" ? "tracks" : "routes");
   const book = notebook({
     pack,
     ui,
@@ -147,40 +153,49 @@ export function inspection({
       ? f.freshness
       : f.shared
         ? "@" + f.author + (f.more ? ` +${f.more}` : "")
-        : f.accessLabel,
+        : f.type === "village"
+          ? f.kind !== f.name && f.kind
+          : f.accessLabel,
   ];
   const marksNow = () =>
     JSON.stringify(
       book.pins().map(({ id, name, author, more }) => [id, name, author, more]),
     );
   function rebuildMarkers() {
-    const pins = book.pins();
+    const pins = book.pins(),
+      town = village?.places ?? [];
     planted = marksNow();
     state.parkPins = pins.filter((p) => p.feature);
     // The 3D map has them as stakes in its snow.
     if (gl) {
-      state.stakes = [...pins, ...exits].map((f) => ({
+      state.stakes = [...pins, ...exits, ...town].map((f) => ({
         f,
         icon: f.featureId,
         words: words(f),
         shows: () => f.type === "pin" || visible(f),
+        yields: f.type === "village",
       }));
       return;
     }
     $("#markers").replaceChildren();
-    markers = [...pins, ...exits].map((f) => {
+    markers = [...pins, ...exits, ...town].map((f) => {
       const btn = node("button", ""),
         [name, below] = words(f);
       btn.append(node("span", name));
       if (below) btn.append(node("small", below));
       btn.hidden = true;
-      btn.className = f.type === "pin" ? "userPin" : "historicPin";
+      btn.className =
+        { pin: "userPin", village: "townPin" }[f.type] ?? "historicPin";
+      if (f.type === "village") {
+        btn.dataset.category = f.category;
+        btn.insertAdjacentHTML("afterbegin", icon(f.category));
+      }
       if (f.feature) {
         btn.classList.add("parkPin");
         btn.insertAdjacentHTML("afterbegin", icon(f.featureId));
         btn.dataset.freshness = f.freshness;
       }
-      btn.title = f.type === "pin" ? kind(f) : "Backcountry · " + f.name;
+      btn.title = f.type === "offmap" ? "Backcountry · " + f.name : kind(f);
       btn.onpointerenter = (e) => {
         if (!pinned && e.pointerType === "mouse") show(f, ...ui.local(e));
       };
@@ -225,7 +240,7 @@ export function inspection({
       });
       const hidden = !!(
         behind ||
-        (f.type === "offmap" && !visible(f)) ||
+        (f.type !== "pin" && !visible(f)) ||
         u < 0 ||
         u > width ||
         v < 55 ||
@@ -235,7 +250,7 @@ export function inspection({
       if (hidden) continue;
       const [w, high] = sizeOf(btn);
       const left = Math.max(6, Math.min(width - w - 6, u - w / 2));
-      if (f.kind === "exit" || f.kind === "hazard") {
+      if (["exit", "hazard"].includes(f.kind) || f.type === "village") {
         const top = v - high - 15;
         const crowded =
           top < (width < 700 ? 115 : 88) ||
@@ -333,6 +348,12 @@ export function inspection({
         openLink(f.url);
       }
     };
+    return a;
+  }
+  /** A link to a place in Google Maps, which knows the way there. */
+  function directions(f) {
+    const a = link({ url: googleMaps(pack.locate(f.x, f.z)) });
+    a.textContent = "Open in Google Maps ↗";
     return a;
   }
   function draw() {
@@ -633,15 +654,35 @@ export function inspection({
       const fly = node("button", "Fly to friend");
       fly.onclick = () => focus(f);
       card.append(fly);
-    } else if (f.type === "lodge" || f.type === "place") {
+    } else if (["lodge", "place", "village"].includes(f.type)) {
+      const inTown = f.type === "village";
+      if (lock && inTown && ui.width() < 700) engine().inset?.(true, 0.19);
       const altitude = f.elevation_m ?? elevation(f.x, f.z);
       row("small", kind(f) + "  /  " + feet(altitude));
       row("h3", f.name);
-      if (f.description) row("p", f.description);
+      for (const text of [f.description, ...(f.facts ?? [])])
+        if (text) row("p", text);
       if (lock) {
-        if (f.url) card.append(link(f));
-      } else if (f.url || f.type === "lodge")
-        row("em", f.type === "lodge" ? "View lodge →" : "Open official page ↗");
+        const links = node("div", "");
+        links.className = "links";
+        if (f.url) links.append(link(f));
+        // Nobody drives to a peak.
+        if (f.kind !== "peak") links.append(directions(f));
+        if (inTown) {
+          const credit = link({
+            url: "https://www.openstreetmap.org/copyright",
+          });
+          credit.textContent = "© OpenStreetMap contributors";
+          credit.className = "credit";
+          links.append(credit);
+        }
+        if (links.firstChild) card.append(links);
+      } else if (f.url || f.type !== "place")
+        row(
+          "em",
+          { lodge: "View lodge →", village: "Select for details →" }[f.type] ??
+            "Open official page ↗",
+        );
     } else {
       const shut = ops.closed(f, state.previous);
       card.dataset.statusSource = ops.source;
@@ -974,7 +1015,7 @@ export function inspection({
     if (["offmap", "corridor"].includes(f.type) && !state.offered) return false;
     close();
     if (
-      (f.type === "offmap" && !visible(f)) ||
+      (["offmap", "village"].includes(f.type) && !visible(f)) ||
       (f.type === "corridor" && !state.shows("corridors"))
     )
       enable(f);
@@ -987,6 +1028,13 @@ export function inspection({
     const query = search.value.toLowerCase().trim().replaceAll("–", "-");
     const matches = (name) =>
       name.toLowerCase().replaceAll("–", "-").includes(query);
+    // Those whose own words match come before those of the same category.
+    const town = (village?.places ?? [])
+      .filter((f) => visible(f) || query)
+      .sort(
+        (a, b) =>
+          [b.name, b.kind].some(matches) - [a.name, a.kind].some(matches),
+      );
     const items = [
       ...places.filter((p) => p.kind === "patrol"),
       ...labels().filter((l) => l.kind !== "patrol"),
@@ -995,6 +1043,7 @@ export function inspection({
       // A note about a lift or a run is found with that.
       ...book.pins().filter((p) => !p.about),
       ...offmap.filter((f) => visible(f) || query),
+      ...town,
     ].filter((f) =>
       [
         title(f),
@@ -1024,6 +1073,14 @@ export function inspection({
       results.append(b);
     }
     if (!items.length) results.textContent = "No matches";
+    if (!village || village.ready) return;
+    const more = node("button", "Load village places");
+    more.append(
+      node("span", village.message || "Parking, shuttles, shops and food"),
+    );
+    more.disabled = village.busy;
+    more.onclick = village.ask;
+    results.append(more);
   }
   search.oninput = list;
   /** Draws the open card anew. The keyboard gets its place back. */
@@ -1052,6 +1109,13 @@ export function inspection({
     markers: placeMarkers,
     link,
     refreshSearch: list,
+    /** Brings the marks and the search up to date with the places in town. */
+    townChanged() {
+      if (village.ready) rebuildMarkers();
+      if ($("#search").hidden) return;
+      list();
+      if (ui.adrift()) search.focus({ preventScroll: true });
+    },
     groomedWhen,
     /** Draw the card of a trail, lift or friend again after a change. */
     refresh() {

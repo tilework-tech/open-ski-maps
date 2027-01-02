@@ -13,6 +13,13 @@ export const icons = {
   exit: "M4 12h15m-6-6 6 6-6 6",
   hazard: "M12 4v10m0 5v.5",
 
+  parking: "M8 21V4h6a5 5 0 0 1 0 10H8",
+  transit:
+    "M5 17V6q0-3 7-3t7 3v11zM5 11h14M8 17v3m8-3v3M8.5 14h.01M15.5 14h.01",
+  ski: "M15.5 5a2 2 0 1 1-4 0 2 2 0 1 1 4 0M12 9l-4 4 5 2-2 4M12 9l5 3M3 17l16 5q2 .4 2.5-1",
+  dining: "M6 3v5a2.5 2.5 0 0 0 5 0V3M8.5 3v18M17.5 21V3Q14 6 14 13h3.5",
+  essentials: "M9 3h6v6h6v6h-6v6H9v-6H3V9h6z",
+
   corduroy: "M4 20 8 4M9.3 20l1.4-16M14.7 20 13.3 4M20 20 16 4",
   locate: "M12 2v4m0 12v4M2 12h4m12 0h4 M19 12a7 7 0 1 1-14 0 7 7 0 1 1 14 0",
   drop: "M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0zM12 6v8m-4-4h8",
