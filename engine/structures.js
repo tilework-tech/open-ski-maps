@@ -1,12 +1,10 @@
 import * as T from "three";
 import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
-import { prop } from "./astra/prop.js";
 import { groundColors } from "./palette.js";
 import { swap } from "./shader.js";
 
 const timber = 0x452c2c,
   cedar = 0x945836,
-  slate = 0x414455,
   snow = 0xe4eff9;
 // Red above the paint range selects coursed stone in the trim pass.
 const masonry = new T.Color(2, 0, 0);
@@ -32,6 +30,18 @@ const shadowGLSL = `
 // height and height above the stone. Roof edges use the last byte for
 // the transition from dark fascia to the rolled lip of the snow.
 const finishGLSL = `
+ #ifdef GLAZED
+   // A single pass shades both the raised timber and the recessed glass.
+   // Filter the three lights and their transom down to a single lit pane.
+   vec2 edge=min(pane,1.-pane);
+   float rim=min(edge.x,edge.y);
+   float aa=max(.002,fwidth(rim)*.5);
+   float bar=min(abs(abs(pane.x-.5)-.155),abs(pane.y-.72));
+   float opening=smoothstep(.039-aa,.044+aa,rim)*smoothstep(.011-aa,.018+aa,bar);
+   float recess=.52+.48*smoothstep(.032,.108,rim);
+   vec3 glow=diffuse*vColor.rgb*mix(vec3(.53,.52,.6),vec3(1.41,1.36,1.23),pane.y);
+   outgoingLight=mix(outgoingLight*vec3(.075,.033,.026),glow*recess,opening);
+ #else
  float dist=length(vViewPosition);
  vec3 site=cameraPosition-vViewPosition*mat3(viewMatrix);
  float cap=0.;
@@ -100,10 +110,12 @@ const finishGLSL = `
  outgoingLight=mix(outgoingLight,.92*pow(roofTone,vec3(2.28)),cap);
  float air=hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*.6;
  outgoingLight=mix(outgoingLight,roofAir,air+cloudiness*smoothstep(650.,8000.,dist)*.55);
+ #endif
  #include <opaque_fragment>
 `;
 
-function finishes(scene, glass) {
+function finishes(scene) {
+  const glass = material(false, "GLAZED");
   const sun = scene.children.find((o) => o.isDirectionalLight);
   const uniforms = {
     sunDepth: { value: sun?.shadow.map?.depthTexture },
@@ -114,9 +126,9 @@ function finishes(scene, glass) {
     hazeAmount: { value: 0 },
     cloudiness: { value: 0 },
   };
-  function material(vertexColors, trim = false) {
+  function material(vertexColors, kind) {
     const m = new T.MeshLambertMaterial({ vertexColors, flatShading: true });
-    if (trim) m.defines = { WOODWORK: 1 };
+    if (kind) m.defines = { [kind]: 1 };
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, uniforms);
       // Corners are shared between faces. Fragment derivatives give the
@@ -130,13 +142,26 @@ function finishes(scene, glass) {
        #endif
       `,
       );
+      if (kind === "GLAZED")
+        s.vertexShader =
+          "varying vec2 pane;\n" +
+          swap(
+            s.vertexShader,
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\n pane=position.xy+.5;",
+          );
       let frag = swap(
         s.fragmentShader,
         "#include <shadowmap_pars_fragment>",
         shadowGLSL,
       );
       frag = swap(frag, "#include <lights_fragment_begin>", sunLoop);
-      frag = swap(frag, "#include <color_fragment>", "");
+      frag = swap(
+        frag,
+        "#include <color_fragment>",
+        "diffuseColor.rgb=vec3(1.);",
+      );
+      if (kind === "GLAZED") frag = "varying vec2 pane;\n" + frag;
       s.fragmentShader =
         `
        uniform vec3 roofSnow,roofShade,roofAir,hearth;
@@ -153,7 +178,7 @@ function finishes(scene, glass) {
     uniforms.hazeAmount.value = sky.haze ?? 1;
     uniforms.cloudiness.value = sky.cloudiness ?? 0;
   }
-  return { material, update };
+  return { material, update, glass };
 }
 
 function village(group, material) {
@@ -426,57 +451,39 @@ function village(group, material) {
   return { build, finish };
 }
 
-// The frame shares its transform with the recessed pane. Local Z faces out.
+// Three rings form the back, crown and inner bevel of the casing.
+// The pane closes the innermost ring. Local Z faces out.
 function windowFrame() {
-  const { part, finish } = prop();
-  function bar(color, x, y, z, w, h, d) {
-    const box = new T.BoxGeometry();
-    // Keep the front and the long sides. The other faces are embedded
-    // in masonry or covered by the adjoining bars.
-    const normal = box.attributes.normal,
-      indices = [];
-    for (const i of box.index.array) {
-      if (normal.getZ(i) > 0 || (w > h ? normal.getY(i) : normal.getX(i)))
-        indices.push(i);
+  const geometry = new T.BufferGeometry();
+  const positions = [],
+    indices = [];
+  for (const [radius, depth] of [
+    [0.55, -0.65],
+    [0.5, 1.86],
+    [0.461, 0.5],
+  ]) {
+    for (const [x, y] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ]) {
+      positions.push(x * radius, y * radius, depth);
     }
-    box.setIndex(indices);
-    part(color, x, y, z, w, h, d, 0, box);
   }
-  for (const side of [-1, 1]) {
-    bar(timber, side * 0.5, 0, 0.78, 0.048, 1, 1.9);
-    bar(side === 1 ? timber : 0xbd8152, 0, side * 0.5, 0.82, 1.08, 0.058, 2.2);
+  for (let i = 0; i < 8; i++) {
+    const next = i % 4 === 3 ? i - 3 : i + 1;
+    indices.push(i, next, next + 4, i, next + 4, i + 4);
   }
-  for (const side of [-1, 1]) bar(timber, side * 0.17, 0, 0.67, 0.028, 1, 1.41);
-  bar(slate, 0, 0.24, 0.67, 1, 0.031, 1.42);
-  return finish();
+  indices.push(8, 9, 10, 8, 10, 11);
+  geometry.setAttribute("position", new T.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  return geometry;
 }
 
 function facades(group, height, glass, material) {
   const frames = [],
     panes = [];
-
-  glass.onBeforeCompile = (s) => {
-    s.vertexShader =
-      "varying vec2 pane;\n" +
-      swap(
-        s.vertexShader,
-        "#include <begin_vertex>",
-        "#include <begin_vertex>\n pane=position.xy+.5;",
-      );
-    s.fragmentShader =
-      "varying vec2 pane;\n" +
-      swap(
-        s.fragmentShader,
-        "#include <color_fragment>",
-        `
- #include <color_fragment>
- vec2 edge=min(pane,1.-pane);
- float recess=smoothstep(0.,.09,min(edge.x,edge.y));
- float shade=.76+.24*smoothstep(.08,.24,edge.x);
- diffuseColor.rgb *= mix(vec3(.56,.55,.63), vec3(1.46,1.4,1.28), pane.y)*(.48+.52*recess)*shade;
- `,
-      );
-  };
   function decorate(
     {
       attic,
@@ -760,13 +767,13 @@ function facades(group, height, glass, material) {
       const windows = list === panes;
       const mesh = new T.InstancedMesh(
         windows
-          ? new T.PlaneGeometry().translate(0, 0, 0.5)
+          ? windowFrame()
           : mergeVertices(
               new T.BoxGeometry()
                 .deleteAttribute("normal")
                 .deleteAttribute("uv"),
             ),
-        windows ? glass : material(false, true),
+        windows ? glass : material(false, "WOODWORK"),
         list.length,
       );
       list.forEach((v, i) => {
@@ -780,19 +787,9 @@ function facades(group, height, glass, material) {
             : new T.Color(v.color),
         );
       });
-      mesh.castShadow = mesh.receiveShadow = !windows;
+      mesh.castShadow = mesh.receiveShadow = true;
       mesh.computeBoundingSphere();
       group.add(mesh);
-      if (windows) {
-        const trim = new T.InstancedMesh(
-          windowFrame(),
-          material(true, true),
-          list.length,
-        );
-        trim.castShadow = trim.receiveShadow = true;
-        trim.instanceMatrix = mesh.instanceMatrix;
-        group.add(trim);
-      }
     }
   }
   return { decorate, finish };
@@ -862,8 +859,7 @@ function streetlights(scene, { roads, radius, height }) {
 export function structures(scene, pack) {
   const group = new T.Group();
   scene.add(group);
-  const glass = new T.MeshBasicMaterial(),
-    { material, update } = finishes(scene, glass);
+  const { glass, material, update } = finishes(scene);
   const shells = village(group, material(true)),
     { decorate, finish } = facades(group, pack.height, glass, material);
   const labels = [
