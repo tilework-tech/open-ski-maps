@@ -140,6 +140,62 @@ function about(mountain, exaggeration, { avalanche }) {
         .join("<br />")}<br />Map data ${escape(date)}</p>`;
 }
 
+/** How many pixels a finger moves before it no longer taps. */
+const SLOP = 15;
+/**
+ * A finger on a name over the map can tap it. Once that finger moves, or another
+ * joins it, the map gets it as if it had landed on the `canvas`.
+ */
+export function shareTouches(main, canvas) {
+  const waiting = new Map(),
+    given = new Set();
+  const pass = (e) => canvas.dispatchEvent(new PointerEvent(e.type, e));
+  function give(id) {
+    const start = waiting.get(id);
+    waiting.delete(id);
+    given.add(id);
+    canvas.setPointerCapture(id);
+    pass(start);
+  }
+  const listen = (type, act) =>
+    main.addEventListener(
+      type,
+      // What `pass` sends comes by here too.
+      (e) => e.isTrusted && act(e),
+      true,
+    );
+  listen("pointerdown", (e) => {
+    if (e.isPrimary) {
+      waiting.clear();
+      given.clear();
+    }
+    if (e.pointerType !== "touch") return;
+    if (e.target !== canvas) waiting.set(e.pointerId, e);
+    if (!e.isPrimary) for (const id of [...waiting.keys()]) give(id);
+  });
+  listen("pointermove", (e) => {
+    const start = waiting.get(e.pointerId);
+    if (
+      start &&
+      Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) > SLOP
+    )
+      give(e.pointerId);
+    else if (given.has(e.pointerId) && e.target !== canvas) pass(e);
+  });
+  for (const type of ["pointerup", "pointercancel"])
+    listen(type, (e) => {
+      waiting.delete(e.pointerId);
+      // Safari can send one more event to the name after the map took over.
+      if (given.has(e.pointerId) && e.target !== canvas) pass(e);
+    });
+  // The end of a gesture is no tap. Keys click with a `detail` of 0.
+  listen("click", (e) => {
+    if (!given.size || !e.detail || e.target === canvas) return;
+    e.preventDefault();
+    e.stopPropagation();
+  });
+}
+
 export function hud(mountain, options, exaggeration) {
   const name = escape(mountain.name);
   return `

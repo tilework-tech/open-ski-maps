@@ -521,6 +521,182 @@ for (const [device, size] of [
     assert.deepEqual(ui.errors, []);
   });
 
+for (const [device, size] of [
+  ["a computer", DESKTOP],
+  ["a phone", PHONE],
+])
+  test(`a personal note and its stake change and go together on ${device}`, async (t) => {
+    const ui = await openPage(t, size),
+      { page } = ui,
+      at = [size.width / 2, size.height * 0.55],
+      dialog = page.locator("#editor"),
+      /** Opens the map in a fresh page, with what the browser stored. */
+      reload = async () => {
+        await page.reload();
+        await page.waitForFunction(() => window.mountSkiMap);
+        await ui.mount();
+      };
+    await ui.mount();
+    const bare = await ui.mountain("before a note");
+    if (size.touch) await ui.click("Layers");
+    await ui.click("Drop personal note");
+    await ui.tap(at);
+    await dialog.getByLabel("Title").fill("Meet");
+    await dialog.getByRole("textbox", { name: "Note" }).fill("At noon.");
+    await ui.click("Save note");
+    await ui.click("Dismiss");
+    const short = difference(bare, await ui.mountain(`a note on ${device}`));
+    assert.ok(short.n > 250, `${short.n} pixels`);
+
+    await ui.tap(onStake(at));
+    await ui.click("Edit");
+    assert.equal(await dialog.getByLabel("Title").inputValue(), "Meet");
+    await dialog.getByLabel("Title").fill("Meet at the old fire tower");
+    await ui.click("Save note");
+    assert.match(await ui.card(), /Meet at the old fire tower/);
+    await ui.click("Dismiss");
+    for (const when of ["at once", "after a reload"]) {
+      const long = difference(bare, await ui.mountain(`edited ${when}`));
+      assert.ok(long.wide > short.wide + 20, `${long.wide} px wide ${when}`);
+      assert.ok(Math.abs(long.x - at[0]) < 30, `${long.x} over ${at[0]}`);
+      if (when === "at once") await reload();
+    }
+
+    await ui.tap(onStake(at));
+    await ui.click("Delete");
+    await ui.click("Cancel");
+    assert.equal(await page.locator("#feature :focus").innerText(), "Delete");
+    assert.match(await ui.card(), /Meet at the old fire tower/);
+    await ui.click("Delete");
+    await ui.click("Confirm delete");
+    for (const when of ["at once", "after a reload"]) {
+      assert.equal(await ui.card(), "");
+      if (when === "at once")
+        assert.ok(await page.locator("#map:focus").count(), "keys still work");
+      const left = difference(bare, await ui.mountain(`deleted ${when}`));
+      assert.ok(left.n < 10, `${left.n} pixels are left ${when}`);
+      await ui.tap(onStake(at));
+      assert.doesNotMatch(await ui.card(), /fire tower/);
+      if (when === "at once") await reload();
+    }
+    assert.deepEqual(ui.errors, []);
+  });
+
+test("the flat map changes and removes the mark of a personal note", async (t) => {
+  const ui = await openPage(t, { width: 1100, height: 800 }),
+    { page, $ } = ui,
+    marks = $("#markers .userPin");
+  await ui.mount({ renderer: "2d" });
+  await ui.click("Drop personal note");
+  await page.mouse.click(550, 440);
+  await page.locator("#editor [name=title]").fill("Meet here");
+  await page.locator("#editor [name=body]").fill("At noon.");
+  await ui.click("Save note");
+  await ui.click("Edit");
+  await page.locator("#editor [name=title]").fill("Meet there");
+  await ui.click("Save note");
+  assert.deepEqual(await marks.allInnerTexts(), ["Meet there"]);
+  await ui.click("Delete");
+  await ui.click("Confirm delete");
+  assert.equal(await marks.count(), 0);
+  assert.equal(await ui.card(), "");
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a pinch on the name of a place zooms the map and not the page", async (t) => {
+  const ui = await openPage(t, PHONE),
+    { page, $ } = ui,
+    label = (name) => $("#labels > *").filter({ hasText: name }),
+    cdp = await page.context().newCDPSession(page);
+  await ui.mount({
+    views: [{ name: "High", target: [0, 500], eye: [0, 1500, 1500] }],
+    layers: { places: true },
+    places: {
+      lodges: [
+        { id: "south", name: "South Lodge", point: [0, 700] },
+        { id: "north", name: "North Lodge", point: [0, 350] },
+      ],
+      places: [],
+      buildings: [],
+    },
+  });
+  const middle = async (name) => {
+    assert.ok(await label(name).isVisible(), name);
+    const { x, y, width, height } = await label(name).boundingBox();
+    return [x + width / 2, y + height / 2];
+  };
+  const apart = async () => {
+    const [[a, b], [c, d]] = [
+      await middle("North Lodge"),
+      await middle("South Lodge"),
+    ];
+    return Math.hypot(a - c, b - d);
+  };
+  /** Moves two fingers apart, each along `way` from its own start. */
+  const pinch = async (starts, way) => {
+    const touch = (type, points) =>
+      cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: points.map(([x, y], id) => ({ id, x, y })),
+      });
+    await touch("touchStart", starts);
+    for (let d = 5; d <= 50; d += 5) {
+      const moved = starts.map(([x, y], i) => [
+        x + (i ? d : -d) * way[0],
+        y + (i ? d : -d) * way[1],
+      ]);
+      await touch("touchMove", moved);
+      await ui.settle();
+    }
+    await touch("touchEnd", []);
+    await ui.rest();
+  };
+  for (const where of ["both fingers on it", "one finger on it"]) {
+    await page.evaluate(() => map.camera(0));
+    await ui.rest();
+    const before = await apart(),
+      [x, y] = await middle("South Lodge");
+    if (where.startsWith("both"))
+      await pinch([[x - 20, y], [x + 20, y]], [1, 0]); // prettier-ignore
+    else await pinch([[x, y], [x, y + 100]], [0, 1]); // prettier-ignore
+    assert.equal(await page.evaluate(() => visualViewport.scale), 1, where);
+    const zoomed = (await apart()) / before;
+    assert.ok(zoomed > 1.4, `${where}: ${zoomed} times as far apart`);
+    assert.ok(await $("#lodge").isHidden(), `${where} opens nothing`);
+  }
+  // A finger that slides off a name turns the map, and one that shakes taps.
+  const slide = async (way) => {
+    const [x, y] = await middle("South Lodge");
+    for (const [type, d] of [
+      ["touchStart", 0],
+      ["touchMove", way / 2],
+      ["touchMove", way],
+      ["touchEnd"],
+    ])
+      await cdp.send("Input.dispatchTouchEvent", {
+        type,
+        touchPoints: d === undefined ? [] : [{ x: x + d, y }],
+      });
+    await ui.rest();
+  };
+  await page.evaluate(() => map.camera(0));
+  await ui.rest();
+  const ahead = await ui.mountain("before a slide");
+  await slide(60);
+  const turned = difference(ahead, await ui.mountain("after a slide"));
+  assert.ok(turned.n > 3000, `${turned.n} pixels changed`);
+  assert.ok(await $("#lodge").isHidden(), "a slide opens nothing");
+  await slide(12);
+  await $("#lodge").waitFor({ state: "visible" });
+  await ui.click("Close lodge");
+  await page.evaluate(() => map.camera(0));
+  await ui.rest();
+  await page.touchscreen.tap(...(await middle("South Lodge")));
+  await $("#lodge").waitFor({ state: "visible" });
+  assert.match(await $("#lodge").innerText(), /South Lodge/);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("no name shows for a place that the mountain hides", async (t) => {
   const ui = await openPage(t),
     lodge = (id, name, point) => ({ id, name, point }),

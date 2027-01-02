@@ -9,6 +9,7 @@ export const features = {
   wallride: "Wallride",
 };
 const freshness = { present: "Still here", reshaped: "Reshaped" };
+const ANONYMOUS = "Anonymous";
 const categories = ["tip", "access", "hazard", "closure", "backcountry"];
 function valid(n) {
   return (
@@ -46,43 +47,23 @@ const mk = (tag, text) => {
   e.textContent = text;
   return e;
 };
-async function copyNote(note, article, btn) {
-  const out =
-    article.querySelector("textarea") || document.createElement("textarea");
-  out.readOnly = true;
-  out.setAttribute("aria-label", "PR JSON");
-  out.value = JSON.stringify(note, null, 2);
-  article.append(out);
-  out.focus({ preventScroll: true });
-  out.select();
-  // The async clipboard is blocked in many frames, and the older command is
-  // missing in some browsers. The selected text is the last resort.
-  let copied = false;
-  try {
-    copied = document.execCommand("copy");
-  } catch {}
-  if (!copied)
-    copied = await navigator.clipboard
-      ?.writeText(out.value)
-      .then(() => true)
-      .catch(() => false);
-  btn.textContent = copied ? "Copied JSON ✓" : "Select all & copy below";
-  setTimeout(() => (btn.textContent = "Copy JSON for PR"), 2200);
-}
 export function notebook({ pack, ui, onSave }) {
   const { $ } = ui,
     curated = pack.notes,
     key = "open-ski-maps:" + pack.mountain.id + ":notes";
   let local = [],
-    storage;
+    storage,
+    kept = false; // Whether the browser has stored all of `local`.
+  const stored = () => {
+    const saved = JSON.parse(storage.getItem(key) || "[]");
+    return Array.isArray(saved) ? saved.filter(valid) : [];
+  };
   // Sandboxed frames refuse storage. Notes then last until the visitor leaves the map.
   try {
     storage = window.localStorage;
-    const saved = JSON.parse(storage.getItem(key) || "[]");
-    if (Array.isArray(saved)) local = saved.filter(valid);
-  } catch {
-    storage = null;
-  }
+    local = stored();
+    kept = true;
+  } catch {}
   const dialog = $("#editor"),
     form = dialog.querySelector("form");
   const notes = () => [
@@ -90,17 +71,27 @@ export function notebook({ pack, ui, onSave }) {
     ...curated.filter((n) => valid(n) && !local.some((l) => l.id === n.id)),
   ];
   /** Says on each of the visitor's own notes that nobody else can see it. */
-  const scope = () =>
-    "Private · this " + (storage ? "device" : "visit") + " only";
-  function save(note) {
-    local = [note, ...local.filter((n) => n.id !== note.id)];
-    if (storage)
-      try {
-        storage.setItem(key, JSON.stringify(local));
-      } catch {
-        storage = null;
-      }
+  const scope = () => "Private · this " + (kept ? "device" : "visit") + " only";
+  function change(edit) {
+    try {
+      // Another tab can have changed the notes of this map.
+      if (kept) local = stored();
+    } catch {}
+    local = edit(local);
+    try {
+      storage.setItem(key, JSON.stringify(local));
+      kept = true;
+    } catch {
+      kept = false;
+    }
   }
+  /** A new note comes first, and a changed one stays in its place. */
+  const save = (note) =>
+    change((all) =>
+      all.some((n) => n.id === note.id)
+        ? all.map((n) => (n.id === note.id ? note : n))
+        : [note, ...all],
+    );
   const pins = () =>
     notes()
       .filter((n) => n.targetType === "pin")
@@ -122,6 +113,47 @@ export function notebook({ pack, ui, onSave }) {
           }),
         };
       });
+  /** Show what note `id` about `f` says now. A deleted pin leaves no card. */
+  function changed(f, id) {
+    const now = f.type === "pin" ? pins().find((p) => p.id === id) : f;
+    onSave(now ?? f);
+    ui.notesChanged?.(!now);
+    // The card is new, so the keyboard needs a place on it, or else on the map.
+    const next = !now ? $("#map") : edits.get(id);
+    (next?.isConnected ? next : $(".beta button"))?.focus({
+      preventScroll: true,
+    });
+  }
+  /** The Edit button of each note on the card that shows. */
+  const edits = new Map();
+  /** Buttons to edit a note or, after a second press, delete it. */
+  function controls(f, n) {
+    const row = mk("div", "");
+    row.className = "own";
+    const button = (text, act) => {
+      const b = mk("button", text);
+      b.onclick = act;
+      return b;
+    };
+    const rest = (focus) => {
+      const remove = button("Delete", () => {
+        const cancel = button("Cancel", () => rest(true)),
+          sure = button("Confirm delete", () => {
+            change((all) => all.filter((l) => l.id !== n.id));
+            changed(f, n.id);
+          });
+        sure.className = "sure";
+        row.replaceChildren(cancel, sure);
+        cancel.focus({ preventScroll: true });
+      });
+      const edit = button("Edit", () => compose(f, n));
+      edits.set(n.id, edit);
+      row.replaceChildren(edit, remove);
+      if (focus) remove.focus({ preventScroll: true });
+    };
+    rest();
+    return row;
+  }
   function attach(host, f) {
     const t = target(f);
     const list = notes().filter(
@@ -174,23 +206,29 @@ export function notebook({ pack, ui, onSave }) {
               freshness: value,
               checkedAt: new Date().toISOString(),
             });
-            onSave(pins()[0]);
+            changed(f, n.id);
           };
           checks.append(b);
         }
         item.append(checks);
       }
-      if (mine) {
-        const copy = mk("button", "Copy JSON for PR");
-        copy.onclick = () => copyNote(n, item, copy);
-        item.append(copy);
-      }
+      if (mine) item.append(controls(f, n));
       group.append(item);
     }
     host.append(group);
   }
-  function compose(f) {
+  /** Write a note about `f`, or change the `old` one. */
+  function compose(f, old) {
     form.reset();
+    const fields = { ...old };
+    // What the type of a park feature filled in follows that type.
+    for (const name of ["title", "body"])
+      if (old?.feature && old[name] === features[old.feature])
+        fields[name] = "";
+    if (old?.author === ANONYMOUS) fields.author = "";
+    for (const input of form.elements)
+      if (fields[input.name] !== undefined) input.value = fields[input.name];
+    $("#noteHeading").textContent = (old ? "Edit" : "Add") + " personal note";
     const category = form.elements.namedItem("category"),
       option = category.querySelector('[value="park"]');
     option.disabled = option.hidden = f.type !== "pin";
@@ -209,11 +247,9 @@ export function notebook({ pack, ui, onSave }) {
     category.onchange();
     $("#target").textContent =
       f.type === "pin" ? f.coordinates.join(", ") : f.name || "Unnamed trail";
-    $("#storage").textContent =
-      (storage
-        ? "Saved privately on this device only."
-        : "Kept privately until you leave this map.") +
-      " Not published unless you share it with Copy JSON for PR.";
+    $("#storage").textContent = kept
+      ? "Saved privately on this device only."
+      : "Kept privately until you leave this map.";
     $("#refused").textContent = "";
     form.onsubmit = (e) => {
       e.preventDefault();
@@ -224,6 +260,7 @@ export function notebook({ pack, ui, onSave }) {
         park = data.category === "park";
       const n = {
         id:
+          old?.id ||
           crypto.randomUUID?.() ||
           Array.from(crypto.getRandomValues(new Uint32Array(4))).join("-"),
         ...target(f),
@@ -233,10 +270,11 @@ export function notebook({ pack, ui, onSave }) {
         ...(park && {
           feature: data.feature,
           freshness: data.freshness,
-          checkedAt: now,
+          // Other changes do not mean that anyone looked at it again.
+          checkedAt: data.freshness === old?.freshness ? old.checkedAt : now,
         }),
-        author: data.author || "Anonymous",
-        createdAt: now,
+        author: data.author || ANONYMOUS,
+        createdAt: old?.createdAt ?? now,
       };
       if (!valid(n)) {
         $("#refused").textContent = "Enter a title and a note.";
@@ -244,7 +282,7 @@ export function notebook({ pack, ui, onSave }) {
       }
       save(n);
       dialog.close();
-      onSave(f.type === "pin" ? pins()[0] : f);
+      changed(f, n.id);
     };
     dialog.showModal();
   }
