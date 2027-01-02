@@ -75,6 +75,10 @@ export const grainParsGLSL = `
  const vec2 wind=vec2(.83,.56);
  vec2 downwind(vec2 v){return vec2(dot(v,wind),dot(v,vec2(-wind.y,wind.x)));}
 `;
+// How rough close snow is as a mirror, and how much of the light ice mirrors when
+// seen straight on.
+const ROUGH = 0.62,
+  ICE = 0.018;
 /**
  * Reads both sizes. Small shapes fade by themselves before a pixel holds them.
  *
@@ -98,17 +102,22 @@ export const grainGLSL = (map, level, streamed) => `
 ${streamed} // What shines toward the eye: wet snow in rain, and else the sun on snow and on
  // single crystals. Each flashes from some sides only, and stands still while the
  // eye does. Crystals go before they would be as large as several pixels.
- vec3 eyeward=normalize(vViewPosition);
- float shine;
- if(rainAmount>0.){
-  shine=1.-abs(dot(eyeward,normal));
-  shine*=shine*shine;
- }else{
-  float flash=abs(2.*fract(7.*grain.a+5.*swell.a+dot(normalize(cameraPosition-loc),vec3(31.,23.,17.)))-1.);
+ vec3 eyeward=normalize(cameraPosition-loc);
+ // Along the ground, snow mirrors the bright sky over the horizon.
+ float graze=1.-clamp(dot(up,eyeward),0.,1.),shine;
+ graze*=graze;graze*=graze;
+ if(rainAmount>0.)shine=graze;
+ else{
+  float flash=abs(2.*fract(7.*grain.a+5.*swell.a+dot(eyeward,vec3(31.,23.,17.)))-1.);
   flash*=flash;
-  shine=max(dot(normal,normalize(eyeward+directionalLights[0].direction)),0.);
-  shine*=shine;shine*=shine;shine*=shine;
-  shine=sun*(1.-beside)*(.09*shine*(1.-smoothstep(.8,2.4,pixel))+clamp(22.*grain.b-21.,0.,1.)*flash*flash*(1.2+3.*shine)*smoothstep(.015,.035,pixel));
+  // Rough ice, whose faces lean as the wind left them. It throws light on toward
+  // whoever looks against a low sun, and very little of it back.
+  vec3 middle=normalize(eyeward+toSun);
+  float upright=clamp(dot(up,middle)-dot(lean,downwind(middle.xz)),0.,1.),around=1.-dot(eyeward,middle),spread=1.-${(1 - ROUGH ** 4).toFixed(4)}*upright*upright;
+  float mirrored=around*around;
+  mirrored*=mirrored*around;
+  shine=${(0.25 * (ROUGH ** 2 + 1) * ROUGH ** 4).toFixed(4)}*(${ICE}+${1 - ICE}*mirrored)/(spread*spread);
+  shine=sun*(1.-beside)*(shine+clamp(22.*grain.b-21.,0.,1.)*flash*flash*(1.2+3.*shine)*smoothstep(.015,.035,pixel));
  }
 `;
 
@@ -151,5 +160,9 @@ export const driftGLSL = `
  // Crests in the shade catch the sky, and turn to the color of the sun only where
  // it reaches them. Mixing the two outright would be gray.
  tone+=clamp(ripple*.6,0.,.5)*mix(shade*vec3(.5,.62,.5),(snow-shade)*.5,smoothstep(.05,.7,sun+ripple*.3));
- if(rainAmount==0.)tone+=(1.-timber)*shine*vec3(1.,.95,.86);
+ if(rainAmount==0.){
+  // What is mirrored does not enter the snow, so it replaces light and adds none.
+  tone=mix(tone,haze,(1.-timber)*.3*graze*(1.-shine));
+  tone+=(1.-timber)*shine*(1.+groomed*4.*pattern)*(1.2*snow-.25*tone);
+ }
 `;

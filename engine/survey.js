@@ -476,7 +476,7 @@ export function survey(
  vec3 stone=normalize(mix(up,leaning(textureLod(tiltMap,tiltAt,2.).rg),known));
  even=mix(even,leaning(textureLod(tiltMap,tiltAt,4.).rg),known);
  up=normalize(mix(up,leaning(texture2D(tiltMap,tiltAt).rg),known));
- normal=normalize((viewMatrix*vec4(up,0.)).xyz);
+ normal=(viewMatrix*vec4(up,0.)).xyz;
 `,
     /** Adds what the survey found to the shapes that the wind made. */
     driftGLSL: `

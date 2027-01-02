@@ -103,12 +103,19 @@ const turnedGLSL = `
 const lookGLSL = `
  uniform vec4 frame;
  uniform float cloudiness,styleId,deck,hazeAmount,veilAmount,grey;
+ // From high up, distances count less, and so do the clouds below.
+ uniform vec2 aloft;
  uniform vec3 ${COLORS};
 `;
 const placeGLSL = `
  // 0 at the resort base and 1 at its summit.
  float level=(elev-frame.z)/frame.w;
- float patchy=.05*sin(loc.x*.017+sin(loc.z*.027))+.035*cos(loc.z*.051+sin(loc.x*.04));
+`;
+// Broad patches, a little brighter or darker than others. The ground has them in a
+// texture, which costs a phone a tenth of working them out.
+const patchyGLSL = ` float patchy=.05*sin(loc.x*.017+sin(loc.z*.027))+.035*cos(loc.z*.051+sin(loc.x*.04));
+`,
+  patchyMapGLSL = ` float patchy=shaped*.16*(texture(grainMap,vec3(loc.xz/870.,0.)).a-.50196);
 `;
 // Haze, clouds and fog between the eye and `tone`.
 const airGLSL = `
@@ -116,7 +123,7 @@ const airGLSL = `
  tone=mix(tone,mid,hazeAmount*clamp((dist-1150.)/4500.,0.,.66)*(.36+.41*low));
  float fog=smoothstep(3300.,15600.,dist+low*650.);
  tone=mix(tone,haze,hazeAmount*fog*.77);
- float cloud=deck*mix(1.,.38,smoothstep(2600.,5000.,cameraPosition.y))*(1.-smoothstep(0.,.13,abs(level-.6+.028*sin(loc.x*.007+loc.z*.004))))*smoothstep(500.,4200.,dist);
+ float cloud=deck*aloft.y*(1.-smoothstep(0.,.13,abs(level-.6+.028*sin(loc.x*.007+loc.z*.004))))*smoothstep(500.,4200.,dist);
  tone=mix(tone,night?mid:grey>0.?haze:vec3(.77,.61,.87),cloud*.69);
  tone=mix(tone,haze,cloudiness*smoothstep(650.,8000.,dist)*.68);
  if(veilAmount>0.){
@@ -162,6 +169,21 @@ const coverMaps = ({ kind, size, data, half }) =>
         plainMap(half, size / 2),
       ]
     : [plainMap(data, size), null];
+/** The light of `skylight`. A lost context sends it again. */
+const skyMap = ({ data, size }) =>
+  Object.assign(new T.DataTexture(data, size, size, T.RGBAFormat), {
+    minFilter: T.LinearFilter,
+    magFilter: T.LinearFilter,
+    needsUpdate: true,
+  });
+// The light of the sky and of sunlit ground around a place, which counts most
+// where the sun does not reach. It is the same for snow, rock and woods, because
+// `tone` already holds how much of it each sends on.
+const skyGLSL = ({ size, step }, extent) => `
+ vec4 around=texture2D(skyMap,uv0*${(extent / (size * step)).toFixed(6)}+${(0.5 / size).toFixed(6)});
+ float bounced=max(0.,dot(around.gba,fromSun.xyz)+fromSun.w);
+ tone*=mix(vec3(1.),1.-1.25*(1.-around.r)+bounced*bounce,1.-.75*sun);
+`;
 const createCanvas = () => document.createElement("canvas");
 const litMap = (levels) => {
   const [{ data, width, height }] = levels,
@@ -290,9 +312,15 @@ export function landscape(scene, pack, land, gl, sun, look) {
     reliefMap: { value: relief },
     toSun: { value: new T.Vector3(0, 1, 0) },
     lowSun: { value: new T.Vector3(0, 1, 0) },
+    skyMap: { value: skyMap(land.skylight) },
+    // The sun as `skyMap` counts directions, and what its light on snow around adds
+    // to each color in the shade.
+    fromSun: { value: new T.Vector4(1, 0, 0, 0) },
+    bounce: { value: new T.Vector3() },
     bareFrom: { value: new T.Vector4() },
     bareLeast: { value: 1 },
     styleId: { value: 0 },
+    aloft: { value: new T.Vector2(1, 1) },
     treesOn: { value: 1 },
     trailsOn: { value: 1 },
     steepOn: { value: 0 },
@@ -369,7 +397,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
  uniform vec2 contour;
  uniform float treesOn,trailsOn,steepOn,contoursOn,rainAmount;
  // Toward the sun, and toward one that stands low in the same direction.
- uniform vec3 toSun,lowSun;
+ uniform vec3 toSun,lowSun,bounce; uniform vec4 fromSun; uniform sampler2D skyMap;
  // Red refines the forest in alpha.
  vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
  // Red is the forest. Green is water above its middle and a lit road below, and
@@ -395,7 +423,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
             : s.fragmentShader,
           "#include <opaque_fragment>",
           `
- float dist=length(vViewPosition)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
+ float dist=length(vViewPosition)*aloft.x;
  vec2 uv0=loc.xz/frame.x+.5;
  float shadow=clamp(reflectedLight.directDiffuse.r,0.,1.);
  float sun=smoothstep(.01,.85,shadow)*.65+shadow*.35;
@@ -411,7 +439,7 @@ ${readMask(maskKind, maskSize)}`
 ${kind === "tree-steep" ? " vec4 share; uvec4 cells=nearby(uv0,share);" : ""}
 ${kind === "tree-steep" ? " vec3 steep=warnings(cells,share);" : ""}
 ${warns ? " vec2 danger=steep.rg*steepOn;" : ""}
-${placeGLSL} bool night=styleId==3.;
+${placeGLSL}${near ? patchyMapGLSL : patchyGLSL} bool night=styleId==3.;
  vec3 tone=mix(shade,snow,sun);
  
  ${
@@ -444,6 +472,7 @@ ${driftGLSL}
  }
 ${ribsGLSL}
  tone=mix(tone,rock.rgb,rock.a);
+${skyGLSL(land.skylight, extent)}
  `
      : tree
        ? `
@@ -531,8 +560,8 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
     sun,
     pars: `${lookGLSL} uniform sampler2D lights; uniform float trailsOn; uniform vec2 contour;
  ${navigation ? "uniform sampler2D wayMap; uniform float zonesOn;" : ""}`,
-    air: `${placeGLSL}
- float dist=length(eyeward)*mix(1.,.42,smoothstep(2800.,6800.,cameraPosition.y));
+    air: `${placeGLSL}${patchyGLSL}
+ float dist=length(eyeward)*aloft.x;
  vec2 uv0=loc.xz/frame.x+.5;
 ${airGLSL}${navigation ? zonesGLSL : ""}
 ${lampsGLSL}
@@ -568,6 +597,7 @@ ${contourGLSL}`,
         ways,
         relief,
         uniforms.noiseMap.value,
+        uniforms.skyMap.value,
         plain,
         cut,
         shadow,
@@ -581,6 +611,12 @@ ${contourGLSL}`,
         item?.dispose();
     },
     detail(cam, focus, pushed) {
+      const { y } = cam.position,
+        { smoothstep } = T.MathUtils;
+      uniforms.aloft.value.set(
+        1 - 0.58 * smoothstep(y, 2800, 6800),
+        1 - 0.62 * smoothstep(y, 2600, 5000),
+      );
       snow.focus(cam.position, focus);
       shapes.follow(cam.position.distanceTo(focus) - pushed);
       stand.thin(cam.position, focus, pushed, cam);
@@ -598,9 +634,10 @@ ${contourGLSL}`,
     },
     /** Light what three.js does not light itself. Goes after the sun has moved. */
     light() {
-      const { toSun, lowSun } = uniforms,
+      const { toSun, lowSun, fromSun } = uniforms,
         { x, y, z } = toSun.value.copy(sun.position).normalize();
       lowSun.value.set(x, 0.1 * y, z).normalize();
+      fromSun.value.set(y, x, z, (-128 / 255) * (x + z));
       rivers.light();
     },
     update(state) {
@@ -654,6 +691,13 @@ ${contourGLSL}`,
         ? (state.treeline ?? 0)
         : 0;
       const colors = groundColors(light, state.sky);
+      // Clouds spread the light of the sun over the whole sky.
+      const direct = diffuse ? 0.3 : 1 - Math.min(1, 2 * state.sky.cloudiness);
+      uniforms.bounce.value.fromArray(
+        colors.snow.map(
+          (v, i) => Math.max(0, v / colors.shade[i] - 0.5) * direct,
+        ),
+      );
       // Corduroy is as clear in soft light as in the sun.
       snow.tone(diffuse ? groundColors(1, {}) : colors, light === 3);
       for (const name of COLORS)

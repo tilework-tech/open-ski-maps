@@ -5008,6 +5008,34 @@ test("a groomed run is skied out through the day, first in its middle, until mac
   assert.deepEqual(ui.errors, []);
 });
 
+test("corduroy has fine grooves close up", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    shot = await mountRun(ui, [35, 300]);
+  await ui.set({ time: "Morning" });
+  /** How often a line down the picture turns from brighter to darker or back. */
+  const turns = ({ data, width }) => {
+    let count = 0;
+    for (let x = 300; x < 600; x += 10) {
+      let [low, high, up] = [255, 0, null];
+      for (let y = 150; y < 450; y++) {
+        const v = data[4 * (y * width + x)];
+        low = Math.min(low, v);
+        high = Math.max(high, v);
+        if (up !== true && v > low + 5)
+          [up, high, count] = [true, v, count + 1];
+        else if (up !== false && v < high - 5)
+          [up, low, count] = [false, v, count + 1];
+      }
+    }
+    return count / 30;
+  };
+  const [groomed, bare] = [turns(await shot(0, true)), turns(await shot(0, false))], // prettier-ignore
+    far = await shot(1, true);
+  t.diagnostic(JSON.stringify({ groomed, bare, far: turns(far) }));
+  assert.ok(groomed > 24, groomed + " edges of grooves");
+  assert.deepEqual(ui.errors, []);
+});
+
 test("a few stray trees leave corduroy whole", async (t) => {
   const seen = [];
   for (const stray of [false, true]) {
@@ -6913,10 +6941,16 @@ test("a cliff far away has beds of rock, and no pattern that repeats", async (t)
     }
     return both / own;
   };
-  const most = Math.max(
-      ...Array.from({ length: 180 }, (_, k) => alike(k + 12)),
-    ),
-    beds = spread(rows.map(mean)) / spread(columns);
+  // Beds are long, so a picture is like itself for a while. It repeats where it
+  // becomes more alike again farther on.
+  let most = 0,
+    least = 1;
+  for (let step = 1; step < 200; step++) {
+    const now = alike(step);
+    least = Math.min(least, now);
+    most = Math.max(most, now - least);
+  }
+  const beds = spread(rows.map(mean)) / spread(columns);
   t.diagnostic(JSON.stringify({ most, beds, dark }));
   assert.ok(most < 0.25, "it repeats: " + most);
   assert.ok(beds > 1.5, "rows differ more than columns: " + beds);

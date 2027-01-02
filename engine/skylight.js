@@ -192,10 +192,11 @@ export function skylight(pack, densities) {
   const data = new Uint8ClampedArray(4 * count);
   for (let k = 0, at = 0; k < count; k++, at += 5) {
     // Ground around that is lit alike passes the light on again and again.
-    data[4 * k] = (255 * (1 - found[at])) / (1 - found[at + 1]);
-    data[4 * k + 1] = 255 * found[at + 2];
-    data[4 * k + 2] = 128 + 255 * found[at + 3];
-    data[4 * k + 3] = 128 + 255 * found[at + 4];
+    const all = 255 / (1 - found[at + 1]);
+    data[4 * k] = all * (1 - found[at]);
+    data[4 * k + 1] = all * found[at + 2];
+    data[4 * k + 2] = 128 + all * found[at + 3];
+    data[4 * k + 3] = 128 + all * found[at + 4];
   }
   return { data: new Uint8Array(data.buffer), size: side, step };
 }
