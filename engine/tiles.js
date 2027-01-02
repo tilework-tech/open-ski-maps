@@ -27,7 +27,8 @@ const BINS = 4096,
  * largest triangles span `root` cells, a power of two, and no side crosses from one
  * tile into the next. `unit` is the size of a step of `heights`. `weigh(k, error)`
  * says how much an error at place `k` counts, and never more than in full. Only
- * where `strict` is 1, it counts `STRICT` times.
+ * where `strict` is 1, it counts `STRICT` times. Squares between such places keep
+ * the side that larger triangles have there.
  */
 export function cut({
   heights,
@@ -62,6 +63,11 @@ export function cut({
         d = heights[k + size + 1],
         off = Math.abs(a + d - b - c);
       if (off < slight / 2) continue;
+      if (
+        strict &&
+        strict[k] & strict[k + 1] & strict[k + size] & strict[k + size + 1]
+      )
+        continue;
       const falls = Math.abs(
           heights[k - size - 1] - a - d + heights[k + 2 * size + 2],
         ),
