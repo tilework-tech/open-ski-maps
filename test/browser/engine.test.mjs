@@ -5320,6 +5320,105 @@ test("the forest floor fades into the snow and is never black, in every texture 
   }
 });
 
+test("close trees show needles, snow or sky between their boughs, and no bare black side", async (t) => {
+  const size = { width: 900, height: 600 };
+  /** How much of `shot` differs from `empty`, and how much of that is bare and dark. */
+  const bare = (shot, empty) => {
+    const { width, height } = size,
+      solid = new Uint32Array((width + 1) * (height + 1)),
+      // Smooth light may still vary a little over a side without any picture.
+      like = (a, b) =>
+        [0, 1, 2].every(
+          (k) => Math.abs(shot.data[a + k] - shot.data[b + k]) < 3,
+        );
+    let trees = 0;
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const at = 4 * (y * width + x),
+          tree = [0, 1, 2].some(
+            (k) => Math.abs(shot.data[at + k] - empty.data[at + k]) > 3,
+          ),
+          dark = shot.data[at + 1] < 60;
+        if (tree) trees++;
+        const plain =
+          tree &&
+          dark &&
+          x > 0 &&
+          y > 0 &&
+          like(at, at - 4) &&
+          like(at, at - 4 * width);
+        const k = (y + 1) * (width + 1) + x + 1;
+        solid[k] =
+          plain + solid[k - 1] + solid[k - width - 1] - solid[k - width - 2];
+      }
+    // Needles leave dark specks. Only squares of 9 by 9 pixels count.
+    let squares = 0;
+    for (let y = 9; y <= height; y++)
+      for (let x = 9; x <= width; x++) {
+        const k = y * (width + 1) + x,
+          up = k - 9 * (width + 1);
+        if (solid[k] - solid[k - 9] - solid[up] + solid[up - 9] === 81)
+          squares++;
+      }
+    return { trees, squares };
+  };
+  for (const eye of [
+    [60, 46, -30],
+    [-52, 38, -44],
+    [8, 60, 62],
+  ]) {
+    const ui = await openPage(t, size);
+    await ui.page.evaluate(() => {
+      window.scenes = [];
+      window.__THREE_DEVTOOLS__ = new EventTarget();
+      window.__THREE_DEVTOOLS__.addEventListener("observe", ({ detail }) => {
+        if (detail.isScene) window.scenes.push(detail);
+      });
+    });
+    await mountGround(ui, {
+      ground: (x) => 600 + 0.1 * x,
+      trees: () => 1,
+      eye,
+    });
+    /** A picture of one kind of close tree alone, or of nothing. */
+    const only = async (kind) => {
+      const kinds = await ui.page.evaluate((kind) => {
+        let n = 0;
+        for (const scene of window.scenes) {
+          // Nothing on a tree has this color, so no side can hide before it.
+          if (scene.getObjectByName("Snow boughs"))
+            scene.background = new THREE.Color(1, 0, 1);
+          scene.traverse((o) => {
+            if (!o.isMesh && !o.isPoints && !o.isLine) return;
+            const close = o.name === "Snow boughs" && n++ === kind;
+            // The plain trees still cast the shade that the close ones stand in.
+            if (o.castShadow && o.geometry.isInstancedBufferGeometry)
+              o.material.colorWrite = o.material.depthWrite = false;
+            else o.layers[close ? "enable" : "disable"](0);
+          });
+        }
+        return n;
+      }, kind);
+      assert.equal(kinds, 2, "conifers and birches");
+      // Any change draws the map again.
+      for (const time of ["Golden Hour", "Midday"]) await ui.set({ time });
+      await ui.frames();
+      return ui.shot(`close trees ${kind} from ${eye}`);
+    };
+    const empty = await only(-1);
+    for (const [kind, name] of ["conifers", "birches"].entries()) {
+      const { trees, squares } = bare(await only(kind), empty);
+      t.diagnostic(JSON.stringify({ name, eye, trees, squares }));
+      assert.ok(trees > 10000, `${trees} pixels of ${name} from ${eye}`);
+      assert.ok(
+        squares < trees * 0.002,
+        `${squares} of ${trees} pixels of ${name} from ${eye} lie on a bare dark side`,
+      );
+    }
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
 test("snow glints from close by, rests with the eye and flashes from other sides", async (t) => {
   const ui = await openPage(t, { width: 900, height: 600 }),
     shot = await mountRun(ui, [60, 60, 900], { turns: [0, 3, 0] });
