@@ -23,6 +23,8 @@ export const STEPS = 15;
  */
 const CORNERS = 130000,
   SHARE = 0.1;
+/** Up to this size, in places along a side, the largest triangles can be small. */
+const ROOMY = 801;
 /** Most maps then come this close to all heights, in display meters. */
 const CLOSE = 0.8;
 /** The same for the mountains around it, where errors shrink with the distance. */
@@ -120,46 +122,72 @@ function reliefPixels({ flags, dem, demScale, size, spacing }, { nx, ny, nz }) {
   return out;
 }
 
-/** Half the width of a road with its banks, in meters. */
-const ROAD = 8;
+/** How far roads and streams reach to each side of their line, in meters. */
+const BANK = 10;
 /**
- * The elevation with its roads graded, and where that is. Roads are drawn on even
- * cells of 20 m, so the ground takes that shape under them.
+ * Streams are drawn closer to the eye, so this much ground over them does not hide
+ * them, and they may hang this high over a gully. Both are in display meters.
  */
-function grade({ dem, size, spacing, radius, roads }) {
+const OVER = 2,
+  UNDER = 5;
+/**
+ * The elevation with its roads and streams graded, and in `graded` where it has to
+ * be exact. Both are drawn on even cells of 20 m, from every second height, so the
+ * ground takes that shape under roads, and under streams where it differs much.
+ */
+function grade({ dem, demScale, size, spacing, radius, roads, water }) {
   const heights = dem.slice(),
     graded = new Uint8Array(dem.length),
     wide = 2 * spacing,
-    cells = (size - 1) / 2;
-  const level = (k, a, b) => {
-    heights[k] = (dem[a] + dem[b] + 1) >> 1;
-    graded[k] = 1;
+    cells = (size - 1) / 2,
+    seen = new Uint8Array(cells * cells),
+    [over, under] = [OVER, -UNDER].map((v) => (2 * v) / (demScale * EXAGGERATION)); // prettier-ignore
+  const far = (k, a, b) => {
+    const off = 2 * dem[k] - dem[a] - dem[b];
+    return off > over || off < under;
   };
-  const flatten = (i, j) => {
+  const level = (k, a, b) => (heights[k] = (dem[a] + dem[b] + 1) >> 1);
+  const flatten = (i, j, road) => {
     if (i < 0 || j < 0 || i >= cells || j >= cells) return;
+    const done = road ? 2 : 1;
+    if (seen[j * cells + i] >= done) return;
+    seen[j * cells + i] = done;
     const nw = 2 * (j * size + i),
       ne = nw + 2,
       sw = nw + 2 * size,
       se = sw + 2;
+    if (
+      !road &&
+      !far(nw + 1, nw, ne) &&
+      !far(nw + size, nw, sw) &&
+      !far(nw + size + 1, ne, sw) &&
+      !far(ne + size, ne, se) &&
+      !far(sw + 1, sw, se)
+    )
+      return;
     level(nw + 1, nw, ne);
     level(nw + size, nw, sw);
     level(nw + size + 1, ne, sw);
     level(ne + size, ne, se);
     level(sw + 1, sw, se);
-    for (const k of [nw, ne, sw, se]) graded[k] = 1;
+    if (road) for (let k = nw; k <= sw; k += size) graded.fill(1, k, k + 3);
   };
-  for (const { path } of roads)
+  const along = (path, road) => {
     for (let n = 1; n < path.length; n++) {
       const [[x, z], [u, v]] = [path[n - 1], path[n]],
-        steps = Math.ceil((2 * Math.hypot(u - x, v - z)) / ROAD) || 1;
+        steps = Math.ceil(Math.hypot(u - x, v - z) / spacing) || 1;
       for (let s = 0; s <= steps; s++)
-        for (const a of [-ROAD, ROAD])
-          for (const b of [-ROAD, ROAD])
+        for (const a of [-BANK, BANK])
+          for (const b of [-BANK, BANK])
             flatten(
-              Math.floor((x + ((u - x) * s) / steps + a + radius) / wide),
-              Math.floor((z + ((v - z) * s) / steps + b + radius) / wide),
+              Math.floor((x + ((u - x) * s) / steps + radius + a) / wide),
+              Math.floor((z + ((v - z) * s) / steps + radius + b) / wide),
+              road,
             );
     }
+  };
+  for (const { path, underground } of water) if (!underground) along(path, false); // prettier-ignore
+  for (const { path } of roads) along(path, true);
   return { heights, graded };
 }
 
@@ -171,8 +199,9 @@ function grade({ dem, size, spacing, radius, roads }) {
 export function shapeGround(pack) {
   const { size, dem, demScale, datum, spacing, detail } = pack,
     unit = demScale * EXAGGERATION,
-    // Where streamed ground takes over, a large triangle would reach too far.
-    root = detail ? 4 : 8,
+    // Triangles of 80 m save much on large maps. Where streamed ground takes over,
+    // they would reach too far.
+    root = detail || size <= ROOMY ? 4 : 8,
     { heights, graded } = grade(pack),
     mesh = cut({
       heights,

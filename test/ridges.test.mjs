@@ -220,9 +220,26 @@ for (const slug of steep.filter((name) => slugs.includes(name)))
     fill(grids);
     const surface = drawnGround(pack),
       { dem, size, spacing, radius, demScale, datum } = pack;
+    // Under roads and streams the ground is graded.
+    const graded = new Set();
+    for (const { path } of [...pack.roads, ...pack.water])
+      path.slice(1).forEach(([x, z], n) => {
+        const [u, v] = path[n],
+          steps = Math.ceil(Math.hypot(x - u, z - v) / 10) || 1;
+        for (let s = 0; s <= steps; s++)
+          for (let b = -3; b <= 3; b++)
+            for (let a = -3; a <= 3; a++)
+              graded.add(
+                (Math.round((v + ((z - v) * s) / steps + radius) / 10) + b) *
+                  size +
+                  Math.round((u + ((x - u) * s) / steps + radius) / 10) +
+                  a,
+              );
+      });
     const off = [];
     for (let j = 1; j < size; j += 2)
       for (let i = 1; i < size; i += 2) {
+        if (graded.has(j * size + i)) continue;
         // These heights were left out when the mesh had cells of 20 m.
         const real = (dem[j * size + i] * demScale - datum) * EXAGGERATION;
         off.push(

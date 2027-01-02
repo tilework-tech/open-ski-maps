@@ -70,8 +70,18 @@ function whole(data, width, format, type) {
   return texture;
 }
 
+/** Heights of the drawn ground at the corners of its mesh. */
+function levels({ dem, size }) {
+  const side = (size - 1) / 2 + 1,
+    data = new Uint16Array(side * side);
+  for (let j = 0, k = 0; j < side; j++)
+    for (let i = 0, from = j * 2 * size; i < side; i++, from += 2)
+      data[k++] = dem[from];
+  return whole(data, side, T.RedIntegerFormat, T.UnsignedShortType);
+}
+
 const vertexShader = (pack, fine, texels) => `
- uniform highp usampler2D drawnMap,reliefMap;
+ uniform highp usampler2D levelMap,reliefMap;
  uniform mat4 sunView;
  uniform float focal,steepOn,layer;
  uniform highp isampler2D pieceMap;
@@ -87,30 +97,24 @@ const vertexShader = (pack, fine, texels) => `
  ${texels > 2 ? "varying vec4 bed; varying vec2 athwart; flat varying float look;" : ""}
  #include <fog_pars_vertex>
  ${fine ? fine.riseGLSL : ""}
- // The drawn ground, as \`drawnLevels\` describes it.
- uint drawnAt(ivec2 node){return texelFetch(drawnMap,clamp(node,ivec2(0),ivec2(${pack.size - 1})),0).r;}
  float levelAt(ivec2 node){
-  return float(drawnAt(node)>>1)*${pack.drawn.rise[0].toExponential(8)}+${pack.drawn.rise[1].toExponential(8)};
+  return (float(texelFetch(levelMap,clamp(node,ivec2(0),ivec2(${(pack.size - 1) / 2})),0).r)*${pack.demScale.toFixed(6)}-${pack.datum.toFixed(3)})*${EXAGGERATION.toFixed(2)};
  }
- // The height on the same triangles as the drawn ground, from their corners. The
- // last number in f is 1 where the first and last corner share a side.
- vec4 corners(vec2 at,out vec3 f){
-  vec2 spotted=(at+${pack.radius}.)/${pack.spacing.toFixed(1)};
+ // The height on the same triangles as the drawn ground, from their corners.
+ vec4 corners(vec2 at,out vec2 f){
+  vec2 spotted=(at+${pack.radius}.)/${(2 * pack.spacing).toFixed(1)};
   ivec2 node=ivec2(floor(spotted));
-  f=vec3(fract(spotted),float(drawnAt(node)&1u));
+  f=fract(spotted);
   return vec4(levelAt(node),levelAt(node+ivec2(1,0)),levelAt(node+ivec2(0,1)),levelAt(node+1));
  }
- float between(vec4 c,vec3 f){
-  if(f.z>.5)return f.x>f.y
-   ?c.x*(1.-f.x)+c.y*(f.x-f.y)+c.w*f.y
-   :c.x*(1.-f.y)+c.z*(f.y-f.x)+c.w*f.x;
+ float between(vec4 c,vec2 f){
   return f.x+f.y<1.
    ?c.x*(1.-f.x-f.y)+c.y*f.x+c.z*f.y
    :c.w*(f.x+f.y-1.)+c.y*(1.-f.y)+c.z*(1.-f.x);
  }
  // The size of a pixel at a place, in meters.
  float pixelAt(vec2 at){
-  return distance(cameraPosition,vec3(at.x,levelAt(ivec2((at+${pack.radius}.)/${pack.spacing.toFixed(1)})),at.y))/focal;
+  return distance(cameraPosition,vec3(at.x,levelAt(ivec2((at+${pack.radius}.)/${(2 * pack.spacing).toFixed(1)})),at.y))/focal;
  }
  vec2 aim(float angle){return vec2(cos(angle),sin(angle));}
  void main(){
@@ -149,12 +153,12 @@ const vertexShader = (pack, fine, texels) => `
    part=kind==${PIECE.intoA}?1.-along:kind==${PIECE.intoB}?along:0.;
   }
   // The height on the drawn ground, and how it leans.
-  vec3 f;
+  vec2 f;
   vec4 c=corners(at,f);
   float nw=c.x,ne=c.y,sw=c.z,se=c.w;
   loc=vec3(at.x,between(c,f),at.y);
   ${texels > 2 ? sunk : ""}
-  slopeSun=max(0.,dot(normalize(vec3(nw+sw-ne-se,${2 * pack.spacing}.,nw+ne-sw-se)),toSun));
+  slopeSun=max(0.,dot(normalize(vec3(nw+sw-ne-se,${4 * pack.spacing}.,nw+ne-sw-se)),toSun));
   ${fine ? "loc.y+=rise(at);" : ""}
   // Warnings about steep ground stay on top of a stream.
   uint flags=texelFetch(reliefMap,ivec2(clamp((at/${(2 * pack.radius).toFixed(1)}+.5)*${pack.size - 1}.+.5,0.,${pack.size - 1}.)),0).r;
@@ -198,7 +202,7 @@ const sunk = `
   else if(kind==${PIECE.shore})
    bed.y=clamp(loc.y-mix(more.x,more.y,along)*.125,0.,${SHORE_WALL}.)+${SUNK};
   else{
-   vec3 g;
+   vec2 g;
    vec4 middle=corners(mix(a,b,along),g);
    bed.y=max(.2,loc.y-between(middle,g)+bed.y);
   }
@@ -371,12 +375,7 @@ const ripplesGLSL = (common, rich) => `
 export function water(pack, made, { uniforms, fine, sun, pars, air }) {
   const { radius } = pack,
     rich = made.texels > 2,
-    heights = whole(
-      pack.drawn.levels,
-      pack.size,
-      T.RedIntegerFormat,
-      T.UnsignedShortType,
-    ),
+    heights = levels(pack),
     pieces = whole(
       made.pieces,
       made.texels * ROW,
@@ -391,7 +390,7 @@ export function water(pack, made, { uniforms, fine, sun, pars, air }) {
         ? { liftMap: fine.uniforms.liftMap, disc: fine.uniforms.disc }
         : {}),
       ...T.UniformsUtils.clone(T.UniformsLib.fog),
-      drawnMap: { value: heights },
+      levelMap: { value: heights },
       pieceMap: { value: pieces },
       sunView: { value: sun.shadow.matrix },
       focal: { value: 1000 },
