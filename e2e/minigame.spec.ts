@@ -1,7 +1,9 @@
 import { expect, test } from '@playwright/test'
 
 test('drop in, carve, switch views and return to the mountain', async ({ page, isMobile }) => {
-  test.setTimeout(150000)
+  // Software WebGL draws a new frame for every input, including both entries.
+  test.setTimeout(360000)
+  if (!isMobile) await page.setViewportSize({ width: 1024, height: 640 })
   const errors: string[] = []
   const requests: string[] = []
   page.on('pageerror', (e) => errors.push(e.message))
