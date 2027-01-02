@@ -5,6 +5,7 @@
 // ONLY=peak,floor  DEVICE=desktop,mobile  TIMES=Midday,Night,10:15
 // A time of the clock is one of the previous day.
 // TEXTURES=bc7,eac,plain chooses how the device holds the ground mask.
+// WEATHER=Clear,Fog,Snow,off chooses the weather, and off hides that layer.
 // SNOW=usual,8,130 reports a depth in inches, and usual none. RUNS=1 shows runs.
 // OUT=.bench/close-up. SCENES=file.json replaces the list below.
 import fs from "node:fs";
@@ -67,11 +68,14 @@ async function visit(engine, id, kind, slug, names) {
   await page.waitForFunction(() => window.bench?.ready);
   for (const name of names) {
     const [, target, eye] = scenes[name];
-    for (const [time, snow] of list("TIMES", ["Midday"]).flatMap((time) =>
-      list("SNOW", ["usual"]).map((snow) => [time, snow]),
+    for (const [time, snow, weather] of list("TIMES", ["Midday"]).flatMap(
+      (time) =>
+        list("SNOW", ["usual"]).flatMap((snow) =>
+          list("WEATHER", ["Clear"]).map((weather) => [time, snow, weather]),
+        ),
     )) {
       await page.evaluate(
-        ([target, eye, time, snow, runs]) => {
+        ([target, eye, time, snow, weather, runs]) => {
           const depth = { baseDepth_cm: snow * 2.54 };
           map.operations(
             snow === "usual"
@@ -106,17 +110,17 @@ async function visit(engine, id, kind, slug, names) {
             ...(hour
               ? { previous: true, minutes: 60 * hour + +minute, time: "Live" }
               : { previous: false, time }),
-            weather: "Clear",
-            layers: { trails: runs || !target },
+            weather: weather === "off" ? "Clear" : weather,
+            layers: { trails: runs || !target, weather: weather !== "off" },
           });
         },
-        [target, eye, time, snow, !!process.env.RUNS],
+        [target, eye, time, snow, weather, !!process.env.RUNS],
       );
       // Streamed ground arrives after the view does.
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(2500);
       const canvas = page.locator("#map"),
-        file = `${out}/${name}-${id}-${kind}-${time.toLowerCase().replaceAll(/[ :]/g, "-")}${snow === "usual" ? "" : `-${snow}in`}-${engine}.png`;
+        file = `${out}/${name}-${id}-${kind}-${time.toLowerCase().replaceAll(/[ :]/g, "-")}${snow === "usual" ? "" : `-${snow}in`}${weather === "Clear" ? "" : `-${weather.toLowerCase()}`}-${engine}.png`;
       await page.evaluate(() => {
         const root = bench.root();
         if (root.querySelector("#bare")) return;
@@ -124,7 +128,7 @@ async function visit(engine, id, kind, slug, names) {
         style.id = "bare";
         // Only the picture, without controls or labels.
         style.textContent =
-          ":host *{visibility:hidden!important} #map{visibility:visible!important}";
+          ":host *{visibility:hidden!important} #map,#snow:not([hidden]){visibility:visible!important}";
         root.append(style);
       });
       for (let last, tries = 0; tries < 12; tries++) {

@@ -1,6 +1,6 @@
 # Group sharing
 
-Friends share a link and see each other live on a map. Starting a group needs an [account](accounts.md), and joining needs none. The link is `/m/<slug>#group=<code>`, and the code is the only key to the group. The website sends positions only while a map is open, and works without the service.
+Friends share a link and see each other live on a map. Starting a group needs an [account](accounts.md) with a [confirmed email address](accounts.md#email-confirmation), and joining needs none. The link is `/m/<slug>#group=<code>`, and the code is the only key to the group. The website sends positions only while a map is open, and works without the service.
 
 [Privacy](#privacy) · [On the map](#on-the-map) · [Requests](#requests) · [Where the code is](#where-the-code-is)
 
@@ -19,7 +19,7 @@ Friends share a link and see each other live on a map. Starting a group needs an
 ## On the map
 
 - **Nothing starts by itself.** The map asks for the GPS only after the visitor starts or joins a group.
-- **Starting asks for an account.** Without one, the sign-in dialog opens, and the group starts right after it. Whoever opens a link only types a name.
+- **Starting asks for an account.** Without one, or without a confirmed email address, the sign-in dialog opens, and the group starts right after it. Whoever opens a link only types a name.
 - **The pin of the starter needs their sign-in.** If they sign out, the pin stops moving, and the panel asks them to sign in again. They still see the others, and the others go on.
 - **Pace:** the page sends its position and reads the others, then waits 13 seconds.
 - **In the background it is silent.** A hidden page stops the GPS and the requests. It catches up when it returns.
@@ -84,7 +84,7 @@ The outer `slug` is the mountain where the group started, or null. The list incl
 
 - `x-amz-content-sha256` holds the SHA-256 of the body in hex, also for an empty body. CloudFront signs each request for the function but cannot hash a body.
 - `x-member-token` goes with `PUT` and `DELETE`. It has 32 to 128 letters, digits, `_` or `-`. The browser makes it up, together with a member ID of 8 to 40 such characters. The first `PUT` ties the two together, and only that token can move or remove the pin. The table keeps only a hash of it. The token is not in `Authorization`, because CloudFront's signature replaces that header.
-- `x-id-token` holds a Firebase ID token, which proves who is signed in. Two requests need it: the `POST` that starts a group, and the `PUT` of the member who started it. Only the account that started the group can move that pin. `GET`, `DELETE` and the `PUT` of everyone else need none.
+- `x-id-token` holds a Firebase ID token, which proves who is signed in. Two requests need it: the `POST` that starts a group, and the `PUT` of the member who started it. The `POST` also needs the token to say that the email address is confirmed. The `PUT` does not, so a running group goes on. Only the account that started the group can move that pin. `GET`, `DELETE` and the `PUT` of everyone else need none.
 
 **Refusals** carry `{ "error": "…" }`:
 
@@ -96,9 +96,10 @@ The outer `slug` is the mountain where the group started, or null. The list incl
 | 409 | The group is full |
 | 410 | The group has ended, or never existed |
 | 413 | The body is longer than 2048 characters |
+| 422 | "Confirm your email address first": the account cannot start a group yet |
 | 503 | The table, or Google's list of public keys, is out of reach |
 
-The function never answers 403 or 404, because the distribution replaces both with a page. The website takes any answer that is not JSON as a missing service.
+The function never answers 403 or 404, because the distribution replaces both with a page. So an unconfirmed address gets 422. The website takes any answer that is not JSON as a missing service.
 
 **Limits:** a code has ten random characters, which hold 50 bits. A group has room for 20 people who were heard from in the last 30 minutes. Two people who join in the same instant can both take the last place. Pins of people who went quiet stay in the table for a day, and a group takes nobody new while it holds 100 of them. An account can start any number of groups.
 
@@ -106,7 +107,7 @@ The function never answers 403 or 404, because the distribution replaces both wi
 
 ## Where the code is
 
-- [handler.mjs](../infra/group-share-lambda/handler.mjs) checks and answers requests. [store.mjs](../infra/group-share-lambda/store.mjs) reads and writes the table. [identity.mjs](../infra/group-share-lambda/identity.mjs) checks ID tokens with Google's public keys. [Hosting](../infra/README.md#group-sharing) covers the stack.
+- [handler.mjs](../infra/group-share-lambda/handler.mjs) checks and answers requests. [store.mjs](../infra/group-share-lambda/store.mjs) reads and writes the table. [identity.mjs](../infra/group-share-lambda/identity.mjs) checks ID tokens with Google's public keys, and reads whether the email address is confirmed. [Hosting](../infra/README.md#group-sharing) covers the stack.
 - [group.ts](../web/src/group.ts) talks to the service and the GPS for the website. [auth.ts](../web/src/auth.ts) gives it the account.
 - [people.js](../engine/people.js) draws the button, the panel and the pins.
 - [group-service.mjs](../test/fixtures/group-service.mjs) runs the real handler over a table in memory. The tests use it, so they need no AWS account.

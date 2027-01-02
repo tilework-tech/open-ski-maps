@@ -82,6 +82,7 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
     more: !!next,
     message,
     person: accounts.person()?.handle ?? null,
+    unverified: !!accounts.person()?.unverified,
   })
   let state = describe()
   function tell(news?: string) {
@@ -201,7 +202,7 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
       }),
     remove: (id: string) =>
       attempt(async () => {
-        if (!(await accounts.require('post'))) return
+        if (!(await accounts.require('delete'))) return
         await (await store()).remove(id)
         posts = posts.filter((p) => p.id !== id)
         tell('')
@@ -222,6 +223,8 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
         if (accounts.person()) open('/account')
         else await accounts.require('account')
       }),
+    /** Asks for a confirmed email address, as posting does. */
+    verify: () => attempt(() => accounts.require('post')),
     author: (handle: string) => open('/u/' + handle),
     /** Brings a note that a link names, with its day. Resolves to whether it is there. */
     async find(id: string): Promise<boolean> {

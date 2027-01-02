@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import type { Accounts, Person } from '../src/auth'
+import { needsEmail, type Accounts, type Person, type Reason } from '../src/auth'
 import { createCommunity, type Dialogs } from '../src/community'
 import type { Draft, Post, PostStore, Search, Written } from '../src/posts'
 
@@ -99,10 +99,12 @@ function visit({ idle = (work: () => void) => work(), forms = async () => dialog
   const accounts = {
     person: () => person,
     subscribe: (listener: () => void) => (listeners.add(listener), () => listeners.delete(listener)),
-    async require() {
-      person ??= await signsIn()
+    async require(reason: Reason) {
+      if (person && !(person.unverified && needsEmail(reason))) return person
+      const next = await signsIn()
+      if (next) person = next
       for (const listener of listeners) listener()
-      return person
+      return next
     },
   } as unknown as Accounts
   const community = createCommunity({
@@ -131,6 +133,28 @@ test('a day shows its notes, and all days show every note, newest first', async 
   await settled(community)
   expect(bodies()).toEqual(['second', 'first', 'old'])
   expect(community.state()).toMatchObject({ day: null, more: false, message: '' })
+})
+test('the map hears that an email address is not confirmed, and can ask for it', async () => {
+  const { community } = visit()
+  expect(community.state().unverified).toBe(false)
+  person = { ...ada, unverified: true }
+  for (const listener of listeners) listener()
+  expect(community.state()).toMatchObject({ person: 'ada_skis', unverified: true })
+  await community.verify()
+  expect(community.state()).toMatchObject({ person: 'ada_skis', unverified: false })
+})
+test('an author whose address is not confirmed can still delete a note', async () => {
+  person = { ...ada, unverified: true }
+  signsIn = async () => undefined
+  posts = [post({ id: 'mine', authorId: 'u1' })]
+  const { community, bodies } = visit()
+  community.show(TODAY)
+  await settled(community)
+  await community.edit('mine')
+  expect(asked).toEqual([])
+  await community.remove('mine')
+  expect(bodies()).toEqual([])
+  expect(posts).toEqual([])
 })
 test('older notes come page by page', async () => {
   posts = Array.from({ length: 35 }, (_, i) => post({ body: String(i) }))

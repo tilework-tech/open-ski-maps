@@ -25,8 +25,8 @@ function read(token) {
 }
 
 /**
- * Resolves with the ID of the account, or null for a token that proves nothing. Rejects when Google's
- * keys are out of reach, because then nobody knows.
+ * Resolves with the ID of the account and whether its email address is confirmed, or null for a token
+ * that proves nothing. Rejects when Google's keys are out of reach, because then nobody knows.
  */
 export function firebaseIdentity({ projectId, now = () => new Date(), fetch = globalThis.fetch }) {
   let keys = new Map(),
@@ -58,7 +58,7 @@ export function firebaseIdentity({ projectId, now = () => new Date(), fetch = gl
     if (parts?.header?.alg !== 'RS256' || typeof parts.header.kid !== 'string') return null
     const time = now().getTime(),
       seconds = time / 1000
-    const { aud, iss, sub, exp, iat, auth_time } = parts.claims ?? {}
+    const { aud, iss, sub, exp, iat, auth_time, email_verified } = parts.claims ?? {}
     const holds =
       aud === projectId &&
       iss === 'https://securetoken.google.com/' + projectId &&
@@ -70,6 +70,6 @@ export function firebaseIdentity({ projectId, now = () => new Date(), fetch = gl
       auth_time <= seconds + SKEW
     if (!holds) return null
     const key = await keyOf(parts.header.kid, time)
-    return key && verify('RSA-SHA256', parts.signed, key, parts.signature) ? sub : null
+    return key && verify('RSA-SHA256', parts.signed, key, parts.signature) ? { uid: sub, verified: email_verified === true } : null
   }
 }

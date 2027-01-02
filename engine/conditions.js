@@ -429,6 +429,10 @@ export function conditions(mountain) {
         .formatToParts(new Date(date))
         .map(({ type, value }) => [type, +value]),
     );
+    const style =
+      time === "Morning"
+        ? 1
+        : ["Golden Hour", "Midday", "Alpenglow", "Night"].indexOf(time);
     return {
       localHour: local.hour + local.minute / 60,
       ...ephemeris,
@@ -439,25 +443,35 @@ export function conditions(mountain) {
         time === "Night" ||
         time === "Morning" ||
         (timeChoice === "Live" && +hour.format(new Date(date)) < 10),
-      style:
-        time === "Morning"
-          ? 1
-          : ["Golden Hour", "Midday", "Alpenglow", "Night"].indexOf(time),
-      fogDensity: clear || partly ? 0 : fog ? 0.000105 : 0.000035,
-      haze: clear ? 0 : partly ? 0.55 : 1,
-      deck: clear || partly ? 0 : 1,
-      cloudiness: clear
+      // The kind of light of the hour, and the one that the map is drawn in.
+      // Without the weather, that is the same soft daylight at any hour.
+      style,
+      light: enabled ? style : 1,
+      diffuse: !enabled,
+      fogDensity: clear || partly ? 0 : fog ? 0.000035 : 0.000018,
+      haze: clear ? 0 : partly ? 0.38 : fog ? 0.5 : snow ? 0.48 : 0.42,
+      deck: clear || partly ? 0 : fog ? 0.55 : 0.4,
+      // How gray the sky is, and how much of that lies over the mountain.
+      overhead: clear
         ? 0
         : partly
           ? report.cloud / 160
-          : fog
-            ? 0.87
+          : fog || snow
+            ? 0.85
+            : rain
+              ? 0.72
+              : 0.55,
+      cloudiness: clear
+        ? 0
+        : partly
+          ? report.cloud / 300
+          : rain
+            ? 0.42
             : snow
-              ? 0.82
-              : rain
-                ? 0.72
-                : 0.55,
-      veil: +fog,
+              ? 0.32
+              : 0.27,
+      // Night fog is dark blue on dark blue, so it takes more to show.
+      veil: !fog ? 0 : style === 3 ? 0.62 : 0.36,
       wet: +rain,
       precipitation: rain ? "rain" : snow ? "snow" : null,
     };
