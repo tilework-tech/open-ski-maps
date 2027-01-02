@@ -1,5 +1,6 @@
 import * as T from "three";
 import { contains } from "./geometry.js";
+import { CLOSES, LATE, OPENS, SHUTS, isLit } from "./hours.js";
 
 // Signed distance across the nearest groomed run. A moving window keeps the
 // cost independent of resort size. Cells stand still on the ground and the
@@ -336,14 +337,8 @@ export function groomingField(runs, exclusions, cx, cz) {
   };
 }
 
-// When the lifts open and when the last skiers are down, in local hours, and the
-// same where runs are lit at night.
-const OPENS = 8.5,
-  SHUTS = 16,
-  CLOSES = 17,
-  LATE = 21,
-  // Machines need this long for a mountain, in hours.
-  SHIFT = 3;
+// Machines need this long for a mountain, in hours.
+const SHIFT = 3;
 /**
  * How far skiers have worn corduroy down, from 0 for fresh to 1. It is a look for
  * the time of day and not a measurement, so no panel and no card may repeat it.
@@ -388,9 +383,7 @@ export function corduroy(pack) {
     outside = pack.offmap.filter((f) => f.kind !== "track"),
     skied = { value: 0 },
     tint = { value: new T.Vector3() },
-    lit =
-      pack.mountain.nightSkiing?.available === true ||
-      pack.trails.some((t) => t.lit);
+    lit = isLit(pack.mountain, pack.trails);
   ribs.value.needsUpdate = true;
   let day,
     report,

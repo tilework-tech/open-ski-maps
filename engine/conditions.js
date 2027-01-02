@@ -329,6 +329,16 @@ export function conditions(mountain) {
     return after;
   }
 
+  /** What clocks at the mountain show at `time`, in minutes past midnight. */
+  function minutes(time) {
+    const { hour: h, minute } = Object.fromEntries(
+      wall
+        .formatToParts(new Date(time))
+        .map(({ type, value }) => [type, +value]),
+    );
+    return h * 60 + minute;
+  }
+
   /** What the weather suggests about the snow at `time`, or null. */
   const cue = (data, time, { past = false } = {}) =>
     snowCue(hoursOf(data), time, {
@@ -460,6 +470,7 @@ export function conditions(mountain) {
     reportAt,
     current,
     instant,
+    minutes,
     cue,
     clock: (time) => clock.format(new Date(time)),
     date: (time) => date.format(new Date(time)),

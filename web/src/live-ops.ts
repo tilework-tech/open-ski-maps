@@ -64,6 +64,8 @@ export interface OpenCounts {
   acresTotal?: number
   /** Whether the acres are counted from the mapped runs, because the resort gives none. */
   acresEstimated?: boolean
+  /** Whether the lifts have closed for the night, and so the trails too. */
+  overnight?: boolean
   reportedOn?: string
   fetchedAt: string
   /** When the report stops describing the day at the resort. */

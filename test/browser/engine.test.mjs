@@ -71,6 +71,9 @@ const mountains = {
   ),
 };
 
+/** Noon at the invented resort. By night lifts stand still and trails are closed. */
+const NOON = Date.UTC(2026, 11, 27, 17);
+
 async function openPage(
   t,
   {
@@ -83,7 +86,7 @@ async function openPage(
     memory = 8,
     card = process.env.SMOOTH,
     textures,
-    date,
+    date = NOON,
   },
 ) {
   const page = await browser.newPage({
@@ -103,7 +106,7 @@ async function openPage(
   });
   t.after(() => page.close());
   await page.addInitScript(pinMemory, memory);
-  if (date) await page.addInitScript(pinDate, date);
+  await page.addInitScript(pinDate, date);
   await page.addInitScript(watchLines);
   if (card) await page.addInitScript(claimCard);
   if (textures) await page.addInitScript(textures);
@@ -1958,22 +1961,134 @@ test("lifts stand still on a day without any saved status", async (t) => {
   await ui.click("Bottom");
   await ui.set({ time: "Midday", weather: "Clear" });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const shifts = async () => {
-    const first = await ui.shot("lift");
-    await page.waitForTimeout(250);
-    return changed(first, await ui.shot("lift")) > 0;
-  };
-  let moved = false;
-  for (let i = 0; i < 10 && !moved; i++) moved = await shifts();
-  assert.ok(moved, "today the cabins move");
+  assert.ok(await moves(ui), "today the cabins move");
   await ui.set({ previous: true, time: "Midday", weather: "Clear" });
+  assert.ok(await rests(ui), "nobody knows whether they ran");
+  assert.deepEqual(ui.errors, []);
+});
+/** 03:10 at the invented resort. */
+const DEAD_OF_NIGHT = Date.UTC(2026, 11, 27, 8, 10);
+test("closed for the night, the map says so, and its trails stay as faded lines", async (t) => {
+  const ui = await openPage(t, { ...sizes.desktop, date: DEAD_OF_NIGHT }),
+    { page } = ui;
+  await page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    const { lifts } = await map.ready;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        // The report leaves one lift open until the afternoon.
+        lifts: Object.fromEntries(
+          lifts.map(({ id }) => [
+            id,
+            id === "cabin" ? { open: true, closes: "16:00" } : { open: false },
+          ]),
+        ),
+        closedTrails: ["t4"],
+        unreportedTrails: [],
+      },
+    });
+  });
+  await expandReport(ui);
+  const text = async () =>
+    (await ui.$("#conditions").innerText()).replace(/\s+/g, " ");
+  assert.match(await text(), /closed overnight/i);
+  assert.match(await text(), /\b0 ?\/ ?\d+ trails open/i);
+  assert.match(await text(), /\b0 ?\/ ?\d+ lifts open/i);
+  await page.evaluate(() => map.select("cabin"));
+  assert.equal(await ui.$("#feature em").innerText(), "Closed");
+  await page.evaluate(() => map.camera(0));
+  assert.match(await legend(ui), /faded/i);
+  const pixels = async () =>
+    Object.values(await ui.trace()).reduce((sum, n) => sum + n, 0);
+  const all = await pixels();
+  await ui.set({ layers: { trails: false } });
+  assert.ok(all > 1.5 * (await pixels()), "the trails are still on the map");
+  assert.deepEqual(ui.errors, []);
+});
+test("an open card follows a lift that closes while the map stays open", async (t) => {
+  const ui = await openPage(t, { width: 720, height: 480 }),
+    { page } = ui;
+  await page.evaluate(async () => {
+    // The map looks at the clock once a minute, which is too long for a test.
+    const wait = window.setInterval;
+    window.setInterval = (work, ms) => wait(work, Math.min(ms, 200));
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: { cabin: { open: true, closes: "16:00" } },
+        closedTrails: [],
+      },
+    });
+    map.select("cabin");
+  });
+  const status = ui.$("#feature em");
+  assert.match(await status.innerText(), /^Open · Closes 4:00 PM$/);
+  await page.evaluate(pinDate, Date.UTC(2026, 11, 27, 21));
+  await ui.page.getByText("Closed", { exact: true }).waitFor();
+  assert.equal(await status.innerText(), "Closed");
+  assert.deepEqual(ui.errors, []);
+});
+test("without a report, lifts stand still at night and run at a time that someone picks", async (t) => {
+  const ui = await openPage(t, {
+      width: 720,
+      height: 480,
+      date: DEAD_OF_NIGHT,
+    }),
+    { page } = ui;
+  await page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+    map.select("cabin");
+  });
+  await ui.click("Bottom");
+  await ui.set({ weather: "Clear" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.ok(await rests(ui), "no lift runs at ten past three");
+  await expandReport(ui);
+  const panel = ui.$("#conditions");
+  assert.match(
+    await panel.innerText(),
+    /closed overnight by typical hours, not by a report/i,
+  );
+  // No line is faded, so the legend does not explain that.
+  assert.doesNotMatch(await legend(ui), /faded/i);
+  await ui.set({ time: "Midday", weather: "Clear" });
+  assert.ok(await moves(ui), "at midday the cabins move");
+  assert.doesNotMatch(await panel.innerText(), /closed overnight/i);
+  assert.deepEqual(ui.errors, []);
+});
+/** Whether the picture changes within a moment. */
+async function shifts(ui) {
+  const first = await ui.shot("lift");
+  await ui.page.waitForTimeout(250);
+  return changed(first, await ui.shot("lift")) > 0;
+}
+async function moves(ui) {
+  let moved = false;
+  for (let i = 0; i < 10 && !moved; i++) moved = await shifts(ui);
+  return moved;
+}
+async function rests(ui) {
   // A slow renderer may still be drawing its last moving frame.
   let still = 0;
   for (let i = 0; i < 10 && still < 3; i++)
-    still = (await shifts()) ? 0 : still + 1;
-  assert.equal(still, 3, "nobody knows whether they ran");
-  assert.deepEqual(ui.errors, []);
-});
+    still = (await shifts(ui)) ? 0 : still + 1;
+  return still === 3;
+}
 async function expandReport(ui) {
   const toggle = ui.page.getByRole("button", { name: /weather report/i });
   if ((await toggle.getAttribute("aria-expanded")) === "false")
@@ -4190,7 +4305,7 @@ test("a tap in Backcountry tells whether there is a way out", async (t) => {
 /** Avalanche.org answers from here, with one forecast that is hours old. */
 async function avalanches(page, change = {}) {
   const at = (hours) =>
-    new Date(Date.now() + hours * 3600000).toISOString().slice(0, 19) + "Z";
+    new Date(NOON + hours * 3600000).toISOString().slice(0, 19) + "Z";
   const service = avalancheOrg([
     {
       id: 1,
@@ -4909,7 +5024,6 @@ test("a groomed run is skied out through the day, first in its middle, until mac
   const ui = await openPage(t, {
     width: 900,
     height: 600,
-    date: Date.UTC(2026, 11, 27, 17),
   });
   // Right above a run that goes straight down the picture.
   await ui.page.evaluate(async () => {
@@ -5759,7 +5873,6 @@ test("machines wait until the last skiers under the lights are down", async (t) 
   const ui = await openPage(t, {
     width: 900,
     height: 600,
-    date: Date.UTC(2026, 11, 27, 17),
   });
   /** How many pixels a machine lights up at a time of the day before. */
   const machines = async (lit) => {
@@ -6444,7 +6557,7 @@ test("the label of a summit at the edge of a phone moves aside to stay on the sc
 
 test("a hill with trees to its top says so and offers no treeline to draw", async (t) => {
   const ui = await openPage(t, sizes.desktop);
-  await ui.page.clock.setFixedTime(Date.UTC(2026, 11, 27, 17));
+  await ui.page.clock.setFixedTime(NOON);
   await ui.mount(null);
   await expandReport(ui);
   assert.match(await words(ui.$("#conditions")), /Below treeline/i);
@@ -6478,7 +6591,7 @@ for (const size of ["desktop", "phone", "relief"])
   test(`the treeline is drawn only when asked, at its own height, on ${size}`, async (t) => {
     const ui = await openPage(t, sizes[size]),
       { page, $ } = ui;
-    await page.clock.setFixedTime(Date.UTC(2026, 11, 27, 17));
+    await page.clock.setFixedTime(NOON);
     await mountAlpine(ui, {
       ...sizes[size].options,
       layers: { lifts: false, trails: false, places: false, water: false },

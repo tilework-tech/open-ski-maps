@@ -1,6 +1,7 @@
 // OpenSkiMountainPack v1: grid storage, loading, and the lookups the renderer
 // needs. No DOM or WebGL here, so Node tools and tests use the same code.
 import { unzlibSync, zlibSync } from "fflate";
+import { isLit } from "./hours.js";
 import { operations } from "./operations.js";
 import { findSummit } from "./summit.js";
 
@@ -398,7 +399,7 @@ export function outlinePack(raw) {
     notes: raw.notes,
     navigation,
     weather: usableWeather(raw.weather),
-    ops: operations(raw.operations),
+    ops: operations(raw.operations, { lifts, lit: isLit(mountain, trails) }),
     detail: streamed(raw),
     find: (id) => index.get(String(id)),
     cell,

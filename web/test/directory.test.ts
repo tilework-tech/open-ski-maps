@@ -103,6 +103,14 @@ test('open trails, lifts and acres come from the reports, and estimates say so',
   expect(open3('Northeast Slopes')).toEqual(['—', '—', '—'])
 })
 
+test('a resort that has closed for the night says so, and sorts below every open one', async () => {
+  const stowe = { ...today.stowe, overnight: true }
+  const { cell, column, sort } = await open({ counts: { ...today, stowe } })
+  expect(['Trails open', 'Lifts open', 'Acres open'].map((name) => cell('Stowe', name))).toEqual(['Closed overnight', '0 / 12', '0'])
+  sort('Trails open')
+  expect(column('Trails open').slice(0, 4)).toEqual(['230 / 230', '84 / 144', 'Closed overnight', '—'])
+})
+
 test.each([
   ['Trails open', ['230 / 230', '84 / 144', '0 / 136']],
   ['Lifts open', ['30 / 31', '9 / 16', '5 / 6', '0 / 12']],
