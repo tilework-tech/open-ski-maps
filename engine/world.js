@@ -6,6 +6,8 @@ import { landscape, maskFormat } from "./terrain.js";
 import { structures } from "./structures.js";
 import { crossings, deckSurface } from "./bridges.js";
 import { roads } from "./roads.js";
+import { reflections } from "./water.js";
+import { volumetrics } from "./volumetrics.js";
 import { createSky } from "./sky.js";
 import { skiers } from "./skiers.js";
 import { descents } from "./descents.js";
@@ -194,6 +196,7 @@ export async function world(
   };
   let land, lines, streets; // They wait for the workers.
   const sky = createSky(scene, renderer.capabilities.maxTextureSize),
+    lightAir = volumetrics(scene, pack, light),
     updateProps = structures(scene, pack);
   await carryOn();
   // Skiers cross streams on bridges, so these belong to the snow.
@@ -267,6 +270,10 @@ export async function world(
   // where the eye is, so it lasts until the eye moves.
   const hides = occluder(pack),
     picture = createPicture(rt),
+    mirror =
+      roomy && !navigator.maxTouchPoints
+        ? reflections(water, rt, picture.portion)
+        : null,
     ground = { depth: rt.depthTexture, portion: picture.portion },
     stakes = createStakes({ surface, hides, ground }),
     marks = createMarks({ surface, ground, radius });
@@ -304,6 +311,8 @@ export async function world(
     }
     renderer.autoClear = false;
     if (!picture.kept) {
+      if (mirror && state.layers.water && !state.layers.steepness)
+        renderer.render(mirror, cam);
       renderer.render(lines.scene, cam);
       if (marks.visible) renderer.render(marks.scene, cam);
       // The copy takes memory, which only pays while something moves on.
@@ -526,6 +535,7 @@ export async function world(
       clock,
       orbit.target,
       rest || !state.layers.water ? Infinity : orbit.getDistance(),
+      cam,
     );
     if (fine?.tick(t - lastFrame)) dirty = true;
     const pause = rest ? Infinity : t - lastFrame,
@@ -652,6 +662,7 @@ export async function world(
           : 0xffffff,
     );
     land.light();
+    lightAir(state);
     streets.update(shown);
     const key = [
       state.auto,
@@ -998,6 +1009,7 @@ export async function world(
     renderer.setRenderTarget(null);
     renderer.compile(transport, cam);
     renderer.compile(picture.scene, cam);
+    if (mirror) renderer.compile(mirror, cam);
   }
   /** The same for a ground that stands on a stage of its own. */
   function compileGround(stage, { spare, ripples }) {
@@ -1012,7 +1024,7 @@ export async function world(
     disposed = true;
     cancelAnimationFrame(frame);
     orbit.dispose();
-    for (const root of [scene, lines?.scene, transport])
+    for (const root of [scene, lines?.scene, transport, mirror])
       root?.traverse((o) => {
         o.geometry?.dispose();
         o.material?.dispose();
