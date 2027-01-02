@@ -1056,7 +1056,7 @@ test("a full-size map keeps its GPU textures small in any light and weather", as
   const cloudy = await size({ time: "Midday", weather: "Overcast" });
   assert.ok(cloudy < 55.6, cloudy + " MB under clouds");
   const sunset = await size({ time: "Alpenglow", weather: "Overcast" });
-  assert.ok(sunset - cloudy < 2.3, sunset - cloudy + " MB for bloom");
+  assert.ok(sunset - cloudy < 0.8, sunset - cloudy + " MB for bloom");
   // Glowing lights add bloom, and the stars have their own texture.
   const night = await size({ time: "Night", weather: "Snow" });
   assert.ok(night < 63, night + " MB on a snowy night");
@@ -1107,8 +1107,8 @@ test("a close look at groomed snow stays small and leaves with its map", async (
 });
 
 for (const [screen, size, textures, samples] of [
-  ["computer", { width: 1440, height: 900 }, 63, 63],
-  ["phone", { width: 412, height: 915, dpr: 3 }, 70, 37],
+  ["computer", { width: 1440, height: 900 }, 63, 42],
+  ["phone", { width: 412, height: 915, dpr: 3 }, 70, 25],
 ])
   test(`smooth edges on a ${screen} stay within their share of graphics memory`, async (t) => {
     const ui = await openPage(t, size, { init: claimCard });

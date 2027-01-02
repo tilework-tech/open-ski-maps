@@ -6,9 +6,9 @@
 /** The least share of the width and the height. Less would look blurred. */
 const LEAST = 0.6;
 /** A frame that takes longer than this missed a beat of a common screen, in ms. */
-const SLOW = 22,
-  /** And about this long is what a frame should take. */
-  AIM = 16;
+export const SLOW = 22;
+/** And about this long is what a frame should take. */
+const AIM = 16;
 /** No frame takes this many ms. The page was away, or the computer slept. */
 const PAUSE = 1000;
 /**

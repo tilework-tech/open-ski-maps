@@ -119,11 +119,13 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
     if (!materials.has(base)) {
       const mat = base.clone();
       mat.defines = { BOUGHS: 1 };
+      mat.alphaToCoverage = true;
       mat.customProgramCacheKey = () =>
         base.customProgramCacheKey() + "-sprays";
       mat.onBeforeCompile = (s, renderer) => {
         base.onBeforeCompile(s, renderer);
         paint(s);
+        if (renderer.getRenderTarget()?.samples) feather(s);
       };
       materials.set(base, mat);
     }
@@ -545,6 +547,23 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
       shadow.dispose();
     },
   };
+}
+
+/**
+ * A cutout covers whole pixels, and samples only smooth the edges of triangles.
+ * Cover as many samples as the needles fill of the pixel.
+ */
+function feather(shader) {
+  shader.fragmentShader = swap(
+    shader.fragmentShader,
+    "if(needles && pigment.a<.47) discard;",
+    `
+    if(needles){
+      diffuseColor.a=clamp((pigment.a-.47)/max(fwidth(pigment.a),.001)+.5,0.,1.);
+      if(diffuseColor.a==0.)discard;
+    }
+    `,
+  );
 }
 
 // Apply the same fog, trail tint, snow palette and shadow as the plain tree.
