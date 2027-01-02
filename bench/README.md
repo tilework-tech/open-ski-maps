@@ -22,10 +22,25 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 
 - Chrome slows the page of a simulated phone, but not its workers. The benchmark holds a worker's answer back as if it were as slow as the page.
 - `lod-sweep.mjs` moves the eye 2% closer at a time but keeps drawing through the camera of the step before, so only changes of detail show. It leaves out streamed ground. `SPOT=x,z` sweeps a place in map meters with its streamed ground instead.
-- `close-up.mjs` saves pictures to `.bench/close-up` for comparing by eye. `ONLY` picks scenes, `DEVICE` picks `desktop` or `mobile`, and `TIMES` picks times of day. `TEXTURES=bc7,eac,plain` takes each picture in every format of the ground mask. `SNOW=usual,8,130` takes each with these depths reported in inches, where `usual` means no report. `RUNS=1` shows the trail lines.
+- `close-up.mjs` saves pictures to `.bench/close-up` for comparing by eye. `ONLY` picks scenes, `DEVICE` picks `desktop` or `mobile`, and `TIMES` picks times of day. `TIMES=8:30,15:30` takes clock times of the previous day. `TEXTURES=bc7,eac,plain` takes each picture in every format of the ground mask. `SNOW=usual,8,130` takes each with these depths reported in inches, where `usual` means no report. `RUNS=1` shows the trail lines.
 - `still.mjs` gives the median time to draw the ground and forest once, in each of a few places. Engines take turns in one browser. It then gives the length of the ground shader and the time to compile it in a fresh browser. `SPOTS` picks places. `SNOW=8` reports that many inches of snow.
 - `visual-diff.mjs` uses the texture format of this computer. `TEXTURES=phone` checks the format of phones.
 - `visual-diff.mjs` hides two bars of controls. Chrome draws their text in one of two ways, by chance of when the fonts arrive.
+
+## Skied-out corduroy and crisp snow, 2 January 2027
+
+Corduroy now wears down through the day, close snow has sharper waves and glints, and the forest floor fades softly into the snow.
+
+| Software rendering, phone layout |   Before |    After |
+| -------------------------------- | -------: | -------: |
+| still.mjs, overview              | 243.7 ms | 241.1 ms |
+| still.mjs, woods                 | 419.6 ms | 420.7 ms |
+| still.mjs, snow                  | 337.9 ms | 334.8 ms |
+| still.mjs, corduroy              | 310.5 ms | 307.4 ms |
+| still.mjs, rock at Snowbird      | 261.6 ms | 264.0 ms |
+| Orbit frame, duel.mjs, 6 rounds  | 345.3 ms | 345.3 ms |
+
+All numbers are medians, at Killington where no other mountain is named. [Phone shaders](#phone-shaders-1-january-2027) has the cost of the ground shader. No real phone was available.
 
 ## Lift lines on the lifts, 1 January 2027
 
@@ -85,7 +100,10 @@ Water has its own pass now, and the noise of the ground is a texture. The table 
 | #111               |                2253 |          34 |             32 |
 | #112               |                2231 |         153 |            138 |
 | #115               |                2233 |        20.4 |              0 |
-| Now                |                2277 |        20.8 |              0 |
+| #117               |                2277 |        20.8 |              0 |
+| Now                |                2419 |        22.0 |              0 |
+
+The shader of the streamed ground went from 22.0 to 23.2 cycles, and still has no fills and 6 waves at once.
 
 Software rendering hid most of this, and it had a cost of its own: tiny instances of water took 130 ms per frame until their pieces were bundled.
 

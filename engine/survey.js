@@ -474,7 +474,7 @@ export function survey(
  up=normalize(mix(up,leaning(texture2D(tiltMap,tiltAt).rg),known));
  normal=normalize((viewMatrix*vec4(up,0.)).xyz);
 `,
-    /** Adds the shapes of the survey to those that wind left in snow. */
+    /** Adds what the survey found to the shapes that the wind made. */
     driftGLSL: `
  drift+=dot(up-even,lowSun)*2.4*known;
 `,

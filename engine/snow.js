@@ -81,7 +81,8 @@ export const grainParsGLSL = `
  * Everything that the ground needs of them later is worked out here, as single
  * numbers. What the shader keeps for later takes up registers until then, and
  * with too many, phones move them to memory and back at every pixel. `map` has
- * the half size of the mask at `level`, see `woodsGLSL`.
+ * the half size of the mask at `level`, see `woodsGLSL`. `streamed` adds the
+ * shapes of the survey to the drift.
  */
 export const grainGLSL = (map, level, streamed) => `
  vec2 blown=downwind(loc.xz);
@@ -111,12 +112,11 @@ ${streamed} // What shines toward the eye: wet snow in rain, and else the sun on
 `;
 
 /**
- * How much of the ground is needles and twigs under trees. Each texel of the
- * mask is a wood or is not, so close up it would show as squares. Its half size
- * holds plain averages in every texture format. Read those a little aside, and
- * let the blotches of the grain decide, place by place, whether needles or snow
- * lie there. On average that keeps the share of the mask, so nothing changes at
- * once on the way closer. `level` is where `map` has the half size.
+ * The ground under trees: a pool of cool shade on the snow, and needles in it.
+ * Each texel of the mask is a wood or is not, so close up it would show as
+ * squares. Its half size holds plain averages in every texture format. Read
+ * those a little aside, and let both fade out beside the trees. From farther
+ * away it is the mask itself. `level` is where `map` has the half size.
  */
 export const woodsGLSL = (map, level, texel) => `
 #define woodsNear(meters) textureLod(${map},uv0,log2(meters/${(texel * 2 ** (1 - level)).toFixed(4)})).r
@@ -139,8 +139,7 @@ export const woodsGLSL = (map, level, texel) => `
 /**
  * Sunlit snow is almost white and ground in shadow is even, so neither shows
  * small shapes by itself. Shade them by how far they turn from the slope that
- * they lie on, as if the sun stood low in the same direction. `streamed` adds
- * the shapes of the survey.
+ * they lie on, as if the sun stood low in the same direction.
  */
 export const driftGLSL = `
  float ripple=drift*(1.-.7*smoothstep(.1,.6,stand))*(1.-groomed);

@@ -532,6 +532,6 @@ export const ribsGLSL = `
   if(groomed>0.){
    // Sunlit snow is almost white, so there the shaded sides carry the relief.
    pattern-=.12+.2*smoothstep(.95,1.2,tone.g);
-   tone*=1.+groomed*pattern*(night?.72:1.)*(1.-.15*sun)*(1.3-1.05*shade/snow);
+   tone*=1.+groomed*pattern*(night?.72:1.)*(1.-.15*sun)*(1.38-1.1*shade/snow);
   }
 `;
