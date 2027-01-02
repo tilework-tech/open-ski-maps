@@ -79,8 +79,8 @@ const CLOSED = 1,
 const WIDTH = 32,
   /** A pack cannot ask for more, which would keep the browser busy. */
   WIDEST = 200;
-/** Ground that rises less than this per meter never shows rock. */
-const GENTLE = 0.4;
+/** Ground that rises less than 0.4 per meter never shows rock. This is its square. */
+const GENTLE = 0.4 ** 2;
 
 /**
  * How well each run holds snow on a day, in the order of the pack. Corduroy on
@@ -112,7 +112,8 @@ export function markRuns(
   const { trails, size, spacing, dem, demScale } = pack,
     [west, north, wide, high] = part,
     middle = (size - 1) / 2,
-    rise = (a, b) => ((dem[a] - dem[b]) * demScale) / (2 * spacing);
+    /** The square of how much the ground rises between two places. */
+    rise = (a, b) => (((dem[a] - dem[b]) * demScale) / (2 * spacing)) ** 2;
   let [left, top, right, bottom] = [size, size, -1, -1];
   for (let k = 0; k < pixels.length; k++) pixels[k] &= 0x3fff;
   const mark = (i, j, hold) => {
@@ -122,7 +123,7 @@ export function markRuns(
       pixels[at] = (pixels[at] & 0x3fff) | (hold << 14);
     if (
       (i >= left && i <= right && j >= top && j <= bottom) ||
-      !(Math.hypot(rise(k - 1, k + 1), rise(k - size, k + size)) > GENTLE)
+      !(rise(k - 1, k + 1) + rise(k - size, k + size) > GENTLE)
     )
       return;
     left = Math.min(left, i);

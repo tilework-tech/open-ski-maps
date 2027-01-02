@@ -6824,6 +6824,105 @@ for (const renderer of ["3d", "2d"])
     assert.deepEqual(ui.errors, []);
   });
 
+/** The mean red, green and blue in part of a picture. */
+function tint({ data, width }, [left, top, wide, high]) {
+  const sum = [0, 0, 0];
+  for (let y = top; y < top + high; y++)
+    for (let x = left; x < left + wide; x++)
+      for (const c of [0, 1, 2]) sum[c] += data[4 * (y * width + x) + c];
+  return sum.map((v) => v / wide / high);
+}
+
+test("a slope in the shade takes warm light from the sunlit snow across the valley", async (t) => {
+  const seen = [];
+  // The evening sun stands in the west. This slope falls to the east, and only one
+  // of the two has another slope across from it.
+  for (const ground of [
+    (x) => 600 + 0.6 * Math.max(0, 700 - x),
+    (x) => 600 + 0.6 * Math.max(0, 700 - x, x - 800),
+  ]) {
+    const ui = await openPage(t, { width: 900, height: 600 });
+    await mountGround(ui, { ground, trees: () => 0, eye: [190, 160, 40] });
+    await ui.set({ time: "Golden Hour" });
+    await ui.frames();
+    seen.push(
+      tint(await ui.shot("valley " + seen.length), [350, 200, 200, 200]),
+    );
+    assert.deepEqual(ui.errors, []);
+  }
+  t.diagnostic(JSON.stringify(seen));
+  const [[red, , blue], [lit, , cool]] = seen;
+  assert.ok(red < blue, "the slope lies in the shade");
+  assert.ok(lit > red + 5, `red ${red} alone and ${lit} in the valley`);
+  assert.ok(lit - red > 1.5 * (cool - blue), "the light is that of the sun");
+});
+
+test("snow shines toward a low sun and is dull on the other side", async (t) => {
+  const seen = [];
+  for (const side of [1, -1]) {
+    const ui = await openPage(t, { width: 900, height: 600 });
+    // Almost along flat snow, with the evening sun ahead and then behind.
+    await mountGround(ui, { ground: () => 600, trees: () => 0, eye: [260 * side, 34, 105 * side] }); // prettier-ignore
+    await ui.set({ time: "Golden Hour" });
+    await ui.frames();
+    seen.push(
+      tint(await ui.shot("sheen " + seen.length), [150, 250, 600, 200]),
+    );
+    assert.deepEqual(ui.errors, []);
+  }
+  t.diagnostic(JSON.stringify(seen));
+  const [ahead, behind] = seen.map(([r, g, b]) => (r + g + b) / 3);
+  assert.ok(ahead > behind + 8, `${ahead} ahead and ${behind} behind`);
+  // A sheen is not a mirror.
+  assert.ok(seen[0][2] < 250, "blue is not clipped: " + seen[0][2]);
+});
+
+test("a cliff far away has beds of rock, and no pattern that repeats", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  // 52 degrees, all of it rock, from 1.6 km away.
+  await mountGround(ui, {
+    ground: (x) => 600 + 1.28 * (x + 2000),
+    eye: [-1250, 700, 0],
+  });
+  const { data, width } = await ui.shot("far cliff"),
+    [left, top, wide, high] = [200, 150, 500, 300],
+    at = (x, y) => data[4 * ((top + y) * width + left + x) + 1],
+    mean = (list) => list.reduce((a, b) => a + b) / list.length,
+    spread = (list) => {
+      const middle = mean(list);
+      return Math.sqrt(mean(list.map((v) => (v - middle) ** 2)));
+    };
+  const rows = Array.from({ length: high }, (_, y) =>
+      Array.from({ length: wide }, (_, x) => at(x, y)),
+    ),
+    columns = Array.from({ length: wide }, (_, x) =>
+      mean(rows.map((r) => r[x])),
+    ),
+    dark = mean(rows.flat());
+  assert.ok(dark < 130, "it is rock: " + dark);
+  /** How alike the picture is to itself so many pixels to the side. */
+  const alike = (step) => {
+    let both = 0,
+      own = 0;
+    for (const row of rows) {
+      const middle = mean(row);
+      for (let x = 0; x < wide - step; x++) {
+        both += (row[x] - middle) * (row[x + step] - middle);
+        own += (row[x] - middle) ** 2;
+      }
+    }
+    return both / own;
+  };
+  const most = Math.max(
+      ...Array.from({ length: 180 }, (_, k) => alike(k + 12)),
+    ),
+    beds = spread(rows.map(mean)) / spread(columns);
+  t.diagnostic(JSON.stringify({ most, beds, dark }));
+  assert.ok(most < 0.25, "it repeats: " + most);
+  assert.ok(beds > 1.5, "rows differ more than columns: " + beds);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("open snow keeps its relief in soft light", async (t) => {
   const ui = await openPage(t, { width: 900, height: 600 });
   await ui.page.evaluate(async () => {

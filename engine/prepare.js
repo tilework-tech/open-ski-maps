@@ -7,6 +7,7 @@ import { noisePixels } from "./noise.js";
 import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
+import { skylight } from "./skylight.js";
 import { steepRuns } from "./snowpack.js";
 import { seat } from "./streams.js";
 import { coverTexture, litTexture } from "./surface.js";
@@ -265,22 +266,30 @@ function shapeHorizon(pack) {
     middle = (size - 1) / 2,
     hole = radius - spacing_m,
     root = 16;
+  /** How far each column and each row is from the middle. */
+  const aside = Float64Array.from(
+    { length: size },
+    (_, v) => Math.abs(v - middle) * spacing,
+  );
   /** How far a place is from the middle, along the longer way. */
-  const from = (i, j) =>
-    Math.max(Math.abs(i - middle), Math.abs(j - middle)) * spacing;
+  const from = (i, j) => (aside[i] > aside[j] ? aside[i] : aside[j]);
+  // The columns of the map's own grid between each place and the ones beside it,
+  // and the rows alike.
+  const [firsts, lasts] = [-1, 1].map((by) =>
+    Int32Array.from({ length: size }, (_, v) => {
+      const at = ((v - middle + by) * spacing + radius) / pack.spacing;
+      return Math.max(0, Math.min(pack.size - 1, Math.round(at + by / 2)));
+    }),
+  );
   /** The lowest ground between a place and the ones around it. */
   const beneath = (i, j) => {
-    const { dem, demScale, size: wide } = pack,
-      range = (v) =>
-        [-1, 1].map((by) => {
-          const at = ((v - middle + by) * spacing + radius) / pack.spacing;
-          return Math.max(0, Math.min(wide - 1, Math.round(at + by / 2)));
-        }),
-      [west, east] = range(i),
-      [north, south] = range(j);
+    const { dem, demScale, size: wide } = pack;
     let low = Infinity;
-    for (let b = north; b <= south; b++)
-      for (let a = west; a <= east; a++) low = Math.min(low, dem[b * wide + a]);
+    for (let b = firsts[j]; b <= lasts[j]; b++)
+      for (let a = firsts[i]; a <= lasts[i]; a++) {
+        const level = dem[b * wide + a];
+        if (level < low) low = level;
+      }
     return (low * demScale - datum) * EXAGGERATION;
   };
   let low = Infinity,
@@ -311,7 +320,8 @@ function shapeHorizon(pack) {
       most: FAR_CORNERS,
       least: FAR_CLOSE,
       weigh(k, error) {
-        const away = from(k % size, Math.floor(k / size));
+        const row = (k / size) | 0,
+          away = from(k - row * size, row);
         return away < hole ? 0 : (error * VIEW) / away;
       },
     }),
@@ -540,7 +550,11 @@ export function prepareTerrain(raw, share) {
     };
   return (density) => ({
     grids,
-    land: { ...land, forest: arrange(plant(pack, density)) },
+    land: {
+      ...land,
+      skylight: skylight(pack, density),
+      forest: arrange(plant(pack, density)),
+    },
   });
 }
 /**
@@ -626,6 +640,7 @@ export function rehearsal(pack, kind) {
       { flows: [brook] },
     ),
     noise: new Uint8Array(1),
+    skylight: { data: new Uint8Array(4), size: 1, step: 1 },
     forest: arrange([[0, 0, 0, 1]]),
   };
 }
