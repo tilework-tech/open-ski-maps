@@ -1,7 +1,7 @@
 // How sharp the ground is drawn while the view moves, on devices of every speed.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pacer } from "../engine/pace.js";
+import { breather, pacer } from "../engine/pace.js";
 
 /**
  * Turn the map for some frames on a device. `time` says how long it takes for a
@@ -118,4 +118,44 @@ test("a pause between two frames is no slow frame", () => {
   const pace = pacer();
   for (let i = 0; i < 40; i++) pace.took(4000);
   assert.equal(pace.share, 1);
+});
+
+/** How many of 8 pictures each of some rests gets, when a frame takes `ms`. */
+function rests(ms, count) {
+  const calm = breather(),
+    drawn = [];
+  let now = 0;
+  for (let i = 0; i < count; i++) {
+    // Pictures of the turn before.
+    for (let k = 0; k < 20; k++) calm.begin();
+    let got = 0;
+    now += 5000;
+    for (let k = 0; k < 8; k++, now += ms) if (calm.takes(now)) got++;
+    drawn.push(got);
+  }
+  return drawn;
+}
+
+test("a fast device uses every rest in full", () => {
+  assert.deepEqual(rests(16.7, 5), [8, 8, 8, 8, 8]);
+});
+
+test("a slow device gives up early, and tries again ever more rarely", () => {
+  const drawn = rests(80, 40),
+    tries = drawn.filter(Boolean);
+  assert.ok(Math.max(...tries) <= 3, drawn.join());
+  assert.ok(tries.length > 1, "it may have been a bad moment");
+  assert.ok(tries.length <= 6, drawn.join());
+});
+
+test("a single late frame does not end a rest", () => {
+  const calm = breather();
+  calm.begin();
+  let now = 0,
+    got = 0;
+  for (let k = 0; k < 8; k++) {
+    now += k === 3 ? 90 : 16.7;
+    if (calm.takes(now)) got++;
+  }
+  assert.equal(got, 8);
 });

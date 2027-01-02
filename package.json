@@ -24,7 +24,7 @@
     "test:web": "vitest run",
     "test:engine": "node --test --test-concurrency=${TEST_CONCURRENCY:-2} ${TEST_SHARD:+--test-shard=$TEST_SHARD} 'test/*.test.mjs'",
     "test:raster": "python3 -m unittest discover -s pipeline/raster -p 'test_*.py'",
-    "test:browser": "node --test --test-concurrency=1 test/browser/engine.test.mjs test/browser/group.test.mjs test/browser/markers.test.mjs test/browser/offline.test.mjs test/browser/performance.test.mjs",
+    "test:browser": "node --test --test-concurrency=1 test/browser/engine.test.mjs test/browser/group.test.mjs test/browser/markers.test.mjs test/browser/offline.test.mjs test/browser/performance.test.mjs test/browser/picture.test.mjs",
     "test:browser:part": "node test/browser/run.mjs",
     "test:e2e": "playwright test",
     "test:accounts": "npx --yes firebase-tools@16.0.1 emulators:exec --only auth,firestore --project demo-open-ski-maps \"npm run test:accounts:service && npm run test:accounts:site\"",

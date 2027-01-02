@@ -10,7 +10,7 @@ import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium } from "playwright";
-import { phoneTextures, pinDate, pinMemory } from "./probe.js";
+import { claimCard, phoneTextures, pinDate, pinMemory } from "./probe.js";
 import { bundle, launchOptions, serve } from "./serve.mjs";
 
 const [dirs = ".", mountain = "killington"] = process.argv.slice(2),
@@ -33,6 +33,8 @@ async function programs(browser, url) {
   await page.addInitScript(pinDate, Date.UTC(2026, 11, 27, 17));
   await page.addInitScript(pinMemory, 8);
   await page.addInitScript(phoneTextures);
+  // The needles of close trees have another shader where edges are smooth.
+  await page.addInitScript(claimCard);
   await page.addInitScript(() => {
     const { prototype } = WebGL2RenderingContext,
       { shaderSource, attachShader, linkProgram } = prototype,
@@ -222,7 +224,14 @@ try {
         subject = fragment.includes("sampler2D sprays") ? "boughs" : "trees";
         if (fragment.includes("vec3 steep=warnings")) subject += " steep";
         trees.add(subject);
-      } else if (fragment.includes("uniform vec3 roofSnow")) {
+      } else if (
+        /gl_FragDepth=texture2?D?\(groundDepth,(at|spot)/.test(fragment)
+      )
+        subject = "picture";
+      else if (/ivec2 end=ivec2\(portion/.test(fragment))
+        subject = "glow, first";
+      else if (fragment.includes("uniform vec2 reach")) subject = "glow";
+      else if (fragment.includes("uniform vec3 roofSnow")) {
         subject = vertex.includes("#define GLAZED")
           ? "glass"
           : vertex.includes("#define WOODWORK")

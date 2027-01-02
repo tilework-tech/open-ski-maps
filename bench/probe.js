@@ -271,9 +271,26 @@ export function pinMemory(size) {
 
 /**
  * Software rendering goes without smooth edges. Say that there is a graphics
- * card, so that a computer without one can test them.
+ * card, so that a computer without one can test them. A card also keeps up with the
+ * screen, so each frame comes 16 ms after the last, however long it took. The clock
+ * of the page goes along.
  */
 export function claimCard() {
+  const native = window.requestAnimationFrame.bind(window),
+    clock = performance.now.bind(performance);
+  let time = clock(), // What the page takes for the time of its last frame.
+    began = time,
+    last;
+  performance.now = () => time + Math.min(15, clock() - began);
+  window.requestAnimationFrame = (callback) =>
+    native((now) => {
+      if (now !== last) {
+        last = now;
+        time += 16;
+        began = clock();
+      }
+      callback(time);
+    });
   const { prototype } = WebGL2RenderingContext,
     { getParameter } = prototype;
   prototype.getParameter = function (name) {
