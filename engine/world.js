@@ -1036,6 +1036,7 @@ export async function world(
         });
       stand.dispose();
       sample.dispose();
+      stage.clear();
     };
   }
   try {
