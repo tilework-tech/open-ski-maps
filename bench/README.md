@@ -39,13 +39,13 @@ Medians of 5 visits at 390×844 with 3 device pixels. Nothing is drawn, and ever
 
 | Until ready          | Before #101 |  Before |   After |
 | -------------------- | ----------: | ------: | ------: |
-| Killington           |     5482 ms | 5789 ms | 3364 ms |
-| Snowbird             |     4329 ms | 4278 ms | 3325 ms |
-| Whistler Blackcomb   |     6176 ms | 6426 ms | 4243 ms |
+| Killington           |     5679 ms | 6081 ms | 3447 ms |
+| Snowbird             |     4396 ms | 4322 ms | 2358 ms |
+| Whistler Blackcomb   |     6155 ms | 6547 ms | 4237 ms |
 | Only the page slowed |             |         |         |
-| Killington           |     2369 ms | 2961 ms | 1929 ms |
-| Snowbird             |     2164 ms | 2015 ms | 1824 ms |
-| Whistler Blackcomb   |     2804 ms | 2871 ms | 2185 ms |
+| Killington           |     2342 ms | 2707 ms | 2019 ms |
+| Snowbird             |     2155 ms | 2090 ms | 1720 ms |
+| Whistler Blackcomb   |     3045 ms | 2916 ms | 2354 ms |
 
 Medians of displayed frames in software rendering, turning / at rest, 2 visits.
 
@@ -62,6 +62,7 @@ Medians of displayed frames in software rendering, turning / at rest, 2 visits.
 | Whistler Blackcomb, run close up |  300/117 → 250/83 | 333/150 → 250/100 |
 
 - The copy of the picture takes 3 bytes per pixel, 4 MB on this phone. It comes with the first moving frames at rest, so maps with reduced motion go without.
+- The glow of lit runs was painted by the GPU and read back. That waited for the shaders, for up to three seconds here, so its canvas is in memory now.
 - After a turn, a slow device draws the ground once more with all pixels. That picture takes as long as any did before.
 - The shaders of the ground and the trees did not change for phones.
 - Software rendering spends about 100 ms of a turn on the corners of the ground, whatever the pixels. A phone should gain more from fewer pixels. No real phone was available.
