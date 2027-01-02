@@ -102,7 +102,12 @@ export interface SkiMapOptions {
   openLink?(url: string): void;
   /** The visitor voted for live lift and trail status, which this mountain does not have yet. */
   onInterest?(mountain: { slug: string; name: string }): void;
+  /** Layers that the host fixes. They come before the saved ones. */
   layers?: Record<string, boolean>;
+  /** What the visitor chose in Layers on earlier maps, for a host that keeps it. */
+  savedLayers?: Record<string, boolean>;
+  /** Gets only the layers that the visitor has just switched, not those that a view or `set` changed. */
+  onLayers?(change: Record<string, boolean>): void;
   renderer?: "2d";
   signal?: AbortSignal;
   fetch?: typeof fetch;
