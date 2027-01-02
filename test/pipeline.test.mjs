@@ -989,6 +989,213 @@ test("a patrol place can name its lodge by ID or by name", () => {
     assert.equal(lodges.places[0].lodge, "90");
   }
 });
+const spot = (tags, x, z, id = next++) => ({
+  type: "node",
+  id,
+  ...at(frame(config()), [[x, z]])[0],
+  tags,
+});
+// One chair, and a long run that leaves it and comes back.
+const hill = [
+  way({ aerialway: "chair_lift", name: "Main Quad" }, uphill),
+  run({ name: "Long Way Round", "piste:difficulty": "easy" }, [
+    [0, -600],
+    [900, -300],
+    [900, 300],
+    [0, 600],
+  ]),
+];
+/** A dozen shops around a point, as on the main street of a town. */
+const town = (x, z) =>
+  Array.from({ length: 12 }, (_, i) =>
+    spot({ shop: "gift", name: "Shop " + i }, x + (i % 4) * 20, z + i * 5),
+  );
+const names = (features) => features.map((f) => f.name).sort();
+const food = ({ lodges }) =>
+  names(lodges.places.filter((p) => p.kind === "food"));
+
+test("a restaurant beside a run is on the map, however far the lifts are", () => {
+  const found = build([
+    ...hill,
+    spot({ amenity: "restaurant", name: "Halfway Kitchen" }, 980, 0),
+    way(
+      { building: "yes", amenity: "restaurant", name: "Old Barn" },
+      square(820, 100),
+    ),
+    spot({ amenity: "cafe;bar", name: "Two Cups" }, 900, -380),
+    spot({ amenity: "restaurant", name: "Across the Valley" }, 1400, 0),
+  ]);
+  assert.deepEqual(food(found), ["Halfway Kitchen", "Old Barn", "Two Cups"]);
+});
+test("a short walk from the end of a lift or from a run is near enough", () => {
+  const found = build([
+    ...hill,
+    spot({ amenity: "cafe", name: "Behind the Summit" }, 0, -780),
+    spot({ amenity: "cafe", name: "Past the Summit" }, 0, -820),
+    spot({ amenity: "cafe", name: "Under the Chair" }, 100, 0),
+    spot({ amenity: "cafe", name: "Near the Run" }, 1040, 0),
+    spot({ amenity: "cafe", name: "Off the Run" }, 1060, 0),
+  ]);
+  assert.deepEqual(food(found), ["Behind the Summit", "Near the Run"]);
+});
+test("restaurants inside a lodge appear beside the lodge, and the lodge itself only once", () => {
+  const found = build(
+    [
+      ...hill,
+      way(
+        { building: "yes", amenity: "restaurant", name: "Daylodge" },
+        square(40, 620),
+        90,
+      ),
+      spot({ amenity: "restaurant", name: "Wizard's Table" }, 42, 622),
+      spot({ amenity: "restaurant", name: "Daylodge" }, 45, 625),
+    ],
+    { lodges: { 90: { name: "Example Base Lodge" } } },
+  );
+  const [lodge] = found.lodges.lodges;
+  assert.deepEqual(names(found.lodges.lodges), ["Example Base Lodge"]);
+  assert.deepEqual(food(found), ["Wizard's Table"]);
+  // The label of the lodge covers the restaurant, so its card has to name it.
+  assert.equal(lodge.dining, "Wizard's Table");
+});
+test("a restaurant mapped as a point and as a building appears once", () => {
+  const found = build([
+    ...hill,
+    spot({ amenity: "restaurant", name: "Café Étoile" }, 960, 5),
+    way(
+      {
+        building: "yes",
+        amenity: "restaurant",
+        name: "Cafe Etoile Restaurant",
+      },
+      square(970, 0),
+    ),
+  ]);
+  assert.equal(food(found).length, 1);
+});
+test("alpine huts by a run are lodges, and huts out in the hills are left out", () => {
+  const { lodges } = build([
+    ...hill,
+    way(
+      {
+        building: "chalet",
+        tourism: "alpine_hut",
+        amenity: "restaurant",
+        name: "Rifugio Esempio",
+      },
+      square(980, 0),
+    ),
+    spot({ amenity: "restaurant", name: "Esempio" }, 985, 5),
+    spot({ tourism: "alpine_hut", name: "Example Hütte" }, 900, 380),
+    spot({ tourism: "wilderness_hut", name: "Bothy" }, 800, -250),
+    spot({ tourism: "alpine_hut", name: "Faraway Hut" }, -900, 0),
+  ]);
+  assert.deepEqual(names(lodges.lodges), [
+    "Bothy",
+    "Example Hütte",
+    "Rifugio Esempio",
+  ]);
+  assert.deepEqual(lodges.places, []);
+  const [hut] = lodges.lodges.filter((l) => l.name === "Rifugio Esempio");
+  assert.ok(hut.amenities.includes("restaurant"));
+});
+test("a named warming shelter is on the map, and bus, picnic and unnamed shelters are not", () => {
+  const shelter = (name, x, z, tags) =>
+    spot({ amenity: "shelter", name, ...tags }, x, z);
+  const { lodges } = build([
+    ...hill,
+    shelter("Summit Shelter", 20, -620),
+    shelter("Glade Hut", 960, 100, { shelter_type: "basic_hut" }),
+    shelter("Base Area Stop", 30, 640, { shelter_type: "public_transport" }),
+    shelter("Meadow Pavilion", 940, -100, { shelter_type: "picnic_shelter" }),
+    shelter(undefined, 880, 200),
+  ]);
+  assert.deepEqual(names(lodges.lodges), ["Glade Hut", "Summit Shelter"]);
+  assert.deepEqual(lodges.places, []);
+});
+test("a town at the lifts keeps its restaurants to itself, except at the snow", () => {
+  const found = build([
+    ...hill,
+    ...town(100, 620),
+    spot({ amenity: "restaurant", name: "Main Street Sushi" }, 150, 640),
+    spot({ amenity: "bar", name: "Slopeside Bar" }, 20, 640),
+    way({ building: "hotel", name: "Grand Hotel" }, square(50, 650)),
+    spot({ amenity: "restaurant", name: "Hotel Dining Room" }, 50, 650),
+    spot({ tourism: "alpine_hut", name: "Hostel on the Square" }, 160, 660),
+  ]);
+  assert.deepEqual(food(found), ["Slopeside Bar"]);
+  assert.deepEqual(found.lodges.lodges, []);
+});
+test("a hotel restaurant counts when skiers can reach it from the run", () => {
+  const hotel = (x, z) =>
+    way(
+      { building: "yes", tourism: "hotel", name: "Hotel " + x },
+      square(x, z),
+    );
+  const found = build([
+    ...hill,
+    hotel(950, 0),
+    spot({ amenity: "restaurant", name: "Terrace" }, 950, 0),
+    hotel(1020, 0),
+    spot({ amenity: "restaurant", name: "Guests' Dining" }, 1020, 0),
+  ]);
+  assert.deepEqual(food(found), ["Terrace"]);
+});
+test("closed, private and summer restaurants stay off the map", () => {
+  const cafe = (name, x, tags) =>
+    spot({ amenity: "cafe", name, ...tags }, x, 350);
+  const found = build([
+    ...hill,
+    cafe("Open Cafe", 700, {}),
+    cafe("Members Cafe", 720, { access: "private" }),
+    cafe("Former Cafe", 740, { disused: "yes" }),
+    cafe("Lake Cafe", 760, { seasonal: "summer" }),
+  ]);
+  assert.deepEqual(food(found), ["Open Cafe"]);
+});
+test("the config can remove a hut or restaurant, and keep one that the rules leave out", () => {
+  const found = build(
+    [
+      ...hill,
+      ...town(100, 620),
+      spot({ amenity: "restaurant", name: "Main Street Sushi" }, 150, 640, 70),
+      spot({ amenity: "restaurant", name: "Halfway Kitchen" }, 980, 0, 71),
+      spot({ tourism: "alpine_hut", name: "Example Hut" }, 900, 380, 72),
+      spot({ amenity: "shelter", name: "Glade Hut" }, 960, 100, 73),
+    ],
+    {
+      // Shop 3 needs no removal, but the entry still names something real.
+      places: { 70: {}, 71: null, "Shop 3": null },
+      lodges: { 72: null, 73: { name: "Glade Warming Hut" } },
+    },
+  );
+  assert.deepEqual(food(found), ["Main Street Sushi"]);
+  assert.deepEqual(names(found.lodges.lodges), ["Glade Warming Hut"]);
+  assert.doesNotMatch(found.warnings.join(), /matches nothing/);
+});
+test("a mid-mountain lodge that serves food is found by its run", () => {
+  const { lodges } = build([
+    ...hill,
+    way(
+      { building: "yes", amenity: "restaurant", name: "Mid-Mountain Lodge" },
+      square(980, 0),
+    ),
+    way({ building: "yes", name: "Smith Family Lodge" }, square(960, 200)),
+  ]);
+  assert.deepEqual(names(lodges.lodges), ["Mid-Mountain Lodge"]);
+});
+test("a place without coordinates can sit in a lodge that the config names", () => {
+  const found = build(
+    [
+      ...hill,
+      way({ building: "yes", name: "Example Base Lodge" }, square(40, 620), 90),
+    ],
+    { places: { "Upstairs Grill": { kind: "food", lodge: "90" } } },
+  );
+  assert.deepEqual(food(found), ["Upstairs Grill"]);
+  assert.equal(found.lodges.lodges[0].dining, "Upstairs Grill");
+  assert.deepEqual(found.lodges.places[0].point, [40, 620]);
+});
 test("a tour that leaves and returns keeps a different ID for each piece", () => {
   const tour = (points, id) =>
     way({ "piste:type": "skitour", name: "Loop" }, points, id);

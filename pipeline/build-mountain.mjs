@@ -57,6 +57,7 @@ mountains/<slug>/pack/. Downloads are cached in .cache/<slug>/.
   --init       write a starter config.json, then build
   --weather    refresh only the weather snapshot of an existing pack
   --water      refresh only the streams, rivers and lakes of an existing pack
+  --lodges     refresh only the lodges, places and buildings of an existing pack
   --fresh      ignore every cached download and analysis
   --json       print the result as JSON`;
 
@@ -66,6 +67,7 @@ const { values: flags, positionals } = parseArgs({
     init: { type: "boolean" },
     weather: { type: "boolean" },
     water: { type: "boolean" },
+    lodges: { type: "boolean" },
     fresh: { type: "boolean" },
     json: { type: "boolean" },
     help: { type: "boolean", short: "h" },
@@ -128,16 +130,21 @@ async function refreshWeather() {
   save(pack);
   return { slug, refreshed: "weather" };
 }
-async function refreshWater() {
-  const config = resolveConfig(readJson(join(home, "config.json")));
-  const pack = existing(),
-    { projection, radius_m, country } = pack.mountain,
+/** An existing pack with its config, and the frame that it was built in. */
+function surveyed() {
+  const config = resolveConfig(readJson(join(home, "config.json"))),
+    pack = existing(),
+    { projection, radius_m } = pack.mountain,
     frame = frameFor({ center: projection.origin }, radius_m);
   if (`${frame.metersPerDegree}` !== `${projection.metersPerDegree}`)
     throw new Error("The pack has another projection, so it needs a build");
-  const load = cache(work, flags.fresh),
+  return { config, pack, frame, load: cache(work, flags.fresh) };
+}
+async function refreshWater() {
+  const { config, pack, frame, load } = surveyed(),
+    { country } = pack.mountain,
     query = waterQuery(frame.bounds);
-  const [osm, surveyed] = await Promise.all([
+  const [osm, channels] = await Promise.all([
     load("water", query, () => overpass(query)),
     country === "US" ? load("streams", frame.bounds, () => streams(frame)) : [],
   ]);
@@ -145,7 +152,7 @@ async function refreshWater() {
     ...pack.streams,
     ...streamsLayer({
       elements: osm.elements,
-      streams: surveyed,
+      streams: channels,
       frame,
       channels: config.channels,
     }),
@@ -158,6 +165,43 @@ async function refreshWater() {
     lines: count((w) => !w.lake),
     areas: count((w) => w.lake),
     underground: count((w) => w.underground),
+  };
+}
+async function refreshLodges() {
+  const { config, pack, frame, load } = surveyed(),
+    query = mapQuery(frame.bounds),
+    ids = structureIds(config);
+  const [osm, outlines] = await Promise.all([
+    load("map", [frame.bounds, query], () => overpass(query)),
+    load("structures", [frame.bounds, ids], () =>
+      structures(ids, frame.bounds),
+    ),
+  ]);
+  // Where a lodge stands does not depend on the height of the ground.
+  const { lodges, warnings } = buildLayers({
+    config,
+    frame,
+    elements: osm.elements,
+    structures: outlines,
+    elevation: () => 0,
+    slopeAt: () => 0,
+  });
+  const names = ({ lodges, places }) =>
+    new Map([...lodges, ...places].map((f) => [f.id, f.name]));
+  const before = names(pack.lodges),
+    after = names(lodges);
+  const missing = (from, other) =>
+    [...from].filter(([id]) => !other.has(id)).map(([id, n]) => `${n} (${id})`);
+  pack.lodges = lodges;
+  save(pack);
+  return {
+    slug,
+    refreshed: "lodges",
+    added: missing(after, before),
+    removed: missing(before, after),
+    warnings: warnings.filter((w) =>
+      /^(config (lodges|places)|Place )/.test(w),
+    ),
   };
 }
 function save(pack) {
@@ -612,7 +656,9 @@ try {
     ? await refreshWeather()
     : flags.water
       ? await refreshWater()
-      : await build();
+      : flags.lodges
+        ? await refreshLodges()
+        : await build();
   if (flags.json) console.log(JSON.stringify(result, null, 2));
   else {
     const { warnings = [], ...rest } = result;

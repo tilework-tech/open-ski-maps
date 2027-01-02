@@ -37,7 +37,7 @@ const rivers =
 export const mapQuery = (
   bounds,
 ) => `[out:json][timeout:180][bbox:${box(bounds)}];
-(way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"];way["abandoned:piste:type"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];way["waterway"~"^(river|stream|canal|ditch)$"];way["natural"="water"];way["waterway"="riverbank"];way["building"];way["amenity"];way["highway"];node["natural"="peak"];node["amenity"];node["shop"];node["tourism"];node["emergency"];);out geom;
+(way["aerialway"];way["piste:grooming"="halfpipe"];way["man_made"="piste:halfpipe"];way["piste:type"];way["abandoned:piste:type"];way["landuse"="winter_sports"];relation["landuse"="winter_sports"];way["waterway"~"^(river|stream|canal|ditch)$"];way["natural"="water"];way["waterway"="riverbank"];way["building"];way["amenity"];way["tourism"~"^(alpine|wilderness)_hut$"];way["highway"];node["natural"="peak"];node["amenity"];node["shop"];node["tourism"];node["emergency"];);out geom;
 (relation["natural"="water"]["water"!="river"];relation["piste:type"~"downhill|snow_park|halfpipe"];relation["route"~"hiking|ski|piste"]["name"];);out geom(${box(bounds)});
 ${rivers}`;
 

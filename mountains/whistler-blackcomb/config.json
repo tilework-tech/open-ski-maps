@@ -356,6 +356,25 @@
   ],
   "radius_m": 5500,
   "places": {
+    "Christine's on Blackcomb": {
+      "kind": "food",
+      "lodge": "159368636",
+      "description": "On Blackcomb, in Rendezvous Lodge.",
+      "url": "https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/christines"
+    },
+    "Steeps Grill & Wine Bar": {
+      "kind": "food",
+      "lodge": "50909775",
+      "description": "On Whistler, in Roundhouse Lodge.",
+      "url": "https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/steeps"
+    },
+    "Umbrella Bar": {
+      "kind": "food",
+      "lodge": "50909775",
+      "description": "On Whistler, outside Roundhouse Lodge. The marker shows the lodge.",
+      "url": "https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/umbrella-bar.aspx"
+    },
+    "4360170289": null,
     "1366681161": null,
     "1609539210": null,
     "2986113936": null,

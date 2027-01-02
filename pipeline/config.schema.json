@@ -219,7 +219,7 @@
     },
     "places": {
       "type": "object",
-      "description": "Changes by OSM name. A new entry needs coordinates and kind",
+      "description": "Changes by OSM name or ID. null removes the place, and {} keeps one that the distance rules leave out. A new entry needs a kind, and coordinates or the name or ID of a lodge",
       "additionalProperties": {
         "type": ["object", "null"]
       }
