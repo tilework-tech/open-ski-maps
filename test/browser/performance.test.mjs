@@ -2142,7 +2142,7 @@ for (const slug of ["breckenridge", "whistler-blackcomb", "vail", "killington"])
             [...roadTriangles.values()].reduce((sum, count) => sum + count, 0),
           );
           assert.ok(
-            n > 0 && n < 16000,
+            n > 0 && n < 8000,
             n + " asphalt and span triangles in the overview",
           );
         }
