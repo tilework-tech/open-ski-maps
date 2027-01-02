@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { conditions } from "../engine/conditions.js";
+import { groundColors } from "../engine/palette.js";
 import { invented, load } from "./packs.mjs";
 const at = conditions(load("killington").mountain).atmosphere;
 
@@ -31,6 +32,7 @@ for (const period of ["Morning", "Midday", "Night", "Golden Hour", "Alpenglow"])
           "haze",
           "deck",
           "veil",
+          "overhead",
           "cloudiness",
           "wet",
         ])
@@ -39,6 +41,27 @@ for (const period of ["Morning", "Midday", "Night", "Golden Hour", "Alpenglow"])
       }
     },
   );
+test("without the weather layer, every hour has the same soft light", () => {
+  const lit = (time, choice, on) => {
+      const sky = at("2026-12-27T06:00Z", { cloud: 100 }, time, choice, on);
+      assert.equal(sky.style, at("2026-12-27T06:00Z", {}, time).style);
+      assert.equal(sky.light, on ? sky.style : 1, time);
+      return groundColors(sky.light, sky);
+    },
+    brightness = ([r, g, b]) => 0.3 * r + 0.6 * g + 0.1 * b;
+  const soft = lit("Midday", "Live", false);
+  for (const time of ["Morning", "Midday", "Golden Hour", "Alpenglow", "Night"])
+    for (const choice of ["Live", "Clear", "Fog", "Rain"]) {
+      assert.deepEqual(lit(time, choice, false), soft, time + choice);
+      const own = lit(time, "Clear", true),
+        shade = ({ shade, snow }) => brightness(shade) / brightness(snow);
+      assert.ok(shade(soft) > shade(own), "shade at " + time);
+      assert.ok(brightness(soft.woodsDark) > brightness(own.woodsDark), time);
+    }
+  // Snow stays the brightest and forest the darkest, so runs stand out.
+  const [shade, woods] = [soft.shade, soft.woodsLight].map(brightness);
+  assert.ok(brightness(soft.snow) > 1.15 * shade && shade > 1.3 * woods);
+});
 test("live light follows the sun at the mountain", () => {
   assert.equal(at("2026-12-27T14:00Z", { cloud: 95 }).time, "Morning");
   assert.equal(at("2026-12-27T17:00Z", { cloud: 95 }).time, "Midday");
