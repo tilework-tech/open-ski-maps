@@ -14,6 +14,7 @@ import { bumpsGLSL, reliefParsGLSL, rockParsGLSL } from "./rock.js";
 import { swap } from "./shader.js";
 import { bareUniforms, markRuns, runHolds } from "./snowpack.js";
 import {
+  WIND,
   driftGLSL,
   grainGLSL,
   grainParsGLSL,
@@ -97,7 +98,7 @@ const woodPars =
 const ANISOTROPY = 4;
 // How far the ground turns from the sun, as a slope and as a small dent in it.
 const turnedGLSL = `
- float turned=max(0.,1.-dot(up,toSun)/max(toSun.y,.25)),dent=max(0.,dot(even-up,toSun));
+ float turned=max(0.,1.-dot(up,toSun)*skyward.w),dent=max(0.,dot(even-up,toSun));
 `;
 // Names for the light and air over the ground and its water.
 const lookGLSL = `
@@ -317,6 +318,11 @@ export function landscape(scene, pack, land, gl, sun, look) {
     // to each color in the shade.
     fromSun: { value: new T.Vector4(1, 0, 0, 0) },
     bounce: { value: new T.Vector3() },
+    // Where the sky is brightest, and how much less light flat ground gets from the
+    // sun than ground that faces it.
+    skyward: { value: new T.Vector4(0, 1, 0, 1) },
+    // The low sun along the wind and across it.
+    sunwind: { value: new T.Vector2() },
     bareFrom: { value: new T.Vector4() },
     bareLeast: { value: 1 },
     styleId: { value: 0 },
@@ -397,7 +403,7 @@ export function landscape(scene, pack, land, gl, sun, look) {
  uniform vec2 contour;
  uniform float treesOn,trailsOn,steepOn,contoursOn,rainAmount;
  // Toward the sun, and toward one that stands low in the same direction.
- uniform vec3 toSun,lowSun,bounce; uniform vec4 fromSun; uniform sampler2D skyMap;
+ uniform vec3 toSun,lowSun,bounce; uniform vec4 fromSun,skyward; uniform vec2 sunwind; uniform sampler2D skyMap;
  // Red refines the forest in alpha.
  vec3 fine(vec4 t){return vec3(t.a+t.r*${(REST / 255).toFixed(5)},t.gb);}
  // Red is the forest. Green is water above its middle and a lit road below, and
@@ -634,9 +640,13 @@ ${contourGLSL}`,
     },
     /** Light what three.js does not light itself. Goes after the sun has moved. */
     light() {
-      const { toSun, lowSun, fromSun } = uniforms,
+      const { toSun, lowSun, fromSun, skyward, sunwind } = uniforms,
         { x, y, z } = toSun.value.copy(sun.position).normalize();
       lowSun.value.set(x, 0.1 * y, z).normalize();
+      const long = Math.hypot(x, 0.9, z),
+        { x: a, z: b } = lowSun.value;
+      skyward.value.set(x / long, 0.9 / long, z / long, 1 / Math.max(y, 0.25));
+      sunwind.value.set(a * WIND[0] + b * WIND[1], b * WIND[0] - a * WIND[1]);
       fromSun.value.set(y, x, z, (-128 / 255) * (x + z));
       rivers.light();
     },

@@ -95,10 +95,10 @@ export const rockParsGLSL = `
   lean-=up*dot(lean,up);
   vec3 face=normalize(up-7.*lean);
   // The light of the sun is already shaded. Turn it to each face.
-  float lit=clamp(sun*max(dot(face,toSun),0.)/max(dot(up,toSun),.25),0.,1.);
+  float lit=clamp(sun*dot(face,toSun)/max(dot(up,toSun),.25),0.,1.);
   vec3 tone=mix(shade*vec3(.44,.41,.42),snow*vec3(.35,.375,.43),lit);
   // Faces keep their form in the shade too, where the sky lights what looks up.
-  tone*=1.+.6*dot(face-up,normalize(vec3(toSun.x,.9,toSun.z)));
+  tone*=1.+.6*dot(face-up,skyward.xyz);
   tone*=(.19+1.3*cut.a+.22*cut.b)*mix(vec3(.97,1.,1.04),vec3(1.07,1.,.93),blot.y);
   float close=1.-smoothstep(.6,1.8,pixel);
   // Wind leaves snow where the rock looks up, and rock is darker beside it.

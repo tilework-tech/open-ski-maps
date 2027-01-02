@@ -16,6 +16,8 @@ import { bundle, launchOptions, serve } from "./serve.mjs";
 const [dirs = ".", mountain = "killington"] = process.argv.slice(2),
   { MESA, SHADER_DB } = process.env,
   engines = dirs.split(",");
+/** The most that a pixel of the ground may cost on the Mali. Nothing may spill. */
+const GROUND_CYCLES = 25;
 if (!MESA || !SHADER_DB) throw new Error("Set MESA and SHADER_DB");
 const build = join(MESA, "build"),
   gpus = [
@@ -174,3 +176,14 @@ try {
   rmSync(folder, { recursive: true });
 }
 console.table(rows);
+const over = rows.filter(
+  ({ subject, cycles = 0, spills = 0, fills = 0, stores = 0, loads = 0 }) =>
+    spills + fills + stores + loads > 0 ||
+    (/near|streamed/.test(subject) && cycles > GROUND_CYCLES),
+);
+if (over.length) {
+  console.error(
+    "Over the budget: " + over.map((r) => `${r.subject}, ${r.gpu}`).join("; "),
+  );
+  process.exitCode = 1;
+}

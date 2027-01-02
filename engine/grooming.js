@@ -485,9 +485,8 @@ export function corduroy(pack) {
 }
 
 // `ridges` gives the lit and shaded sides of four kinds of ridges at once, which
-// are `size` m apart. `turned` is the angle of the sun as seen from across the run,
-// up from the snow. The contrast
-// goes before a pixel holds half a ridge.
+// are `size` m apart. `turned` is the angle of the sun, up from the snow, as seen
+// along the run. The contrast goes before a pixel holds half a ridge.
 export const ribsParsGLSL = `
  uniform highp isampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed; uniform float skied; uniform vec3 ribTint;
  // The rest of a negative whole number is undefined, so move them all above 0.

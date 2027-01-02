@@ -67,12 +67,14 @@ export function smallShapes({ signal, wake, still }) {
   };
 }
 
+/** Where the wind blows to, as parts to the east and to the south. */
+export const WIND = [0.83, 0.56];
 // Two sizes of the texture hide that it repeats. The first axis lies along the
 // wind, which comes from one side everywhere, as on a map.
 export const grainParsGLSL = `
  uniform mediump sampler2DArray grainMap; uniform float shaped;
  const vec4 EVEN=vec4(.50196);
- const vec2 wind=vec2(.83,.56);
+ const vec2 wind=vec2(${WIND});
  vec2 downwind(vec2 v){return vec2(dot(v,wind),dot(v,vec2(-wind.y,wind.x)));}
 `;
 // How rough close snow is as a mirror, and how much of the light ice mirrors when
@@ -98,14 +100,14 @@ export const grainGLSL = (map, level, streamed) => `
  // How far drifts turn from a sun that stands low in its own direction.
  // Each size goes before its repeats would be close enough together to see.
  vec2 lean=1.2*(grain.rg-.50196)*(1.-smoothstep(.15,.7,pixel))+1.45*(swell.rg-.50196)*(1.-smoothstep(.45,1.9,pixel));
- float drift=-1.5*dot(lean,downwind(lowSun.xz));
+ float drift=-1.5*dot(lean,sunwind);
 ${streamed} // What shines toward the eye: wet snow in rain, and else the sun on snow and on
  // single crystals. Each flashes from some sides only, and stands still while the
  // eye does. Crystals go before they would be as large as several pixels.
  vec3 eyeward=normalize(cameraPosition-loc);
  // Along the ground, snow mirrors the bright sky over the horizon.
  float graze=1.-clamp(dot(up,eyeward),0.,1.),shine;
- graze*=graze;graze*=graze;
+ graze*=graze*graze;
  if(rainAmount>0.)shine=graze;
  else{
   float flash=abs(2.*fract(7.*grain.a+5.*swell.a+dot(eyeward,vec3(31.,23.,17.)))-1.);
@@ -162,7 +164,7 @@ export const driftGLSL = `
  tone+=clamp(ripple*.6,0.,.5)*mix(shade*vec3(.5,.62,.5),(snow-shade)*.5,smoothstep(.05,.7,sun+ripple*.3));
  if(rainAmount==0.){
   // What is mirrored does not enter the snow, so it replaces light and adds none.
-  tone=mix(tone,haze,(1.-timber)*.3*graze*(1.-shine));
+  tone=mix(tone,haze,(1.-timber)*.25*graze*(1.-shine));
   tone+=(1.-timber)*shine*(1.+groomed*4.*pattern)*(1.2*snow-.25*tone);
  }
 `;
