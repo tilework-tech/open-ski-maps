@@ -241,16 +241,24 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
       picks[count++] = pick;
       const kind = +(id % ELEVENTH === 0),
         now = (amount - held) / (1 - held),
-        ids = species[kind].geometry.attributes.first,
+        ids = species[kind].geometry.attributes.packedTree,
         at = counts[kind]++;
-      if (ids.getX(at) !== id) swapped = true;
-      else if (Math.abs(ids.getY(at) - now) < 0.001) continue;
+      // Two words address the placement texture, one measures growth and
+      // one stores the heading in turns. A full revolution wraps to zero.
+      if (ids.getX(at) + ids.getY(at) * 65536 !== id) swapped = true;
+      else if (Math.abs(ids.getZ(at) / 65535 - now) < 0.001) continue;
       moved = true;
-      ids.setXYZW(at, id, now, Math.cos(j * TURN), Math.sin(j * TURN));
+      ids.setXYZW(
+        at,
+        id & 65535,
+        id >>> 16,
+        Math.round(now * 65535),
+        Math.round((j * TURN * 65536) / (2 * Math.PI)) & 65535,
+      );
     }
     species.forEach((mesh, i) => {
       const { geometry } = mesh,
-        { first } = geometry.attributes;
+        { packedTree: first } = geometry.attributes;
       if (geometry.instanceCount !== counts[i]) swapped = true;
       geometry.instanceCount = counts[i];
       mesh.visible = counts[i] > 0;
@@ -296,7 +304,10 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
    return p.y>.1&&p.y<.7?vec3(p.x*${BIRCH.width},p.y+${BIRCH.raise}+${BIRCH.vary}*n.z,p.z*${BIRCH.width}):p;
  }
  void main() {
- #ifndef BOUGHS
+ #ifdef BOUGHS
+ float angle=packedTree.w*(6.28318530718/65536.);
+ vec4 first=vec4(packedTree.x+65536.*packedTree.y,packedTree.z/65535.,cos(angle),sin(angle));
+ #else
  vec4 first=vec4(blockStart+float(gl_InstanceID*${CLUSTER}),hidden,heading);
  #endif
  int id=int(first.x+member.x);
@@ -374,7 +385,7 @@ export function forest({ places, rows, blocks, blockSize, sprays }, gl, fine) {
       `uniform highp sampler2D treePlaces;
       uniform vec4 treeView;
       #ifdef BOUGHS
-        attribute vec4 first;
+        attribute vec4 packedTree;
       #else
         attribute float blockStart,hidden;
         attribute vec2 heading;

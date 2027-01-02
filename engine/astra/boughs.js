@@ -120,9 +120,9 @@ export function boughs(slots, birch) {
   ])
     g.setAttribute(name, new T.Float32BufferAttribute(values, size));
   g.setAttribute(
-    "first",
+    "packedTree",
     new T.InstancedBufferAttribute(
-      new Float32Array(4 * slots).fill(-1),
+      new Uint16Array(4 * slots).fill(65535),
       4,
     ).setUsage(T.DynamicDrawUsage),
   );

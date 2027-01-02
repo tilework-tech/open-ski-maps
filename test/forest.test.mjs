@@ -180,7 +180,7 @@ test("nearby trees leave room for the rest of a large map", () => {
         .map((a) => a.array),
     ),
   );
-  assert.ok(sum([...arrays].map((a) => a.byteLength)) < 100000);
+  assert.ok(sum([...arrays].map((a) => a.byteLength)) < 36000);
   for (const g of meshes)
     assert.ok((g.index ?? g.attributes.position).count / 3 <= 180);
 });
