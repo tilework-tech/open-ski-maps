@@ -179,6 +179,7 @@ try {
       else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
       else if (fragment.includes("mirrorDepth")) subject = "reflection";
       else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
+      else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
       else continue;
       for (const gpu of gpus) {
         const stats = weigh(pair, gpu, join(folder, "map.shader_test"));

@@ -71,6 +71,9 @@ const mountains = {
   ),
 };
 
+/** Noon at the invented resort. By night lifts stand still and trails are closed. */
+const NOON = Date.UTC(2026, 11, 27, 17);
+
 async function openPage(
   t,
   {
@@ -83,7 +86,7 @@ async function openPage(
     memory = 8,
     card = process.env.SMOOTH,
     textures,
-    date,
+    date = NOON,
   },
 ) {
   const page = await browser.newPage({
@@ -103,7 +106,7 @@ async function openPage(
   });
   t.after(() => page.close());
   await page.addInitScript(pinMemory, memory);
-  if (date) await page.addInitScript(pinDate, date);
+  await page.addInitScript(pinDate, date);
   await page.addInitScript(watchLines);
   if (card) await page.addInitScript(claimCard);
   if (textures) await page.addInitScript(textures);
@@ -542,6 +545,12 @@ async function oneRun(t, path, [target, eye], { lift = [], setup } = {}) {
 }
 const green = ({ data }, i) =>
   data[i] < 40 && Math.abs(data[i + 1] - 162) < 20 && data[i + 2] < 120;
+/** Sunlit snow that is piled up at a lift looks much like the snow behind it. */
+const touched = (a, b, i) =>
+  [0, 1, 2].some((k) => Math.abs(a.data[i + k] - b.data[i + k]) > 2);
+/** Whether a pixel is snow in the shade, which is a light blue at midday. */
+const shaded = ({ data }, i) =>
+  data[i + 2] > 170 && data[i + 2] - data[i] > 10 && data[i + 1] > 110;
 const clearlyOther = (a, b, i) =>
   [0, 1, 2].some((k) => Math.abs(a.data[i + k] - b.data[i + k]) > 24);
 
@@ -620,10 +629,11 @@ for (const [what, layer, path, look, lift] of [
       kept = 0;
     for (let i = 0; i < line.data.length; i += 4) {
       if (!green(line, i)) continue;
-      if (clearlyOther(thing, bare, i)) {
+      // Shade on the snow hides nothing.
+      if (clearlyOther(thing, bare, i) && !shaded(thing, i)) {
         crossing++;
         if (green(both, i) && !green(thing, i)) over++;
-      } else {
+      } else if (!touched(thing, bare, i)) {
         free++;
         if (green(both, i)) kept++;
       }
@@ -1135,6 +1145,11 @@ async function closeLifts(t, slug, setup = sizes.desktop) {
           eye,
           narrow: { scale: 1 },
         },
+      );
+      // Ramps of snow come in idle time, and hide what lies behind them.
+      await page.evaluate(
+        () =>
+          new Promise((r) => requestIdleCallback(() => requestIdleCallback(r))),
       );
       await ui.frames();
     },
@@ -1958,22 +1973,134 @@ test("lifts stand still on a day without any saved status", async (t) => {
   await ui.click("Bottom");
   await ui.set({ time: "Midday", weather: "Clear" });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  const shifts = async () => {
-    const first = await ui.shot("lift");
-    await page.waitForTimeout(250);
-    return changed(first, await ui.shot("lift")) > 0;
-  };
-  let moved = false;
-  for (let i = 0; i < 10 && !moved; i++) moved = await shifts();
-  assert.ok(moved, "today the cabins move");
+  assert.ok(await moves(ui), "today the cabins move");
   await ui.set({ previous: true, time: "Midday", weather: "Clear" });
+  assert.ok(await rests(ui), "nobody knows whether they ran");
+  assert.deepEqual(ui.errors, []);
+});
+/** 03:10 at the invented resort. */
+const DEAD_OF_NIGHT = Date.UTC(2026, 11, 27, 8, 10);
+test("closed for the night, the map says so, and its trails stay as faded lines", async (t) => {
+  const ui = await openPage(t, { ...sizes.desktop, date: DEAD_OF_NIGHT }),
+    { page } = ui;
+  await page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    const { lifts } = await map.ready;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        // The report leaves one lift open until the afternoon.
+        lifts: Object.fromEntries(
+          lifts.map(({ id }) => [
+            id,
+            id === "cabin" ? { open: true, closes: "16:00" } : { open: false },
+          ]),
+        ),
+        closedTrails: ["t4"],
+        unreportedTrails: [],
+      },
+    });
+  });
+  await expandReport(ui);
+  const text = async () =>
+    (await ui.$("#conditions").innerText()).replace(/\s+/g, " ");
+  assert.match(await text(), /closed overnight/i);
+  assert.match(await text(), /\b0 ?\/ ?\d+ trails open/i);
+  assert.match(await text(), /\b0 ?\/ ?\d+ lifts open/i);
+  await page.evaluate(() => map.select("cabin"));
+  assert.equal(await ui.$("#feature em").innerText(), "Closed");
+  await page.evaluate(() => map.camera(0));
+  assert.match(await legend(ui), /faded/i);
+  const pixels = async () =>
+    Object.values(await ui.trace()).reduce((sum, n) => sum + n, 0);
+  const all = await pixels();
+  await ui.set({ layers: { trails: false } });
+  assert.ok(all > 1.5 * (await pixels()), "the trails are still on the map");
+  assert.deepEqual(ui.errors, []);
+});
+test("an open card follows a lift that closes while the map stays open", async (t) => {
+  const ui = await openPage(t, { width: 720, height: 480 }),
+    { page } = ui;
+  await page.evaluate(async () => {
+    // The map looks at the clock once a minute, which is too long for a test.
+    const wait = window.setInterval;
+    window.setInterval = (work, ms) => wait(work, Math.min(ms, 200));
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: { cabin: { open: true, closes: "16:00" } },
+        closedTrails: [],
+      },
+    });
+    map.select("cabin");
+  });
+  const status = ui.$("#feature em");
+  assert.match(await status.innerText(), /^Open · Closes 4:00 PM$/);
+  await page.evaluate(pinDate, Date.UTC(2026, 11, 27, 21));
+  await ui.page.getByText("Closed", { exact: true }).waitFor();
+  assert.equal(await status.innerText(), "Closed");
+  assert.deepEqual(ui.errors, []);
+});
+test("without a report, lifts stand still at night and run at a time that someone picks", async (t) => {
+  const ui = await openPage(t, {
+      width: 720,
+      height: 480,
+      date: DEAD_OF_NIGHT,
+    }),
+    { page } = ui;
+  await page.evaluate(async () => {
+    window.map = mountSkiMap(
+      document.querySelector("#host"),
+      resort({ operations: undefined }),
+    );
+    await map.ready;
+    map.select("cabin");
+  });
+  await ui.click("Bottom");
+  await ui.set({ weather: "Clear" });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  assert.ok(await rests(ui), "no lift runs at ten past three");
+  await expandReport(ui);
+  const panel = ui.$("#conditions");
+  assert.match(
+    await panel.innerText(),
+    /closed overnight by typical hours, not by a report/i,
+  );
+  // No line is faded, so the legend does not explain that.
+  assert.doesNotMatch(await legend(ui), /faded/i);
+  await ui.set({ time: "Midday", weather: "Clear" });
+  assert.ok(await moves(ui), "at midday the cabins move");
+  assert.doesNotMatch(await panel.innerText(), /closed overnight/i);
+  assert.deepEqual(ui.errors, []);
+});
+/** Whether the picture changes within a moment. */
+async function shifts(ui) {
+  const first = await ui.shot("lift");
+  await ui.page.waitForTimeout(250);
+  return changed(first, await ui.shot("lift")) > 0;
+}
+async function moves(ui) {
+  let moved = false;
+  for (let i = 0; i < 10 && !moved; i++) moved = await shifts(ui);
+  return moved;
+}
+async function rests(ui) {
   // A slow renderer may still be drawing its last moving frame.
   let still = 0;
   for (let i = 0; i < 10 && still < 3; i++)
-    still = (await shifts()) ? 0 : still + 1;
-  assert.equal(still, 3, "nobody knows whether they ran");
-  assert.deepEqual(ui.errors, []);
-});
+    still = (await shifts(ui)) ? 0 : still + 1;
+  return still === 3;
+}
 async function expandReport(ui) {
   const toggle = ui.page.getByRole("button", { name: /weather report/i });
   if ((await toggle.getAttribute("aria-expanded")) === "false")
@@ -4190,7 +4317,7 @@ test("a tap in Backcountry tells whether there is a way out", async (t) => {
 /** Avalanche.org answers from here, with one forecast that is hours old. */
 async function avalanches(page, change = {}) {
   const at = (hours) =>
-    new Date(Date.now() + hours * 3600000).toISOString().slice(0, 19) + "Z";
+    new Date(NOON + hours * 3600000).toISOString().slice(0, 19) + "Z";
   const service = avalancheOrg([
     {
       id: 1,
@@ -4909,7 +5036,6 @@ test("a groomed run is skied out through the day, first in its middle, until mac
   const ui = await openPage(t, {
     width: 900,
     height: 600,
-    date: Date.UTC(2026, 11, 27, 17),
   });
   // Right above a run that goes straight down the picture.
   await ui.page.evaluate(async () => {
@@ -5610,6 +5736,97 @@ test("the forest floor fades into the snow and is never black, in every texture 
   }
 });
 
+test("low sun warms backlit needles and high sun fills their shadows only by day", async (t) => {
+  const ui = await openPage(t, { width: 480, height: 360 });
+  await ui.page.evaluate(() => {
+    window.scenes = [];
+    window.__THREE_DEVTOOLS__ = new EventTarget();
+    window.__THREE_DEVTOOLS__.addEventListener("observe", ({ detail }) => {
+      if (detail.isScene) window.scenes.push(detail);
+    });
+  });
+  await mountGround(ui, {
+    ground: () => 600,
+    trees: () => 1,
+    eye: [90, 23, 36],
+  });
+  await ui.page.evaluate(() => {
+    for (const scene of window.scenes) {
+      scene.traverse((o) => {
+        if (!o.isMesh && !o.isPoints && !o.isLine) return;
+        if (o.name === "Snow boughs") {
+          // Hold direct lighting, the palette and the shadow map fixed. Turn
+          // only the sun direction supplied to the canopy material.
+          o.onBeforeRender = (renderer) => {
+            const uniforms = renderer.properties.get(o.material).uniforms;
+            if (uniforms) {
+              uniforms.toSun = {
+                value: new THREE.Vector3(...window.sunDirection).normalize(),
+              };
+              window.lit = true;
+            }
+          };
+        } else if (o.castShadow && o.geometry.isInstancedBufferGeometry)
+          o.material.colorWrite = o.material.depthWrite = false;
+        else o.layers.disable(0);
+      });
+    }
+    window.sunDirection = [0, 1, 0];
+  });
+  const light = async (time, direction, weather = "Clear") => {
+    await ui.page.evaluate((d) => {
+      window.sunDirection = d;
+      window.lit = false;
+    }, direction);
+    await ui.set({ time: "Morning" });
+    await ui.set({ time, weather });
+    await ui.frames();
+    assert.ok(
+      await ui.page.evaluate(() => window.lit),
+      "rendered the close canopy",
+    );
+    return (await ui.shot(time + " " + direction)).data;
+  };
+  const compare = (a, b) => {
+    let amber = 0,
+      blue = 0,
+      changed = 0;
+    for (let i = 0; i < a.length; i += 4) {
+      const r = a[i] - b[i],
+        g = a[i + 1] - b[i + 1],
+        sky = a[i + 2] - b[i + 2];
+      if (r > 5 && r > sky + 4) amber++;
+      if (sky > 3 && g > 1 && sky > r) blue++;
+      if (Math.max(Math.abs(r), Math.abs(g), Math.abs(sky)) > 2) changed++;
+    }
+    return { amber, blue, changed };
+  };
+  const toward = [-90, 32, -36],
+    away = [90, 32, 36];
+  const warm = compare(
+      await light("Golden Hour", toward),
+      await light("Golden Hour", away),
+    ),
+    fill = compare(
+      await light("Midday", [0, 1, 0]),
+      await light("Midday", [1, 0, 0]),
+    ),
+    overcast = compare(
+      await light("Golden Hour", toward, "Overcast"),
+      await light("Golden Hour", away, "Overcast"),
+    ),
+    dark = compare(
+      await light("Night", toward),
+      await light("Night", [0, 1, 0]),
+    );
+  t.diagnostic(JSON.stringify({ warm, fill, dark, overcast }));
+  assert.deepEqual(ui.errors, []);
+  assert.ok(warm.amber > 10000, "needles transmit warm light toward the eye");
+  assert.ok(fill.blue > 5000, "snow returns cool light into shade");
+  assert.equal(dark.changed, 0, "no sunlight at night");
+  assert.equal(overcast.amber, 0, "no direct glow under a closed cloud deck");
+});
+
 test("close trees show needles, snow or sky between their boughs, and no bare black side", async (t) => {
   const size = { width: 900, height: 600 };
   /** How much of `shot` differs from `empty`, and how much of that is bare and dark. */
@@ -5759,7 +5976,6 @@ test("machines wait until the last skiers under the lights are down", async (t) 
   const ui = await openPage(t, {
     width: 900,
     height: 600,
-    date: Date.UTC(2026, 11, 27, 17),
   });
   /** How many pixels a machine lights up at a time of the day before. */
   const machines = async (lit) => {
@@ -6270,6 +6486,103 @@ test("the shadow of a building falls on close snow with soft edges, not in block
   assert.deepEqual(ui.errors, []);
 });
 
+test("a lift throws its shadow on the snow, and turning the map draws none again", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  await ui.page.evaluate(async () => {
+    // Everything drawn into a square of this size is a shadow.
+    const { viewport } = WebGL2RenderingContext.prototype;
+    window.shadowPasses = 0;
+    WebGL2RenderingContext.prototype.viewport = function (x, y, w, h) {
+      if (w === 2048 && h === 2048) window.shadowPasses++;
+      return viewport.call(this, x, y, w, h);
+    };
+    const raw = resort({}, { ground: () => 500, trees: () => 0 });
+    raw.lodges.lodges = raw.lodges.places = raw.lodges.buildings = [];
+    raw.trails.features = [];
+    raw.streams.features = [];
+    raw.roads.features = [];
+    raw.lifts.features = [
+      {
+        ...raw.lifts.features[0],
+        archetype: "quad",
+        seats: 4,
+        path: [
+          [0, 0],
+          [0, 160],
+          [0, 320],
+          [0, 480],
+        ],
+      },
+    ];
+    // Straight down on a tower.
+    raw.mountain.cameras[0] = {
+      name: "Tower",
+      target: [0, 160],
+      eye: [0, 210, 1],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({ time: "Midday", weather: "Clear" });
+  });
+  await groundOnly(ui.page);
+  await ui.shaped();
+  await ui.frames();
+  /** Dark snow on the side that lies away from the sun, and on the other. */
+  const shade = async (what) => {
+    await ui.frames();
+    const { data, width, height } = await ui.shot(what);
+    const dark = { west: 0, east: 0 };
+    for (let y = 0; y < height; y++)
+      for (let x = 0; x < width; x++) {
+        const at = 4 * (y * width + x),
+          // Blue shade, and neither white snow nor the gray of steel.
+          [r, g, b] = data.subarray(at, at + 3);
+        if (b - r > 38 && g > 90) dark[x < width / 2 ? "west" : "east"]++;
+      }
+    return dark;
+  };
+  const shown = await shade("lift shadow");
+  await ui.set({ layers: { lifts: false } });
+  const hidden = await shade("no lift shadow");
+  assert.ok(
+    shown.west - hidden.west > 900,
+    `a shadow in the west: ${shown.west} and ${hidden.west}`,
+  );
+  assert.ok(shown.west > 2 * shown.east, "none toward the sun: " + shown.east);
+  await ui.set({ layers: { lifts: true } });
+  await ui.frames();
+  const passes = () => ui.page.evaluate(() => window.shadowPasses);
+  const before = await passes();
+  assert.ok(before > 0);
+  const box = await ui.$("#map").boundingBox();
+  await ui.page.mouse.move(box.x + 450, box.y + 300);
+  await ui.page.mouse.down();
+  for (let i = 1; i <= 8; i++)
+    await ui.page.mouse.move(box.x + 450 + 30 * i, box.y + 300 + 4 * i);
+  await ui.page.mouse.up();
+  await ui.frames();
+  assert.equal(await passes(), before);
+  // Shadows come back with a graphics context that the browser dropped.
+  await ui.page.evaluate(async () => {
+    map.camera(0);
+    const gl = document
+        .querySelector("#host")
+        .firstElementChild.shadowRoot.querySelector("#map")
+        .getContext("webgl2"),
+      drop = gl.getExtension("WEBGL_lose_context");
+    drop.loseContext();
+    await new Promise((r) => setTimeout(r, 300));
+    drop.restoreContext();
+    await new Promise((r) => setTimeout(r, 1500));
+  });
+  const again = await shade("lift shadow after a lost context");
+  assert.ok(
+    again.west > 0.8 * shown.west,
+    `the shadow is back: ${again.west} of ${shown.west}`,
+  );
+  assert.deepEqual(ui.errors, []);
+});
+
 test("a park card separates reported counts from model placement and refreshes when closed", async (t) => {
   const ui = await openPage(t, sizes.phone);
   const { page, $, errors } = ui;
@@ -6582,7 +6895,7 @@ test("the label of a summit at the edge of a phone moves aside to stay on the sc
 
 test("a hill with trees to its top says so and offers no treeline to draw", async (t) => {
   const ui = await openPage(t, sizes.desktop);
-  await ui.page.clock.setFixedTime(Date.UTC(2026, 11, 27, 17));
+  await ui.page.clock.setFixedTime(NOON);
   await ui.mount(null);
   await expandReport(ui);
   assert.match(await words(ui.$("#conditions")), /Below treeline/i);
@@ -6616,7 +6929,7 @@ for (const size of ["desktop", "phone", "relief"])
   test(`the treeline is drawn only when asked, at its own height, on ${size}`, async (t) => {
     const ui = await openPage(t, sizes[size]),
       { page, $ } = ui;
-    await page.clock.setFixedTime(Date.UTC(2026, 11, 27, 17));
+    await page.clock.setFixedTime(NOON);
     await mountAlpine(ui, {
       ...sizes[size].options,
       layers: { lifts: false, trails: false, places: false, water: false },

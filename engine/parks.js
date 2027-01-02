@@ -2,6 +2,7 @@ import { course } from "./navigation.js";
 import * as T from "three";
 import { compact } from "./compact.js";
 import { upload } from "./instances.js";
+import { caster } from "./shades.js";
 
 // A faceted snow surface with ice-blue dye at the lip. Coordinates are meters.
 const snow = 0xf5fbff,
@@ -251,8 +252,17 @@ function trough(line, height) {
   return finish();
 }
 
-/** Build once per mount. World disposal owns every mesh, buffer and material. */
-export function parks(scene, { trails, lifts, ops }, height) {
+/**
+ * Build once per mount. World disposal owns every mesh, buffer and material.
+ * `casters` gets models that only cast shadows. They show what is open and not
+ * what is near, so that no shadow depends on the view.
+ */
+export function parks(
+  scene,
+  { trails, lifts, ops },
+  height,
+  { casters, relight } = {},
+) {
   const runs = trails.filter((t) => t.park && !t.area && !t.retired);
   if (!runs.length) return () => {};
   const material = () =>
@@ -317,9 +327,70 @@ export function parks(scene, { trails, lifts, ops }, height) {
     batch.placed = [];
   }
   const shrink = new T.Matrix4(),
-    size = new T.Vector3();
-  let version, day;
+    size = new T.Vector3(),
+    shadows = new Map();
+  if (casters) {
+    for (const { mesh, run } of pipes)
+      shadows.set(
+        run,
+        caster(mesh.geometry, [new T.Matrix4()], "halfpipe shadow"),
+      );
+    for (const [kind, { mesh, items }] of batches)
+      shadows.set(
+        kind,
+        caster(
+          mesh.geometry,
+          items.map((item) => item.transform),
+          kind + " shadows",
+        ),
+      );
+    for (const mesh of shadows.values()) {
+      mesh.count = 0;
+      mesh.visible = false;
+      casters.add(mesh);
+    }
+  }
+  let version, day, pinned;
   const open = new Map();
+  /** Whether a feature is there: reported, and not where a pin has a real one. */
+  function stands(kind, run, center, pins) {
+    const counts = open.get(run);
+    return (
+      !!counts &&
+      counts.total !== 0 &&
+      (kind === "jump" ? counts.jumps !== 0 : counts.jibs !== 0) &&
+      (kind !== "rail" || counts.rails !== 0) &&
+      !pins.some(
+        ({ x, z }) => (center.x - x) ** 2 + (center.z - z) ** 2 < 18 ** 2,
+      )
+    );
+  }
+  /** Cast shade for what is there. Returns whether any changed. */
+  function shaded(pins) {
+    let changed = false;
+    for (const [key, mesh] of shadows) {
+      const batch = batches.get(key),
+        shown = batch
+          ? batch.items.filter(({ run, center }) =>
+              stands(key, run, center, pins),
+            )
+          : null,
+        now = shown?.map(({ transform }) => transform) ?? [],
+        count = batch ? now.length : +open.has(key);
+      if (
+        count === mesh.count &&
+        now.every((transform, i) => mesh.userData.cast?.[i] === transform)
+      )
+        continue;
+      now.forEach((transform, i) => mesh.setMatrixAt(i, transform));
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.userData.cast = now;
+      mesh.count = count;
+      mesh.visible = count > 0;
+      changed = true;
+    }
+    return changed;
+  }
   return (eye, range, previous, pins = []) => {
     if (version !== ops.version || day !== previous) {
       version = ops.version;
@@ -329,6 +400,11 @@ export function parks(scene, { trails, lifts, ops }, height) {
         if (ops.live && ops.reported(f, previous) && !ops.closed(f, previous))
           open.set(f, ops.parkCounts(f, previous) ?? {});
       }
+      pinned = null;
+    }
+    if (casters && pinned !== pins) {
+      pinned = pins;
+      if (shaded(pins)) relight();
     }
     const fade = 1 - T.MathUtils.smoothstep(range, 640, 1100);
     const near = fade > 0 && open.size > 0;
@@ -344,22 +420,8 @@ export function parks(scene, { trails, lifts, ops }, height) {
         changed = false;
       if (near)
         for (const { run, center, transform } of items) {
-          const counts = open.get(run);
-          if (
-            !counts ||
-            counts.total === 0 ||
-            (kind === "jump" ? counts.jumps === 0 : counts.jibs === 0) ||
-            (kind === "rail" && counts.rails === 0)
-          )
-            continue;
           const scale = proximity(center.distanceTo(eye));
-          if (
-            !scale ||
-            pins.some(
-              ({ x, z }) => (center.x - x) ** 2 + (center.z - z) ** 2 < 18 ** 2,
-            )
-          )
-            continue;
+          if (!scale || !stands(kind, run, center, pins)) continue;
 
           if (scale < 1 || placed[count] !== transform) {
             mesh.setMatrixAt(

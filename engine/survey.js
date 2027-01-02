@@ -139,7 +139,8 @@ export function survey(
     side = count * tile,
     shape = helper(signal),
     files = new Map();
-  let flats = null;
+  let flats = null,
+    kept = [];
   async function load(i, j, stop) {
     const key = detail.url(i, j);
     let bytes = null;
@@ -154,7 +155,7 @@ export function survey(
         bytes = new Uint8Array(await response.arrayBuffer());
       }
     }
-    flats ??= footings(pack);
+    flats ??= [...footings(pack), ...kept.flatMap((list) => list())];
     const made = await shape(surveyJob(pack, i, j, flats), bytes);
     // Only now is it known to be a tile, and not the page of a captive network.
     if (bytes) {
@@ -583,6 +584,11 @@ export function survey(
       lit = now;
       return true;
     },
+    /**
+     * `list` gives more places that keep the drawn ground, each [x, z, radius,
+     * fade]. It is asked once, when the first tile arrives.
+     */
+    keep: (list) => kept.push(list),
     /** A graphics context that comes back has lost the tiles. */
     restore() {
       for (const texture of Object.values(textures))

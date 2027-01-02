@@ -1,6 +1,6 @@
 # Whistler Blackcomb · source notes
 
-© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, Overpass extract of 2026-12-29. Terrain flags have no field verification.
+© [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0, Overpass extract of 2026-12-29. Lodges and places use an extract of 2027-01-02. Terrain flags have no field verification.
 
 ## References
 
@@ -10,6 +10,7 @@ Read on 2026-12-29, for facts only:
 - Closed terrain on Whistler Peak: <https://snowbrains.com/whistler-blackcomb-terrain-105-acres-closed/> and <https://unofficialnetworks.com/2026/11/25/whistler-peak-terrain-closed-2026-27/>
 - Lift and trail names: <https://www.whistlerblackcomb.com/the-mountain/mountain-conditions/terrain-and-lift-status.aspx>
 - Avalanche forecast: <https://avalanche.ca/>
+- Restaurants in the lodges, read on 2027-01-02: <https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/christines>, <https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/steeps> and <https://www.whistlerblackcomb.com/explore-the-resort/the-village/dining/umbrella-bar.aspx>
 
 ## Reviewed
 
@@ -20,7 +21,9 @@ Read on 2026-12-29, for facts only:
 - Two groups of runs 5 km apart are called Everglades. The resort reports the one on Blackcomb, so the other carries the name of its mountain and shows no status.
 - The Kadenwood Gondola is private and left out. The Bubly Tube Park has no mapped lift.
 - Snowshoe loops in the valley are left out of Backcountry.
-- Restaurants on the streets of the village are left out. Those on the mountain and at the lifts stay.
+- Restaurants on the streets of the village are left out. Those on the mountain and at the lifts stay. A Tim Hortons on a street in Creekside is 148 m from a run, near enough for the builder, so the config removes it.
+- OpenStreetMap lacks Christine's, Steeps Grill and the Umbrella Bar. The resort places Christine's in Rendezvous Lodge, Steeps Grill in Roundhouse Lodge and the Umbrella Bar outside Roundhouse Lodge. Their markers use the point of the lodge.
+- Two restaurant points beside Rendezvous Lodge and Crystal Hut have no name, so they are left out.
 - OpenStreetMap gives the whole ride time of the Whistler Village and Blackcomb gondolas to each of their two parts. It is shared out by length.
 - OpenStreetMap maps no backcountry gate, so the map shows none.
 - [ski-line-exclusions.json](ski-line-exclusions.json) keeps computed ski lines off the areas that OpenStreetMap marks as "Permanently Closed" for avalanche danger, and off its mapped cliffs (read on 2026-12-30). The terrain gives no cliff flags here, and OpenStreetMap does not map every cliff.
