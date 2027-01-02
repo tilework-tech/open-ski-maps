@@ -1,6 +1,6 @@
 import * as T from "three";
 import { drawnGround } from "./lines.js";
-import { spanModel, crossings, deckSurface } from "./bridges.js";
+import { spanModel, deckSurface } from "./bridges.js";
 import { groundColors } from "./palette.js";
 import { EXAGGERATION } from "./pack.js";
 
@@ -322,11 +322,9 @@ const fragment = `
  }
 `;
 
-export function roads(scene, pack, prepared, sun, fine, orbit) {
-  const spans = crossings(pack, prepared.water);
-  const snow = deckSurface(spans, drawnGround(pack), prepared.lines.points);
-  if (!spans.length && !pack.roads.length)
-    return { snow, update() {}, dispose() {} };
+export function roads(scene, pack, { spans, points }, sun, fine, orbit) {
+  deckSurface(spans, drawnGround(pack), points);
+  if (!spans.length && !pack.roads.length) return { update() {}, dispose() {} };
   const borrowed =
     scene.getObjectByName("Water")?.children[0]?.material.uniforms.levelMap;
   const uniforms = {
@@ -458,7 +456,6 @@ export function roads(scene, pack, prepared, sun, fine, orbit) {
       batch(ski ? "Ski bridges" : "Road bridges", model(ski), items, true);
   }
   return {
-    snow,
     update({ style, sky }) {
       const colors = groundColors(style, sky);
       uniforms.snow.value.fromArray(colors.snow);

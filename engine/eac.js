@@ -70,8 +70,57 @@ function distances(leans) {
 // The different values of a block and how much they matter.
 const values = new Uint8Array(16),
   weights = new Float32Array(16);
+// For each table and multiplier, how far each of its levels is from the base, and
+// where that level is in the table of distances.
+const offsets = new Int16Array(256 * 8),
+  places = new Int32Array(256 * 8);
+STEPS.forEach((steps, table) => {
+  for (let scale = 1; scale < 16; scale++)
+    steps.forEach((step, k) => {
+      const kind = (table << 4) | scale;
+      offsets[kind * 8 + k] = step * scale;
+      places[kind * 8 + k] = kind * WIDTH + REACH + step * scale;
+    });
+});
+/** The tables to try for values that lie `span` apart, in order. */
+const spans = new Array(256);
+const kindsFor = (span) =>
+  (spans[span] ??= Uint8Array.from(
+    [0, 1, 2].flatMap((extra) =>
+      STEPS.flatMap((steps, table) => {
+        const scale =
+          Math.max(1, Math.floor(span / (steps[7] - steps[0]))) + extra;
+        return scale > 15 ? [] : [(table << 4) | scale];
+      }),
+    ),
+  ));
+/**
+ * With a level exactly on one end of values that lie `span` apart, how far the
+ * other end is from what it can reach. Eight for each of `kindsFor`. The search
+ * starts with these, and reads them in order, which a processor does best.
+ */
+function endsFor(span, far) {
+  const known = far === alone ? aloneEnds : leaningEnds;
+  return (known[span] ??= Uint16Array.from(
+    { length: kindsFor(span).length * 8 },
+    (_, i) => {
+      const k = i & 7,
+        at = places[kindsFor(span)[i >> 3] * 8 + k];
+      return far[k < 4 ? at + span : at - span];
+    },
+  ));
+}
+const aloneEnds = new Array(256),
+  leaningEnds = new Array(256);
 let left = 0; // The error of the last fit.
-/** The base, multiplier and table that come closest to the first `n` values. */
+/**
+ * The base, multiplier and table that come closest to the first `n` values. The
+ * first one of several that are as good wins, and so does the first close one.
+ *
+ * This runs for every uneven block of a map, and tries hundreds of places for
+ * each. A few likely ones come first. They say how good a fit there is, so that
+ * the search can drop most others after a look at one end.
+ */
 function fit(n, far, close = CLOSE) {
   let low = 0,
     high = 0,
@@ -83,33 +132,74 @@ function fit(n, far, close = CLOSE) {
   }
   left = 0;
   if (n === 1) return (values[0] << 8) | (1 << 4) | FLAT;
-  const span = values[high] - values[low];
-  let best = 0;
-  left = Infinity;
-  for (let extra = 0; extra < 3; extra++)
-    for (let table = 0; table < 16; table++) {
-      const steps = STEPS[table],
-        scale = Math.max(1, Math.floor(span / (steps[7] - steps[0]))) + extra;
-      if (scale > 15) continue;
-      const row = ((table << 4) | scale) * WIDTH + REACH;
-      // Put one of the levels exactly on a value that matters: one of the lower
-      // four on the lowest, of the upper four on the highest, or any.
-      for (let k = 0; k < 16; k++) {
-        const value = values[k < 4 ? low : k < 8 ? high : heavy],
-          base = value - steps[k & 7] * scale;
-        if (base < 0 || base > 255) continue;
-        // The ends are the hardest to reach.
-        let error = far[row + values[high] - base] * weights[high];
-        for (let i = 0; i < n && error < left; i++)
-          // Everything below 0 becomes 0.
-          if (i !== high && (values[i] || base + steps[0] * scale > 0))
-            error += far[row + values[i] - base] * weights[i];
-        if (error >= left) continue;
+  const least = values[low],
+    most = values[high],
+    top = weights[high],
+    bottom = weights[low],
+    kinds = kindsFor(most - least),
+    ends = endsFor(most - least, far);
+  let best = 0,
+    error = Infinity; // Of the best fit so far.
+  for (let c = 0; c < 16 && c < kinds.length; c++) {
+    const level = kinds[c] * 8,
+      base = least - offsets[level],
+      row = places[level] - least;
+    if (base > 255) continue;
+    let sum = ends[c * 8] * top;
+    for (let i = 0; i < n && sum < error; i++)
+      if (i !== high) sum += far[row + values[i]] * weights[i];
+    if (sum < error) error = sum;
+  }
+  // Look a little beyond, so that the search finds the best of these again.
+  error = Math.max(close, error * 1.0001 + 1e-3);
+  const middle = values[heavy],
+    // Levels that were tried on an end already need no second try.
+    from = heavy === low ? 12 : 8,
+    to = heavy === high ? 12 : 16;
+  for (let c = 0; c < kinds.length; c++) {
+    const kind = kinds[c];
+    // Put one of the levels exactly on a value that matters: one of the lower
+    // four on the lowest, of the upper four on the highest, or any.
+    for (let k = 0; k < to; k++) {
+      if (k === 8) k = from;
+      const level = kind * 8 + (k & 7);
+      let value = middle;
+      // The ends are the hardest to reach, so most places fail at them. Below 0
+      // everything becomes 0.
+      if (k < 8) {
+        const other = ends[c * 8 + k];
+        if (k < 4) {
+          if (other * top >= error) continue;
+          value = least;
+        } else {
+          if (least && other * bottom >= error * 1.0001) continue;
+          value = most;
+        }
+      } else {
+        const row = places[level] - value,
+          sum = far[row + most] * top;
+        if (sum >= error) continue;
+        if (least && sum + far[row + least] * bottom >= error * 1.0001)
+          continue;
+      }
+      const base = value - offsets[level];
+      if (base < 0 || base > 255) continue;
+      const sinks = base + offsets[kind * 8] <= 0,
+        row = places[level] - value;
+      let sum = far[row + most] * top;
+      for (let i = 0; i < n && sum < error; i++)
+        if (i !== high && !(sinks && !values[i]))
+          sum += far[row + values[i]] * weights[i];
+      if (sum >= error) continue;
+      error = sum;
+      best = (base << 8) | ((kind & 15) << 4) | (kind >> 4);
+      if (error < close) {
         left = error;
-        best = (base << 8) | (scale << 4) | table;
-        if (left < close) return best;
+        return best;
       }
     }
+  }
+  left = error;
   return best;
 }
 

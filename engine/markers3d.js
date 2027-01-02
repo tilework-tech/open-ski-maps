@@ -307,9 +307,10 @@ void main(){
 const windowShader = `
 uniform highp sampler2D ground;
 uniform vec3 pointer;
+uniform vec4 portion;
 flat varying float vRow;
 void main(){
- ivec2 at=ivec2((pointer.xy+gl_FragCoord.xy)*pointer.z);
+ ivec2 at=ivec2((pointer.xy+gl_FragCoord.xy)*pointer.z*portion.xy);
  if(gl_FragCoord.z>texelFetch(ground,at,0).r)discard;
  gl_FragColor=vec4(mod(vRow+1.,256.)/255.,floor((vRow+1.)/256.)/255.,0.,1.);
 }`;
@@ -381,10 +382,10 @@ function lettering(stakes) {
 
 /**
  * The stakes of a map. `surface` gives the height of the ground, `hides` whether
- * terrain hides a place from the eye, and `depth` is that of the ground's picture.
+ * terrain hides a place from the eye, and `ground` has the `depth` of its picture.
  * Nothing is built before there is a stake to plant.
  */
-export function createStakes({ surface, hides, depth }) {
+export function createStakes({ surface, hides, ground }) {
   const group = new T.Group(),
     /** The same stakes, for the small window under a pointer. */
     twin = new T.Scene(),
@@ -393,7 +394,8 @@ export function createStakes({ surface, hides, depth }) {
       window: { value: new T.Vector4() },
       sheet: { value: new T.Vector2(1, 1) },
       letters: { value: null },
-      ground: { value: depth },
+      ground: { value: ground.depth },
+      portion: ground.portion,
       pointer: { value: new T.Vector3() },
       sun: { value: new T.Vector3(0, 1, 0) },
       glare: { value: new T.Color() },

@@ -48,8 +48,12 @@ const hasLights = (pack) =>
 /** The most instructions in the shader of the ground, and in any other. */
 const GROUND_STEPS = 3800,
   OTHER_STEPS = 1300;
-/** The most script for opening a map, compared to a fixed amount of arithmetic. */
-const OPENING_WORK = 6;
+/**
+ * The most work of the page for opening a map, compared to a fixed amount of
+ * arithmetic. A usual computer needs 1.3, and those of GitHub 1.9. An engine that
+ * was too slow for phones needed half as much again.
+ */
+const OPENING_WORK = 2.4;
 
 /**
  * What a fragment shader costs, from the SPIR-V that Chrome makes of it here:
@@ -482,12 +486,11 @@ test("shaders stay small enough for the compilers and registers of phones", asyn
 test("opening a large map keeps the page busy only briefly", async (t) => {
   const ui = await openPage(t);
   await ui.page.evaluate(() => {
-    // How long this computer takes for a fixed amount of plain arithmetic.
+    // A fixed amount of plain arithmetic, which shows how fast this computer is.
     window.pace = () => {
-      const start = performance.now();
       let sum = 0;
       for (let i = 1; i < 3e7; i++) sum += Math.sqrt(i) / (i % 7 || 1);
-      return performance.now() - start + (sum < 0);
+      return sum;
     };
     window.pace();
   });
@@ -496,18 +499,284 @@ test("opening a large map keeps the page busy only briefly", async (t) => {
       (await cdp.send("Performance.getMetrics")).metrics.find(
         (m) => m.name === "TaskDuration",
       ).value * 1000;
-  await cdp.send("Performance.enable");
+  // In time of the processor. The page works while the workers do, so on a computer
+  // with few processors, its tasks also wait for them.
+  await cdp.send("Performance.enable", { timeDomain: "threadTicks" });
   const shares = [];
   for (let i = 0; i < 5; i++) {
-    const pace = await ui.page.evaluate(() => window.pace()),
-      before = await busy();
+    const start = await busy();
+    await ui.page.evaluate(() => window.pace());
+    const before = await busy();
     await ui.open("village");
-    shares.push(((await busy()) - before) / pace);
+    shares.push(((await busy()) - before) / (before - start));
     await ui.close();
   }
   const best = Math.min(...shares);
   t.diagnostic("work for opening: " + best.toFixed(2));
   assert.ok(best < OPENING_WORK, "work " + best.toFixed(2));
+});
+
+/**
+ * Open a map whose worker stops when it asks for the canvas to paint the forest,
+ * which takes long on a phone. Resolves once the page did all that it can without
+ * the worker. `go` lets that go on, and `opened` is the count of shaders by then.
+ */
+async function openSlowly(t) {
+  let go,
+    asked = false;
+  const held = new Promise((r) => (go = r)),
+    ui = await openPage(t, undefined, {
+      init: () => {
+        const Native = window.Blob,
+          slow = `{
+            const Plain = self.OffscreenCanvas;
+            self.OffscreenCanvas = class extends Plain {
+              constructor(...size) {
+                super(...size);
+                const ask = new XMLHttpRequest();
+                ask.open("GET", "${location.origin}/hold", false);
+                ask.send();
+              }
+            };
+          }\n`;
+        window.Blob = class extends Native {
+          constructor(parts, options) {
+            super(
+              /javascript/.test(options?.type) ? [slow, ...parts] : parts,
+              options,
+            );
+          }
+        };
+      },
+    });
+  t.after(() => go());
+  await ui.page.addInitScript(phoneTextures);
+  await ui.page.reload();
+  await ui.page.waitForFunction(() => window.bench);
+  await ui.page.route("**/hold", async (route) => {
+    asked = true;
+    await held;
+    await route.fulfill({ body: "" });
+  });
+  await ui.page.evaluate((slug) => {
+    window.opening = window.bench
+      .open(slug)
+      .then(() => window.__probe.programs);
+    window.opening.then(
+      () => (window.over = true),
+      () => (window.over = true),
+    );
+  }, pick("bolton-valley"));
+  let early = 0;
+  for (let i = 0, same = 0; i < 120 && same < 6; i++) {
+    await ui.page.waitForTimeout(250);
+    const now = await ui.page.evaluate(() => window.__probe.programs);
+    same = now && now === early ? same + 1 : 0;
+    early = now;
+  }
+  assert.ok(asked, "the worker came to its canvas");
+  assert.ok(!(await ui.page.evaluate(() => window.over)), "the map waits");
+  return {
+    ui,
+    early,
+    go,
+    opened: () => ui.page.evaluate(() => window.opening),
+  };
+}
+
+test("the page gets ahead while a worker still paints the ground", async (t) => {
+  const { ui, early, go, opened } = await openSlowly(t);
+  go();
+  const all = await opened();
+  t.diagnostic(`${early} of ${all} shaders`);
+  // Phones need long for shaders, above all for those of the ground.
+  // Those of shadows and lines are small, and come last.
+  assert.ok(early >= 0.75 * all, `${early} of ${all} shaders on their way`);
+  assert.deepEqual(ui.errors, []);
+});
+
+test("a graphics context that is lost while a worker paints only delays the map", async (t) => {
+  const { ui, go, opened } = await openSlowly(t);
+  await ui.page.evaluate(async () => {
+    const gl = window.renderers.at(-1).deref().getContext(),
+      lose = gl.getExtension("WEBGL_lose_context"),
+      event = (name) =>
+        new Promise((r) => gl.canvas.addEventListener(name, r, { once: true }));
+    const gone = event("webglcontextlost"),
+      back = event("webglcontextrestored");
+    lose.loseContext();
+    await gone;
+    await new Promise((r) => setTimeout(r, 50));
+    lose.restoreContext();
+    await back;
+  });
+  go();
+  await opened();
+  await ui.quiet();
+  const look = async () => {
+    await ui.set({ time: "Midday", weather: "Clear" });
+    await ui.page.evaluate(hideUnsteadyText);
+    await ui.quiet();
+    return ui.page.screenshot();
+  };
+  const delayed = await look();
+  // Closing it then deletes things that went with the old context, which Chrome
+  // remarks on.
+  assert.deepEqual(ui.errors, []);
+  await ui.close();
+  await ui.open(pick("bolton-valley"));
+  const changed = unlike(delayed, await look());
+  assert.ok(changed < 0.05, changed + "% unlike a map that kept its context");
+  await ui.close();
+});
+
+test("a map can leave while it waits for a worker", async (t) => {
+  const { ui, go } = await openSlowly(t);
+  await ui.page.evaluate(() => window.map.destroy());
+  go();
+  await assert.rejects(
+    ui.page.evaluate(() => window.opening),
+    /Abort/,
+  );
+  await ui.frames();
+  assert.equal((await ui.memory()).buffers, 0);
+  assert.equal(await ui.working(), 0);
+  assert.deepEqual(ui.errors, []);
+});
+
+/**
+ * Runs in the page before the map. Every displayed frame then seems to take 8 ms,
+ * and `more` if all pixels of the ground were drawn, however long this computer
+ * needs. Notes which share of its width the ground has, in `window.shares`.
+ */
+function paced(more) {
+  const native = window.requestAnimationFrame.bind(window);
+  let now = 1000;
+  let share = 1;
+  (function next() {
+    now += 8 + more * share ** 2;
+    native(next);
+  })();
+  window.requestAnimationFrame = (f) => native(() => f(now));
+  const { prototype } = WebGL2RenderingContext,
+    { viewport, drawElementsInstanced, bindFramebuffer } = prototype;
+  let area = [1, 1],
+    target = null;
+  window.shares = [];
+  prototype.viewport = function (x, y, w, h) {
+    area = [w, h];
+    return viewport.call(this, x, y, w, h);
+  };
+  prototype.bindFramebuffer = function (to, buffer) {
+    target = buffer;
+    return bindFramebuffer.call(this, to, buffer);
+  };
+  prototype.drawElementsInstanced = function (...args) {
+    const { width, height } = this.canvas,
+      [w, h] = area;
+    // The map of shadows is square.
+    if (target && Math.abs(w / h / (width / height) - 1) < 0.02)
+      window.shares.push((share = w / width));
+    return drawElementsInstanced.apply(this, args);
+  };
+}
+/** Turn the map for some frames, and say how wide the ground was drawn. */
+const sharesOfTurn = (page) =>
+  page.evaluate(async () => {
+    window.shares = [];
+    await window.__probe.drag(24, 9, 4);
+    return window.shares;
+  });
+const upright = { width: 390, height: 560, dpr: 2 };
+
+test("a slow device draws the ground with fewer pixels in a turn, and sharp at rest", async (t) => {
+  const views = {};
+  for (const [device, more] of [
+    ["fast", 0],
+    ["slow", 60],
+  ]) {
+    const ui = await openPage(t, { width: 390, height: 560 });
+    await ui.page.addInitScript(paced, more);
+    await ui.page.reload();
+    await ui.page.waitForFunction(() => window.bench);
+    await ui.open(pick("bolton-valley"));
+    await ui.set({ time: "Midday", weather: "Clear" });
+    await ui.quiet();
+    await sharesOfTurn(ui.page);
+    await ui.quiet();
+    const turning = await sharesOfTurn(ui.page);
+    await ui.quiet();
+    await ui.page.evaluate(() => (window.shares = []));
+    const resting = await ui.page.screenshot();
+    await ui.page.evaluate(() => window.dispatchEvent(new Event("blur")));
+    await ui.quiet();
+    views[device] = {
+      turning,
+      again: await ui.page.evaluate(() => window.shares),
+      resting,
+      later: await ui.page.screenshot(),
+    };
+    assert.deepEqual(ui.errors, []);
+  }
+  const { fast, slow } = views;
+  assert.deepEqual(
+    [...new Set(fast.turning)],
+    [1],
+    "a fast device stays sharp",
+  );
+  const least = Math.min(...slow.turning);
+  t.diagnostic("least share of the width: " + least);
+  assert.ok(least <= 0.8, `${least} of the width in a turn`);
+  assert.ok(least >= 0.5, `${least} of the width is too coarse`);
+  assert.ok(slow.again.length > 0);
+  assert.deepEqual([...new Set(slow.again)], [1], "sharp at rest");
+  assert.ok(slow.resting.equals(slow.later), "nothing was left coarse");
+  // Both devices made the same turns, and now show the same.
+  assert.equal(unlike(fast.resting, slow.resting), 0);
+});
+
+/** How many percent of the pixels of two screenshots differ by over 16 of 255. */
+function unlike(...shots) {
+  const [a, b] = shots.map((shot) => PNG.sync.read(shot).data);
+  let over = 0;
+  for (let i = 0; i < a.length; i += 4)
+    if ([0, 1, 2].some((k) => Math.abs(a[i + k] - b[i + k]) > 16)) over++;
+  return (400 * over) / a.length;
+}
+
+test("at rest, moving lifts do not draw the trail lines again", async (t) => {
+  const ui = await openPage(t, upright);
+  await ui.open(pick("killington"));
+  await ui.set({ time: "Midday", weather: "Clear" });
+  await ui.quiet();
+  await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+  /** The triangles of a resting frame, with or without lines. */
+  const cost = async (trails) => {
+    await ui.set({ layers: { trails, closed: trails } });
+    await ui.frames(20);
+    return ui.page.evaluate(async () => {
+      const frames = (await window.__probe.watch(1500)).filter((f) => f.draws);
+      return frames.map((f) => f.triangles).sort((a, b) => a - b)[
+        frames.length >> 1
+      ];
+    });
+  };
+  const bare = await cost(false),
+    lined = await cost(true);
+  assert.ok(bare > 1000, "lifts move");
+  assert.ok(
+    Math.abs(lined - bare) < 0.02 * bare,
+    `${lined} triangles with lines, and ${bare} without`,
+  );
+  // The kept picture looks like one that was just drawn. Lifts move on a little.
+  const kept = await ui.page.screenshot();
+  await ui.page.evaluate(() => window.dispatchEvent(new Event("blur")));
+  await ui.frames(2);
+  const fresh = await ui.page.screenshot(),
+    changed = unlike(kept, fresh);
+  t.diagnostic(changed + "% of the pixels");
+  assert.ok(changed < 0.3, changed + "% of the pixels changed");
+  assert.deepEqual(ui.errors, []);
 });
 
 test("leaving while the map still prepares things in idle time stops the work", async (t) => {
@@ -1165,32 +1434,39 @@ test("a graphics context that is lost during loading only delays the map", async
     await ui.page.evaluate(
       async ([pause, slug]) => {
         window.lost = null;
+        const { prototype } = WebGL2RenderingContext,
+          { fenceSync } = prototype,
+          later = window.setTimeout,
+          lose = (canvas, extension) => {
+            canvas.addEventListener("webglcontextlost", () =>
+              later(() => extension.restoreContext(), pause),
+            );
+            extension.loseContext();
+          };
+        // Lose it once the map waits for the GPU, or while files still load. The
+        // map can come to that in one go, so be there before it starts.
+        if (!pause)
+          prototype.fenceSync = function (...args) {
+            prototype.fenceSync = fenceSync;
+            const { canvas } = this,
+              back = new Promise((r) =>
+                canvas.addEventListener("webglcontextrestored", r),
+              ),
+              extension = this.getExtension("WEBGL_lose_context");
+            // Let the map look again only when the context is back already.
+            window.setTimeout = (f, ...rest) =>
+              later(() => back.then(() => f()), ...rest);
+            queueMicrotask(() => lose(canvas, extension));
+            return fenceSync.apply(this, args);
+          };
         const opening = window.bench.open(slug);
-        while (!window.lost) await new Promise((r) => setTimeout(r, 1));
-        const canvas = window.lost.canvas,
-          lose = window.lost.getExtension("WEBGL_lose_context");
-        // Lose it once the map waits for the GPU, or while files still load.
-        const { fenceSync } = WebGL2RenderingContext.prototype,
-          later = window.setTimeout;
-        if (!pause) {
-          const back = new Promise((r) =>
-            canvas.addEventListener("webglcontextrestored", r),
+        if (pause) {
+          while (!window.lost) await new Promise((r) => setTimeout(r, 1));
+          lose(
+            window.lost.canvas,
+            window.lost.getExtension("WEBGL_lose_context"),
           );
-          await new Promise((r) => {
-            WebGL2RenderingContext.prototype.fenceSync = function (...args) {
-              r();
-              // Let the map look again only when the context is back already.
-              window.setTimeout = (f, ...rest) =>
-                later(() => back.then(() => f()), ...rest);
-              return fenceSync.apply(this, args);
-            };
-          });
         }
-        WebGL2RenderingContext.prototype.fenceSync = fenceSync;
-        canvas.addEventListener("webglcontextlost", () =>
-          later(() => lose.restoreContext(), pause),
-        );
-        lose.loseContext();
         await opening;
         window.setTimeout = later;
       },

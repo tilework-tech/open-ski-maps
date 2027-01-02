@@ -521,6 +521,8 @@ ${contourGLSL} vec3 heat=danger.r>.71?vec3(1.29,.095,.22):vec3(1.27,.49,.065);
     trees = stand.group;
   const canopy = new T.Group();
   canopy.add(trees, stand.hero);
+  for (const mesh of [...trees.children, ...stand.hero.children])
+    mesh.material = plain;
   scene.add(canopy);
   const rivers = water(pack, land.water, {
     uniforms,

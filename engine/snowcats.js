@@ -36,7 +36,9 @@ const LAMPS = [
 const placeGLSL = `
 // How deep the picture of the ground is, which has woods and buildings.
 uniform highp sampler2D ground;
-// The size of that picture, and how many of its pixels make a CSS pixel.
+// The share of its texture that holds the picture.
+uniform vec4 portion;
+// The size of the canvas, and how many of its pixels make a CSS pixel.
 uniform vec3 frame;
 uniform float night,fogDensity;
 float clearAir(float far){float thick=fogDensity*far;return exp(-thick*thick);}
@@ -54,7 +56,7 @@ ${placeGLSL}
 uniform mat4 projectionMatrix;
 flat varying vec3 vAhead,vUp,vAside,vFrom;
 void main(){
- float z=texelFetch(ground,ivec2(gl_FragCoord.xy),0).r;
+ float z=texelFetch(ground,ivec2(gl_FragCoord.xy*portion.xy),0).r;
  if(z>=1.)discard;
  float far=projectionMatrix[3][2]/(z*2.-1.+projectionMatrix[2][2]);
  vec3 place=vec3((gl_FragCoord.xy/frame.xy*2.-1.+vec2(projectionMatrix[2][0],projectionMatrix[2][1]))*far/vec2(projectionMatrix[0][0],projectionMatrix[1][1]),-far);
@@ -64,10 +66,11 @@ void main(){
  // Two beams begin in front of the blade and spread.
  float beam=(aside-1.5-.1*ahead)/(3.4+.17*max(ahead,0.)),range=clamp(1.-ahead/56.,0.,1.);
  float front=1.25*smoothstep(7.,13.,ahead)*range*sqrt(range)*exp(-beam*beam);
- // Snow that faces the lamps is brighter. Far away depth is too coarse to tell.
+ // Snow that faces the lamps is brighter. Depth is too coarse to tell far away, and
+ // while the picture of the ground has fewer pixels than the canvas.
  vec3 facing=cross(dFdx(place),dFdy(place)),toLamp=vFrom+5.*vAhead+6.5*vUp-place;
  float steep=clamp(.45+1.3*dot(facing,toLamp)/max(length(facing)*length(toLamp),1e-6),.25,1.2);
- front*=mix(steep,.85,smoothstep(250.,700.,far));
+ front*=mix(steep,.85,max(smoothstep(250.,700.,far),step(portion.x,.999)));
  float back=smoothstep(8.,10.5,-ahead)*(1.-smoothstep(11.,25.,-ahead))*exp(-aside*aside/42.);
  float around=1.-smoothstep(3.,15.,length(vec2(ahead,aside)));
  float light=min(front+.5*back+.16*around,1.)*(1.-smoothstep(4.,10.5,up-.24*max(ahead,0.)))*night*clearAir(far);
@@ -93,7 +96,7 @@ float open(vec4 at){
  vec2 middle=(at.xy/at.w*.5+.5)*frame.xy;
  for(int i=0;i<9;i++){
   vec2 spot=middle+vec2(i%3-1,i/3-1)*1.5*frame.z;
-  free+=step(deep,texelFetch(ground,ivec2(clamp(spot,vec2(0.),frame.xy-1.)),0).r);
+  free+=step(deep,texelFetch(ground,ivec2(clamp(spot,vec2(0.),frame.xy-1.)*portion.xy),0).r);
  }
  return free/9.;
 }
@@ -226,6 +229,7 @@ export function snowcats(scene, height) {
   const group = new T.Group(),
     uniforms = {
       ground: { value: null },
+      portion: { value: new T.Vector4(1, 1, 1, 1) },
       frame: { value: new T.Vector3(1, 1, 1) },
       night: { value: 1 },
       beat: { value: 0 },
@@ -413,12 +417,13 @@ export function snowcats(scene, height) {
       return true;
     },
     /**
-     * Fit the lights to a picture, with `ratio` of its pixels in a CSS pixel and
-     * the texture `depth` of the ground in it.
+     * Fit the lights to a picture, with `ratio` of its pixels in a CSS pixel. The
+     * picture of the ground has its `depth` in a `portion` of a texture.
      */
-    look({ width, height }, ratio, depth) {
+    look({ width, height }, ratio, { depth, portion }) {
       uniforms.frame.value.set(width, height, ratio);
       uniforms.ground.value = depth;
+      uniforms.portion.value = portion.value;
     },
   };
 }
