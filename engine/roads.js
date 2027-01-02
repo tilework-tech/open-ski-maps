@@ -133,11 +133,13 @@ function ribbon(fine) {
 function model(ski) {
   const vertices = [],
     colors = [],
-    indices = [];
+    deck = [],
+    details = [];
   // Face normals come from the surface derivatives, so a timber only
   // needs its eight corners. Lift one end to form a diagonal brace.
   spanModel(ski, (x, y, z, w, h, d, color, rise = 0) => {
-    const first = vertices.length / 3;
+    const first = vertices.length / 3,
+      indices = color === 0 || color === 0xfeffff ? deck : details;
     for (const a of [-0.5, 0.5])
       for (const b of [-0.5, 0.5])
         for (const c of [-0.5, 0.5]) {
@@ -174,7 +176,8 @@ function model(ski) {
   const g = new T.BufferGeometry();
   g.setAttribute("position", new T.Float32BufferAttribute(vertices, 3));
   g.setAttribute("paint", new T.Uint8BufferAttribute(colors, 4, true));
-  g.setIndex(indices);
+  g.setIndex([...deck, ...details]);
+  g.userData.deck = deck.length;
   return g;
 }
 
@@ -229,6 +232,10 @@ const vertex = (pack, fine) => `
  void main(){
  float t=position.x,z=position.z;
  #ifdef SPAN
+ // At overview scale retract rails and supports into the deck before
+ // dropping their triangles. Keep the full crossing itself at every range.
+ float fold=wide*step(1.5,paint.w*255.);
+ z*=1.-.25*fold;
  vec2 across=normalize(vec2(ends.y-ends.w,ends.z-ends.x));
  #else
  t=mix(t,floor(t*2.+.5)*.5,wide);
@@ -242,11 +249,11 @@ const vertex = (pack, fine) => `
  gap=vec2(1.,0.);
  #ifdef SPAN
  finish=paint;
- level=position.y;
+ level=mix(position.y,.14,fold);
  // Three interior heights and cross slope in turn. Bank heights in run.
  float bay=clamp(4.*t,0.,4.);
  int i=min(int(bay),3);
- y=mix(vec4(run.z,turn.xyz)[i],vec4(turn.xyz,run.w)[i],bay-float(i))+position.z*turn.w+position.y${fine ? "+rise(at)" : ""};
+ y=mix(vec4(run.z,turn.xyz)[i],vec4(turn.xyz,run.w)[i],bay-float(i))+z*turn.w+level${fine ? "+rise(at)" : ""};
  #else
  gap=vec2(road.y-run.z,run.w);
  y=ground(at)+.05+.24*smoothstep(3.8,4.65,abs(road.x))*(1.-smoothstep(4.65,6.,abs(road.x)));
@@ -357,7 +364,8 @@ export function roads(scene, pack, prepared, sun, fine, orbit) {
     uniforms,
     vertexShader,
     defines: { SPAN: 1 },
-    fragmentShader: "void main(){gl_FragColor=vec4(1.);}",
+    fragmentShader: `#include <packing>
+      void main(){gl_FragColor=packDepthToRGBA(gl_FragCoord.z);}`,
     side: T.DoubleSide,
   });
   function batch(name, base, items, span, grid) {
@@ -397,7 +405,14 @@ export function roads(scene, pack, prepared, sun, fine, orbit) {
     mesh.renderOrder = span ? 5.8 : 5.5;
     mesh.receiveShadow = true;
     mesh.castShadow = span;
-    if (span) mesh.customDepthMaterial = depth;
+    if (span) {
+      mesh.customDepthMaterial = depth;
+      mesh.onBeforeShadow = mesh.onBeforeRender = () => {
+        const wide = T.MathUtils.smoothstep(orbit.getDistance(), 1400, 2500);
+        uniforms.wide.value = wide;
+        g.setDrawRange(0, wide === 1 ? base.userData.deck : g.index.count);
+      };
+    }
     if (grid) {
       const { side, banks: outer, asphalt } = grid;
       const margins = new T.InstancedBufferGeometry();

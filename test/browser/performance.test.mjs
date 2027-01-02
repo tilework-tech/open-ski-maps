@@ -2107,24 +2107,22 @@ for (const slug of ["breckenridge", "whistler-blackcomb", "vail", "killington"])
         const r = renderers.at(-1).deref(),
           render = r.render;
         window.surfaces = new Map();
-        window.roadTriangles = 0;
+        window.roadTriangles = new Map();
         r.render = function (scene, ...args) {
           for (const name of ["Plowed roads", "Road bridges", "Ski bridges"]) {
             const o = scene.getObjectByName(name);
             if (!o?.receiveShadow || surfaces.has(name)) continue;
             if (name !== "Plowed roads" && !o.castShadow) continue;
             surfaces.set(name, o);
-            if (name === "Plowed roads") {
-              const start = o.onBeforeRender;
-              let before;
-              o.onBeforeRender = function (...args) {
-                start.apply(this, args);
-                before = __probe.triangles;
-              };
-              o.onAfterRender = function () {
-                roadTriangles = __probe.triangles - before;
-              };
-            }
+            const start = o.onBeforeRender;
+            let before;
+            o.onBeforeRender = function (...args) {
+              start.apply(this, args);
+              before = __probe.triangles;
+            };
+            o.onAfterRender = function () {
+              roadTriangles.set(name, __probe.triangles - before);
+            };
           }
           return render.call(this, scene, ...args);
         };
@@ -2140,10 +2138,12 @@ for (const slug of ["breckenridge", "whistler-blackcomb", "vail", "killington"])
         ])
           assert.ok(seen.includes(name), time + " " + name);
         if (time === "Midday" && slug === "killington") {
-          const n = await ui.page.evaluate(() => roadTriangles);
+          const n = await ui.page.evaluate(() =>
+            [...roadTriangles.values()].reduce((sum, count) => sum + count, 0),
+          );
           assert.ok(
-            n > 0 && n < 12000,
-            n + " asphalt triangles in the overview",
+            n > 0 && n < 16000,
+            n + " asphalt and span triangles in the overview",
           );
         }
         // A submitted batch can be entirely under the snow. Compare the
