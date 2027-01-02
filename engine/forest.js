@@ -496,6 +496,32 @@ export function forest({ places, rows, blocks, sprays }, gl, fine) {
 // Apply the same fog, trail tint, snow palette and shadow as the plain tree.
 
 function paint(shader) {
+  // Interpolate filtered light across each spray. A tuft is small relative
+  // to the shadow texels, and overlapping branches then pay once per vertex.
+  const light = "varying float canopyLight;\n";
+  shader.vertexShader =
+    light +
+    "uniform highp sampler2DShadow sunDepth;\n" +
+    swap(
+      shader.vertexShader,
+      "#include <fog_vertex>",
+      `
+    #include <fog_vertex>
+    #if defined(USE_SHADOWMAP)&&NUM_DIR_LIGHT_SHADOWS>0
+      vec4 point=vDirectionalShadowCoord[0]+shadowLift;
+      vec3 atSun=point.xyz/point.w;
+      atSun.z+=directionalLightShadows[0].shadowBias;
+      canopyLight=any(lessThan(atSun,vec3(0.)))||any(greaterThan(atSun,vec3(1.)))?1.:texture(sunDepth,atSun);
+    #endif
+    `,
+    );
+  shader.fragmentShader =
+    light +
+    swap(
+      shader.fragmentShader,
+      "getShadow( sunDepth, directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ]+shadowLift )",
+      "canopyLight",
+    );
   shader.fragmentShader = swap(
     shader.fragmentShader,
     "tone+=smoothstep(.7,1.02,level)*.06;",

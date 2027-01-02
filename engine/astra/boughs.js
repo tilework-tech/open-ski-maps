@@ -68,8 +68,8 @@ export function boughs(slots, birch) {
     }
     pin(-1, 0, r, w);
     pin(1, 0, r, w, 0.018);
-    pin(1, 1, root, 0.93 * w);
-    pin(-1, 1, root, 0.93 * w);
+    pin(1, 1, root, 0.9 * w);
+    pin(-1, 1, root, 0.9 * w);
     indices.push(start, start + 2, start + 1, start, start + 3, start + 2);
   }
   if (birch) {
@@ -90,8 +90,8 @@ export function boughs(slots, birch) {
         const a = 2.4 * j + (i * 2 * Math.PI) / n + 0.085 * Math.sin(i * 7 + j),
           r = (0.287 - 0.22 * t) * (1 + 0.135 * Math.sin(i * 4 + j * 7)),
           y = 0.034 + t * 0.79 + 0.026 * Math.sin(13 * a + j),
-          w = r * Math.sin(Math.PI / n) * 1.23;
-        spray(a, y, r, w, 0.225 - 0.02 * t, (j + i) % 3, r * 0.39);
+          w = r * Math.sin(Math.PI / n) * 1.22;
+        spray(a, y, r, w, 0.22 - 0.018 * t, (j + i) % 3, r * 0.41);
       }
     }
   }
@@ -102,7 +102,7 @@ export function boughs(slots, birch) {
       const { a, b, top, normal } = side(tier, i);
       for (const p of [top, b, a]) {
         indices.push(vertices.length / 3);
-        vertices.push(p.x * 0.45, p.y, p.z * 0.45);
+        vertices.push(p.x * 0.43, p.y, p.z * 0.43);
         bends.push(...p, +!t);
         normals.push(...normal);
         members.push(0, 3, 0);
