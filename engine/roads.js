@@ -93,7 +93,7 @@ function panels(roads, spans) {
 // Draw banks first so asphalt covers intersecting snow at junctions.
 function ribbon(fine) {
   const lanes = fine ? 4 : 2,
-    along = fine ? 9 : 6;
+    along = fine ? 8 : 6;
   const g = new T.PlaneGeometry(1, 12, along, lanes + 4);
   g.rotateX(-Math.PI / 2).translate(0.5, 0, 0);
   const p = g.attributes.position;
@@ -108,7 +108,26 @@ function ribbon(fine) {
     p.setZ(i, across[Math.floor(i / (along + 1))]);
   g.deleteAttribute("normal");
   g.deleteAttribute("uv");
-  return { g, side: 2 * along * 6 };
+  // Keep the center, asphalt edges and outside of each bank. Once all
+  // other vertices have reached those columns and the nearest half panel,
+  // the two sets of triangles cover precisely the same surface.
+  const coarse = (rows, step) => {
+    const indices = [];
+    for (const row of rows)
+      for (const t of [0, along / 2]) {
+        const a = row * (along + 1) + t,
+          b = a + step * (along + 1),
+          h = along / 2;
+        indices.push(a, b, a + h, b, b + h, a + h);
+      }
+    return indices;
+  };
+  return {
+    g,
+    side: 2 * along * 6,
+    asphalt: coarse([2, 2 + lanes / 2], lanes / 2),
+    banks: coarse([0, 2 + lanes], 2),
+  };
 }
 
 function model(ski) {
@@ -181,9 +200,10 @@ function heights(pack) {
 const vertex = (pack, fine) => `
  uniform highp usampler2D levels;
  uniform mat4 sunView;
+ uniform float wide;
  attribute vec4 ends,turn;
  attribute vec4 run;
- varying float gap;
+ varying vec2 gap;
  #ifdef SPAN
  attribute vec4 paint;
  varying vec4 finish;
@@ -207,16 +227,19 @@ const vertex = (pack, fine) => `
  return (h*${pack.demScale.toFixed(7)}-${pack.datum.toFixed(4)})*${EXAGGERATION.toFixed(2)}${fine ? "+rise(at)" : ""};
  }
  void main(){
- float t=position.x;
+ float t=position.x,z=position.z;
  #ifdef SPAN
  vec2 across=normalize(vec2(ends.y-ends.w,ends.z-ends.x));
  #else
+ t=mix(t,floor(t*2.+.5)*.5,wide);
+ float side=abs(z);
+ z=mix(z,side<3.?0.:side<5.?sign(z)*3.95:z,wide);
  vec2 across=mix(turn.xy,turn.zw,t);
  #endif
- vec2 at=mix(ends.xy,ends.zw,t)+across*position.z;
- road=vec2(position.z,run.x+run.y*t);
+ vec2 at=mix(ends.xy,ends.zw,t)+across*z;
+ road=vec2(z,run.x+run.y*t);
  float y;
- gap=1.;
+ gap=vec2(1.,0.);
  #ifdef SPAN
  finish=paint;
  level=position.y;
@@ -225,7 +248,7 @@ const vertex = (pack, fine) => `
  int i=min(int(bay),3);
  y=mix(vec4(run.z,turn.xyz)[i],vec4(turn.xyz,run.w)[i],bay-float(i))+position.z*turn.w+position.y${fine ? "+rise(at)" : ""};
  #else
- gap=abs(road.y-run.z)-run.w;
+ gap=vec2(road.y-run.z,run.w);
  y=ground(at)+.05+.24*smoothstep(3.8,4.65,abs(road.x))*(1.-smoothstep(4.65,6.,abs(road.x)));
  #endif
  place=vec3(at.x,y,at.y);
@@ -246,7 +269,7 @@ const fragment = `
  uniform sampler2DShadow sunDepth;
  uniform vec3 snow,shade,toSun;
  uniform float night,brightness;
- varying float gap;
+ varying vec2 gap;
  varying vec3 place;
  varying vec2 road;
  varying vec4 sunSpot;
@@ -272,7 +295,7 @@ const fragment = `
  float glow=night*exp2(-along*along*.008-side*side*.019);
  vec3 amber=vec3(1.,.53,.165)*glow;
  vec3 tone=mix(asphalt,crust*(.88+.16*smoothstep(4.1,4.65,side)),edge);
- float alpha=(1.-smoothstep(4.8,5.98,side))*smoothstep(-1.,-.45,gap);
+ float alpha=(1.-smoothstep(4.8,5.98,side))*smoothstep(-1.,-.45,abs(gap.x)-gap.y);
  #ifdef SPAN
  alpha=1.;
  tone=asphalt;
@@ -303,7 +326,7 @@ const fragment = `
  }
 `;
 
-export function roads(scene, pack, prepared, sun, fine) {
+export function roads(scene, pack, prepared, sun, fine, orbit) {
   const spans = crossings(pack, prepared.water);
   const snow = deckSurface(spans, drawnGround(pack), prepared.lines.points);
   if (!spans.length && !pack.roads.length)
@@ -312,6 +335,7 @@ export function roads(scene, pack, prepared, sun, fine) {
     scene.getObjectByName("Water")?.children[0]?.material.uniforms.levelMap;
   const uniforms = {
     ...T.UniformsUtils.clone(T.UniformsLib.fog),
+    wide: { value: 0 },
     levels: borrowed ?? { value: heights(pack) },
     ...(fine
       ? {
@@ -336,7 +360,7 @@ export function roads(scene, pack, prepared, sun, fine) {
     fragmentShader: "void main(){gl_FragColor=vec4(1.);}",
     side: T.DoubleSide,
   });
-  function batch(name, base, items, span, side) {
+  function batch(name, base, items, span, grid) {
     const g = new T.InstancedBufferGeometry();
     g.index = base.index;
     g.attributes = base.attributes;
@@ -374,14 +398,26 @@ export function roads(scene, pack, prepared, sun, fine) {
     mesh.receiveShadow = true;
     mesh.castShadow = span;
     if (span) mesh.customDepthMaterial = depth;
-    if (side) {
+    if (grid) {
+      const { side, banks: outer, asphalt } = grid;
       const margins = new T.InstancedBufferGeometry();
       margins.attributes = g.attributes;
       margins.instanceCount = g.instanceCount;
       const index = g.index.array;
-      margins.setIndex([...index.slice(0, side), ...index.slice(-side)]);
-      g.setDrawRange(side, index.length - 2 * side);
+
       const banks = new T.Mesh(margins, material);
+      function simplify(object, near, far) {
+        const geo = object.geometry;
+        geo.setIndex([...near, ...far]);
+        object.onBeforeRender = () => {
+          const wide = T.MathUtils.smoothstep(orbit.getDistance(), 700, 1250);
+          uniforms.wide.value = wide;
+          if (wide === 1) geo.setDrawRange(near.length, far.length);
+          else geo.setDrawRange(0, near.length);
+        };
+      }
+      simplify(banks, [...index.slice(0, side), ...index.slice(-side)], outer);
+      simplify(mesh, index.slice(side, -side), asphalt);
       banks.frustumCulled = false;
       banks.receiveShadow = true;
       banks.renderOrder = 5.4;
@@ -391,8 +427,8 @@ export function roads(scene, pack, prepared, sun, fine) {
   }
   const strips = panels(pack.roads, spans);
   if (strips.length) {
-    const { g, side } = ribbon(fine);
-    batch("Plowed roads", g, strips, false, side);
+    const grid = ribbon(fine);
+    batch("Plowed roads", grid.g, strips, false, grid);
   }
   for (const ski of [false, true]) {
     const items = spans

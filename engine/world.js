@@ -144,7 +144,7 @@ export function world(
     }),
     sky = createSky(scene, renderer.capabilities.maxTextureSize),
     updateProps = structures(scene, pack);
-  const streets = roads(scene, pack, prepared, light, land.fine),
+  const streets = roads(scene, pack, prepared, light, land.fine, orbit),
     { snow } = streets,
     transport = new T.Scene(),
     slopes = descents(pack, snow, state),
