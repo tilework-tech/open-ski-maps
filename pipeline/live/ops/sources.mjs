@@ -19,7 +19,8 @@
 // - `groomed`: in a group, the mark or the words of a groomed run.
 // - `hours`: in a group, the elements with the hours of the lift itself, never those
 //   of the resort. See hours.mjs for what counts as a closing time.
-// - `snow`: the labels of the depth and the snowfall. See readSnow in read.mjs.
+// - `snow`: the labels of the depth and the snowfall. See readSnow in read.mjs. With
+//   `updated`, a pattern for a date of its own, it counts only on that day.
 // - `acres`: the label of the open acres, or a function. See readAcres in read.mjs.
 // - `notes`: the elements that hold the resort's own words about the day.
 // - `invited`: the resort's page offers this address to programs.
@@ -1879,7 +1880,7 @@ export const sources = [
     slug: "saskadena-six",
     name: "Saskadena Six",
     url: "https://www.saskadenasix.com/winter/conditions",
-    updated: /\w+day, (\w+ \d+)\w*, \d+:\d+\s*[AP]M/,
+    updated: /\w+day, (\w+ \d+)\w*, \d+:\d+\s*[AP]M/i,
     groups: [
       {
         kind: "any",
