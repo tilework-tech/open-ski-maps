@@ -107,12 +107,16 @@ async function programs(browser, url) {
   await page.evaluate(() => window.map.set({ layers: { steepness: true } }));
   await page.waitForTimeout(1200);
   if (process.env.RIDE) {
-    await page.evaluate(() => window.map.set({ time: "Night" }));
+    await page.evaluate(() =>
+      window.map.set({ time: "Midday", layers: { weather: true } }),
+    );
     await page.locator("#map").focus();
     await page.keyboard.press("Shift+s");
     await page.waitForFunction(() =>
       window.linked.some((pair) => pair[0].includes("SHADER_NAME Downhill")),
     );
+    await page.keyboard.press("Tab");
+    await page.evaluate(() => window.map.set({ time: "Night" }));
     await page.evaluate(
       () =>
         new Promise((done) =>
@@ -201,7 +205,8 @@ const site = await serve(await Promise.all(engines.map((dir) => bundle(dir)))),
 try {
   for (const [i, engine] of engines.entries()) {
     const linked = await programs(browser, `${site.base}${i}/`);
-    const trees = new Set();
+    const trees = new Set(),
+      ride = new Set();
     for (const pair of linked) {
       const [vertex, fragment, lift] = pair;
       let subject;
@@ -229,8 +234,10 @@ try {
         subject = fragment.includes("flowTime") ? "ripples" : "water";
       else if (vertex.includes("attribute vec4 shaft")) subject = "scattering";
       else if (fragment.includes("mirrorDepth")) subject = "reflection";
-      else if (vertex.includes("SHADER_NAME Downhill")) subject = "downhill";
-      else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
+      else if (vertex.includes("SHADER_NAME Downhill")) {
+        subject = /SHADER_NAME (Downhill\w+)/.exec(vertex)[1];
+        ride.add(subject);
+      } else if (vertex.includes("attribute vec4 lay;")) subject = "ramps";
       else if (fragment.includes("float wisps(")) subject = "sky";
       else continue;
       for (const gpu of gpus) {
@@ -241,6 +248,21 @@ try {
             cost.stage.startsWith("FRAG")
           )
             rows.push({ engine, subject, gpu: gpu[0], ...cost });
+      }
+    }
+    if (process.env.RIDE && !ride.has("DownhillMeshStandardMaterial")) {
+      for (const name of [
+        "Shell",
+        "Steel",
+        "Visor",
+        "Roost",
+        "Tracks",
+        "Shadow",
+        "Pool",
+        "Beam",
+      ]) {
+        if (!ride.has("Downhill" + name))
+          throw new Error("Missing ride shader: " + name);
       }
     }
     if (!trees.has("trees"))
@@ -257,3 +279,8 @@ try {
   rmSync(folder, { recursive: true });
 }
 console.table(rows);
+for (const row of rows) {
+  if (!row.subject.startsWith("Downhill")) continue;
+  if ((row.spills ?? row.stores) !== 0 || (row.fills ?? row.loads) !== 0)
+    throw Error("Register traffic in " + row.subject);
+}
