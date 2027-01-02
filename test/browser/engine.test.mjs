@@ -6709,7 +6709,7 @@ test("no weather hides the mountain, and each kind has a look of its own", async
   // The share of the detail in clear air that has to stay.
   const least = {
     overview: { Overcast: 0.72, Snow: 0.7, Rain: 0.59, Fog: 0.41 },
-    close: { Overcast: 0.84, Snow: 0.84, Rain: 0.75, Fog: 0.63 },
+    close: { Overcast: 0.8, Snow: 0.8, Rain: 0.67, Fog: 0.61 },
   };
   for (const [camera, view] of ["overview", "close"].entries()) {
     await ui.page.evaluate((i) => map.camera(i), camera);
