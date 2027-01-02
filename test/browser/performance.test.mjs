@@ -326,6 +326,72 @@ test("close-up riders move independently of lifts, pause and release their buffe
   assert.deepEqual(ui.errors, []);
 });
 
+test("machines at night cost a picture only where one can see them, and never one of the ground", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("testberg");
+  await ui.page.evaluate(() => {
+    const { lifts, trails } = bench.pack;
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: {
+        lifts: Object.fromEntries(lifts.map((l) => [l.id, { open: false }])),
+        closedTrails: trails.map((t) => t.id),
+        groomedTrails: ["t1"],
+      },
+    });
+    map.set({
+      time: "Night",
+      weather: "Clear",
+      layers: { lifts: false, water: false },
+    });
+  });
+  const settle = async () => {
+      await ui.quiet();
+      await ui.page.emulateMedia({ reducedMotion: "no-preference" });
+      await ui.frames(6);
+    },
+    look = async (target, eye) => {
+      await ui.page.emulateMedia({ reducedMotion: "reduce" });
+      await ui.page.evaluate(
+        ([target, eye]) => {
+          Object.assign(bench.pack.mountain.cameras[0], {
+            target,
+            eye,
+            elevation_m: undefined,
+            narrow: { scale: 1 },
+          });
+          map.camera(0);
+        },
+        [target, eye],
+      );
+      await settle();
+    },
+    /** What two seconds at rest draw. */
+    rest = async () => {
+      const count = () =>
+          ui.page.evaluate(() => {
+            const { draws, cached } = window.__probe;
+            return [draws, cached];
+          }),
+        before = await count();
+      await ui.page.waitForTimeout(2000);
+      const after = await count();
+      return after.map((n, i) => n - before[i]);
+    };
+  await look([-1200, -900], [-300, 350, -400]);
+  assert.deepEqual(await rest(), [0, 0]);
+  await look([500, 560], [300, 300, 400]);
+  const [draws, cached] = await rest();
+  assert.ok(draws > 0, "a machine works");
+  assert.equal(cached, 0, "the ground rests");
+  await ui.page.emulateMedia({ reducedMotion: "reduce" });
+  await ui.set({ time: "Midday" });
+  await settle();
+  assert.deepEqual(await rest(), [0, 0]);
+  assert.deepEqual(ui.errors, []);
+});
+
 test("water ripples over a picture of the ground that is never drawn again", async (t) => {
   const ui = await openPage(t);
   await ui.open("creek");

@@ -295,6 +295,7 @@ export async function world(
     const ratio = canvas.width / w;
     rested = resting && !ui.still() ? rested + 1 : 0;
     lifts.lines.look(canvas, ratio, ground);
+    cats.look(canvas, ratio, ground);
     if (resting && picture.kept) picture.recall(renderer);
     else {
       picture.forget();
@@ -550,7 +551,7 @@ export async function world(
     // At rest, small steps of what moves wait until they add up to a quarter of a
     // CSS pixel. Nobody sees less, also where that is more than one real pixel.
     const patience = dirty ? undefined : (focal * w) / canvas.width;
-    const moved = cats.tick(clock, cam.position, patience);
+    const moved = cats.tick(clock, cam.position, patience, sight);
     const changed = lifts.tick(clock, cam, patience, sight) || moved;
     // Once the view holds still for a few frames, light the streamed ground that
     // now lies there. Shadows of the forest never depend on the view.
@@ -595,7 +596,8 @@ export async function world(
     scene.fog.density = a.fogDensity || 0;
     land.update(state);
     if (started) plant();
-    cats.update(land.groom(state.previous), land.grooming(state));
+    land.groom(state.previous);
+    cats.update(land.grooming(state), a.light === 3);
     // What only stands there takes the light that it is drawn in.
     const shown = { ...state, style: a.light };
     updateProps(shown);
