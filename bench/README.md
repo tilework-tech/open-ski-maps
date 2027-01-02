@@ -31,15 +31,15 @@ Run nothing else during a speed test, and check for leftover Chrome processes fi
 
 Ramps of graded snow replaced the flat boards between lifts and the ground, and lifts and parks now cast shadows.
 
-| Killington in software rendering                      |       Before |     After |
-| ----------------------------------------------------- | -----------: | --------: |
-| Median orbit frame, phone, duel.mjs, 8 rounds         |       339 ms |    341 ms |
-| Load to interactive, phone slowed 4×, 5 visits        |      9242 ms |   9234 ms |
-| Load to interactive, desktop, 5 visits                |      3960 ms |   3909 ms |
-| Ramps that meet a station, building or lake, all maps | 1144 of 4890 | 0 of 4668 |
-| Peak geometry at Whistler Blackcomb, 22 s a stop      |     15.80 MB |  15.96 MB |
+| Software rendering, Killington where no other map is named |         Before |      After |
+| ---------------------------------------------------------- | -------------: | ---------: |
+| Median orbit frame, phone, duel.mjs, 6 rounds              |         337 ms |     339 ms |
+| Load to interactive, phone slowed 4×, 5 visits             |        9418 ms |    9308 ms |
+| Load to interactive, desktop, 5 visits                     |        4049 ms |    4015 ms |
+| Peak geometry at Whistler Blackcomb, 22 s a stop           |       15.72 MB |   15.91 MB |
+| Ramps that meet a station, building or lake, all maps      | 1,140 of 4,882 | 0 of 4,666 |
 
-On a phone, the shader of the ramps takes 5.8 cycles (Mali-G57) and has no register fills. The shaders of ground and trees did not change. [phones.mjs](phones.mjs) now lists ramps too.
+On a phone, the shader of the ramps takes 5.9 cycles (Mali-G57) and has no register fills. The shaders of ground and trees did not change. [phones.mjs](phones.mjs) now lists ramps too. In lod-sweep.mjs, netting and patches of shade fade in over the same distances as the skiers beside them, without a spike. The largest step in the middle of the picture goes from 0.18 to 0.29% on the desktop, and from 0.33 to 0.41% on a phone at Whistler Blackcomb.
 
 The first version looked for ways off the decks and compiled the shader while the map loaded, which took 500 ms more on the slowed phone. Both now wait for idle time. No real phone was available.
 
