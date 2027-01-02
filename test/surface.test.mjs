@@ -140,14 +140,12 @@ test("a device without compressed textures gets the same ground", () => {
 /** Every tree as [x, height above ground, z, size]. */
 function trees(pack, { forest }) {
   const out = [];
-  let slot = 0;
-  for (const { trees, first } of forest.blocks) {
+  for (const { trees, start } of forest.blocks) {
     for (let i = 0; i < trees; i++) {
-      const at = (slot + i) * 4,
+      const at = (start + i) * 4,
         [x, y, z, size] = forest.places.subarray(at, at + 4);
       out.push([x, y - pack.height(x, z), z, size]);
     }
-    slot += (first.length / 4) * 16;
   }
   return out;
 }

@@ -19,6 +19,7 @@ import {
   parkFlags,
 } from "./osm.mjs";
 import { views } from "./view.mjs";
+import { streamsLayer } from "./water.mjs";
 
 const ODBL = "ODbL-1.0";
 const yes = (v) => ["yes", "true", "1"].includes(v);
@@ -752,40 +753,6 @@ export function buildLayers({
       }),
     );
 
-  const water = [];
-  for (const e of elements) {
-    const t = e.tags ?? {};
-    const lake = t.natural === "water";
-    if (!lake && !/^(river|stream|canal|ditch)$/.test(t.waterway ?? ""))
-      continue;
-    if (e.type === "way") {
-      if (lake) {
-        const path = line(e.geometry);
-        if (whole(path))
-          water.push(
-            omit({ name: t.name, lake: true, path: simplify(path, 2) }),
-          );
-      } else
-        for (const path of clip(line(e.geometry), frame.radius))
-          water.push(omit({ name: t.name, path: simplify(path, 2) }));
-    } else if (e.type === "relation")
-      for (const path of rings(
-        e.members
-          .filter((m) => m.role !== "inner" && m.geometry?.every(Boolean))
-          .map((m) => line(m.geometry)),
-      ))
-        if (whole(path))
-          water.push(
-            omit({ name: t.name, lake: true, path: simplify(path, 2) }),
-          );
-  }
-  for (const { name, coordinates } of streams)
-    for (const path of clip(
-      coordinates.map(([lon, lat]) => frame.project([lat, lon])),
-      frame.radius,
-    ))
-      water.push(omit({ name: name || undefined, path: simplify(path, 2) }));
-
   const wanted = config.roads && new Set(config.roads);
   const bases = [...lodges.map((l) => l.point), ...lifts.map((l) => l.path[0])];
   const roads = [];
@@ -838,10 +805,11 @@ export function buildLayers({
       places,
       buildings,
     },
-    streams: layer(water, {
-      source: streams.length
-        ? "OpenStreetMap contributors and USGS 3DHP"
-        : "OpenStreetMap contributors",
+    streams: streamsLayer({
+      elements,
+      streams,
+      frame,
+      channels: config.channels,
     }),
     roads: layer(roads),
     view: views({

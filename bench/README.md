@@ -76,7 +76,7 @@ Stakes first compiled behind the loading cover, which made a start in Backcountr
 
 ## Shaders on phones
 
-Run [phones.mjs](phones.mjs) before and after any change to the shader of the ground. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
+Run [phones.mjs](phones.mjs) before and after any change to the ground or forest shaders. The report includes the fragment program for each ground pass and both stages of the tree programs. Mali splits vertex work into position and varying programs. On Adreno the stores and loads columns count private memory instructions. Software rendering does not show when phones run out of registers, and neither does a count of instructions. **Register fills must stay at 0.** When they come back, work out single numbers early and let the wide values go, as `grainGLSL` in [snow.js](../engine/snow.js) does. That changes no pixel.
 
 ```sh
 # Debian: build-essential meson ninja-build flex bison pkg-config python3-mako libdrm-dev

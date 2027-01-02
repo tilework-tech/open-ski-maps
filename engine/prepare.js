@@ -7,6 +7,7 @@ import { layLines } from "./linework.js";
 import { EXAGGERATION, decodeGrids, outlinePack } from "./pack.js";
 import { random } from "./random.js";
 import { steepRuns } from "./snowpack.js";
+import { seat } from "./streams.js";
 import { coverTexture, litTexture } from "./surface.js";
 import { surface, tileData } from "./tiles.js";
 
@@ -183,30 +184,21 @@ export function arrange(points, block = 1000) {
   return {
     places,
     rows,
+    blockSize: block,
     blocks: Array.from(blocks.values(), (trees) => {
       const count = Math.ceil(trees.length / CLUSTER),
-        first = new Float32Array(count * 4),
+        start = slot * CLUSTER,
         [x, y, z, radius] = enclose(trees),
         stand = [x, y, z];
-      let at = slot * CLUSTER * 4;
+      let at = start * 4;
       for (const tree of trees) {
         places[at++] = tree[0];
         places[at++] = tree[1];
         places[at++] = tree[2];
         places[at++] = tree[3];
       }
-      for (let i = 0; i < count; i++)
-        first.set(
-          [
-            (slot + i) * CLUSTER,
-            0, // One bit per tree replaced with snow boughs.
-            Math.cos(i * CLUSTER * TURN),
-            Math.sin(i * CLUSTER * TURN),
-          ],
-          i * 4,
-        );
       slot += count;
-      return { first, stand, radius, trees: trees.length };
+      return { start, stand, radius, trees: trees.length };
     }),
   };
 }
@@ -286,12 +278,14 @@ export function prepareTerrain(raw) {
       names.filter((name) => !MASK_GRIDS.includes(name)),
     );
   fill(grids);
-  const relief = reliefPixels(pack),
+  // Everything else here stands on the ground, so fit it to the water first.
+  const seated = seat(pack),
+    relief = reliefPixels(pack),
     land = {
       relief,
       runs: steepRuns(relief, pack),
       ...ground(pack),
-      water: shapeWater(pack),
+      water: shapeWater(pack, seated),
       noise: noisePixels(),
     };
   return (density) => ({

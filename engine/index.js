@@ -1,11 +1,12 @@
 import "./fonts.css";
 import css from "./style.css?inline";
 import { fetchForecast, forecastAt } from "./avalanche.js";
+import { loadSprays } from "./astra/boughs.js";
 import { preparer } from "./background.js";
 import { conditions as weatherFor } from "./conditions.js";
 import { forecastCard } from "./forecast-card.js";
 import { feet } from "./geometry.js";
-import { hud } from "./hud.js";
+import { hud, shareTouches } from "./hud.js";
 import { icon } from "./icons.js";
 import { inspection } from "./inspect.js";
 import { tracker, visitor } from "./location.js";
@@ -150,11 +151,13 @@ export function mountSkiMap(container, source, options = {}) {
             gl.getExtension("WEBGL_lose_context")?.loseContext();
         });
       }
-      const raw = await files,
+      const sprays = gl && loadSprays(),
+        raw = await files,
         { pack, fill } = outlinePack(raw),
         preparing = prepare(raw, gl && { mask: maskFormat(gl) }).then(
-          ({ grids, land }) => {
+          async ({ grids, land }) => {
             fill(grids);
+            if (gl) land.forest.sprays = await sprays;
             return land;
           },
         );
@@ -295,6 +298,7 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
   for (const { name, value } of $("#map").attributes)
     canvas.setAttribute(name, value);
   $("#map").replaceWith(canvas);
+  shareTouches($("main"), canvas);
   let engine, friends;
 
   // Controls
@@ -458,6 +462,8 @@ async function draw(pack, preparing, { canvas, gl }, ui, options, cleanups) {
     };
 
   ui.dayOf = weather.day;
+  // The notes of the day change with a note, and the card of a deleted pin goes.
+  ui.notesChanged = (gone) => conditions(!gone);
   const details = inspection({
     state,
     pack,

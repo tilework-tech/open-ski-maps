@@ -28,6 +28,7 @@ import {
   detailed,
   resort,
   village,
+  wetland as allWater,
 } from "../fixtures/resort.mjs";
 
 // SMOOTH=1 runs all of them with smooth edges, as on a graphics card.
@@ -352,12 +353,14 @@ test("water ripples over a picture of the ground that is never drawn again", asy
 });
 
 test("shaders stay small enough for the compilers and registers of phones", async (t) => {
-  // Zones and streamed ground add the most to the shader of the ground.
+  // Zones and streamed ground add the most to the shader of the ground, and
+  // channels with banks and ice the most to that of water.
+  const raw = allWater(detailed(undefined, computed()));
   const ui = await streamedPage(
     t,
     { width: 390, height: 844, dpr: 3 },
     {
-      raw: detailed(undefined, computed()),
+      raw,
       init: () => {
         const { prototype } = WebGL2RenderingContext,
           { shaderSource } = prototype;
@@ -381,14 +384,19 @@ test("shaders stay small enough for the compilers and registers of phones", asyn
       gl.compileShader(shader);
       return [
         source.includes("reliefMap"),
+        source.includes("athwart"),
         debug.getTranslatedShaderSource(shader),
       ];
     });
   });
-  const costs = shaders.map(([ground, code]) => ({ ground, ...weigh(code) })),
+  const costs = shaders.map(([ground, banks, code]) => ({ ground, banks, ...weigh(code) })), // prettier-ignore
     ground = costs.filter((s) => s.ground);
   t.diagnostic(JSON.stringify(costs.map((s) => [s.steps, s.loops, s.ground])));
   assert.ok(ground.length >= 3, "found the near, streamed and steep ground");
+  assert.ok(
+    costs.some((s) => s.banks && s.steps > 800),
+    "found the channels",
+  );
   assert.ok(
     costs.every((s) => s.steps > 10),
     "every shader can be read",
@@ -1156,7 +1164,8 @@ test("the forest keeps its density through a full turn", async (t) => {
     style.textContent = css;
     window.bench.root().append(style);
   }, quiet);
-  await ui.frames(6);
+  // The small shapes of snow arrive in idle time, and late on a busy computer.
+  await ui.quiet();
   const before = await ui.page.screenshot();
   const differs = (a, b) => {
     let n = 0;
