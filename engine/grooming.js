@@ -70,24 +70,26 @@ function stroll(path, step, visit) {
  */
 function clearOf(places, runs) {
   const near = new Map(),
-    cell = (v) => Math.floor(v / APART);
+    cell = (v) => Math.floor(v / APART),
+    // One number for each square of ground.
+    at = (i, j) => i * 65536 + j;
   for (const path of places)
-    stroll(path, APART / 4, (x, z) => {
-      const key = cell(x) + "," + cell(z);
+    stroll(path, APART / 3, (x, z) => {
+      const key = at(cell(x), cell(z));
       if (!near.has(key)) near.set(key, []);
       near.get(key).push([x, z]);
     });
   const taken = (x, z) => {
     for (let i = cell(x) - 1; i <= cell(x) + 1; i++)
       for (let j = cell(z) - 1; j <= cell(z) + 1; j++)
-        for (const [a, b] of near.get(i + "," + j) ?? [])
-          if (Math.hypot(x - a, z - b) < APART) return true;
+        for (const [a, b] of near.get(at(i, j)) ?? [])
+          if ((x - a) ** 2 + (z - b) ** 2 < APART ** 2) return true;
     return false;
   };
   return runs.flatMap((run) => {
     let best = { path: [], length: SHORTEST },
       part;
-    stroll(run.path, APART / 4, (x, z) => {
+    stroll(run.path, APART / 3, (x, z) => {
       if (taken(x, z)) return (part = undefined);
       const [a, b] = part?.path.at(-1) ?? [x, z];
       part ??= { path: [], length: 0 };
