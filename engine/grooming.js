@@ -336,6 +336,34 @@ export function groomingField(runs, exclusions, cx, cz) {
   };
 }
 
+// When the lifts open and when the last skiers are down, in local hours, and the
+// same where runs are lit at night.
+const OPENS = 8.5,
+  SHUTS = 16,
+  CLOSES = 17,
+  LATE = 21,
+  // Machines need this long for a mountain, in hours.
+  SHIFT = 3;
+/**
+ * How far skiers have worn corduroy down, from 0 for fresh to 1. It is a look for
+ * the time of day and not a measurement, so no panel and no card may repeat it.
+ * `lit` tells whether people ski here at night, so that machines start later.
+ */
+export function skiedOut(hour, lit) {
+  const day = Math.max(0, (hour - OPENS) / (SHUTS - OPENS)),
+    since = hour - (lit ? LATE : CLOSES);
+  // The first skiers hardly leave a mark.
+  return Math.max(0, Math.min(day ** 1.5, 1, 1 - since / SHIFT));
+}
+/** The hour that each kind of light stands for, when a page picks one. */
+const HOURS = {
+  Morning: OPENS,
+  Midday: 12.5,
+  "Golden Hour": 15.5,
+  Alpenglow: 16.5,
+  Night: 24,
+};
+
 // Corduroy is drawn up to this far from the eye, in meters.
 const SEEN = 1450;
 // How far the eye or the view may move before the window follows, and how far
@@ -356,7 +384,11 @@ export function corduroy(pack) {
   const ribs = { value: field(1) },
     center = new T.Vector2(),
     // Work roads lie on the ski runs that machines groom in winter.
-    outside = pack.offmap.filter((f) => f.kind !== "track");
+    outside = pack.offmap.filter((f) => f.kind !== "track"),
+    skied = { value: 0 },
+    lit =
+      pack.mountain.nightSkiing?.available === true ||
+      pack.trails.some((t) => t.lit);
   ribs.value.needsUpdate = true;
   let day,
     report,
@@ -369,6 +401,11 @@ export function corduroy(pack) {
       ribs,
       ribCenter: { value: center },
       ribbed: enabled,
+      skied,
+    },
+    /** Wears corduroy down for the time that the map shows. */
+    wear({ auto, sky }) {
+      skied.value = skiedOut(auto ? sky.localHour : HOURS[sky.time], lit);
     },
     update(previous) {
       const list = pack.ops.groomingList(previous);
@@ -437,7 +474,7 @@ export function corduroy(pack) {
 // `light` says how far the sun stands to one side of the run. The contrast goes
 // before a pixel holds half a ridge.
 export const ribsParsGLSL = `
- uniform highp isampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed;
+ uniform highp isampler2D ribs; uniform vec2 ribCenter; uniform bool ribbed; uniform float skied;
  // The rest of a negative whole number is undefined, so move them all above 0.
  int ribAt(ivec2 cell){return texelFetch(ribs,(cell+${side * 64})%${side},0).r;}
  float ridges(float across,float size,float light,float footprint){
@@ -479,9 +516,14 @@ export const groomedGLSL = `
    // Ridges join into wider ones, and those into the lanes of the machines, as
    // they grow small.
    float near=1.-smoothstep(.2,.42,footprint/2.),middle=1.-smoothstep(.2,.42,footprint/4.);
-   pattern=.24*ridges(across,2.,light,footprint)
+   // Most people ski down the middle, so corduroy lasts along the edges. It goes
+   // in patches, and what is left are tracks that weave down the run.
+   float gone=clamp(skied*(1.5-.85*smoothstep(5.,22.,abs(across))+.9*(scrap-.5)),0.,1.);
+   pattern=(1.-.94*gone)*(.24*ridges(across,2.,light,footprint)
     +mix(.32,.07,near)*ridges(across,4.,light,footprint)
-    +mix(.44,.12,middle)*ridges(across,12.,light,footprint);
+    +mix(.44,.12,middle)*ridges(across,12.,light,footprint))
+    +.5*gone*smoothstep(.3,.7,scrap)*ridges(across+6.*weave,3.4,light,footprint);
+   groomed*=1.-.6*gone;
   }
  }
 `;
@@ -490,6 +532,6 @@ export const ribsGLSL = `
   if(groomed>0.){
    // Sunlit snow is almost white, so there the shaded sides carry the relief.
    pattern-=.12+.2*smoothstep(.95,1.2,tone.g);
-   tone+=groomed*pattern*(night?.72:1.)*(.35+.65*sun)*(snow-shade+vec3(.12,.05,0.));
+   tone*=1.+groomed*pattern*(night?.72:1.)*(.85+.15*sun)*(1.12-shade/snow);
   }
 `;

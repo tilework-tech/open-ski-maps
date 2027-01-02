@@ -476,6 +476,48 @@ test("time, weather and layers change without compiling another shader", async (
   assert.deepEqual(ui.errors, []);
 });
 
+test("corduroy wears through a day without a shader, a texture or a redraw at rest", async (t) => {
+  const ui = await openPage(t);
+  await ui.open("testberg");
+  await ui.set({ previous: true, minutes: 510, weather: "Clear" });
+  await ui.page.evaluate(() => {
+    map.operations({
+      fetchedAt: new Date().toISOString(),
+      source: "Testberg",
+      today: { lifts: {}, closedTrails: [] },
+      previousDay: {
+        date: "2026-12-26",
+        snapshots: [
+          {
+            at: "2026-12-26T12:00:00Z",
+            lifts: {},
+            closedTrails: [],
+            groomedTrails: ["t1"],
+          },
+        ],
+      },
+    });
+    map.select("t1");
+  });
+  await ui.quiet();
+  const before = await ui.memory(),
+    draws = () => ui.page.evaluate(() => window.__probe.draws);
+  for (const minutes of [600, 750, 930, 510]) {
+    await ui.set({ minutes });
+    await ui.frames();
+    const drawn = await draws(),
+      { programs, textureBytes } = await ui.memory();
+    assert.deepEqual(
+      { programs, textureBytes },
+      { programs: before.programs, textureBytes: before.textureBytes },
+      minutes + " minutes",
+    );
+    await ui.frames(5);
+    assert.equal(await draws(), drawn, "the map rests at " + minutes);
+  }
+  assert.deepEqual(ui.errors, []);
+});
+
 test("another day or another report changes the snow on rock without a shader, a texture or a redraw at rest", async (t) => {
   const ui = await openPage(t),
     folder = mkdtempSync(tmpdir() + "/steep-") + "/";

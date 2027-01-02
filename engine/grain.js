@@ -6,6 +6,9 @@
 /** Texels along each side. */
 export const GRAIN = 256;
 
+/** How many crystals of snow can glint, each 2 x 2 texels. */
+const GLINTS = 190;
+
 /** Noise around 0 that repeats after `across` by `down` cells. */
 function noise(seed, across, down = across) {
   const cells = new Float32Array(2 * across * down);
@@ -133,26 +136,36 @@ export function* bake() {
     write(layer, channel, (k) => count[bin(values[k])] / values.length);
   };
 
-  // Long drifts, the sharp ridges that wind cuts into them, and a crust.
+  // Waves of snow that the wind drove: a long gentle side, a sharp crest and a
+  // short steep side behind it. Their crests bend, and each wave ends where the
+  // next one starts, so that smooth snow lies between them.
   const sway = noise(1, 3),
-    drift = noise(2, 1, 3),
-    ridges = [
-      [noise(3, 2, 7), 0.075],
-      [noise(4, 5, 19), 0.026],
-      [noise(5, 13, 43), 0.0085],
+    curl = noise(2, 7),
+    drift = noise(3, 2),
+    crust = noise(4, 64),
+    waves = [
+      // How many fit, how high they are, how far they bend, and where they lie.
+      [4, 0.1, 0.34, noise(5, 3, 5), noise(6, 2, 6)],
+      [13, 0.038, 0.5, noise(7, 5, 9), noise(8, 4, 13)],
+      [31, 0.0125, 0.6, noise(9, 9, 17), noise(10, 9, 26)],
     ],
-    crust = noise(6, 64),
-    worked = noise(7, 3);
+    LEE = 0.2;
   slope(
     0,
     yield* field((x, y) => {
-      const bent = y + 0.05 * sway(x, y),
-        cut = step(-0.3, 0.3, worked(x, y));
-      let high = 0.06 * drift(x, bent) + 0.0011 * crust(x, y);
-      ridges.forEach(([ridge, tall], k) => {
-        const crest = 1 - Math.min(1, 2.6 * Math.abs(ridge(x, bent)));
-        high += tall * crest * crest * (k ? 0.3 + 0.7 * cut : cut);
-      });
+      const bent = x + 0.07 * sway(x, y) + 0.022 * curl(x, y);
+      let high = 0.035 * drift(x, y) + 0.001 * crust(x, y);
+      for (const [count, tall, much, where, edge] of waves) {
+        const at = bent * count + much * 2.4 * edge(x, y),
+          part = at - Math.floor(at),
+          there = step(-0.22, 0.24, where(x, y));
+        high +=
+          tall *
+          there *
+          (part < 1 - LEE
+            ? (part / (1 - LEE)) ** 1.6
+            : 1 - step(1 - LEE, 1, part));
+      }
       return high;
     }),
     7,
@@ -166,8 +179,17 @@ export function* bake() {
       parts.reduce((sum, [part, much]) => sum + much * part(x, y), 0),
     );
   }
-  even(0, 2, yield* mixed(20, [[4, 1], [10, 0.8], [23, 0.7], [49, 0.6], [85, 0.45]])); // prettier-ignore
-  even(0, 3, yield* mixed(30, [[3, 1], [7, 0.6], [17, 0.35]])); // prettier-ignore
+  even(0, 2, yield* mixed(20, [[4, 1], [10, 0.7], [23, 0.45], [49, 0.3]])); // prettier-ignore
+  even(0, 3, yield* mixed(30, [[3, 1], [5, 0.9], [9, 0.45]])); // prettier-ignore
+  // Crystals that can glint stand out over all fine blotches.
+  for (let k = 0; k < GRAIN * GRAIN; k++)
+    out[4 * k + 2] = 13 + Math.round(out[4 * k + 2] * 0.9);
+  for (let k = 0; k < GLINTS; k++) {
+    const x = Math.floor(pick(k, 3, 90) * GRAIN),
+      y = Math.floor(pick(k, 5, 91) * GRAIN);
+    for (const at of [x, wrap(x + 1)])
+      for (const row of [y, wrap(y + 1)]) out[4 * (row * GRAIN + at) + 2] = 255;
+  }
 
   // Broken stone: flat faces that lean their own way and meet in creases, of
   // three sizes. Steps between beds break them, where snow comes to lie.

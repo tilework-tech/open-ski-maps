@@ -4594,6 +4594,105 @@ test("corduroy covers a cleared run from close up to mid distance, and stays out
   assert.deepEqual(await measure({ track: true }), [close, mid, far, distant]);
 });
 
+test("a groomed run is skied out through the day, first in its middle, and fresh the next morning", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 });
+  // Right above a run that goes straight down the picture.
+  await ui.page.evaluate(async () => {
+    const { encodeGrid } = await import("/engine/pack.js"),
+      raw = resort({ operations: undefined });
+    raw.trails.features = [
+      {
+        ...raw.trails.features[0],
+        path: [
+          [400, 100],
+          [400, 800],
+        ],
+      },
+    ];
+    raw.grids.canopy = encodeGrid(new Uint8Array(1024 ** 2), 1024);
+    raw.mountain.nightSkiing = { available: false, source: "fixture" };
+    raw.mountain.cameras[0] = {
+      ...raw.mountain.cameras[0],
+      target: [400, 444],
+      eye: [0, 150, 1],
+      layers: [],
+    };
+    window.map = mountSkiMap(document.querySelector("#host"), raw);
+    await map.ready;
+    map.set({
+      previous: true,
+      weather: "Clear",
+      layers: { lifts: false, trees: false, trails: false, places: false },
+    });
+    window.groom = (on) => {
+      const day = {
+        lifts: {},
+        closedTrails: [],
+        unreportedTrails: [],
+        groomedTrails: on ? ["t1"] : [],
+      };
+      const at = new Date(Date.now() - 86400000);
+      return map.operations({
+        fetchedAt: new Date().toISOString(),
+        source: "Testberg",
+        today: day,
+        previousDay: {
+          date: new Intl.DateTimeFormat("en-CA", {
+            timeZone: raw.mountain.timezone,
+          }).format(at),
+          snapshots: [{ ...day, at: at.toISOString() }],
+        },
+      });
+    };
+  });
+  await groundOnly(ui.page);
+  await ui.shaped();
+  /** How much machines changed the snow, in the middle and along both edges. */
+  const look = async (minutes) => {
+    await ui.set({ minutes });
+    const shots = [];
+    for (const on of [true, false]) {
+      assert.ok(await ui.page.evaluate((on) => groom(on), on));
+      await ui.frames();
+      await ui.frames();
+      shots.push(await ui.shot(`worn ${minutes} ${on ? "groomed" : "bare"}`));
+    }
+    const [groomed, bare] = shots,
+      strength = (from, to) => {
+        let sum = 0,
+          n = 0;
+        for (let y = 100; y < 500; y++)
+          for (let x = 0; x < 900; x++) {
+            // 600 pixels show about 98 m.
+            const aside = Math.abs(x - 450) / 6.1;
+            if (aside < from || aside >= to) continue;
+            const at = 4 * (y * 900 + x);
+            sum += Math.abs(groomed.data[at] - bare.data[at]);
+            n++;
+          }
+        return sum / n;
+      };
+    return { middle: strength(0, 8), edge: strength(17, 23) };
+  };
+  const opening = await look(510),
+    midday = await look(750),
+    end = await look(930),
+    late = await look(1380);
+  t.diagnostic(JSON.stringify({ opening, midday, end, late }));
+  assert.ok(opening.middle > 10 && opening.edge > 10, "fresh over its width");
+  assert.ok(midday.middle < 0.8 * opening.middle, "softer at midday");
+  assert.ok(end.middle < 0.5 * opening.middle, "skied out at the end");
+  assert.ok(end.middle < 0.8 * midday.middle, "and more than at midday");
+  // Few people ski along the trees.
+  for (const later of [midday, end])
+    assert.ok(
+      later.edge / opening.edge > 1.2 * (later.middle / opening.middle),
+      "the edge lasts longer",
+    );
+  assert.ok(late.middle > 5 && late.edge > 5, "machines were there at night");
+  assert.deepEqual(ui.errors, []);
+});
+
 test("a few stray trees leave corduroy whole", async (t) => {
   const seen = [];
   for (const stray of [false, true]) {
@@ -5138,6 +5237,80 @@ test("woods end in a natural edge on the snow in every texture format", async (t
     const share = differing(computer, other, 24) / (900 * 600);
     assert.ok(share < 0.01, `${share} differs on ${name}`);
   }
+});
+
+test("the forest floor fades into the snow and is never black, in every texture format", async (t) => {
+  for (const [name, textures] of Object.entries({
+    computer: undefined,
+    phone: phoneTextures,
+    plain: plainTextures,
+  })) {
+    const ui = await openPage(t, { width: 900, height: 600, textures });
+    await mountGround(ui, {
+      ground: (x) => 600 + 0.1 * x,
+      trees: (x) => (x > 502 ? 2 : 0),
+      eye: [0, 150, 15],
+    });
+    await ui.set({ layers: { trees: true } });
+    const { data } = await ui.shot("soft floor " + name),
+      light = (x, y) => data[4 * (y * 900 + x) + 1];
+    let hard = 0,
+      black = 0,
+      floor = 0;
+    for (let y = 20; y < 580; y++)
+      for (let x = 300; x < 700; x++) {
+        // 2 pixels are about 30 cm of ground.
+        if (Math.abs(light(x + 2, y) - light(x, y)) > 60) hard++;
+        if (light(x, y) < 150) floor++;
+        if (light(x, y) < 30) black++;
+      }
+    t.diagnostic(JSON.stringify({ name, hard, black, floor }));
+    assert.ok(floor > 20000, `${name}: the floor is darker than snow`);
+    assert.ok(hard < 3000, `${name}: ${hard} hard edges`);
+    assert.ok(black < floor * 0.02, `${name}: ${black} black pixels`);
+    assert.deepEqual(ui.errors, []);
+  }
+});
+
+test("snow in the sun glints from close by, holds still at rest and changes with the view", async (t) => {
+  const ui = await openPage(t, { width: 900, height: 600 }),
+    shot = await mountRun(ui, [60, 62, 900]);
+  /** Single pixels that are brighter than all snow two pixels around them. */
+  const glints = ({ data, width }) => {
+    const found = new Set(),
+      light = (x, y) => {
+        const at = 4 * (y * width + x);
+        return data[at] + data[at + 1] + data[at + 2];
+      };
+    for (let y = 150; y < 450; y++)
+      for (let x = 200; x < 700; x++) {
+        const here = light(x, y),
+          around = [
+            [-3, 0],
+            [3, 0],
+            [0, -3],
+            [0, 3],
+          ];
+        if (around.every(([a, b]) => here > light(x + a, y + b) + 18))
+          found.add(y * width + x);
+      }
+    return found;
+  };
+  const near = glints(await shot(0, false)),
+    still = glints(await shot(0, false)),
+    moved = glints(await shot(1, false)),
+    far = glints(await shot(2, false));
+  t.diagnostic(JSON.stringify([near.size, still.size, moved.size, far.size]));
+  assert.ok(near.size > 60, near.size + " glints");
+  assert.ok(near.size < 9000, "single points, not a sheet of light");
+  assert.deepEqual(near, still);
+  assert.ok(far.size < near.size * 0.2, far.size + " glints far away");
+  const same = [...near].filter((at) => moved.has(at)).length;
+  assert.ok(same < near.size * 0.7, same + " stayed after a step");
+  await ui.set({ time: "Night" });
+  const dark = glints(await shot(0, false));
+  assert.ok(dark.size < near.size, "fewer without the sun");
+  assert.deepEqual(ui.errors, []);
 });
 
 test("contour lines shape the overview and leave a close slope alone", async (t) => {
