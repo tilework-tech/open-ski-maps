@@ -289,11 +289,7 @@ export async function accountPage(host: HTMLElement, site: Site) {
     profile.dataset.route = '/u/' + person.handle
     news.textContent = ''
     host.replaceChildren(title, profile, news, box, node('h2', 'My posts'), posts.el)
-    void posts.show({ search: { author: person.uid }, empty: 'You have not shared a note yet. Open a mountain and post one.' }).then(async () => {
-      // A rename that was cut short left the old name on some posts.
-      if (signal.aborted || posts.found().every((p) => p.handle === person.handle)) return
-      await service.adopt().catch(() => {})
-    })
+    void posts.show({ search: { author: person.uid }, empty: 'You have not shared a note yet. Open a mountain and post one.' })
   }
   const stop = accounts.subscribe(() => void draw())
   signal.addEventListener('abort', stop, { once: true })

@@ -137,7 +137,9 @@ export function inspection({
   let markers = [],
     /** What the pins say, and the shared notes on the open card. */
     planted = "",
-    told = "";
+    told = "",
+    /** The open card is drawn again, so the camera stays where it is. */
+    redrawing = false;
   /** What a marker says, and a line below that if there is one. */
   const words = (f) => [
     f.feature || title(f),
@@ -275,7 +277,7 @@ export function inspection({
       : "Tap terrain to place a personal note";
   }
   function startPin(shared) {
-    const active = !state.dropping;
+    const active = state.dropping !== (shared ? "shared" : "personal");
     close();
     clear();
     dropMode(active, shared);
@@ -536,7 +538,7 @@ export function inspection({
     if (lock && f.type === "lodge") {
       lodge.show(f, state, feet(elevation(f.x, f.z)));
       book.attach(panel, f);
-      engine().lodge(f);
+      if (!redrawing) engine().lodge(f);
       return;
     }
     if (lock) {
@@ -1034,7 +1036,9 @@ export function inspection({
       buttons = () => [...host.querySelectorAll("button")],
       held = buttons().findIndex((b) => b.matches(":focus")),
       { scrollTop } = host;
+    redrawing = true;
     show(f, ...place, pinned);
+    redrawing = false;
     host.scrollTop = scrollTop;
     buttons()[held]?.focus({ preventScroll: true });
   }

@@ -1,4 +1,4 @@
-import type { Accounts } from './auth'
+import { Trouble, type Accounts } from './auth'
 import { inWords, type Dialogs } from './community'
 import { CATEGORIES, dayOf, type Post } from './post'
 import { postCard } from './post-ui'
@@ -50,10 +50,12 @@ export function postList({ signal, accounts, store, dialogs, href }: Site) {
       href,
       async edit(written) {
         const person = await accounts.require('post')
-        if (person) await (await store()).edit(person, post.id, written)
+        // The form keeps the text when this fails.
+        if (!person) throw new Trouble('Sign in to save your note.')
+        await (await store()).edit(person, post.id, written)
       },
       async remove() {
-        if (!(await accounts.require('post'))) return
+        if (!(await accounts.require('post'))) throw new Trouble('Sign in to delete your note.')
         await (await store()).remove(post.id)
         found = found.filter((p) => p !== post)
         made.remove()
@@ -107,7 +109,6 @@ export function postList({ signal, accounts, store, dialogs, href }: Site) {
   signal.addEventListener('abort', stop, { once: true })
   return {
     el,
-    found: () => found,
     show(question: Wanted) {
       wanted = question
       next = undefined

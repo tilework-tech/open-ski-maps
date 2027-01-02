@@ -77,8 +77,11 @@ export function sharedPins(notes, pack) {
   return [...pins.values()];
 }
 
-/** One shared note. `lead` opens what it is about. */
-export function sharedNote(note, community, { lead } = {}) {
+/**
+ * One shared note. `lead` opens what it is about. `after` runs when a form about
+ * it has closed, because the buttons that opened the form can be new by then.
+ */
+export function sharedNote(note, community, { lead, after = () => {} } = {}) {
   const item = node("article", "", "shared"),
     row = node("div", "", "own");
   item.append(
@@ -98,20 +101,24 @@ export function sharedNote(note, community, { lead } = {}) {
         .join(" · "),
     ),
   );
+  const ask = async (what) => {
+    await community[what](note.id);
+    after();
+  };
   const rest = (focus) => {
     const remove = button("Delete", () => {
       const cancel = button("Cancel", () => rest(true));
       row.replaceChildren(
         cancel,
-        button("Confirm delete", () => community.remove(note.id), "sure"),
+        button("Confirm delete", () => ask("remove"), "sure"),
       );
       cancel.focus({ preventScroll: true });
     });
     row.replaceChildren(
       ...(lead ? [button("Show on the map", lead)] : []),
       ...(note.mine
-        ? [button("Edit", () => community.edit(note.id)), remove]
-        : [button("Report", () => community.report(note.id))]),
+        ? [button("Edit", () => ask("edit")), remove]
+        : [button("Report", () => ask("report"))]),
     );
     if (focus) remove.focus({ preventScroll: true });
   };
@@ -219,7 +226,10 @@ export function communityPanel({
     const items = [
       ...notes.map((n) => [
         n.createdAt,
-        sharedNote(n, community, { lead: wayTo(n) }),
+        sharedNote(n, community, {
+          lead: wayTo(n),
+          after: () => ui.adrift() && heading.focus({ preventScroll: true }),
+        }),
       ]),
       ...own.map((n) => [
         Date.parse(n.createdAt),

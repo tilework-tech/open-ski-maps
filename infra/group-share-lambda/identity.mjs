@@ -31,17 +31,26 @@ function read(token) {
 export function firebaseIdentity({ projectId, now = () => new Date(), fetch = globalThis.fetch }) {
   let keys = new Map(),
     askedAt = -Infinity,
-    goodUntil = -Infinity
+    goodUntil = -Infinity,
+    /** Why the last question failed, or null. */
+    trouble = null
   async function refresh(time) {
+    askedAt = time
     const response = await fetch(KEYS, { signal: AbortSignal.timeout(PATIENCE) })
     if (!response.ok) throw new Error('The keys answered ' + response.status)
     const list = (await response.json()).keys
     keys = new Map(list.map((jwk) => [jwk.kid, createPublicKey({ key: jwk, format: 'jwk' })]))
-    askedAt = time
     goodUntil = time + Number(response.headers.get('cache-control')?.match(/max-age=(\d+)/)?.[1] ?? 0) * 1000
   }
   async function keyOf(kid, time) {
-    if (time >= goodUntil || (!keys.has(kid) && time - askedAt >= PAUSE)) await refresh(time)
+    const due = trouble || !keys.has(kid) ? time - askedAt >= PAUSE : time >= goodUntil
+    if (due)
+      trouble = await refresh(time).then(
+        () => null,
+        (error) => error,
+      )
+    // A key that was good an hour ago is better than no group at all.
+    if (trouble && !keys.has(kid)) throw trouble
     return keys.get(kid)
   }
   return async function whoIs(token) {

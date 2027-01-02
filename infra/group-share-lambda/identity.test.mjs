@@ -87,6 +87,24 @@ test('without the keys nobody is refused as a stranger', async () => {
   reachable = false
   await expect(identity()(tokenFor())).rejects.toThrow()
 })
+test('while Google is out of reach, known keys go on past their time, and unknown ones do not cause a flood', async () => {
+  const whoIs = identity()
+  await whoIs(tokenFor())
+  time += 3601 * 1000
+  reachable = false
+  const token = tokenFor({ exp: time / 1000 + 600 })
+  expect(await whoIs(token)).toBe('ada')
+  expect(asked).toHaveLength(2)
+  for (let i = 0; i < 5; i++) {
+    expect(await whoIs(token)).toBe('ada')
+    await expect(whoIs(tokenFor({ exp: time / 1000 + 600 }, { kid: 'stranger' }))).rejects.toThrow()
+  }
+  expect(asked).toHaveLength(2)
+  time += 61 * 1000
+  reachable = true
+  expect(await whoIs(token)).toBe('ada')
+  expect(asked).toHaveLength(3)
+})
 test('without a connection, keys that are still good go on working', async () => {
   const whoIs = identity()
   await whoIs(tokenFor())

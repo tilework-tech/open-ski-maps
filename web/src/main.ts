@@ -327,6 +327,8 @@ async function render() {
     // Aborting the signal removes the map and frees its graphics memory.
     if (signal.aborted) return
     const copy = published ? keeper?.copy(slug, published, sizes[slug]) : undefined
+    let drawn = () => {}
+    const drawing = new Promise<void>((resolve) => (drawn = resolve))
     const community =
       accounts &&
       createCommunity({ slug, name: mountain.name, signal, accounts, store: openPosts, dialogs: openDialogs, open: (path) => navigate(path) })
@@ -350,7 +352,11 @@ async function render() {
         : createGroup({
             slug,
             signal,
-            account: accounts && { require: async () => !!(await accounts.require('group')), token: accounts.token },
+            account: accounts && {
+              require: async () => !!(await accounts.require('group')), 
+              // Whoever goes on with a group after a reload gets the map first, and then the sign-in.
+              token: () => drawing.then(accounts.token),
+            },
           }),
       community,
       onInterest: sandbox ? undefined : ({ slug }) => analytics.track('live_updates_requested', { mountain: slug }),
@@ -361,6 +367,7 @@ async function render() {
         note: (status) => void keeper?.note(slug, 'ops', status),
       })
     await map.ready
+    drawn()
     // The sandbox has no network, so its maps have no status to wait for.
     if (sandbox) map.operations(null)
     loading.remove()

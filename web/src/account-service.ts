@@ -114,10 +114,11 @@ export function startAccounts(settings: FirebaseSettings) {
     return handle
   }
 
-  /** Puts the handle of now on posts that still have an older one, which somebody else can get. */
+  /** Puts the handle of now on posts that still have an older one. */
   async function adopt() {
     const { uid } = me(),
       { handle } = (await getDoc(profileOf(uid))).data()!
+    const old: QueryDocumentSnapshot[] = []
     let after: QueryDocumentSnapshot | undefined
     do {
       const { docs } = await getDocs(
@@ -129,14 +130,14 @@ export function startAccounts(settings: FirebaseSettings) {
           limit(PAGE),
         ),
       )
-      const old = docs.filter((d) => d.data().handle !== handle)
-      for (let i = 0; i < old.length; i += BATCH) {
-        const batch = writeBatch(db)
-        for (const { ref } of old.slice(i, i + BATCH)) batch.update(ref, { handle })
-        await batch.commit()
-      }
+      old.push(...docs.filter((d) => d.data().handle !== handle))
       after = docs.length === PAGE ? docs.at(-1) : undefined
     } while (after)
+    for (let i = 0; i < old.length; i += BATCH) {
+      const batch = writeBatch(db)
+      for (const { ref } of old.slice(i, i + BATCH)) batch.update(ref, { handle })
+      await batch.commit()
+    }
   }
 
   /** Takes a first handle, or a new one in place of the old. Both the name and the profile change, or neither. */
@@ -160,7 +161,8 @@ export function startAccounts(settings: FirebaseSettings) {
         return true
       }),
     )
-    if (renamed) await adopt()
+    // The name is taken, and posts.ts shows it on every post, whatever the posts themselves still hold.
+    if (renamed) await adopt().catch(() => {})
     return describe(me())
   }
 
@@ -189,7 +191,6 @@ export function startAccounts(settings: FirebaseSettings) {
     /** Opens the window of Google. Call it right in a click, or the browser blocks it. */
     google: () => plainly(async () => describe((await signInWithPopup(auth, new GoogleAuthProvider())).user)),
     claim,
-    adopt,
     resetPassword: (email: string) =>
       plainly(() => sendPasswordResetEmail(auth, email)).catch((error) => {
         // Strangers do not learn here who has an account.

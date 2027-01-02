@@ -62,6 +62,15 @@ class Refused extends Error {
     this.status = status
   }
 }
+/** Gives up on work that no signal can end. */
+function inTime<T>(work: Promise<T>) {
+  const late = AbortSignal.timeout(PATIENCE)
+  return new Promise<T>((resolve, reject) => {
+    if (late.aborted) reject(late.reason)
+    late.addEventListener('abort', () => reject(late.reason))
+    work.then(resolve, reject)
+  })
+}
 const refusal = (error: unknown) => (error instanceof Refused ? error.status : undefined)
 
 const hex = (bytes: ArrayBuffer) => [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
@@ -194,7 +203,7 @@ export function createGroup({ slug, signal, account }: { slug: string; signal: A
     const { latitude, longitude, accuracy, heading } = fix.coords
     await request('PUT', `/${mine.room}/members/${mine.member}`, {
       token: mine.token,
-      idToken: mine.owner ? await account?.token() : undefined,
+      idToken: mine.owner && account ? await inTime(account.token()) : undefined,
       signal,
       body: {
         name: mine.name,
@@ -365,7 +374,7 @@ export function createGroup({ slug, signal, account }: { slug: string; signal: A
     },
     start: (name) =>
       ask(name, 'idle', async (memberId) => {
-        const idToken = await account?.token()
+        const idToken = account && (await inTime(account.token()))
         const { roomId } = await request('POST', '', { body: { slug, memberId }, idToken, signal })
         return { room: roomId, members: [], owner: true }
       }),

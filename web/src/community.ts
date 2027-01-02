@@ -148,7 +148,7 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
 
   signal.addEventListener('abort', accounts.subscribe(() => tell()), { once: true })
   signal.addEventListener('abort', () => listeners.clear(), { once: true })
-  window.addEventListener('online', () => started && message === NO_CONNECTION && void load(), { signal })
+  window.addEventListener('online', () => started && askedAt === -Infinity && void load(), { signal })
 
   const community = {
     state: () => state,
@@ -161,7 +161,7 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
     compose: (target: NoteTarget, on: string) =>
       attempt(async () => {
         const person = await accounts.require('post')
-        if (!person || signal.aborted) return
+        if (!person) return
         const { targetType, targetId, targetName, coordinates } = target
         const about: Target = {
           targetType,
@@ -171,7 +171,9 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
         }
         const where = targetName ?? (targetType === 'pin' ? 'A place on the map' : '')
         const form = { about: [where, name].filter(Boolean).join(' · '), day: on }
-        await (await dialogs()).write(form, async (written) => {
+        const { write } = await dialogs()
+        if (signal.aborted) return
+        await write(form, async (written) => {
           const made = await (await store()).create(person, { ...about, ...written, mountainSlug: slug, mountainName: name })
           started = true
           if (day !== null && day !== made.skiDate) {
@@ -186,8 +188,10 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
       attempt(async () => {
         const old = find(id),
           person = old && (await accounts.require('post'))
-        if (!old || !person || signal.aborted) return
-        await (await dialogs()).write({ about: [old.targetName, name].filter(Boolean).join(' · '), day: old.skiDate, old }, async (written) => {
+        if (!old || !person) return
+        const { write } = await dialogs()
+        if (signal.aborted) return
+        await write({ about: [old.targetName, name].filter(Boolean).join(' · '), day: old.skiDate, old }, async (written) => {
           const { body, category, skiDate } = written
           await (await store()).edit(person, id, { body, category, skiDate })
           const changed = { ...old, body, category, skiDate, updatedAt: Math.max(Date.now(), old.createdAt + 1) }
@@ -205,8 +209,10 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
     report: (id: string) =>
       attempt(async () => {
         const person = await accounts.require('report')
-        if (!person || signal.aborted) return
-        await (await dialogs()).report(async (reason) => {
+        if (!person) return
+        const { report } = await dialogs()
+        if (signal.aborted) return
+        await report(async (reason) => {
           await (await store()).report(person, id, reason)
           tell(THANKS)
         })
@@ -219,8 +225,10 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
     author: (handle: string) => open('/u/' + handle),
     /** Brings a note that a link names, with its day. Resolves to whether it is there. */
     async find(id: string): Promise<boolean> {
-      const mine = ++question
       started = true
+      // This says that there is none, and asks again when it returns.
+      if (disconnected()) return (await load(), false)
+      const mine = ++question
       try {
         const post = await (await store()).get(id)
         if (mine !== question || signal.aborted) return false
@@ -232,6 +240,8 @@ export function createCommunity({ slug, name, signal, accounts, store, dialogs, 
         await load()
         tell(GONE)
       } catch (error) {
+        if (mine !== question || signal.aborted) return false
+        busy = false
         tell(inWords(error))
       }
       return false

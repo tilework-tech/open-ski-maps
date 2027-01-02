@@ -24,11 +24,13 @@ let skew: number
 let signedIn: string | undefined
 let signsIn: () => Promise<string | undefined>
 let asks: number
+let tokens: () => Promise<string | undefined>
 
 beforeEach(() => {
   signedIn = 'ada'
   signsIn = async () => signedIn
   asks = 0
+  tokens = async () => signedIn && idTokenOf(signedIn)
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'setInterval', 'clearInterval', 'Date'] })
   vi.setSystemTime('2027-01-09T15:00:00Z')
   skew = 0
@@ -79,7 +81,7 @@ function visit(slug = 'testberg') {
       if (!signedIn) asks++
       return !!(signedIn ??= await signsIn())
     },
-    token: async () => signedIn && idTokenOf(signedIn),
+    token: () => tokens(),
   }
   const group = createGroup({ slug, signal: controller.signal, account })!
   return { group, close: () => controller.abort(), now: () => group.state() }
@@ -189,6 +191,21 @@ test('whoever started a group and signs out is told that the others cannot see t
   signedIn = 'ada'
   await pass(20000)
   expect(now().message).toBe('')
+})
+test('a sign-in that does not answer never stops the friends on the map', async () => {
+  const { now, code } = await started()
+  await friend(code)
+  // The time limits of requests follow the clock of the test.
+  vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms) => {
+    const limit = new AbortController()
+    setTimeout(() => limit.abort(new DOMException('late', 'TimeoutError')), ms)
+    return limit.signal
+  })
+  tokens = () => new Promise(() => {})
+  await pass(15000)
+  await friend(code, 'Bo', { lat: 46.009 })
+  await pass(40000)
+  expect(now().members[0].lat).toBe(46.009)
 })
 test('a group goes on after a reload for whoever started it', async () => {
   const { close, code } = await started()

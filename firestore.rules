@@ -73,7 +73,7 @@ service cloud.firestore {
           && isDay(data.skiDate);
       }
       function hasMyHandle() {
-        return request.resource.data.handle == get(user(request.auth.uid)).data.handle;
+        return request.resource.data.handle == getAfter(user(request.auth.uid)).data.handle;
       }
 
       allow get: if true;

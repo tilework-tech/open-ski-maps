@@ -173,6 +173,9 @@ export function notebook({ pack, ui, onSave, community }) {
         n.targetType === t.targetType &&
         (f.type === "pin" ? n.id === f.id : n.targetId === t.targetId),
     );
+    /** The card can be new after a form, so the keyboard needs a place on it. */
+    const back = () =>
+      ui.adrift() && $(".beta button")?.focus({ preventScroll: true });
     const group = mk("div", "");
     group.className = "beta";
     const header = mk("div", "");
@@ -186,8 +189,8 @@ export function notebook({ pack, ui, onSave, community }) {
     if (community && ["lodge", "trail", "lift"].includes(f.type)) {
       const b = mk("button", "Post shared note");
       b.className = "post";
-      b.onclick = () =>
-        community.compose(
+      b.onclick = async () => {
+        await community.compose(
           {
             targetType: f.type,
             targetId: f.id,
@@ -195,9 +198,12 @@ export function notebook({ pack, ui, onSave, community }) {
           },
           community.state().day ?? ui.dayOf(new Date()),
         );
+        back();
+      };
       group.append(b);
     }
-    for (const n of sharedAbout(f)) group.append(sharedNote(n, community));
+    for (const n of sharedAbout(f))
+      group.append(sharedNote(n, community, { after: back }));
     for (const n of list) {
       const item = mk("article", ""),
         mine = local.includes(n);

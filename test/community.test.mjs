@@ -72,6 +72,7 @@ function open(t, { notes = [], person = null, community = true } = {}) {
       signal: controller.signal,
       dayOf: (time) => new Date(time).toISOString().slice(0, 10),
       root: document.body,
+      adrift: () => false,
     };
   const opened = [];
   const book = notebook({

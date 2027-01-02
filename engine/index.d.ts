@@ -104,11 +104,11 @@ export interface Community {
   /** Shows the notes of a day at the mountain, or with null of all days. */
   show(day: string | null): void;
   more(): void;
-  /** Opens the form for a new note about `target` on `day`. */
-  compose(target: NoteTarget, day: string): void;
-  edit(id: string): void;
-  remove(id: string): void;
-  report(id: string): void;
+  /** Opens the form for a new note about `target` on `day`. This and the next three end when the form closes. */
+  compose(target: NoteTarget, day: string): void | Promise<void>;
+  edit(id: string): void | Promise<void>;
+  remove(id: string): void | Promise<void>;
+  report(id: string): void | Promise<void>;
   /** Opens the visitor's account, or asks them to sign in. */
   account(): void;
   /** Opens the page of an author. */

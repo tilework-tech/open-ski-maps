@@ -92,7 +92,7 @@ afterEach(() => {
   for (const controller of open) controller.abort()
   vi.useRealTimers()
 })
-function visit({ idle = (work: () => void) => work() } = {}) {
+function visit({ idle = (work: () => void) => work(), forms = async () => dialogs } = {}) {
   const controller = new AbortController(),
     opened: string[] = []
   open.push(controller)
@@ -111,7 +111,7 @@ function visit({ idle = (work: () => void) => work() } = {}) {
     signal: controller.signal,
     accounts,
     store: async () => store,
-    dialogs: async () => dialogs,
+    dialogs: forms,
     open: (path) => opened.push(path),
     idle,
   })
@@ -279,6 +279,29 @@ test('a link to a note that is gone, or is about another mountain, says so', asy
     expect(await community.find(id)).toBe(false)
     expect(community.state().message).toMatch(/gone/)
   }
+})
+test('a link without a connection does not leave the map waiting, and the notes come when it returns', async () => {
+  posts = [post({ body: 'today' })]
+  online = false
+  const { community, bodies } = visit({ idle: () => {} })
+  community.show(TODAY)
+  expect(await community.find('linked')).toBe(false)
+  expect(community.state()).toMatchObject({ busy: false, day: TODAY })
+  expect(community.state().message).toMatch(/connection/)
+  online = true
+  window.dispatchEvent(new Event('online'))
+  await vi.waitFor(() => expect(bodies()).toEqual(['today']))
+})
+test('no form opens after the visitor left the map', async () => {
+  person = ada
+  let bring = () => {}
+  const { community, close } = visit({ forms: () => new Promise((resolve) => (bring = () => resolve(dialogs))) })
+  const composing = community.compose({ targetType: 'mountain' }, TODAY)
+  await new Promise((r) => setTimeout(r))
+  close()
+  bring()
+  await composing
+  expect(asked).toEqual([])
 })
 test('the account and the authors have pages of their own', async () => {
   const { community, opened } = visit()
